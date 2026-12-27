@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { buildPortal } from "../scripts/build.mjs";
+import worker from "../src/worker.js";
+import { onRequestPost } from "../functions/api/chat.js";
+
+test("builds without archive input and removes documents from old combined output", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "hoa-portal-test-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "docs"));
+  fs.writeFileSync(path.join(root, "docs/index.md"), "# Independent portal");
+  fs.writeFileSync(path.join(root, "zensical.toml"), '[project]\nsite_name = "Portal fixture"\n');
+  fs.mkdirSync(path.join(root, "site/files"), { recursive: true });
+  for (const file of ["files/old.pdf", "files_manifest.json", "repo_index.json"]) {
+    fs.writeFileSync(path.join(root, "site", file), "stale");
+  }
+  buildPortal({ projectDir: root });
+  assert.ok(fs.existsSync(path.join(root, "site/index.html")));
+  assert.ok(fs.existsSync(path.join(root, "site/search.json")));
+  for (const name of ["shared-files", "site/files", "site/files_manifest.json", "site/repo_index.json"]) {
+    assert.equal(fs.existsSync(path.join(root, name)), false);
+  }
+});
+
+test("redirects legacy archive URLs while portal pages do not call the archive", async () => {
+  const env = { ASSETS: { fetch: async () => new Response("Portal") } };
+  for (const pathname of ["/files/ACC/Notes%20%231.pdf?download=1", "/files_manifest.json", "/repo_index.json"]) {
+    const response = await worker.fetch(new Request(`https://portal.example${pathname}`), env);
+    assert.equal(response.status, 307);
+    assert.equal(response.headers.get("Location"), `https://data.westminsterhoa.com${pathname}`);
+  }
+  assert.equal(await (await worker.fetch(new Request("https://portal.example/community/"), env)).text(), "Portal");
+});
+
+test("chat combines portal pages and independent archive links without prefixing absolute URLs", async t => {
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(new URL(url).hostname, "generativelanguage.googleapis.com");
+    const prompt = JSON.parse(options.body).systemInstruction.parts[0].text;
+    assert.match(prompt, /https:\/\/portal.example\/acc\//);
+    assert.match(prompt, /https:\/\/data.westminsterhoa.com\/files\/ACC\/Notes.txt/);
+    assert.doesNotMatch(prompt, /portal.examplehttps/);
+    return Response.json({ candidates: [{ content: { parts: [{ text: "Approval guidance" }] } }] });
+  });
+  const env = {
+    ASSETS: { fetch: async request => {
+      assert.equal(new URL(request.url).pathname, "/search.json");
+      return Response.json({ items: [{ title: "ACC", location: "acc/", text: "Approval guidance" }] });
+    } },
+    DATA_ROOM: { fetch: async request => {
+      assert.equal(request.url, "https://data.westminsterhoa.com/repo_index.json");
+      return Response.json({ files: [{ title: "ACC Notes", url: "https://data.westminsterhoa.com/files/ACC/Notes.txt", text: "Approval guidance" }] });
+    } }
+  };
+  const response = await onRequestPost({
+    request: new Request("https://portal.example/api/chat", { method: "POST", body: JSON.stringify({ messages: [{ text: "Approval guidance" }] }) }),
+    env
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { text: "Approval guidance" });
+});
+
+test("chat reports unavailable archive indexes instead of silently omitting documents", async t => {
+  t.mock.method(console, "error", () => {});
+  t.mock.method(globalThis, "fetch", () => assert.fail("Do not answer using incomplete indexes"));
+  const response = await onRequestPost({
+    request: new Request("https://portal.example/api/chat", { method: "POST", body: JSON.stringify({ messages: [{ text: "Approval" }] }) }),
+    env: {
+      ASSETS: { fetch: async () => Response.json({ items: [] }) },
+      DATA_ROOM: { fetch: async () => new Response("Unavailable", { status: 503 }) }
+    }
+  });
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /temporarily unavailable/);
+});

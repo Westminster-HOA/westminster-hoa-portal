@@ -21,7 +21,15 @@ export default {
       return handleDirectoryPost({ request, env, ctx });
     }
 
-    // 2. Serve all static Zensical HTML, /files/*, JSON indexes & _redirects
+    // Redirect bookmarks and cached clients from the old combined deployment.
+    if (url.pathname.startsWith("/files/") ||
+        ["/files_manifest.json", "/repo_index.json"].includes(url.pathname)) {
+      if (!["GET", "HEAD"].includes(request.method)) {
+        return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+      }
+      return Response.redirect(`https://data.westminsterhoa.com${url.pathname}${url.search}`, 307);
+    }
+
     return env.ASSETS.fetch(request);
   }
 };

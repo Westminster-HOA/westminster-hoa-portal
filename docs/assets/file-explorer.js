@@ -3,6 +3,7 @@
   if (window.CloudflareFileWidget?._ready) return;
 
   const DEFAULT_REPO = "https://github.com/justin-lelacheur/westminster-hoa-data-room";
+  const DATA_ROOM_ORIGIN = "https://data.westminsterhoa.com";
   const pending = [...(window.CloudflareFileWidget?._queue || [])];
   const mounted = new WeakSet();
   const imageTypes = new Set(["png", "jpg", "jpeg", "gif", "webp", "avif", "bmp", "svg"]);
@@ -61,7 +62,9 @@
   }
 
   function downloadLink(file, className = "cfw-dl-icon") {
-    const link = externalLink(className, "Download", file.url);
+    const url = new URL(file.url, location.origin);
+    if (url.origin === DATA_ROOM_ORIGIN) url.pathname = `/download${url.pathname}`;
+    const link = externalLink(className, "Download", url.href);
     link.download = file.name;
     link.setAttribute("aria-label", `Download ${file.name}`);
     return link;
@@ -70,7 +73,7 @@
   async function loadManifest() {
     if (!manifestPromise) {
       manifestPromise = (async () => {
-        const response = await fetch("/files_manifest.json");
+        const response = await fetch(`${DATA_ROOM_ORIGIN}/files_manifest.json`);
         if (!response.ok) throw new Error(`Document manifest request failed (${response.status}).`);
         const data = await response.json();
         if (!data || typeof data !== "object" || Array.isArray(data) || !Array.isArray(data[""])) {

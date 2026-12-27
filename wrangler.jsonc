@@ -7,8 +7,15 @@
   },
   "assets": {
     "directory": "./site",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": ["/files/*", "/files_manifest.json", "/repo_index.json"]
   },
+  "services": [
+    {
+      "binding": "DATA_ROOM",
+      "service": "westminster-hoa-data-room"
+    }
+  ],
   "observability": {
     "enabled": true
   }

@@ -69,42 +69,44 @@ portal rebuild; the iframe loads independently in the browser.
 The widget's temperature uses regular (400) font weight; this styling lives in
 the separate Worker's source, not the portal stylesheet.
 
-## Data Room build and deployment
+## Independent portal and Data Room deployment
 
-The separate public `justin-lelacheur/westminster-hoa-data-room` repository owns
-the daily read-only Google Drive sync. Its mirror is in `shared-files/`, not
-the repository root. Publish only documents approved for public distribution.
-The password-protected resident roster does not belong in this mirror.
+This repository builds only the portal. The separate public
+`justin-lelacheur/westminster-hoa-data-room` repository owns the daily read-only
+Drive sync, document assets, manifests, oversized R2 uploads, and its own Worker.
+Neither pipeline clones or rebuilds the other repository.
 
-Prerequisites: Git, Node.js 20+, Python 3.11+, and the pinned Zensical dependency:
+Prerequisites: Node.js 20+, Python 3.11+, and the pinned Zensical dependency:
 
 ```sh
 python3 -m pip install -r requirements.txt
 node scripts/build.mjs
 ```
 
-The build checks out the data-room repository's `main` branch, replaces the
-ignored local `shared-files/` mirror, builds Zensical, and generates:
+The build generates Zensical pages and the portal's `site/search.json`.
+It removes legacy `site/files/`, `site/files_manifest.json`, and
+`site/repo_index.json` from incremental output. An existing ignored
+`shared-files/` checkout is no longer used. The legacy `--local` flag is accepted,
+but all portal builds now run without an archive checkout.
 
-- `site/files/`: mirrored documents, excluding TIFFs and desktop metadata
-- `site/files_manifest.json`: folder entries, automatically uploaded oversized
-  documents, and five external R2 plat maps
-- `site/repo_index.json`: supported text files, limited to 6,000 characters each
+The explorer fetches `https://data.westminsterhoa.com/files_manifest.json`
+directly. File URLs are absolute and use that same origin. Ordinary documents
+remain Worker static assets; oversized files remain in the existing
+`westminster-hoa-data` R2 bucket. Preview URLs stay inline, while `/download/`
+URLs explicitly return attachment headers for cross-origin downloads.
+Existing portal `/files/*`, `/files_manifest.json`, and `/repo_index.json`
+URLs redirect to the Data Room to preserve bookmarks and cached clients.
 
-The Drive workflow uploads documents over **25 MiB (26,214,400 bytes)** to R2
-and commits their metadata as `r2-files.json` rather than large GitHub blobs.
-The build checks out this metadata as `shared-files/.r2-files.json` and merges
-it into the explorer's original folder tree. No metadata file is exposed as
-a document or AI search entry.
-
-Missing input, symlinks, malformed R2 metadata, and unprocessed assets still over
-25 MiB fail the build explicitly. Deleted documents are removed from subsequent
-builds. Files exactly at the limit remain normal site assets. No Office/PDF text
-extraction is performed for AI indexing.
+Chat reads local pages through `ASSETS` and the independent `repo_index.json`
+through the `DATA_ROOM` service binding. The binding is required because
+same-zone Worker routes cannot be called reliably through an ordinary fetch.
+Archive outages do not prevent portal builds or ordinary page loads; the
+explorer shows its existing Retry state and chat reports index failures.
+No Office/PDF text extraction is performed for AI indexing.
 
 ### Cloudflare Workers (current deployment)
 
-1. Push the data-room workflow to `main` and run its first successful Drive sync.
+1. Deploy `westminster-hoa-data-room` first, following that repository's README.
 2. In the existing `westminster-hoa-portal` Worker's **Settings > Builds**, connect
    this portal repository with production branch `main`. Set the build command to
    `python3 -m pip install -r requirements.txt` and deploy command to
@@ -112,19 +114,16 @@ extraction is performed for AI indexing.
    checked-in custom build configuration and uploads the `site/` static assets.
 3. Set `PYTHON_VERSION=3.11` and `NODE_VERSION=22` in the build environment.
    Keep the existing API secrets on the Worker.
-4. Under **Settings > Builds > Deploy Hooks**, create a hook for `main`. Store
-   its URL as `CF_WORKERS_DEPLOY_HOOK` in the **data-room repository's Actions
-   secrets**. A Pages deploy hook is not used.
-5. Re-run the Drive workflow to verify sync, portal rebuild, and live previews.
+4. Deploy the portal with its checked-in `DATA_ROOM` service binding pointing at
+   `westminster-hoa-data-room`. Keep both Workers in the same Cloudflare account.
+5. Verify the archive manifest, preview/download links, and chat. Running the
+   Drive workflow must deploy only the Data Room Worker, not this portal.
 
-The build requires unauthenticated read access to the public data-room
-repository. Never put a token in the clone URL. Regular documents travel from
-Drive to GitHub to the Worker's static assets. Oversized documents go from Drive
-to R2 through the GitHub Action, with their metadata in GitHub. There is no need
-to copy the ordinary GitHub files into R2.
+Do not configure a portal deploy hook in the Drive workflow. Its replacement,
+`DATA_ROOM_DEPLOY_HOOK`, belongs to the Data Room Worker. After verifying the
+cutover, the unused `CF_WORKERS_DEPLOY_HOOK` repository secret can be removed.
 
-For offline/local work, prepare an ignored `shared-files/` directory and use
-`node scripts/build.mjs --local` to avoid replacing it from GitHub.
+Focused checks: `node --test tests/decoupling.test.mjs`.
 
 ## Explorer
 

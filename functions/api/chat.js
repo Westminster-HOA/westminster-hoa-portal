@@ -13,14 +13,19 @@ export async function onRequestPost(context) {
     const terms = lastUserMessage.toLowerCase().split(/\W+/).filter(w => w.length > 2);
 
     const [docsRes, repoRes] = await Promise.all([
-      fetch(`${origin}/search/search_index.json`).catch(() => null),
-      fetch(`${origin}/repo_index.json`).catch(() => null)
+      env.ASSETS.fetch(new Request(`${origin}/search.json`)),
+      env.DATA_ROOM.fetch(new Request("https://data.westminsterhoa.com/repo_index.json"))
     ]);
+    if (!docsRes.ok || !repoRes.ok) {
+      console.error("Search index request failed:", { portal: docsRes.status, archive: repoRes.status });
+      return Response.json({ error: "The search indexes are temporarily unavailable. Please try again shortly." }, { status: 503 });
+    }
 
     const candidates = [];
     if (docsRes?.ok) {
       const docsData = await docsRes.json();
-      for (const doc of docsData.docs || []) {
+      if (!Array.isArray(docsData.items)) throw new Error("Invalid portal search index.");
+      for (const doc of docsData.items) {
         candidates.push({
           source: "Documentation Page",
           title: doc.title,
@@ -31,11 +36,12 @@ export async function onRequestPost(context) {
     }
     if (repoRes?.ok) {
       const repoData = await repoRes.json();
-      for (const file of repoData.files || []) {
+      if (!Array.isArray(repoData.files)) throw new Error("Invalid Data Room search index.");
+      for (const file of repoData.files) {
         candidates.push({
           source: "Shared Repository File",
           title: file.title,
-          url: `${origin}${file.url}`,
+          url: new URL(file.url, "https://data.westminsterhoa.com").href,
           text: file.text || ""
         });
       }
@@ -66,7 +72,7 @@ ${combinedContext || "No matching documentation or shared files found."}`;
       parts: [{ text: m.text }]
     }));
 
-    const apiBase = ["https:/", "googleapis.com", "v1beta", "models", "gemini-2.5-flash:generateContent"].join("/");
+    const apiBase = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
     const geminiRes = await fetch(`${apiBase}?key=${env.GEMINI_API_KEY}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -87,6 +93,7 @@ ${combinedContext || "No matching documentation or shared files found."}`;
       "Sorry, I couldn't generate a response.";
     return Response.json({ text: replyText });
   } catch (err) {
+    console.error("Chat request failed:", err);
     return Response.json({ error: "Server error processing request." }, { status: 500 });
   }
 }
