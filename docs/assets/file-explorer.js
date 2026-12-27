@@ -13,7 +13,11 @@
     cloud: '<svg viewBox="0 0 48 24" aria-hidden="true"><path fill="currentColor" d="M35 20H7a7 7 0 0 1-.6-14A11 11 0 0 1 27 5a8 8 0 0 1 10 8h2a5 5 0 0 1 0 10H23v-3h12Z"/></svg>',
     github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.6.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 5.2 18.4 5.5 18.4 5.5c.7 1.6.3 2.9.2 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>',
     folder: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 5h7l2 3h9v12H3Z"/></svg>',
-    file: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M5 2h9l5 5v15H5Zm9 0v6h5M8 12h8M8 16h8"/></svg>'
+    file: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M5 2h9l5 5v15H5Zm9 0v6h5M8 12h8M8 16h8"/></svg>',
+    list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M8 5h13M8 12h13M8 19h13M3 5h2M3 12h2M3 19h2"/></svg>',
+    grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg>',
+    sort: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="m7 10 5 5 5-5"/></svg>',
+    download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>'
   };
   let manifestPromise;
   let modal;
@@ -51,22 +55,43 @@
     return `${repoUrl.replace(/\/+$/, "")}/${kind}/main/shared-files${suffix}`;
   }
 
+  function formatSize(size) {
+    if (!Number.isFinite(size)) return "--";
+    const unit = size >= 1048576 ? [1048576, "MiB"] : size >= 1024 ? [1024, "KiB"] : [1, "B"];
+    return `${Number((size / unit[0]).toFixed(1))} ${unit[1]}`;
+  }
+
   function metadata(file) {
     const parts = [file.ext.toUpperCase()];
-    if (Number.isFinite(file.size)) {
-      const unit = file.size >= 1048576 ? [1048576, "MiB"] : file.size >= 1024 ? [1024, "KiB"] : [1, "B"];
-      parts.push(`${Number((file.size / unit[0]).toFixed(1))} ${unit[1]}`);
-    }
+    if (Number.isFinite(file.size)) parts.push(formatSize(file.size));
     if (file.external) parts.push("R2 archive");
     return parts.join(" / ");
+  }
+
+  function modifiedDate(item) {
+    if (!item.modifiedAt) {
+      const unknown = element("span", "cfw-date", "--");
+      unknown.setAttribute("aria-label", "Modification date unavailable");
+      unknown.title = "Original Drive modification date unavailable";
+      return unknown;
+    }
+    const date = new Date(item.modifiedAt);
+    const time = element("time", "cfw-date", date.toLocaleDateString(undefined, {
+      year: "numeric", month: "short", day: "numeric"
+    }));
+    time.dateTime = item.modifiedAt;
+    time.title = `Modified in Drive: ${date.toLocaleString()}`;
+    return time;
   }
 
   function downloadLink(file, className = "cfw-dl-icon") {
     const url = new URL(file.url, location.origin);
     if (url.origin === DATA_ROOM_ORIGIN) url.pathname = `/download${url.pathname}`;
-    const link = externalLink(className, "Download", url.href);
+    const link = externalLink(className, "", url.href);
+    link.append(icon("download"), element("span", "cfw-download-label", "Download"));
     link.download = file.name;
     link.setAttribute("aria-label", `Download ${file.name}`);
+    link.title = `Download ${file.name}`;
     return link;
   }
 
@@ -83,6 +108,10 @@
           if (!Array.isArray(items)) throw new Error("Invalid document folder.");
           for (const item of items) {
             if (!item || typeof item.name !== "string") throw new Error("Invalid document entry.");
+            if (item.modifiedAt != null && (typeof item.modifiedAt !== "string" ||
+                !Number.isFinite(Date.parse(item.modifiedAt)))) {
+              throw new Error("Invalid document modification date.");
+            }
             if (item.type === "folder") {
               if (typeof item.path !== "string" || !Object.hasOwn(data, item.path)) {
                 throw new Error("The document manifest contains a broken folder link.");
@@ -263,9 +292,27 @@
       const data = await loadManifest();
       if (!Object.hasOwn(data, folder)) throw new Error(`Document folder "${folder}" was not found.`);
       const rootFolder = folder;
+      let view = "list";
+      let sortBy = "name";
+      let sortDirection = 1;
+
+      function sortedItems(items) {
+        const value = item => sortBy === "modifiedAt" ? (item.modifiedAt ? Date.parse(item.modifiedAt) : null)
+          : sortBy === "size" ? (Number.isFinite(item.size) ? item.size : null) : item.name;
+        return [...items].sort((a, b) => {
+          if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
+          const av = value(a);
+          const bv = value(b);
+          if (av === null && bv !== null) return 1;
+          if (bv === null && av !== null) return -1;
+          const comparison = av === null ? 0 : sortBy === "name"
+            ? av.localeCompare(bv, undefined, { numeric: true, sensitivity: "base" }) : av - bv;
+          return comparison * sortDirection || a.name.localeCompare(b.name, undefined, { numeric: true });
+        });
+      }
 
       function render(currentFolder) {
-        const items = data[currentFolder];
+        const items = sortedItems(data[currentFolder]);
         const header = element("div", "cfw-header");
         const left = element("div", "cfw-header-left");
         const brand = icon("cloud");
@@ -293,12 +340,85 @@
         const onlyArchive = items.length > 0 && items.every(item => item.external);
         const github = externalLink("cfw-github-link", "", githubUrl(repoUrl, "tree", onlyArchive ? "" : currentFolder));
         github.setAttribute("aria-label", onlyArchive ? "View synced documents on GitHub" : "View this folder on GitHub");
-        github.append(icon("github"));
+        github.append(icon("github"), element("span", "", "Source"));
         header.append(left, github);
-        const list = element("ul", "cfw-list");
+        const toolbar = element("div", "cfw-toolbar");
+        const count = element("span", "cfw-count", `${items.length} ${items.length === 1 ? "item" : "items"}`);
+        count.setAttribute("role", "status");
+        const controls = element("div", "cfw-controls");
+        const sortLabel = element("label", "cfw-sort-label", "Sort");
+        const sortSelect = element("select", "cfw-sort-select");
+        sortSelect.setAttribute("aria-label", "Sort documents");
+        for (const [value, label] of [
+          ["name:1", "Name (A-Z)"], ["name:-1", "Name (Z-A)"],
+          ["modifiedAt:-1", "Modified (newest)"], ["modifiedAt:1", "Modified (oldest)"],
+          ["size:1", "Size (smallest)"], ["size:-1", "Size (largest)"]
+        ]) {
+          const option = element("option", "", label);
+          option.value = value;
+          sortSelect.append(option);
+        }
+        sortSelect.value = `${sortBy}:${sortDirection}`;
+        sortSelect.addEventListener("change", () => {
+          const [key, direction] = sortSelect.value.split(":");
+          sortBy = key;
+          sortDirection = Number(direction);
+          render(currentFolder);
+          container.querySelector(".cfw-sort-select").focus();
+        });
+        sortLabel.append(sortSelect);
+        const views = element("div", "cfw-views");
+        views.setAttribute("role", "group");
+        views.setAttribute("aria-label", "Document view");
+        for (const mode of ["list", "grid"]) {
+          const toggle = button(`cfw-view cfw-view-${mode}`, "", () => {
+            view = mode;
+            render(currentFolder);
+            container.querySelector(`.cfw-view-${mode}`).focus();
+          });
+          toggle.append(icon(mode));
+          toggle.setAttribute("aria-label", `${mode === "list" ? "List" : "Grid"} view`);
+          toggle.setAttribute("aria-pressed", String(view === mode));
+          toggle.title = `${mode === "list" ? "List" : "Grid"} view`;
+          views.append(toggle);
+        }
+        controls.append(sortLabel, views);
+        toolbar.append(count, controls);
+        const list = element(view === "list" ? "table" : "ul", view === "list" ? "cfw-table" : "cfw-grid-list");
+        list.setAttribute("aria-label", `Documents in ${trail.at(-1).name}`);
+        let rows = list;
+        if (view === "list") {
+          const head = element("thead");
+          const headings = element("tr");
+          for (const [key, label] of [["name", "Name"], ["modifiedAt", "Modified"], ["size", "Size"]]) {
+            const cell = element("th", `cfw-column-${key}`);
+            cell.scope = "col";
+            cell.setAttribute("aria-sort", sortBy === key ? (sortDirection === 1 ? "ascending" : "descending") : "none");
+            const sort = button(`cfw-sort-button cfw-sort-${key}`, label, () => {
+              sortDirection = sortBy === key ? -sortDirection : key === "modifiedAt" ? -1 : 1;
+              sortBy = key;
+              render(currentFolder);
+              container.querySelector(`.cfw-sort-${key}`).focus();
+            });
+            if (sortBy === key) {
+              const indicator = icon("sort");
+              if (sortDirection === 1) indicator.classList.add("cfw-sort-ascending");
+              sort.append(indicator);
+            }
+            cell.append(sort);
+            headings.append(cell);
+          }
+          const actionHeading = element("th", "cfw-column-actions");
+          actionHeading.scope = "col";
+          actionHeading.append(element("span", "cfw-visually-hidden", "Download"));
+          headings.append(actionHeading);
+          head.append(headings);
+          rows = element("tbody");
+          list.append(head, rows);
+        }
         const files = items.filter(item => item.type === "file");
         for (const item of items) {
-          const row = element("li", "cfw-row");
+          const row = element(view === "list" ? "tr" : "li", "cfw-row");
           const open = button(`cfw-open${item.type === "folder" ? " cfw-folder" : ""}`, "", () => {
             if (item.type === "folder") {
               render(item.path);
@@ -309,16 +429,29 @@
             }
           });
           open.setAttribute("aria-label", `${item.type === "folder" ? "Open folder" : "Preview"} ${item.name}`);
+          open.title = item.name;
           open.append(icon(item.type), element("span", "cfw-name", item.name));
-          if (item.type === "file") {
-            open.append(element("span", "cfw-meta", metadata(item)));
-            row.append(open, downloadLink(item));
+          if (view === "list") {
+            const name = element("td", "cfw-column-name");
+            name.append(open);
+            const modified = element("td", "cfw-column-modifiedAt");
+            modified.append(modifiedDate(item));
+            const size = element("td", "cfw-column-size", item.type === "file" ? formatSize(item.size) : "--");
+            const actions = element("td", "cfw-column-actions");
+            if (item.type === "file") actions.append(downloadLink(item));
+            row.append(name, modified, size, actions);
           } else {
-            row.append(open);
+            const details = element("div", "cfw-grid-details");
+            details.append(
+              element("span", "cfw-meta", item.type === "folder" ? "Folder" : metadata(item)),
+              modifiedDate(item)
+            );
+            row.append(open, details);
+            if (item.type === "file") row.append(downloadLink(item));
           }
-          list.append(row);
+          rows.append(row);
         }
-        container.replaceChildren(header, list);
+        container.replaceChildren(header, toolbar, list);
         if (!items.length) container.append(element("p", "cfw-empty", "This folder is empty."));
       }
       render(folder);

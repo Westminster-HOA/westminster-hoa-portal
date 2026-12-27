@@ -1,13 +1,18 @@
+html.is-dataroom .md-main__inner {
+  max-width: 1160px;
+  width: 100%;
+  margin: 1.6rem auto;
+}
 .cfw-card {
   border: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.12));
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  margin: 1.2rem 0;
+  margin: 1.4rem 0;
   background: var(--md-default-bg-color, #fff);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
 }
 .cfw-header {
-  padding: 10px 14px;
+  padding: 14px 20px;
   background: var(--md-code-bg-color, rgba(0, 0, 0, 0.04));
   border-bottom: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.12));
   display: flex;
@@ -20,12 +25,6 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-}
-.cfw-brand-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
 }
 .cfw-breadcrumbs {
   display: flex;
@@ -41,6 +40,13 @@
   cursor: pointer;
   padding: 2px 4px;
   border-radius: 4px;
+  font: inherit;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.cfw-crumb[aria-current="page"] {
+  color: var(--md-default-fg-color, #202124);
 }
 .cfw-crumb:hover {
   background: rgba(0, 0, 0, 0.06);
@@ -55,27 +61,114 @@
   border-radius: 5px;
   transition: background 0.12s ease, color 0.12s ease;
   flex-shrink: 0;
+  gap: 7px;
 }
 .cfw-github-link:hover {
   background: rgba(0, 0, 0, 0.06);
   color: var(--md-default-fg-color, #111) !important;
 }
-.cfw-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+.cfw-toolbar,
+.cfw-controls,
+.cfw-sort-label,
+.cfw-views {
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 14px;
-  border-bottom: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.08));
-  text-decoration: none !important;
-  color: var(--md-default-fg-color, inherit) !important;
+  gap: 12px;
+}
+.cfw-toolbar {
+  padding: 16px 20px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.cfw-count,
+.cfw-date,
+.cfw-column-size,
+.cfw-meta {
+  color: var(--md-default-fg-color--light, #606772);
+}
+.cfw-sort-label {
+  gap: 8px;
+}
+.cfw-sort-select {
+  font: inherit;
+  color: inherit;
+  background: var(--md-default-bg-color, #fff);
+  border: 1px solid var(--md-default-fg-color--lightest, #d9dde3);
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.cfw-views {
+  gap: 0;
+  border: 1px solid var(--md-default-fg-color--lightest, #d9dde3);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cfw-view {
+  display: inline-flex;
+  padding: 8px;
+  border: 0;
+  color: var(--md-default-fg-color--light, #606772);
+  background: transparent;
+  cursor: pointer;
+}
+.cfw-view[aria-pressed="true"] {
+  color: var(--md-primary-fg-color, #1e3a5f);
+  background: rgba(43, 103, 172, 0.12);
+}
+.cfw-card .cfw-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font: inherit;
+}
+.cfw-table th,
+.cfw-table td {
+  border-top: 1px solid var(--md-default-fg-color--lightest, #e5e7eb);
+  padding: 0 12px;
+  text-align: left;
+  vertical-align: middle;
+  font: inherit;
+}
+.cfw-table th:first-child,
+.cfw-table td:first-child {
+  padding-left: 20px;
+}
+.cfw-table th {
+  background: var(--md-code-bg-color, #f7f8fa);
+}
+.cfw-column-modifiedAt {
+  width: 150px;
+}
+.cfw-column-size {
+  width: 105px;
+}
+.cfw-column-actions {
+  width: 60px;
+}
+.cfw-sort-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cfw-sort-ascending {
+  transform: rotate(180deg);
+}
+.cfw-row {
   transition: background 0.12s ease;
 }
-.cfw-row:last-child {
-  border-bottom: none;
-}
 .cfw-row:hover {
-  background: var(--md-code-bg-color, rgba(0, 0, 0, 0.03));
+  background: rgba(43, 103, 172, 0.05);
 }
 .cfw-name {
   font-weight: 500;
@@ -84,28 +177,28 @@
   white-space: nowrap;
 }
 .cfw-meta {
-  font-size: 0.75rem;
-  opacity: 0.65;
-}
-.cfw-row-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-.cfw-action {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--md-primary-fg-color, #4051b5);
+  font-size: 0.65rem;
 }
 .cfw-dl-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 6px;
+  padding: 10px;
   border-radius: 4px;
   text-decoration: none !important;
   color: var(--md-default-fg-color--light, #555) !important;
-  font-size: 0.85rem;
+  font-size: inherit;
+  gap: 8px;
+}
+.cfw-table .cfw-download-label,
+.cfw-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .cfw-dl-icon:hover {
   background: rgba(0, 0, 0, 0.08);
@@ -258,22 +351,60 @@
   color: #9ca3af;
   margin-bottom: 6px;
 }
-.cfw-card .cfw-list {
+.cfw-card .cfw-grid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 20px 20px;
 }
-.cfw-card .cfw-row {
+.cfw-grid-list .cfw-row {
+  display: flex;
+  flex-direction: column;
   margin: 0;
+  min-width: 0;
+  border: 1px solid var(--md-default-fg-color--lightest, #e5e7eb);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cfw-grid-list .cfw-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 16px 8px;
+  flex: 1;
+}
+.cfw-grid-list .cfw-open svg {
+  width: 48px;
+  height: 48px;
+}
+.cfw-grid-list .cfw-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.cfw-grid-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 16px 16px;
+  font-size: 0.65rem;
+}
+.cfw-grid-list .cfw-dl-icon {
+  justify-content: flex-start;
+  border-top: 1px solid var(--md-default-fg-color--lightest, #e5e7eb);
+  border-radius: 0;
+  padding: 10px 16px;
 }
 .cfw-open {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-columns: 30px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
   width: 100%;
-  padding: 12px 0;
+  padding: 16px 0;
   border: 0;
   background: none;
   color: inherit;
@@ -281,13 +412,20 @@
   text-align: left;
   cursor: pointer;
 }
-.cfw-open.cfw-folder {
-  grid-column: 1 / -1;
+.cfw-open .cfw-folder {
+  color: #3984cb;
+}
+.cfw-open .cfw-folder svg {
+  fill: rgba(57, 132, 203, 0.16);
+}
+.cfw-open .cfw-file {
+  color: #778494;
 }
 .cfw-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 .cfw-card svg,
 .cfw-modal svg {
@@ -300,6 +438,7 @@
 }
 .cfw-card button:focus-visible,
 .cfw-card a:focus-visible,
+.cfw-card select:focus-visible,
 .cfw-modal button:focus-visible,
 .cfw-modal a:focus-visible {
   outline: 3px solid #2b6cb0;
@@ -322,11 +461,52 @@
   padding: 24px;
 }
 @media (max-width: 600px) {
-  .cfw-row {
-    padding: 0 8px;
+  html.is-dataroom .md-main__inner {
+    margin-top: 1rem;
+  }
+  .cfw-header,
+  .cfw-toolbar {
+    padding: 12px;
+  }
+  .cfw-controls {
+    gap: 8px;
+  }
+  .cfw-sort-label {
+    font-size: 0;
+    gap: 0;
+  }
+  .cfw-sort-select {
+    font-size: 0.65rem;
+  }
+  .cfw-table th,
+  .cfw-table td {
+    padding: 0 6px;
+  }
+  .cfw-table th:first-child,
+  .cfw-table td:first-child {
+    padding-left: 12px;
+  }
+  .cfw-column-modifiedAt {
+    width: 110px;
+    font-size: 0.65rem;
+  }
+  .cfw-table .cfw-column-size {
+    display: none;
+  }
+  .cfw-column-actions {
+    width: 46px;
+  }
+  .cfw-date {
+    font-size: 0.65rem;
   }
   .cfw-open {
+    grid-template-columns: 22px minmax(0, 1fr);
     gap: 6px;
+  }
+  .cfw-card .cfw-grid-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0 12px 12px;
   }
   .cfw-modal-title-group {
     flex-basis: 100%;

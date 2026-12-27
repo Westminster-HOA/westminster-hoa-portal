@@ -127,6 +127,21 @@ Focused checks: `node --test tests/decoupling.test.mjs`.
 
 ## Explorer
 
+The Data Room uses a centered, Dropbox-inspired read-only browser while retaining
+the Cloudflare badge, GitHub source links, and full-screen preview. List view has
+sortable Name, Modified, and Size columns; a toolbar switches between list and
+grid views and also sorts cards. Folders stay above files and unknown dates/sizes
+stay last in either direction. View and sort choices persist while navigating
+within the widget. On small screens, the list hides Size to preserve readable
+names and dates; grid view still shows sizes.
+
+Modified dates come from the independent archive's `modifiedAt` field, captured
+from Drive during sync, and display in the visitor's local timezone. Hovering a
+date shows its time. Missing dates (including manual R2 plat maps) display `--`,
+not Git checkout dates. Older manifests without this field remain supported.
+The explorer does not upload, edit, or delete documents; changes still originate
+in Drive.
+
 The Data Room is served directly at `/data-room/`. Do not add a redirect from
 that path to itself: Workers processes redirect rules before serving the page.
 
