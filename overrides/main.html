@@ -214,6 +214,7 @@
 {% endblock %}
 
 {% block footer %}
+  {% if not (page.meta is defined and page.meta.is_dataroom) %}
   <footer class="md-footer">
     {% if page.url != "" and not (page.meta is defined and page.meta.is_dataroom) and (page.previous_page or page.next_page) %}
       <nav class="md-footer__inner md-grid" aria-label="Footer navigation">
@@ -252,6 +253,7 @@
       </div>
     </div>
   </footer>
+  {% endif %}
 {% endblock %}
 
 {% block scripts %}

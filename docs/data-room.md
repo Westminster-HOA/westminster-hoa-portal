@@ -1,6 +1,11 @@
 ---
 title: Community Data Room
 is_dataroom: true
+hide:
+  - navigation
+  - toc
+  - path
+  - footer
 ---
 
 
@@ -12,11 +17,4 @@ is_dataroom: true
 
 Browse, preview, and download official Westminster at Crabapple HOA documents, governing covenants, meeting minutes, financial reports, and plat maps.
 
-<div id="full-data-room"></div>
-<script>
-  window.CloudflareFileWidget = window.CloudflareFileWidget || { _queue: [], mount(c) { this._queue.push(c); } };
-  CloudflareFileWidget.mount({
-    target: "#full-data-room",
-    folder: ""
-  });
-</script>
+<div id="full-data-room" data-cfw-folder=""></div>

@@ -2,6 +2,9 @@
   "name": "westminster-hoa-portal",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "node scripts/build.mjs"
+  },
   "assets": {
     "directory": "./site",
     "binding": "ASSETS"
