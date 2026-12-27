@@ -1,28 +1,54 @@
-/* Full-Bleed zensical.org Transparent Header + Edge-to-Edge Hero */
-body:has(.wm-full-hero) .md-header,
-body:has(.wm-full-hero) .md-tabs {
+/* docs/assets/westminster-theme.css */
+:root {
+  --md-primary-fg-color: #1e3a5f;
+  --md-primary-fg-color--light: #2c5282;
+  --md-primary-fg-color--dark: #142842;
+  --md-accent-fg-color: #2b6cb0;
+}
+
+/* Transparent top header + tabs on homepage (zensical.org style) */
+html.is-homepage .md-header,
+html.is-homepage .md-tabs {
   background-color: transparent !important;
   box-shadow: none !important;
+  color: #ffffff !important;
   transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Solid navy header once visitor scrolls past the hero */
-body:has(.wm-full-hero) .md-header--shadow,
-body:has(.wm-full-hero) .md-header--shadow + .md-tabs {
+html.is-homepage .md-header__button,
+html.is-homepage .md-header__title,
+html.is-homepage .md-tabs__link {
+  color: #ffffff !important;
+  opacity: 0.92;
+}
+
+html.is-homepage .md-tabs__link--active,
+html.is-homepage .md-tabs__link:hover {
+  opacity: 1;
+}
+
+/* Solid navy header once visitor scrolls past 24px (driven by overrides/main.html) */
+html.is-homepage.is-scrolled .md-header,
+html.is-homepage.is-scrolled .md-tabs {
   background-color: rgba(15, 29, 48, 0.94) !important;
   backdrop-filter: blur(10px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18) !important;
 }
 
-/* Remove top padding on homepage so hero sits directly behind header & tabs */
-body:has(.wm-full-hero) .md-main__inner {
+/* Remove top offset on homepage so hero reaches the very top edge of the viewport */
+html.is-homepage .md-main,
+html.is-homepage .md-main__inner,
+html.is-homepage .md-content,
+html.is-homepage .md-content__inner {
   margin-top: 0 !important;
-}
-
-body:has(.wm-full-hero) .md-content__inner {
   padding-top: 0 !important;
 }
 
-/* Edge-to-edge hero pulling behind the ~96px header + tabs bar */
+html.is-homepage .md-content__inner::before {
+  display: none !important;
+}
+
+/* Full-Viewport Landing Hero (westminsterhoa.com style) */
 .wm-full-hero {
   position: relative;
   width: 100vw;
@@ -31,22 +57,140 @@ body:has(.wm-full-hero) .md-content__inner {
   margin-left: -50vw;
   margin-right: -50vw;
   margin-top: -6.2rem;
-  padding: 9.5rem max(2rem, calc((100vw - 1220px) / 2)) 5rem;
-  min-height: 540px;
+  min-height: 92vh;
+  padding: 9rem 2rem 3.5rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 2.5rem;
-  background: linear-gradient(135deg, rgba(12, 24, 42, 0.82) 0%, rgba(24, 48, 82, 0.58) 100%),
+  text-align: center;
+  background: linear-gradient(180deg, rgba(10, 20, 35, 0.55) 0%, rgba(10, 20, 35, 0.35) 50%, rgba(10, 20, 35, 0.72) 100%),
               url("images/Landing.webp") center/cover no-repeat;
   color: #ffffff;
+}
+
+.wm-hero-center {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto 0;
+}
+
+.wm-hero-logo {
+  height: 110px;
+  width: auto;
+  margin-bottom: 1.25rem;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35));
+}
+
+.wm-hero-title {
+  font-size: 2.75rem !important;
+  line-height: 1.15 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
+  margin: 0 0 0.65rem 0 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+}
+
+.wm-hero-sub {
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 1.5rem 0;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+.wm-weather-pill {
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 8px 14px;
+  backdrop-filter: blur(8px);
+}
+
+.wm-explore-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  margin-top: 1.5rem;
+}
+
+.wm-explore-cue:hover {
+  opacity: 1;
+}
+
+/* Quick-Access Section Below Fold */
+.wm-home-section {
+  max-width: 1140px;
+  margin: 3rem auto 2.5rem;
+  padding: 0 1rem;
+}
+
+.wm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.wm-card {
+  display: block;
+  padding: 1.35rem 1.45rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  background: var(--md-default-bg-color, #ffffff);
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wm-card:hover {
+  border-color: #1e3a5f;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.wm-card-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2b6cb0;
+  margin-bottom: 0.35rem;
+}
+
+.wm-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.wm-card-desc {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  line-height: 1.45;
 }
 
 @media (max-width: 768px) {
   .wm-full-hero {
     margin-top: -3.5rem;
-    padding: 6.5rem 1.5rem 3.5rem;
-    flex-direction: column;
-    align-items: flex-start;
+    min-height: 85vh;
+    padding: 6.5rem 1.25rem 2.5rem;
+  }
+  .wm-hero-logo {
+    height: 84px;
+  }
+  .wm-hero-title {
+    font-size: 1.95rem !important;
   }
 }
+
