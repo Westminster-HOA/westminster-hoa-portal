@@ -47,7 +47,7 @@ test("copies encoded files, truncates search text, excludes TIFFs and connects t
   assert.equal(index.files.length, 1);
   assert.equal(index.files[0].text.length, 6000);
   assert.equal(manifest["Plat Maps"].length, 5);
-  assert.equal(manifest["Plat Maps"][0].url, "https://archive.westminsterhoa.com/Plat_Map_1.tiff");
+  assert.equal(manifest["Plat Maps"][0].url, "https://data.westminsterhoa.com/Plat_Map_1.tiff");
   assert.equal(manifest["Plat Maps"][0].external, true);
 });
 

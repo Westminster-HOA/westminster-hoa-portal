@@ -10,7 +10,7 @@ const STATIC_R2_TIFFS = Array.from({ length: 5 }, (_, index) => ({
   ext: "tiff",
   size: null,
   external: true,
-  url: `https://archive.westminsterhoa.com/Plat_Map_${index + 1}.tiff`
+  url: `https://data.westminsterhoa.com/Plat_Map_${index + 1}.tiff`
 }));
 
 export function buildFilesManifest({ sourceDir = "shared-files", siteDir = "site" } = {}) {

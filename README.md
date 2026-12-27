@@ -29,23 +29,25 @@ Files exactly at the limit are accepted. Large non-TIFF assets need a separately
 configured R2 entry; they are not silently dropped. No Office/PDF text extraction
 is performed for AI indexing.
 
-### Cloudflare Pages (v7 deployment target)
+### Cloudflare Workers (current deployment)
 
 1. Push the data-room workflow to `main` and run its first successful Drive sync.
-2. Connect this portal repository, production branch `main`, framework preset
-   **None**, output directory **site**, and build command:
-   `python3 -m pip install -r requirements.txt && node scripts/build.mjs`.
+2. In the existing `westminster-hoa-portal` Worker's **Settings > Builds**, connect
+   this portal repository with production branch `main`. Set the build command to
+   `python3 -m pip install -r requirements.txt` and deploy command to
+   `npx wrangler deploy`. Wrangler runs `node scripts/build.mjs` through the
+   checked-in custom build configuration and uploads the `site/` static assets.
 3. Set `PYTHON_VERSION=3.11` and `NODE_VERSION=22` in the build environment.
-   Keep the existing API secrets on the portal project.
-4. Create a Pages deploy hook targeting `main`. Store its URL as
-   `CF_PAGES_DEPLOY_HOOK` in the **data-room repository's Actions secrets**.
+   Keep the existing API secrets on the Worker.
+4. Under **Settings > Builds > Deploy Hooks**, create a hook for `main`. Store
+   its URL as `CF_WORKERS_DEPLOY_HOOK` in the **data-room repository's Actions
+   secrets**. A Pages deploy hook is not used.
 5. Re-run the Drive workflow to verify sync, portal rebuild, and live previews.
 
 The build requires unauthenticated read access to the public data-room
-repository. Never put a token in the clone URL. The existing Workers adapter
-is retained; Wrangler's custom build now uses the same build script, with
-Python dependencies installed beforehand. The Pages deploy hook is for a Pages
-project, not a replacement for a Workers deployment trigger.
+repository. Never put a token in the clone URL. Regular documents travel from
+Drive to GitHub to the Worker's static assets; R2 is only for the oversized
+archive files. There is no need to copy the ordinary GitHub files into R2.
 
 For offline/local work, prepare an ignored `shared-files/` directory and use
 `node scripts/build.mjs --local` to avoid replacing it from GitHub.
@@ -95,8 +97,16 @@ directory. R2-only files do not show misleading GitHub file links.
 
 ### R2 archive
 
-Upload `Plat_Map_1.tiff` through `Plat_Map_5.tiff` to
-`https://archive.westminsterhoa.com/`. The manifest makes the Plat Maps folder
+Create a Standard-storage R2 bucket named `westminster-hoa-data`. In the bucket's
+**Settings > Custom Domains**, connect `data.westminsterhoa.com` from the
+`westminsterhoa.com` zone and enable public access. Use the bucket custom-domain
+flow rather than manually inventing a DNS target. This hostname is for public
+archive downloads, not the portal Worker.
+
+Upload `Plat_Map_1.tiff` through `Plat_Map_5.tiff` to the bucket root so they are
+served from `https://data.westminsterhoa.com/`. Download the originals from Drive
+or upload local originals directly; these large TIFFs intentionally never pass
+through GitHub. The manifest makes the Plat Maps folder
 reachable even when Drive has no such folder. R2 sizes are shown as unknown
 instead of publishing unverified placeholder sizes.
 
