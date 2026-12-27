@@ -7,6 +7,15 @@ Westminster at Crabapple HOA website, built with Zensical.
 Use WebP for site image assets. Pages marked `is_homepage: true` use
 `Westminster-Logo-White.webp`. All other pages use `Westminster-Logo-Black.webp`,
 converted losslessly from the supplied black logo with transparency preserved.
+Both logos render at 56px high, or 44px on screens up to 768px wide, with their
+original aspect ratios.
+
+## Homepage weather
+
+The homepage embeds the existing `tempest-widget` Cloudflare Worker at
+`https://weather.westminsterhoa.com/`. That hostname is configured as a Worker
+Custom Domain, not a portal route. Weather Worker updates do not require a
+portal rebuild; the iframe loads independently in the browser.
 
 ## Data Room build and deployment
 

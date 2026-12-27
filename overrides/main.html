@@ -3,14 +3,13 @@
 {% block htmltitle %}{% if page.meta is defined and page.meta.is_homepage %}<title>Westminster at Crabapple | Official HOA Portal</title>{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block header %}
   <header class="md-header md-header--shadow" data-md-component="header">
-    <!-- Row 1: Logo (Left) + Search & Centered Weather Widget (Right) at Matching 84px Height -->
     <div class="md-header__inner md-grid" style="display:flex; align-items:center; justify-content:space-between; padding-top:0.65rem; padding-bottom:0.45rem; min-height:92px;">
       <div style="display:flex; align-items:center; gap:0.75rem;">
         <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
           {% include ".icons/material/menu.svg" %}
         </label>
         <a href="/" title="Westminster at Crabapple" style="display:inline-flex; align-items:center; text-decoration:none;">
-          <img src="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %}" alt="Westminster at Crabapple" style="height:84px; width:auto; display:block;">
+          <img src="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %}" alt="Westminster at Crabapple" class="wm-header-logo">
         </a>
       </div>
 
@@ -23,7 +22,7 @@
         {% endif %}
         {% if page.meta is defined and page.meta.is_homepage %}
           <div style="height:84px; display:flex; align-items:center; justify-content:center;">
-            <iframe src="YOUR_WORKING_TEMPEST_WORKER_URL" style="border:none; background:transparent; width:190px; height:64px; overflow:hidden; display:block;" scrolling="no" allowtransparency="true"></iframe>
+            <iframe src="https://weather.westminsterhoa.com/" title="Westminster neighborhood weather" style="border:none; background:transparent; width:190px; height:64px; overflow:hidden; display:block;" scrolling="no" allowtransparency="true"></iframe>
           </div>
         {% endif %}
       </div>

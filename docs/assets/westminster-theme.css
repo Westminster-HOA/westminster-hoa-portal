@@ -5,6 +5,12 @@
   --md-accent-fg-color: #2b6cb0;
 }
 
+.wm-header-logo {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+
 /* Transparent top header & navigation on homepage (zensical.org style) */
 html.is-homepage .md-header,
 html.is-homepage .md-tabs {
@@ -197,6 +203,10 @@ html.is-homepage .md-content__inner::before {
 }
 
 @media (max-width: 768px) {
+  .wm-header-logo {
+    height: 44px;
+  }
+
   .wm-full-hero {
     margin-top: -3.8rem;
     min-height: 90vh;
