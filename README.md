@@ -101,6 +101,7 @@ and sends that URL to Microsoft's Office Web Viewer when opened.
 
 Folder/file GitHub links target the data-room repository's `shared-files/`
 directory. 
+R2-only files do not show misleading GitHub file links.
 
 ### R2 archive
 
