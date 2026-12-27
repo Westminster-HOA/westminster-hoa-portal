@@ -3,7 +3,6 @@ site_name = "Westminster at Crabapple"
 site_url = "https://westminsterhoa.com"
 extra_css = [
 "stylesheets/fonts.css",
-"stylesheets/extra.css",
 "assets/westminster-theme.css",
 "assets/file-explorer.css",
 "assets/gemini-chat.css"
@@ -51,7 +50,6 @@ nav = [
 [project.theme]
 name = "zensical"
 custom_dir = "overrides"
-logo = "assets/images/Westminster-Logo-White.webp"
 features = [
 "navigation.tabs",
 "navigation.tabs.sticky",
