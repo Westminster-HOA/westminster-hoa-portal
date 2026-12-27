@@ -2,6 +2,12 @@
 
 Westminster at Crabapple HOA website, built with Zensical.
 
+## Header logo
+
+Use WebP for site image assets. Pages marked `is_homepage: true` use
+`Westminster-Logo-White.webp`. All other pages use `Westminster-Logo-Black.webp`,
+converted losslessly from the supplied black logo with transparency preserved.
+
 ## Data Room build and deployment
 
 The separate public `justin-lelacheur/westminster-hoa-data-room` repository owns

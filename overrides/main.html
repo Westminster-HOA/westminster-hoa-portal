@@ -10,7 +10,7 @@
           {% include ".icons/material/menu.svg" %}
         </label>
         <a href="/" title="Westminster at Crabapple" style="display:inline-flex; align-items:center; text-decoration:none;">
-          <img src="/assets/images/Westminster-Logo-White.webp" alt="Westminster at Crabapple" style="height:84px; width:auto; display:block;">
+          <img src="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %}" alt="Westminster at Crabapple" style="height:84px; width:auto; display:block;">
         </a>
       </div>
 
