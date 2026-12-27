@@ -1,0 +1,5 @@
+site/
+shared-files/
+.cache/
+.DS_Store
+Thumbs.db
