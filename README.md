@@ -10,12 +10,64 @@ converted losslessly from the supplied black logo with transparency preserved.
 Both logos render at 56px high, or 44px on screens up to 768px wide, with their
 original aspect ratios.
 
+The transparent 64px WebP favicon is derived from the black logo, with its
+padding trimmed and the mark centered on a square canvas. Dark browser themes
+use a white version of the same mark; both retain transparent backgrounds.
+
+The header uses a single 64px row with the logo, desktop navigation links,
+an icon-only search button, and the homepage weather widget.
+The search icon is centered without a filled button background, with a visible
+keyboard-focus outline. The homepage's active navigation item uses a short,
+subtle white indicator.
+Below its 76.25em breakpoint (1,220px at the default root size), the hamburger
+opens the navigation drawer on every page, including the homepage and Data Room.
+The homepage header starts transparent and gains a neutral charcoal tint and
+blur after scrolling 24px; its navigation tabs remain transparent.
+The landing cards share the header's clear background at the top and its
+translucent charcoal background and blur when scrolled.
+
+## Landing layout
+
+The homepage body is a single full-height photo landing area. Its four
+quick-access cards sit inside the image at the bottom, followed directly by the
+footer. Welcome sits below the header at the upper-left, aligned with the logo,
+leaving the entrance monuments and street unobstructed. The title stays in normal
+flow to avoid overlapping the cards. Cards use four columns on desktop, two on tablets, and one on phones;
+the landing area can grow vertically on small screens to avoid clipping.
+Welcome uses medium-weight IBM Plex Sans with slightly open spacing and a
+soft shadow. A localized upper-left gradient improves readability without a
+visible text panel.
+Cards show Community, ACC, Directory, and Data Room, each with a short description
+and a decorative icon to the left of its title. Noun Project icons are converted
+losslessly to WebP. Their creator credits, source
+links, and CC BY 3.0 license are listed in the Legal page's Icon Credits section.
+The footer stays black with light text. Its white logo sits to the left of the
+mailing address, vertically centered. A separate bottom row pairs the 2027
+copyright with one Legal link; the copyright can wrap on narrow screens.
+The Legal page links to the privacy/cookie policy and terms.
+The footer logo uses the same responsive sizing as the header logo.
+
+## Fonts and icons
+
+The fonts referenced by `docs/stylesheets/fonts.css` are bundled in
+`docs/images/fonts/`: IBM Plex Sans (300, 400, 500, 700) and IBM Plex Mono
+(400, 700), including italics. These Latin WOFF2 files are from the
+[Fontsource distribution](https://fontsource.org/), with IBM's SIL Open Font
+License included as `OFL.txt`. Keep all referenced files when updating fonts;
+the site makes no runtime requests to an external font provider.
+
+The four card icons use Juicy Fish's outline designs: location pin, pencil,
+two people, and folder. Preserve the corresponding Legal-page credits when
+replacing their WebP assets.
+
 ## Homepage weather
 
 The homepage embeds the existing `tempest-widget` Cloudflare Worker at
 `https://weather.westminsterhoa.com/`. That hostname is configured as a Worker
 Custom Domain, not a portal route. Weather Worker updates do not require a
 portal rebuild; the iframe loads independently in the browser.
+The widget's temperature uses regular (400) font weight; this styling lives in
+the separate Worker's source, not the portal stylesheet.
 
 ## Data Room build and deployment
 

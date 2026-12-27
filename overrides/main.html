@@ -3,8 +3,8 @@
 {% block htmltitle %}{% if page.meta is defined and page.meta.is_homepage %}<title>Westminster at Crabapple | Official HOA Portal</title>{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block header %}
   <header class="md-header md-header--shadow" data-md-component="header">
-    <div class="md-header__inner md-grid" style="display:flex; align-items:center; justify-content:space-between; padding-top:0.65rem; padding-bottom:0.45rem; min-height:92px;">
-      <div style="display:flex; align-items:center; gap:0.75rem;">
+    <div class="md-header__inner md-grid wm-header-row">
+      <div class="wm-header-brand">
         <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
           {% include ".icons/material/menu.svg" %}
         </label>
@@ -13,25 +13,23 @@
         </a>
       </div>
 
-      <div style="display:flex; align-items:center; gap:1rem;">
-        {% if "material/search" in config.plugins %}
+      {% if "navigation.tabs" in features %}
+        {% include "partials/tabs.html" %}
+      {% endif %}
+
+      <div class="wm-header-actions">
+        {% if "search" in config.plugins and (config.plugins["search"] | attr("config")).enabled %}
           <label class="md-header__button md-icon" for="__search" aria-label="Search">
             {% include ".icons/material/magnify.svg" %}
           </label>
           {% include "partials/search.html" %}
         {% endif %}
         {% if page.meta is defined and page.meta.is_homepage %}
-          <div style="height:84px; display:flex; align-items:center; justify-content:center;">
-            <iframe src="https://weather.westminsterhoa.com/" title="Westminster neighborhood weather" style="border:none; background:transparent; width:190px; height:64px; overflow:hidden; display:block;" scrolling="no" allowtransparency="true"></iframe>
-          </div>
+          <iframe src="https://weather.westminsterhoa.com/" title="Westminster neighborhood weather" class="wm-weather-frame" scrolling="no" allowtransparency="true"></iframe>
         {% endif %}
       </div>
     </div>
 
-    <!-- Row 2: Horizontal Navigation Tabs Below Logo Row (zensical.org style) -->
-    {% if "navigation.tabs" in config.theme.features %}
-      {% include "partials/tabs.html" %}
-    {% endif %}
   </header>
 {% endblock %}
 
@@ -56,16 +54,21 @@
 
 {% block extrahead %}
   {{ super() }}
+  <link rel="icon" type="image/webp" sizes="64x64" href="{{ 'assets/images/favicon-dark.webp' | url }}" media="(prefers-color-scheme: dark)">
   {% if page.meta is defined and (page.meta.is_homepage or page.meta.is_dataroom) %}
     <style>
-      @media screen and (min-width: 45em) {
+      .md-sidebar--secondary {
+        display: none !important;
+      }
+
+      @media screen and (min-width: 76.25em) {
         .md-sidebar,
         [data-md-component="sidebar"] {
           display: none !important;
         }
       }
 
-      @media screen and (max-width: 44.984375em) {
+      @media screen and (max-width: 76.234375em) {
         .md-sidebar--primary {
           display: block !important;
           position: fixed !important;
@@ -105,7 +108,7 @@
     </style>
   {% else %}
     <style>
-      @media screen and (min-width: 45em) {
+      @media screen and (min-width: 76.25em) {
         .md-main__inner {
           display: grid !important;
           grid-template-columns: 12.1rem minmax(0, 1fr) 12.1rem !important;
@@ -177,7 +180,7 @@
         overflow: visible !important;
       }
 
-      @media screen and (max-width: 44.984375em) {
+      @media screen and (max-width: 76.234375em) {
         .md-main__inner {
           display: block !important;
         }
@@ -242,12 +245,22 @@
       </nav>
     {% endif %}
     <div class="md-footer-meta md-typeset">
-      <div class="md-footer-meta__inner md-grid footer-content">
-        <div class="md-copyright">Copyright © 2026 Westminster at Crabapple Homeowners Association Inc. • 1005 Cathedral Dr., Alpharetta, GA 30004-6728</div>
-        <div class="md-footer__brand">
-          <a href="/legal/">Legal</a> ·
-          <a href="/legal/privacy/">Privacy & Cookies</a> ·
-          <a href="/legal/terms/">Terms</a>
+      <div class="md-footer-meta__inner md-grid wm-footer-layout">
+        <div class="wm-footer-details">
+          <a href="/" class="wm-footer-logo" aria-label="Westminster at Crabapple home">
+            <img src="/assets/images/Westminster-Logo-White.webp" alt="Westminster at Crabapple" class="wm-header-logo" height="56">
+          </a>
+          <address class="wm-footer-address">
+            <span>Mailing Address:</span>
+            1005 Cathedral Dr.<br>
+            Alpharetta, GA 30004-6728
+          </address>
+        </div>
+        <div class="wm-footer-bottom">
+          <div class="md-copyright">© 2027 Westminster at Crabapple Homeowners Association Inc.</div>
+          <nav class="wm-footer-legal" aria-label="Legal information">
+            <a href="/legal/">Legal</a>
+          </nav>
         </div>
       </div>
     </div>
@@ -333,7 +346,7 @@
         const drawer = document.querySelector("#__drawer");
         const sidebar = document.querySelector(".md-sidebar--primary");
         if (!drawer || !sidebar) return;
-        if (window.matchMedia("(max-width: 44.984375em)").matches) {
+        if (window.matchMedia("(max-width: 76.234375em)").matches) {
           sidebar.querySelectorAll('input.md-nav__toggle[id^="__nav_"]').forEach((input) => {
             input.checked = true;
           });
@@ -374,7 +387,7 @@
       syncHeaderScroll();
       window.addEventListener("scroll", syncHeaderScroll, { passive: true });
       document.querySelector("#__drawer")?.addEventListener("change", syncDrawer);
-      window.matchMedia("(max-width: 44.984375em)").addEventListener("change", syncDrawer);
+      window.matchMedia("(max-width: 76.234375em)").addEventListener("change", syncDrawer);
       new MutationObserver(() => {
         expandSidebar();
         buildDocumentToc();

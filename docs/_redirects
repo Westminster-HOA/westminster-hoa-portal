@@ -1,6 +1,5 @@
 /resident-directory/    /directory/              301
 /board/                 /governance/             301
-/acc/                   /acc/                    301
 /residents/             /community/              301
 /residents/information/ /community/              301
 /residents/mailboxes/   /community/services/     301
@@ -10,4 +9,3 @@
 /terms-of-use/          /legal/terms/            301
 /cookie-policy/         /legal/privacy/          301
 /privacy-policy/        /legal/privacy/          301
-/legal/                 /legal/                  301
