@@ -3,21 +3,18 @@
 {% block htmltitle %}{% if page.meta is defined and page.meta.is_homepage %}<title>Westminster at Crabapple | Official HOA Portal</title>{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block header %}
   <header class="md-header md-header--shadow" data-md-component="header">
-    <nav class="md-header__inner md-grid" aria-label="Header" style="display:flex; align-items:center; justify-content:space-between; padding-top:0.5rem; padding-bottom:0.5rem;">
+    <!-- Row 1: Logo (Left) + Search & Centered Weather Widget (Right) at Matching 84px Height -->
+    <div class="md-header__inner md-grid" style="display:flex; align-items:center; justify-content:space-between; padding-top:0.65rem; padding-bottom:0.45rem; min-height:92px;">
       <div style="display:flex; align-items:center; gap:0.75rem;">
         <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
           {% include ".icons/material/menu.svg" %}
         </label>
         <a href="/" title="Westminster at Crabapple" style="display:inline-flex; align-items:center; text-decoration:none;">
-          <img src="/assets/images/Westminster-Logo-White.webp" alt="Westminster at Crabapple" style="height:64px; width:auto; display:block;">
+          <img src="/assets/images/Westminster-Logo-White.webp" alt="Westminster at Crabapple" style="height:84px; width:auto; display:block;">
         </a>
       </div>
 
-      {% if "navigation.tabs" in config.theme.features %}
-        {% include "partials/tabs.html" %}
-      {% endif %}
-
-      <div style="display:flex; align-items:center; gap:0.75rem;">
+      <div style="display:flex; align-items:center; gap:1rem;">
         {% if "material/search" in config.plugins %}
           <label class="md-header__button md-icon" for="__search" aria-label="Search">
             {% include ".icons/material/magnify.svg" %}
@@ -25,17 +22,20 @@
           {% include "partials/search.html" %}
         {% endif %}
         {% if page.meta is defined and page.meta.is_homepage %}
-          <iframe src="https://tempest-widget.westminster-hoa.workers.dev" style="border:none; background:transparent; width:140px; height:80px; overflow:hidden;" scrolling="no" allowtransparency="true"></iframe>
+          <div style="height:84px; display:flex; align-items:center; justify-content:center;">
+            <iframe src="YOUR_WORKING_TEMPEST_WORKER_URL" style="border:none; background:transparent; width:190px; height:64px; overflow:hidden; display:block;" scrolling="no" allowtransparency="true"></iframe>
+          </div>
         {% endif %}
       </div>
-    </nav>
+    </div>
+
+    <!-- Row 2: Horizontal Navigation Tabs Below Logo Row (zensical.org style) -->
+    {% if "navigation.tabs" in config.theme.features %}
+      {% include "partials/tabs.html" %}
+    {% endif %}
   </header>
 {% endblock %}
 
-{# 1. Keep the navigation available in the mobile drawer on every page #}
-{% block nav %}
-  {{ super() }}
-{% endblock %}
 
 {# 2. Hide the Right Table of Contents Sidebar ONLY on the Home Page & Data Room #}
 {% block toc %}
