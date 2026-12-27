@@ -61,6 +61,9 @@ For offline/local work, prepare an ignored `shared-files/` directory and use
 
 ## Explorer
 
+The Data Room is served directly at `/data-room/`. Do not add a redirect from
+that path to itself: Workers processes redirect rules before serving the page.
+
 The Data Room automatically mounts at the root. Scoped widgets are active for
 `ACC`, `Governing Documents`, `Meetings & Minutes`, `Financials`, and `Insurance`.
 These names must exactly match Drive folders; a missing folder displays an
