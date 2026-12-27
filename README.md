@@ -19,8 +19,23 @@ an icon-only search button, and the homepage weather widget.
 The search icon is centered without a filled button background, with a visible
 keyboard-focus outline. The homepage's active navigation item uses a short,
 subtle white indicator.
-Below its 76.25em breakpoint (1,220px at the default root size), the hamburger
-opens the navigation drawer on every page, including the homepage and Data Room.
+Top navigation appears from 60em (960px at the default browser font size).
+Below that width, the homepage and Data Room use the hamburger drawer; widening
+the window closes an open drawer. Document pages also retain their drawer button
+up to 76.25em (1,220px), keeping nested section links accessible until the desktop
+sidebars appear. The three-column document layout keeps its existing breakpoint.
+Sidebar groups use Zensical's native collapsible navigation. Only the current
+page's ancestor groups start expanded; unrelated sections and subgroups stay
+collapsed. User toggles are not reset when the drawer opens or the page updates.
+Do not force nested navigation lists visible or check every navigation toggle.
+Shared page layouts, sidebar breakpoints, section labels (`wm-page-eyebrow`),
+header, and footer styling live in `docs/assets/westminster-theme.css`, not
+duplicated inline styles. The template sets the page class in the head before
+content renders. Interior pages retain the theme's shared typography; the Data
+Room keeps its wider layout. On compact screens, the floating table-of-contents
+control sits above the AI button rather than underneath it.
+Interior copyright and Legal links wrap together on the left so floating controls
+cannot cover the Legal link.
 The homepage header starts transparent and gains a neutral charcoal tint and
 blur after scrolling 24px; its navigation tabs remain transparent.
 The landing cards share the header's clear background at the top and its
@@ -41,7 +56,9 @@ Cards show Community, ACC, Directory, and Data Room, each with a short descripti
 and a decorative icon to the left of its title. Noun Project icons are converted
 losslessly to WebP. Their creator credits, source
 links, and CC BY 3.0 license are listed in the Legal page's Icon Credits section.
-The footer stays black with light text. Its white logo sits to the left of the
+Previous/next-page navigation stays white with dark links, matching the body on
+every document page. The mailing-address and legal footer below it stays black
+with light text. Its white logo sits to the left of the
 mailing address, vertically centered. A separate bottom row pairs the 2027
 copyright with one Legal link; the copyright can wrap on narrow screens.
 The Legal page links to the privacy/cookie policy and terms.
@@ -145,15 +162,18 @@ in Drive.
 The Data Room is served directly at `/data-room/`. Do not add a redirect from
 that path to itself: Workers processes redirect rules before serving the page.
 
-The Data Room automatically mounts at the root. Scoped widgets are active for
-`ACC`, `Governing Documents`, `Meetings & Minutes`, `Financials`, and `Insurance`.
+The Data Room automatically mounts at the root. Scoped widgets use
+`Corporate Records`, `Corporate Governance/Minutes`, `Finance`, and `Insurance`.
 These names must exactly match Drive folders; a missing folder displays an
 explicit error with a Retry button.
+ACC forms have no matching archive folder yet, so that page explicitly says
+they are not published and links to the Data Room instead of mounting a broken
+widget.
 
 Use declarative mounts for pages, including instant-navigation compatibility:
 
 ```html
-<div id="page-files" data-cfw-folder="ACC"></div>
+<div id="page-files" data-cfw-folder="Corporate Records"></div>
 ```
 
 The JavaScript API is also available:
@@ -161,7 +181,7 @@ The JavaScript API is also available:
 ```js
 CloudflareFileWidget.mount({
   target: "#page-files",
-  folder: "ACC",
+  folder: "Corporate Records",
   repoUrl: "https://github.com/justin-lelacheur/westminster-hoa-data-room"
 });
 ```
@@ -173,7 +193,7 @@ window.CloudflareFileWidget = window.CloudflareFileWidget || {
   _queue: [],
   mount(config) { this._queue.push(config); }
 };
-CloudflareFileWidget.mount({ target: "#page-files", folder: "ACC" });
+CloudflareFileWidget.mount({ target: "#page-files", folder: "Corporate Records" });
 ```
 
 The full-screen dialog supports image, PDF, sandboxed text, and Microsoft Office

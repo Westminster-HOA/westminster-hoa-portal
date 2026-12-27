@@ -2,7 +2,7 @@
 title: Governing Documents
 ---
 
-<div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--md-primary-fg-color,#4051b5);margin-bottom:0.35rem;">Westminster at Crabapple • Governance</div>
+<div class="wm-page-eyebrow">Westminster at Crabapple • Governance</div>
 
 # Governing Documents
 
@@ -14,4 +14,4 @@ title: Governing Documents
 
 ## Documents & Resources
 
-<div id="page-files" data-cfw-folder="Governing Documents"></div>
+<div id="page-files" data-cfw-folder="Corporate Records"></div>

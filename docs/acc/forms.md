@@ -2,7 +2,7 @@
 title: ACC Forms & Checklists
 ---
 
-<div style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--md-primary-fg-color,#4051b5);margin-bottom:0.35rem;">Westminster at Crabapple • Architectural Control</div>
+<div class="wm-page-eyebrow">Westminster at Crabapple • Architectural Control</div>
 
 # ACC Forms & Checklists
 
@@ -14,4 +14,5 @@ title: ACC Forms & Checklists
 
 ## Documents & Resources
 
-<div id="page-files" data-cfw-folder="ACC"></div>
+ACC forms and checklists have not yet been published. You can browse other
+available documents in the [Data Room](../data-room.md).

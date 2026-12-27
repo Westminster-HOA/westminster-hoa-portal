@@ -54,7 +54,6 @@ favicon = "assets/images/favicon.webp"
 features = [
 "navigation.tabs",
 "navigation.tabs.sticky",
-"navigation.sections",
 "navigation.tracking",
 "navigation.footer",
 "navigation.top",

@@ -3,14 +3,6 @@ title: Resident Directory
 ---
 
 <style>
-  .dir-eyebrow {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--md-primary-fg-color, #4051b5);
-    margin-bottom: 0.35rem;
-  }
   .dir-card {
     border: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.12));
     border-radius: 8px;
@@ -113,7 +105,7 @@ title: Resident Directory
   .hidden { display: none !important; }
 </style>
 
-<div class="dir-eyebrow">Westminster at Crabapple • Residents Only</div>
+<div class="wm-page-eyebrow">Westminster at Crabapple • Residents Only</div>
 
 # Resident Directory
 
@@ -125,7 +117,7 @@ Contact information for Westminster HOA households, synced directly from our com
   <strong>🔒 Password Required</strong>
   <div class="dir-sub" style="margin-top:4px;">Enter the community directory password provided by the HOA Board to unlock neighbor contact details.</div>
   <form id="dir-login-form" class="dir-form-row">
-    <input type="password" id="dir-password" class="dir-input" placeholder="Enter directory password" required />
+    <input type="password" id="dir-password" class="dir-input" aria-label="Community directory password" placeholder="Enter directory password" required />
     <button type="submit" id="dir-submit-btn" class="dir-btn">Unlock Directory</button>
   </form>
   <div id="dir-error" class="dir-err hidden"></div>
@@ -146,7 +138,7 @@ Contact information for Westminster HOA households, synced directly from our com
 
 <div id="dir-roster-box" class="dir-table-card hidden">
   <div class="dir-table-header">
-    <input type="search" id="dir-search-input" class="dir-search" placeholder="Filter by name, street, lot, or email..." />
+    <input type="search" id="dir-search-input" class="dir-search" aria-label="Filter directory" placeholder="Filter by name, street, lot, or email..." />
   </div>
   <div style="overflow-x:auto;">
     <table class="dir-table">

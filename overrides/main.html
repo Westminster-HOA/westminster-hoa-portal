@@ -55,164 +55,9 @@
 {% block extrahead %}
   {{ super() }}
   <link rel="icon" type="image/webp" sizes="64x64" href="{{ 'assets/images/favicon-dark.webp' | url }}" media="(prefers-color-scheme: dark)">
-  {% if page.meta is defined and (page.meta.is_homepage or page.meta.is_dataroom) %}
-    <style>
-      .md-sidebar--secondary {
-        display: none !important;
-      }
-
-      @media screen and (min-width: 76.25em) {
-        .md-sidebar,
-        [data-md-component="sidebar"] {
-          display: none !important;
-        }
-      }
-
-      @media screen and (max-width: 76.234375em) {
-        .md-sidebar--primary {
-          display: block !important;
-          position: fixed !important;
-          top: 0 !important;
-          left: 0 !important;
-          z-index: 10 !important;
-          width: min(18rem, 85vw) !important;
-          height: 100vh !important;
-          transform: translateX(-105%) !important;
-          transition: none !important;
-          background: #ffffff !important;
-          overflow: hidden !important;
-        }
-
-        #__drawer:checked ~ .md-container .md-sidebar--primary {
-          transform: translateX(0) !important;
-        }
-
-        .md-sidebar--primary .md-sidebar__scrollwrap,
-        .md-sidebar--primary .md-sidebar__inner {
-          width: 100% !important;
-          height: 100% !important;
-          max-height: none !important;
-          overflow-y: auto !important;
-          overflow-x: hidden !important;
-        }
-
-        .md-sidebar--primary .md-nav__link {
-          color: rgba(25, 25, 25, 0.68) !important;
-        }
-
-        .md-sidebar--primary .md-nav__link--active {
-          background-color: rgba(43, 103, 172, 0.12) !important;
-          color: var(--md-primary-fg-color, #1e3a5f) !important;
-        }
-      }
-    </style>
-  {% else %}
-    <style>
-      @media screen and (min-width: 76.25em) {
-        .md-main__inner {
-          display: grid !important;
-          grid-template-columns: 12.1rem minmax(0, 1fr) 12.1rem !important;
-          gap: 1rem !important;
-          align-items: start !important;
-        }
-
-        .md-sidebar,
-        [data-md-component="sidebar"] {
-          display: block !important;
-          visibility: visible !important;
-          opacity: 1 !important;
-          position: sticky !important;
-          top: 4.8rem !important;
-          height: auto !important;
-          width: 12.1rem !important;
-          flex: 0 0 12.1rem !important;
-        }
-
-        .md-sidebar--primary {
-          grid-column: 1 !important;
-          grid-row: 1 !important;
-        }
-
-        .md-content {
-          grid-column: 2 !important;
-          grid-row: 1 !important;
-          min-width: 0 !important;
-        }
-
-        .md-sidebar--secondary {
-          grid-column: 3 !important;
-          grid-row: 1 !important;
-        }
-      }
-
-      .md-sidebar__scrollwrap,
-      .md-sidebar__inner {
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
-      }
-
-      .md-sidebar--primary {
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        position: sticky !important;
-        top: 4.8rem !important;
-        width: 12.1rem !important;
-        height: auto !important;
-        flex: 0 0 12.1rem !important;
-      }
-
-      .md-sidebar--primary .md-sidebar__scrollwrap {
-        height: 100% !important;
-        max-height: none !important;
-        overflow: visible !important;
-      }
-
-      .md-sidebar--primary .md-nav--primary,
-      .md-sidebar--primary .md-nav__list,
-      .md-sidebar--primary .md-nav__item {
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
-      }
-
-      @media screen and (max-width: 76.234375em) {
-        .md-main__inner {
-          display: block !important;
-        }
-
-        .md-sidebar--primary {
-          position: fixed !important;
-          top: 0 !important;
-          left: 0 !important;
-          z-index: 10 !important;
-          width: min(18rem, 85vw) !important;
-          height: 100vh !important;
-          transform: translateX(-105%) !important;
-          transition: none !important;
-          background: #ffffff !important;
-          overflow: hidden !important;
-        }
-
-        #__drawer:checked ~ .md-container .md-sidebar--primary {
-          transform: translateX(0) !important;
-        }
-
-        .md-sidebar--primary .md-sidebar__scrollwrap,
-        .md-sidebar--primary .md-sidebar__inner {
-          width: 100% !important;
-          height: 100% !important;
-          max-height: none !important;
-          overflow-y: auto !important;
-          overflow-x: hidden !important;
-        }
-      }
-    </style>
-  {% endif %}
+  <script>
+    document.documentElement.classList.add("{% if page.meta is defined and page.meta.is_homepage %}is-homepage{% elif page.meta is defined and page.meta.is_dataroom %}is-dataroom{% else %}is-document{% endif %}");
+  </script>
 {% endblock %}
 
 {% block footer %}
@@ -271,7 +116,6 @@
 {% block scripts %}
   {{ super() }}
   <script>
-    document.documentElement.classList.add("{% if page.meta is defined and page.meta.is_homepage %}is-homepage{% elif page.meta is defined and page.meta.is_dataroom %}is-dataroom{% else %}is-document{% endif %}");
       let documentTocHeadings = [];
       let documentTocLinks = [];
       const buildDocumentToc = () => {
@@ -279,15 +123,20 @@
         const toc = document.querySelector(".md-sidebar--secondary .md-nav--secondary");
         const headings = Array.from(document.querySelectorAll(".md-content h2, .md-content h3"));
         if (!toc || !headings.length) return;
-        const signature = headings.map((heading) => `${heading.tagName}:${heading.textContent.trim()}`).join("|");
+        const titles = headings.map((heading) => {
+          const copy = heading.cloneNode(true);
+          copy.querySelectorAll(".headerlink").forEach((link) => link.remove());
+          return copy.textContent.trim();
+        });
+        const signature = headings.map((heading, index) => `${heading.tagName}:${titles[index]}`).join("|");
         if (toc.dataset.totoTocSignature === signature) return;
 
         const usedIds = new Set(Array.from(document.querySelectorAll("[id]")).map((element) => element.id));
         const items = document.createElement("ul");
         items.className = "md-nav__list";
-        headings.forEach((heading) => {
+        headings.forEach((heading, index) => {
           if (!heading.id) {
-            const baseId = heading.textContent
+            const baseId = titles[index]
               .trim()
               .toLowerCase()
               .replace(/[^a-z0-9]+/g, "-")
@@ -304,7 +153,7 @@
           const link = document.createElement("a");
           link.className = "md-nav__link";
           link.href = `#${heading.id}`;
-          link.textContent = heading.textContent.trim();
+          link.textContent = titles[index];
           item.append(link);
           items.append(item);
         });
@@ -329,32 +178,25 @@
           else link.removeAttribute("aria-current");
         });
       };
-      const expandSidebar = () => {
-        document.querySelectorAll(".md-sidebar__scrollwrap, .md-sidebar__inner").forEach((element) => {
-          if (element.style.getPropertyValue("height") !== "auto") {
-            element.style.setProperty("height", "auto", "important");
-          }
-          if (element.style.getPropertyValue("max-height") !== "none") {
-            element.style.setProperty("max-height", "none", "important");
-          }
-          if (element.style.getPropertyValue("overflow") !== "visible") {
-            element.style.setProperty("overflow", "visible", "important");
-          }
-        });
-      };
+      const drawerMedia = window.matchMedia(
+        document.documentElement.classList.contains("is-document")
+          ? "(width < 76.25em)"
+          : "(width < 60em)"
+      );
       const syncDrawer = () => {
         const drawer = document.querySelector("#__drawer");
         const sidebar = document.querySelector(".md-sidebar--primary");
         if (!drawer || !sidebar) return;
-        if (window.matchMedia("(max-width: 76.234375em)").matches) {
-          sidebar.querySelectorAll('input.md-nav__toggle[id^="__nav_"]').forEach((input) => {
-            input.checked = true;
-          });
+        if (drawerMedia.matches) {
           const transform = drawer.checked ? "translateX(0)" : "translateX(-105%)";
           if (sidebar.style.getPropertyValue("transform") !== transform) {
             sidebar.style.setProperty("transform", transform, "important");
           }
         } else {
+          if (drawer.checked) {
+            drawer.checked = false;
+            drawer.dispatchEvent(new Event("change", { bubbles: true }));
+          }
           sidebar.style.removeProperty("transform");
         }
       };
@@ -380,16 +222,14 @@
           scrollFrame = 0;
         });
       };
-      expandSidebar();
       buildDocumentToc();
       syncDrawer();
       normalizeAccessibility();
       syncHeaderScroll();
       window.addEventListener("scroll", syncHeaderScroll, { passive: true });
       document.querySelector("#__drawer")?.addEventListener("change", syncDrawer);
-      window.matchMedia("(max-width: 76.234375em)").addEventListener("change", syncDrawer);
+      drawerMedia.addEventListener("change", syncDrawer);
       new MutationObserver(() => {
-        expandSidebar();
         buildDocumentToc();
         syncDrawer();
         normalizeAccessibility();
