@@ -107,7 +107,7 @@ html.is-dataroom .md-sidebar--secondary {
 }
 
 img.wm-header-logo {
-  height: 56px;
+  height: 72px;
   width: auto;
   display: block;
 }
@@ -118,8 +118,8 @@ img.wm-header-logo {
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem;
-  height: 64px;
-  min-height: 64px;
+  height: 80px;
+  min-height: 80px;
   padding-top: 0;
   padding-bottom: 0;
 }
@@ -264,18 +264,21 @@ html.is-homepage .md-tabs__item--active::after {
 .wm-footer-details {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  font-size: 0.85rem;
-  line-height: 1.7;
+  gap: 0.8rem;
+  font-size: 0.7rem;
+  line-height: 1.5;
 }
 
 .wm-footer-address {
   font-style: normal;
+  margin: 0;
 }
 
 .wm-footer-address span {
   display: block;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.15rem;
+  font-size: 0.65rem;
+  font-weight: 500;
 }
 
 .md-footer .md-footer-meta.md-typeset .wm-footer-legal a {
@@ -393,7 +396,7 @@ html.is-homepage .md-main__inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   text-align: center;
   background-size: cover !important;
   background-position: var(--wm-monument-x) var(--wm-monument-y) !important;
@@ -434,31 +437,6 @@ html.is-homepage .md-main__inner {
   background: transparent !important;
   border: none !important;
   padding: 0 !important;
-}
-
-.wm-hero-copy {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 61rem;
-  padding: 0 0.4rem;
-  text-align: left;
-}
-
-@media screen and (width < 60em) {
-  .wm-hero-copy {
-    /* Include the header's drawer button and gap to align with the logo. */
-    padding-left: calc(0.4rem + 44px + 0.35rem);
-  }
-}
-
-.wm-hero-title {
-  font-size: 3.25rem !important;
-  line-height: 1.12 !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.015em !important;
-  color: #ffffff !important;
-  margin: 0 !important;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
 }
 
 .wm-hero-sub {
@@ -540,7 +518,12 @@ html.is-homepage .md-main__inner {
 
 @media (max-width: 768px) {
   img.wm-header-logo {
-    height: 44px;
+    height: 64px;
+  }
+
+  .wm-header-row {
+    height: 72px;
+    min-height: 72px;
   }
 
   .wm-weather-frame {
@@ -560,13 +543,22 @@ html.is-homepage .md-main__inner {
   .wm-brand-logo img {
     height: 68px;
   }
-  .wm-hero-title {
-    font-size: 2.1rem !important;
-  }
 }
 
 @media (max-width: 599px) {
   .wm-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 359px) {
+  .wm-header-row,
+  .wm-header-brand,
+  .wm-header-actions {
+    gap: 0.2rem;
+  }
+
+  .wm-weather-frame {
+    width: 125px;
   }
 }

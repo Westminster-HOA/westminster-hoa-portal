@@ -1,13 +1,9 @@
 ---
-title: Welcome
+title: Home
 is_homepage: true
 ---
 
 <div class="wm-full-hero" style="background-image: radial-gradient(ellipse 70% 50% at top left, rgba(0, 0, 0, 0.4), transparent), linear-gradient(180deg, rgba(10, 18, 30, 0.45) 0%, rgba(10, 18, 30, 0.22) 50%, rgba(10, 18, 30, 0.62) 100%), url('/assets/images/Landing.webp');">
-
-  <div class="wm-hero-copy">
-    <h1 class="wm-hero-title">Welcome</h1>
-  </div>
 
 <div id="quick-access" class="wm-home-section">
   <div class="wm-grid">

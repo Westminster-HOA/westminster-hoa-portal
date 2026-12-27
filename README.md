@@ -5,16 +5,18 @@ Westminster at Crabapple HOA website, built with Zensical.
 ## Header logo
 
 Use WebP for site image assets. Pages marked `is_homepage: true` use
-`Westminster-Logo-White.webp`. All other pages use `Westminster-Logo-Black.webp`,
-converted losslessly from the supplied black logo with transparency preserved.
-Both logos render at 56px high, or 44px on screens up to 768px wide, with their
-original aspect ratios.
+`Westminster-Logo-White.webp`. All other pages use `Westminster-Logo-Black.webp`.
+Both are 384px lossless WebP exports from the original high-resolution artwork,
+with excess transparent padding trimmed and transparency preserved. Keep these
+high-density exports rather than enlarging the old 250px black logo.
+Header and footer logos render at 72px high, or 64px on screens up to 768px wide,
+with their original aspect ratios.
 
 The transparent 64px WebP favicon is derived from the black logo, with its
 padding trimmed and the mark centered on a square canvas. Dark browser themes
 use a white version of the same mark; both retain transparent backgrounds.
 
-The header uses a single 64px row with the logo, desktop navigation links,
+The header uses a single 80px row (72px on phones) with the logo, desktop navigation links,
 an icon-only search button, and the homepage weather widget.
 The search icon is centered without a filled button background, with a visible
 keyboard-focus outline. The homepage's active navigation item uses a short,
@@ -45,13 +47,10 @@ translucent charcoal background and blur when scrolled.
 
 The homepage body is a single full-height photo landing area. Its four
 quick-access cards sit inside the image at the bottom, followed directly by the
-footer. Welcome sits below the header at the upper-left, aligned with the logo,
-leaving the entrance monuments and street unobstructed. The title stays in normal
-flow to avoid overlapping the cards. Cards use four columns on desktop, two on tablets, and one on phones;
+footer. There is no visible landing-page heading, leaving the entrance monuments
+and street unobstructed. The hero aligns its cards to the bottom.
+Cards use four columns on desktop, two on tablets, and one on phones;
 the landing area can grow vertically on small screens to avoid clipping.
-Welcome uses medium-weight IBM Plex Sans with slightly open spacing and a
-soft shadow. A localized upper-left gradient improves readability without a
-visible text panel.
 Cards show Community, ACC, Directory, and Data Room, each with a short description
 and a decorative icon to the left of its title. Noun Project icons are converted
 losslessly to WebP. Their creator credits, source
@@ -59,7 +58,8 @@ links, and CC BY 3.0 license are listed in the Legal page's Icon Credits section
 Previous/next-page navigation stays white with dark links, matching the body on
 every document page. The mailing-address and legal footer below it stays black
 with light text. Its white logo sits to the left of the
-mailing address, vertically centered. A separate bottom row pairs the 2027
+mailing address, vertically centered with a 16px gap. The address uses 14px text
+and 1.5 line spacing, with a smaller 13px label. A separate bottom row pairs the 2027
 copyright with one Legal link; the copyright can wrap on narrow screens.
 The Legal page links to the privacy/cookie policy and terms.
 The footer logo uses the same responsive sizing as the header logo.
