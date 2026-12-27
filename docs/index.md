@@ -8,7 +8,7 @@ is_homepage: true
     <h1 class="wm-hero-title">Welcome</h1>
     <p class="wm-hero-sub">Westminster at Crabapple • Alpharetta, Georgia</p>
     <div class="wm-weather-pill">
-      <iframe src="https://westminsterhoa.com" style="border:none; background:transparent; width:140px; height:145px; overflow:hidden;" scrolling="no" allowtransparency="true"></iframe>
+      <iframe src="https://tempest-widget.westminster-hoa.workers.dev" style="border:none; background:transparent; width:140px; height:145px; overflow:hidden;" scrolling="no" allowtransparency="true"></iframe>
     </div>
   </div>
   <a href="#quick-access" class="wm-explore-cue">
