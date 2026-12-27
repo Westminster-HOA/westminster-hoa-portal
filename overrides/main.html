@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+
+{% block htmltitle %}{% if page.meta is defined and page.meta.is_homepage %}<title>Westminster at Crabapple | Official HOA Portal</title>{% else %}{{ super() }}{% endif %}{% endblock %}
+
+{# 1. Keep the navigation available in the mobile drawer on every page #}
+{% block nav %}
+  {{ super() }}
+{% endblock %}
+
+{# 2. Hide the Right Table of Contents Sidebar ONLY on the Home Page & Data Room #}
+{% block toc %}
+  {% if not (page.meta.is_homepage or page.meta.is_dataroom) %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{# 3. Render Page Content Layout #}
+{% block content %}
+  {% if page.meta.is_homepage %}
+    <div class="zensical-landing-wrap">
+      {{ page.content }}
+    </div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page.meta is defined and (page.meta.is_homepage or page.meta.is_dataroom) %}
+    <style>
+      @media screen and (min-width: 45em) {
+        .md-sidebar,
+        [data-md-component="sidebar"] {
+          display: none !important;
+        }
+      }
+
+      @media screen and (max-width: 44.984375em) {
+        .md-sidebar--primary {
+          display: block !important;
+          position: fixed !important;
+          top: 0 !important;
+          left: 0 !important;
+          z-index: 10 !important;
+          width: min(18rem, 85vw) !important;
+          height: 100vh !important;
+          transform: translateX(-105%) !important;
+          transition: none !important;
+          background: #ffffff !important;
+          overflow: hidden !important;
+        }
+
+        #__drawer:checked ~ .md-container .md-sidebar--primary {
+          transform: translateX(0) !important;
+        }
+
+        .md-sidebar--primary .md-sidebar__scrollwrap,
+        .md-sidebar--primary .md-sidebar__inner {
+          width: 100% !important;
+          height: 100% !important;
+          max-height: none !important;
+          overflow-y: auto !important;
+          overflow-x: hidden !important;
+        }
+
+        .md-sidebar--primary .md-nav__link {
+          color: rgba(25, 25, 25, 0.68) !important;
+        }
+
+        .md-sidebar--primary .md-nav__link--active {
+          background-color: rgba(43, 103, 172, 0.12) !important;
+          color: var(--md-primary-fg-color, #1e3a5f) !important;
+        }
+      }
+    </style>
+  {% else %}
+    <style>
+      @media screen and (min-width: 45em) {
+        .md-main__inner {
+          display: grid !important;
+          grid-template-columns: 12.1rem minmax(0, 1fr) 12.1rem !important;
+          gap: 1rem !important;
+          align-items: start !important;
+        }
+
+        .md-sidebar,
+        [data-md-component="sidebar"] {
+          display: block !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+          position: sticky !important;
+          top: 4.8rem !important;
+          height: auto !important;
+          width: 12.1rem !important;
+          flex: 0 0 12.1rem !important;
+        }
+
+        .md-sidebar--primary {
+          grid-column: 1 !important;
+          grid-row: 1 !important;
+        }
+
+        .md-content {
+          grid-column: 2 !important;
+          grid-row: 1 !important;
+          min-width: 0 !important;
+        }
+
+        .md-sidebar--secondary {
+          grid-column: 3 !important;
+          grid-row: 1 !important;
+        }
+      }
+
+      .md-sidebar__scrollwrap,
+      .md-sidebar__inner {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .md-sidebar--primary {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: sticky !important;
+        top: 4.8rem !important;
+        width: 12.1rem !important;
+        height: auto !important;
+        flex: 0 0 12.1rem !important;
+      }
+
+      .md-sidebar--primary .md-sidebar__scrollwrap {
+        height: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .md-sidebar--primary .md-nav--primary,
+      .md-sidebar--primary .md-nav__list,
+      .md-sidebar--primary .md-nav__item {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      @media screen and (max-width: 44.984375em) {
+        .md-main__inner {
+          display: block !important;
+        }
+
+        .md-sidebar--primary {
+          position: fixed !important;
+          top: 0 !important;
+          left: 0 !important;
+          z-index: 10 !important;
+          width: min(18rem, 85vw) !important;
+          height: 100vh !important;
+          transform: translateX(-105%) !important;
+          transition: none !important;
+          background: #ffffff !important;
+          overflow: hidden !important;
+        }
+
+        #__drawer:checked ~ .md-container .md-sidebar--primary {
+          transform: translateX(0) !important;
+        }
+
+        .md-sidebar--primary .md-sidebar__scrollwrap,
+        .md-sidebar--primary .md-sidebar__inner {
+          width: 100% !important;
+          height: 100% !important;
+          max-height: none !important;
+          overflow-y: auto !important;
+          overflow-x: hidden !important;
+        }
+      }
+    </style>
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  <footer class="md-footer">
+    {% if page.url != "" and not page.meta.is_dataroom and (page.previous_page or page.next_page) %}
+      <nav class="md-footer__inner md-grid" aria-label="Footer navigation">
+        {% if page.previous_page %}
+          <a href="{{ page.previous_page.url | url }}" class="md-footer__link md-footer__link--prev" aria-label="Previous: {{ page.previous_page.title | e }}">
+            <div class="md-footer__button md-icon">
+              {% include ".icons/material/arrow-left.svg" %}
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">Previous</span>
+              <div class="md-ellipsis">{{ page.previous_page.title }}</div>
+            </div>
+          </a>
+        {% endif %}
+        {% if page.next_page %}
+          <a href="{{ page.next_page.url | url }}" class="md-footer__link md-footer__link--next" aria-label="Next: {{ page.next_page.title | e }}">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">Next</span>
+              <div class="md-ellipsis">{{ page.next_page.title }}</div>
+            </div>
+            <div class="md-footer__button md-icon">
+              {% include ".icons/material/arrow-right.svg" %}
+            </div>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid footer-content">
+        <div class="md-copyright">Copyright © 2026 Westminster at Crabapple Homeowners Association Inc. • 1005 Cathedral Dr., Alpharetta, GA 30004-6728</div>
+        <div class="md-footer__brand">
+          <a href="{{ 'legal/' | url }}">Legal</a> ·
+          <a href="{{ 'legal/privacy/' | url }}">Privacy & Cookies</a> ·
+          <a href="{{ 'legal/terms/' | url }}">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script>
+    document.documentElement.classList.add("{% if page.meta is defined and page.meta.is_homepage %}is-homepage{% elif page.meta is defined and page.meta.is_dataroom %}is-dataroom{% else %}is-document{% endif %}");
+      let documentTocHeadings = [];
+      let documentTocLinks = [];
+      const buildDocumentToc = () => {
+        if (!document.documentElement.classList.contains("is-document")) return;
+        const toc = document.querySelector(".md-sidebar--secondary .md-nav--secondary");
+        const headings = Array.from(document.querySelectorAll(".md-content h2, .md-content h3"));
+        if (!toc || !headings.length) return;
+        const signature = headings.map((heading) => `${heading.tagName}:${heading.textContent.trim()}`).join("|");
+        if (toc.dataset.totoTocSignature === signature) return;
+
+        const usedIds = new Set(Array.from(document.querySelectorAll("[id]")).map((element) => element.id));
+        const items = document.createElement("ul");
+        items.className = "md-nav__list";
+        headings.forEach((heading) => {
+          if (!heading.id) {
+            const baseId = heading.textContent
+              .trim()
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-|-$/g, "") || "section";
+            let id = baseId;
+            let suffix = 2;
+            while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+            heading.id = id;
+            usedIds.add(id);
+          }
+
+          const item = document.createElement("li");
+          item.className = "md-nav__item";
+          const link = document.createElement("a");
+          link.className = "md-nav__link";
+          link.href = `#${heading.id}`;
+          link.textContent = heading.textContent.trim();
+          item.append(link);
+          items.append(item);
+        });
+        const title = toc.querySelector(".md-nav__title") || document.createElement("div");
+        title.className = "md-nav__title";
+        title.textContent = "On this page";
+        toc.replaceChildren(title, items);
+        documentTocHeadings = headings;
+        documentTocLinks = Array.from(items.querySelectorAll(".md-nav__link"));
+        toc.dataset.totoTocSignature = signature;
+        syncDocumentTocActive();
+      };
+      const syncDocumentTocActive = () => {
+        if (!documentTocHeadings.length) return;
+        const activeIndex = documentTocHeadings.reduce((index, heading, currentIndex) => {
+          return heading.getBoundingClientRect().top <= 140 ? currentIndex : index;
+        }, 0);
+        documentTocLinks.forEach((link, index) => {
+          const active = index === activeIndex;
+          link.classList.toggle("md-nav__link--active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      };
+      const expandSidebar = () => {
+        document.querySelectorAll(".md-sidebar__scrollwrap, .md-sidebar__inner").forEach((element) => {
+          if (element.style.getPropertyValue("height") !== "auto") {
+            element.style.setProperty("height", "auto", "important");
+          }
+          if (element.style.getPropertyValue("max-height") !== "none") {
+            element.style.setProperty("max-height", "none", "important");
+          }
+          if (element.style.getPropertyValue("overflow") !== "visible") {
+            element.style.setProperty("overflow", "visible", "important");
+          }
+        });
+      };
+      const syncDrawer = () => {
+        const drawer = document.querySelector("#__drawer");
+        const sidebar = document.querySelector(".md-sidebar--primary");
+        if (!drawer || !sidebar) return;
+        if (window.matchMedia("(max-width: 44.984375em)").matches) {
+          sidebar.querySelectorAll('input.md-nav__toggle[id^="__nav_"]').forEach((input) => {
+            input.checked = true;
+          });
+          const transform = drawer.checked ? "translateX(0)" : "translateX(-105%)";
+          if (sidebar.style.getPropertyValue("transform") !== transform) {
+            sidebar.style.setProperty("transform", transform, "important");
+          }
+        } else {
+          sidebar.style.removeProperty("transform");
+        }
+      };
+      const normalizeAccessibility = () => {
+        document.querySelectorAll('[role="combobox"]').forEach((input) => {
+          input.setAttribute("aria-label", "Search");
+          input.setAttribute("aria-expanded", input.getAttribute("aria-expanded") || "false");
+          input.setAttribute("aria-autocomplete", input.getAttribute("aria-autocomplete") || "list");
+          input.setAttribute("aria-controls", input.getAttribute("aria-controls") || "__search-results");
+        });
+        document.querySelectorAll(".md-search button, [data-md-component=\"search\"] button").forEach((button) => {
+          if (!button.textContent.trim() && !button.getAttribute("aria-label")) {
+            button.setAttribute("aria-label", "Search");
+          }
+        });
+      };
+      let scrollFrame = 0;
+      const syncHeaderScroll = () => {
+        if (scrollFrame) return;
+        scrollFrame = window.requestAnimationFrame(() => {
+          document.documentElement.classList.toggle("is-scrolled", window.scrollY > 24);
+          syncDocumentTocActive();
+          scrollFrame = 0;
+        });
+      };
+      expandSidebar();
+      buildDocumentToc();
+      syncDrawer();
+      normalizeAccessibility();
+      syncHeaderScroll();
+      window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+      document.querySelector("#__drawer")?.addEventListener("change", syncDrawer);
+      window.matchMedia("(max-width: 44.984375em)").addEventListener("change", syncDrawer);
+      new MutationObserver(() => {
+        expandSidebar();
+        buildDocumentToc();
+        syncDrawer();
+        normalizeAccessibility();
+      }).observe(document.body, {
+        childList: true,
+        subtree: true
+      });
+  </script>
+{% endblock %}
+
+
+

@@ -1,11 +1,8 @@
 ---
 title: Community Data Room
-hide:
-  - navigation
-  - toc
-  - path
-  - footer
+is_dataroom: true
 ---
+
 
 <style>
   .md-grid { max-width: 1400px; }

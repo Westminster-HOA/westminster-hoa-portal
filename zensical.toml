@@ -1,8 +1,11 @@
 [project]
-site_name = "Westminster at Crabapple HOA"
+site_name = "Westminster at Crabapple"
 site_url = "https://westminsterhoa.com"
 
 extra_css = [
+  "stylesheets/fonts.css",
+  "stylesheets/extra.css",
+  "assets/westminster-theme.css",
   "assets/file-explorer.css",
   "assets/gemini-chat.css"
 ]
@@ -12,49 +15,19 @@ extra_javascript = [
   "assets/gemini-chat.js"
 ]
 
-nav = [
-  { "Home" = "index.md" },
-  { "Community" = [
-    { "Neighborhood" = [
-      { "Neighborhood Overview" = "community/index.md" },
-      { "News & Events" = "community/news.md" },
-      { "Pool & Tennis Amenities" = "community/amenities.md" },
-      { "Mailboxes, Trash & Utilities" = "community/services.md" },
-      { "New Resident & Realtor Guide" = "community/new-residents.md" }
-    ]},
-    { "Resident Services" = [
-      { "Submit a Request" = "community/support.md" },
-      { "Resident Directory" = "directory.md" },
-      { "Dues & Assessments" = "community/dues.md" },
-      { "Contact & Emergency Info" = "community/contact.md" }
-    ]}
-  ]},
-  { "Architectural Control" = [
-    { "ACC Overview & Guidelines" = "acc/index.md" },
-    { "How to Submit a Request" = "acc/submit-request.md" },
-    { "Approved Colors & Standards" = "acc/standards.md" },
-    { "ACC Forms & Checklists" = "acc/forms.md" }
-  ]},
-  { "Governance" = [
-    { "Board of Directors" = "governance/index.md" },
-    { "Meetings & Minutes" = "governance/meetings.md" },
-    { "Governing Documents" = "governance/documents.md" },
-    { "Budgets & Financial Reports" = "governance/financials.md" }
-  ]},
-  { "Legal" = [
-    { "Legal Notices & Disclosures" = "legal/index.md" },
-    { "Privacy & Cookie Policy" = "legal/privacy.md" },
-    { "Terms of Use" = "legal/terms.md" }
-  ]},
-  { "Data Room" = "data-room.md" }
-]
+# ... keep your existing 6-tab nav = [ ... ] unchanged ...
 
 [project.theme]
+name = "zensical"
+custom_dir = "overrides"
 features = [
   "navigation.tabs",
   "navigation.tabs.sticky",
   "navigation.sections",
+  "navigation.tracking",
+  "navigation.footer",
   "navigation.top",
+  "content.code.copy",
   "search.suggest",
   "search.highlight"
 ]

@@ -1,0 +1,52 @@
+/* Full-Bleed zensical.org Transparent Header + Edge-to-Edge Hero */
+body:has(.wm-full-hero) .md-header,
+body:has(.wm-full-hero) .md-tabs {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Solid navy header once visitor scrolls past the hero */
+body:has(.wm-full-hero) .md-header--shadow,
+body:has(.wm-full-hero) .md-header--shadow + .md-tabs {
+  background-color: rgba(15, 29, 48, 0.94) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Remove top padding on homepage so hero sits directly behind header & tabs */
+body:has(.wm-full-hero) .md-main__inner {
+  margin-top: 0 !important;
+}
+
+body:has(.wm-full-hero) .md-content__inner {
+  padding-top: 0 !important;
+}
+
+/* Edge-to-edge hero pulling behind the ~96px header + tabs bar */
+.wm-full-hero {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  margin-top: -6.2rem;
+  padding: 9.5rem max(2rem, calc((100vw - 1220px) / 2)) 5rem;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  background: linear-gradient(135deg, rgba(12, 24, 42, 0.82) 0%, rgba(24, 48, 82, 0.58) 100%),
+              url("images/Landing.webp") center/cover no-repeat;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .wm-full-hero {
+    margin-top: -3.5rem;
+    padding: 6.5rem 1.5rem 3.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
