@@ -1,5 +1,5 @@
 ---
-title: Community Data Room
+title: Data Room
 is_dataroom: true
 hide:
   - navigation
@@ -13,7 +13,7 @@ hide:
   .md-grid { max-width: 1400px; }
 </style>
 
-# Community Data Room
+# Data Room
 
 Browse, preview, and download official Westminster at Crabapple HOA documents, governing covenants, meeting minutes, financial reports, and plat maps.
 

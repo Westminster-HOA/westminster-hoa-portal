@@ -34,7 +34,7 @@ is_homepage: true
     </a>
     <a href="data-room/" class="wm-card">
       <div class="wm-card-tag">Official Archive</div>
-      <div class="wm-card-title">Community Data Room</div>
+      <div class="wm-card-title">Data Room</div>
       <div class="wm-card-desc">Browse and download covenants, bylaws, meeting minutes, financials, and plat maps.</div>
     </a>
   </div>
