@@ -7,7 +7,6 @@ is_homepage: true
 
   <div class="wm-hero-center">
     <h1 class="wm-hero-title">Welcome</h1>
-    <p class="wm-hero-sub">Westminster at Crabapple • Alpharetta, Georgia</p>
   </div>
 
   <a href="#quick-access" class="wm-explore-cue">
