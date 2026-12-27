@@ -14,11 +14,17 @@ export function fetchDataRoom({ repoUrl = DATA_ROOM_REPO, destination = path.joi
     const checkout = path.join(temporary, "checkout");
     execFileSync("git", ["clone", "--depth", "1", "--branch", "main", "--", repoUrl, checkout], { stdio: "inherit" });
     const source = path.join(checkout, "shared-files");
-    if (!fs.existsSync(source) || !fs.lstatSync(source).isDirectory()) {
+    const r2Manifest = path.join(checkout, "r2-files.json");
+    const hasSource = fs.existsSync(source);
+    if ((hasSource && !fs.lstatSync(source).isDirectory()) || (!hasSource && !fs.existsSync(r2Manifest))) {
       throw new Error("The data-room repository has no shared-files directory. Run its initial Drive sync first.");
     }
     fs.rmSync(destination, { recursive: true, force: true });
-    fs.cpSync(source, destination, { recursive: true, verbatimSymlinks: true });
+    if (hasSource) fs.cpSync(source, destination, { recursive: true, verbatimSymlinks: true });
+    else fs.mkdirSync(destination, { recursive: true });
+    if (fs.existsSync(r2Manifest)) {
+      fs.copyFileSync(r2Manifest, path.join(destination, ".r2-files.json"));
+    }
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true });
   }

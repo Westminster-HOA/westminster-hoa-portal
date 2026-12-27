@@ -20,14 +20,20 @@ The build checks out the data-room repository's `main` branch, replaces the
 ignored local `shared-files/` mirror, builds Zensical, and generates:
 
 - `site/files/`: mirrored documents, excluding TIFFs and desktop metadata
-- `site/files_manifest.json`: folder entries and five external R2 plat maps
+- `site/files_manifest.json`: folder entries, automatically uploaded oversized
+  documents, and five external R2 plat maps
 - `site/repo_index.json`: supported text files, limited to 6,000 characters each
 
-Missing input, symlinks, and assets over **25 MiB (26,214,400 bytes)** fail the
-build explicitly. Deleted documents are removed from subsequent builds.
-Files exactly at the limit are accepted. Large non-TIFF assets need a separately
-configured R2 entry; they are not silently dropped. No Office/PDF text extraction
-is performed for AI indexing.
+The Drive workflow uploads documents over **25 MiB (26,214,400 bytes)** to R2
+and commits their metadata as `r2-files.json` rather than large GitHub blobs.
+The build checks out this metadata as `shared-files/.r2-files.json` and merges
+it into the explorer's original folder tree. No metadata file is exposed as
+a document or AI search entry.
+
+Missing input, symlinks, malformed R2 metadata, and unprocessed assets still over
+25 MiB fail the build explicitly. Deleted documents are removed from subsequent
+builds. Files exactly at the limit remain normal site assets. No Office/PDF text
+extraction is performed for AI indexing.
 
 ### Cloudflare Workers (current deployment)
 
@@ -46,8 +52,9 @@ is performed for AI indexing.
 
 The build requires unauthenticated read access to the public data-room
 repository. Never put a token in the clone URL. Regular documents travel from
-Drive to GitHub to the Worker's static assets; R2 is only for the oversized
-archive files. There is no need to copy the ordinary GitHub files into R2.
+Drive to GitHub to the Worker's static assets. Oversized documents go from Drive
+to R2 through the GitHub Action, with their metadata in GitHub. There is no need
+to copy the ordinary GitHub files into R2.
 
 For offline/local work, prepare an ignored `shared-files/` directory and use
 `node scripts/build.mjs --local` to avoid replacing it from GitHub.
@@ -93,7 +100,7 @@ buttons remain available. Office preview requires a publicly reachable file URL
 and sends that URL to Microsoft's Office Web Viewer when opened.
 
 Folder/file GitHub links target the data-room repository's `shared-files/`
-directory. R2-only files do not show misleading GitHub file links.
+directory. 
 
 ### R2 archive
 
@@ -102,6 +109,12 @@ Create a Standard-storage R2 bucket named `westminster-hoa-data`. In the bucket'
 `westminsterhoa.com` zone and enable public access. Use the bucket custom-domain
 flow rather than manually inventing a DNS target. This hostname is for public
 archive downloads, not the portal Worker.
+
+Configure a bucket-scoped R2 Object Read & Write token and the data-room
+repository's `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` secrets and `R2_ENDPOINT`
+variable as documented in that repository. The automated upload step uses the
+`files/` prefix and preserves the original relative paths. It publishes metadata
+only after successful uploads, then the Workers deploy hook rebuilds the site.
 
 Upload `Plat_Map_1.tiff` through `Plat_Map_5.tiff` to the bucket root so they are
 served from `https://data.westminsterhoa.com/`. Download the originals from Drive

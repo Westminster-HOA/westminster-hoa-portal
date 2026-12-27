@@ -60,6 +60,32 @@ test("merges R2 entries with existing PDF plats without duplicating the folder",
   assert.equal(manifest["Plat Maps"][0].name, "Overview.pdf");
 });
 
+test("merges uploaded oversized documents and creates their missing parent folders", t => {
+  const config = fixture(t);
+  write(config.sourceDir, ".r2-files.json", JSON.stringify({ files: [{
+    path: "Finance/Expenses/Large & scanned.pdf",
+    size: MAX_ASSET_BYTES + 1,
+    sha256: "a".repeat(64)
+  }] }));
+  const manifest = buildFilesManifest(config);
+  assert.ok(manifest[""].some(item => item.path === "Finance"));
+  assert.ok(manifest.Finance.some(item => item.path === "Finance/Expenses"));
+  assert.equal(manifest["Finance/Expenses"][0].url, "https://data.westminsterhoa.com/files/Finance/Expenses/Large%20%26%20scanned.pdf");
+  assert.equal(manifest["Finance/Expenses"][0].external, true);
+  assert.equal(fs.existsSync(path.join(config.siteDir, "files/.r2-files.json")), false);
+});
+
+test("rejects invalid R2 paths and local/R2 duplicates instead of publishing broken links", t => {
+  const config = fixture(t);
+  const entry = { path: "../outside.pdf", size: MAX_ASSET_BYTES + 1, sha256: "a".repeat(64) };
+  write(config.sourceDir, ".r2-files.json", JSON.stringify({ files: [entry] }));
+  assert.throws(() => buildFilesManifest(config), /Invalid oversized document metadata/);
+  entry.path = "same.pdf";
+  write(config.sourceDir, "same.pdf");
+  write(config.sourceDir, ".r2-files.json", JSON.stringify({ files: [entry] }));
+  assert.throws(() => buildFilesManifest(config), /Duplicate local\/R2 document/);
+});
+
 test("accepts exactly 25 MiB but rejects one byte over before replacing published assets", t => {
   const config = fixture(t);
   const file = path.join(config.sourceDir, "large.pdf");
@@ -108,7 +134,8 @@ test("fetches the data repo main branch and replaces stale local files without c
   const config = fixture(t);
   const repoUrl = repository(config.root, {
     "README.md": "Not a public document asset",
-    "shared-files/ACC/form.txt": "Synced from fixture repository"
+    "shared-files/ACC/form.txt": "Synced from fixture repository",
+    "r2-files.json": '{"files":[]}'
   });
   write(config.sourceDir, "stale.txt");
   fetchDataRoom({ repoUrl, destination: config.sourceDir });
@@ -116,6 +143,7 @@ test("fetches the data repo main branch and replaces stale local files without c
   assert.equal(fs.existsSync(path.join(config.sourceDir, "stale.txt")), false);
   assert.equal(fs.existsSync(path.join(config.sourceDir, "README.md")), false);
   assert.equal(fs.existsSync(path.join(config.sourceDir, ".git")), false);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(config.sourceDir, ".r2-files.json"))), { files: [] });
   const manifest = buildFilesManifest(config);
   assert.equal(manifest.ACC[0].url, "/files/ACC/form.txt");
 });
@@ -126,4 +154,14 @@ test("a repository with no initial sync fails without erasing existing input", t
   write(config.sourceDir, "existing.txt");
   assert.throws(() => fetchDataRoom({ repoUrl, destination: config.sourceDir }), /initial Drive sync/);
   assert.equal(fs.existsSync(path.join(config.sourceDir, "existing.txt")), true);
+});
+
+test("supports a synced repository containing only R2 documents", t => {
+  const config = fixture(t);
+  const repoUrl = repository(config.root, { "r2-files.json": JSON.stringify({ files: [{
+    path: "Large.pdf", size: MAX_ASSET_BYTES + 1, sha256: "a".repeat(64)
+  }] }) });
+  fetchDataRoom({ repoUrl, destination: config.sourceDir });
+  const manifest = buildFilesManifest(config);
+  assert.equal(manifest[""].find(item => item.name === "Large.pdf").url, "https://data.westminsterhoa.com/files/Large.pdf");
 });

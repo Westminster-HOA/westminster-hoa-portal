@@ -4,13 +4,14 @@ import { pathToFileURL } from "node:url";
 
 const TEXT_EXTS = new Set([".md", ".txt", ".csv", ".json", ".yml", ".yaml", ".py", ".js", ".sh", ".toml"]);
 export const MAX_ASSET_BYTES = 25 * 1024 * 1024;
+const R2_BASE = "https://data.westminsterhoa.com";
 const STATIC_R2_TIFFS = Array.from({ length: 5 }, (_, index) => ({
   name: `Plat_Map_${index + 1}.tiff`,
   type: "file",
   ext: "tiff",
   size: null,
   external: true,
-  url: `https://data.westminsterhoa.com/Plat_Map_${index + 1}.tiff`
+  url: `${R2_BASE}/Plat_Map_${index + 1}.tiff`
 }));
 
 export function buildFilesManifest({ sourceDir = "shared-files", siteDir = "site" } = {}) {
@@ -62,13 +63,50 @@ export function buildFilesManifest({ sourceDir = "shared-files", siteDir = "site
   }
 
   scanFolder();
-  if (!Object.hasOwn(manifest, "Plat Maps")) {
-    if (manifest[""].some(item => item.name === "Plat Maps")) {
-      throw new Error('The source contains a file named "Plat Maps"; a folder is required for the R2 archive.');
+
+  function ensureFolder(folder) {
+    if (Object.hasOwn(manifest, folder)) return;
+    const segments = folder.split("/");
+    const name = segments.pop();
+    const parent = segments.join("/");
+    ensureFolder(parent);
+    if (manifest[parent].some(item => item.name === name)) {
+      throw new Error(`A file conflicts with the R2 folder: ${folder}`);
     }
-    manifest[""].push({ name: "Plat Maps", type: "folder", path: "Plat Maps" });
-    manifest["Plat Maps"] = [];
+    manifest[parent].push({ name, type: "folder", path: folder, external: true });
+    manifest[folder] = [];
   }
+
+  const r2ManifestPath = path.join(sourceDir, ".r2-files.json");
+  if (fs.existsSync(r2ManifestPath)) {
+    const r2Manifest = JSON.parse(fs.readFileSync(r2ManifestPath, "utf8"));
+    if (!r2Manifest || !Array.isArray(r2Manifest.files)) throw new Error("Invalid R2 document manifest.");
+    for (const file of r2Manifest.files) {
+      if (!file || typeof file.path !== "string" || file.path.includes("\\") ||
+          file.path.split("/").some(segment => !segment || segment.startsWith(".")) ||
+          !Number.isSafeInteger(file.size) || file.size <= MAX_ASSET_BYTES ||
+          !/^[a-f0-9]{64}$/.test(file.sha256)) {
+        throw new Error("Invalid oversized document metadata in the R2 manifest.");
+      }
+      const parts = file.path.split("/");
+      const name = parts.pop();
+      const folder = parts.join("/");
+      ensureFolder(folder);
+      if (manifest[folder].some(item => item.name === name)) {
+        throw new Error(`Duplicate local/R2 document: ${file.path}`);
+      }
+      manifest[folder].push({
+        name,
+        type: "file",
+        path: file.path,
+        ext: path.extname(name).slice(1).toLowerCase() || "file",
+        size: file.size,
+        external: true,
+        url: `${R2_BASE}/files/${file.path.split("/").map(encodeURIComponent).join("/")}`
+      });
+    }
+  }
+  ensureFolder("Plat Maps");
   manifest["Plat Maps"].push(...STATIC_R2_TIFFS);
   for (const items of Object.values(manifest)) {
     items.sort((a, b) => a.type === b.type ? a.name.localeCompare(b.name) : a.type === "folder" ? -1 : 1);
