@@ -6,36 +6,38 @@
   --md-accent-fg-color: #2b6cb0;
 }
 
-/* Transparent top header + tabs on homepage (zensical.org style) */
+/* Transparent top header & nav bar on homepage (zensical.org style) */
 html.is-homepage .md-header,
 html.is-homepage .md-tabs {
   background-color: transparent !important;
+  background-image: none !important;
   box-shadow: none !important;
+  border-bottom: none !important;
   color: #ffffff !important;
   transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 html.is-homepage .md-header__button,
 html.is-homepage .md-header__title,
-html.is-homepage .md-tabs__link {
+html.is-homepage .md-tabs__link,
+html.is-homepage .md-search__input::placeholder {
   color: #ffffff !important;
-  opacity: 0.92;
 }
 
-html.is-homepage .md-tabs__link--active,
-html.is-homepage .md-tabs__link:hover {
-  opacity: 1;
+html.is-homepage .md-header__button.md-logo img {
+  height: 2.2rem !important;
+  width: auto !important;
 }
 
-/* Solid navy header once visitor scrolls past 24px (driven by overrides/main.html) */
+/* Solid dark header once scrolled past hero */
 html.is-homepage.is-scrolled .md-header,
 html.is-homepage.is-scrolled .md-tabs {
   background-color: rgba(15, 29, 48, 0.94) !important;
   backdrop-filter: blur(10px);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2) !important;
 }
 
-/* Remove top offset on homepage so hero reaches the very top edge of the viewport */
+/* Pull hero to the very top edge of the browser window behind header + tabs */
 html.is-homepage .md-main,
 html.is-homepage .md-main__inner,
 html.is-homepage .md-content,
@@ -48,7 +50,7 @@ html.is-homepage .md-content__inner::before {
   display: none !important;
 }
 
-/* Full-Viewport Landing Hero (westminsterhoa.com style) */
+/* Full-Viewport (100vh) Hero matching westminsterhoa.com Landing.webp */
 .wm-full-hero {
   position: relative;
   width: 100vw;
@@ -56,57 +58,50 @@ html.is-homepage .md-content__inner::before {
   right: 50%;
   margin-left: -50vw;
   margin-right: -50vw;
-  margin-top: -6.2rem;
-  min-height: 92vh;
-  padding: 9rem 2rem 3.5rem;
+  margin-top: -6.4rem;
+  min-height: 100vh;
+  padding: 8.5rem 2rem 2.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  background: linear-gradient(180deg, rgba(10, 20, 35, 0.55) 0%, rgba(10, 20, 35, 0.35) 50%, rgba(10, 20, 35, 0.72) 100%),
-              url("images/Landing.webp") center/cover no-repeat;
+  background: linear-gradient(180deg, rgba(10, 18, 30, 0.48) 0%, rgba(10, 18, 30, 0.25) 50%, rgba(10, 18, 30, 0.65) 100%),
+              url("images/Landing.webp") center center / cover no-repeat;
   color: #ffffff;
 }
 
 .wm-hero-center {
-  max-width: 720px;
+  max-width: 760px;
   display: flex;
   flex-direction: column;
   align-items: center;
   margin: auto 0;
 }
 
-.wm-hero-logo {
-  height: 110px;
-  width: auto;
-  margin-bottom: 1.25rem;
-  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35));
-}
-
 .wm-hero-title {
-  font-size: 2.75rem !important;
-  line-height: 1.15 !important;
-  font-weight: 800 !important;
+  font-size: 3.1rem !important;
+  line-height: 1.12 !important;
+  font-weight: 700 !important;
   letter-spacing: -0.02em;
   color: #ffffff !important;
-  margin: 0 0 0.65rem 0 !important;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  margin: 0 0 0.75rem 0 !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 
 .wm-hero-sub {
-  font-size: 1.1rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.94);
   margin: 0 0 1.5rem 0;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
 }
 
 .wm-weather-pill {
-  background: rgba(15, 23, 42, 0.52);
+  background: rgba(15, 23, 42, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 14px;
-  padding: 8px 14px;
+  padding: 6px 12px;
   backdrop-filter: blur(8px);
 }
 
@@ -119,20 +114,19 @@ html.is-homepage .md-content__inner::before {
   text-decoration: none !important;
   font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.9;
-  margin-top: 1.5rem;
+  opacity: 0.92;
 }
 
 .wm-explore-cue:hover {
   opacity: 1;
 }
 
-/* Quick-Access Section Below Fold */
+/* Quick-Access Cards Below Fold */
 .wm-home-section {
   max-width: 1140px;
-  margin: 3rem auto 2.5rem;
+  margin: 3.5rem auto 3rem;
   padding: 0 1rem;
 }
 
@@ -144,7 +138,7 @@ html.is-homepage .md-content__inner::before {
 
 .wm-card {
   display: block;
-  padding: 1.35rem 1.45rem;
+  padding: 1.4rem 1.5rem;
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 10px;
   background: var(--md-default-bg-color, #ffffff);
@@ -183,14 +177,10 @@ html.is-homepage .md-content__inner::before {
 @media (max-width: 768px) {
   .wm-full-hero {
     margin-top: -3.5rem;
-    min-height: 85vh;
-    padding: 6.5rem 1.25rem 2.5rem;
-  }
-  .wm-hero-logo {
-    height: 84px;
+    min-height: 90vh;
+    padding: 6rem 1.25rem 2rem;
   }
   .wm-hero-title {
-    font-size: 1.95rem !important;
+    font-size: 2.1rem !important;
   }
 }
-
