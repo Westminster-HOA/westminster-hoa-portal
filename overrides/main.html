@@ -1,6 +1,36 @@
 {% extends "base.html" %}
 
 {% block htmltitle %}{% if page.meta is defined and page.meta.is_homepage %}<title>Westminster at Crabapple | Official HOA Portal</title>{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block header %}
+  <header class="md-header md-header--shadow" data-md-component="header">
+    <nav class="md-header__inner md-grid" aria-label="Header" style="display:flex; align-items:center; justify-content:space-between; padding-top:0.5rem; padding-bottom:0.5rem;">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+          {% include ".icons/material/menu.svg" %}
+        </label>
+        <a href="/" title="Westminster at Crabapple" style="display:inline-flex; align-items:center; text-decoration:none;">
+          <img src="/assets/images/Westminster-Logo-White.webp" alt="Westminster at Crabapple" style="height:64px; width:auto; display:block;">
+        </a>
+      </div>
+
+      {% if "navigation.tabs" in config.theme.features %}
+        {% include "partials/tabs.html" %}
+      {% endif %}
+
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        {% if "material/search" in config.plugins %}
+          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+            {% include ".icons/material/magnify.svg" %}
+          </label>
+          {% include "partials/search.html" %}
+        {% endif %}
+        {% if page.meta is defined and page.meta.is_homepage %}
+          <iframe src="https://tempest-widget.westminster-hoa.workers.dev" style="border:none; background:transparent; width:140px; height:80px; overflow:hidden;" scrolling="no" allowtransparency="true"></iframe>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+{% endblock %}
 
 {# 1. Keep the navigation available in the mobile drawer on every page #}
 {% block nav %}
