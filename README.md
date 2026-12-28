@@ -92,7 +92,9 @@ The fonts referenced by `docs/stylesheets/fonts.css` are bundled in
 `docs/images/fonts/`: IBM Plex Sans (300, 400, 500, 700) and IBM Plex Mono
 (400, 700), including italics. These Latin WOFF2 files are from the
 [Fontsource distribution](https://fontsource.org/), with IBM's SIL Open Font
-License included as `OFL.txt`. Keep all referenced files when updating fonts;
+License included as `OFL.txt`. The landing headline uses Fraunces 600, also
+self-hosted from Fontsource and licensed under OFL in `OFL-Fraunces.txt`.
+Keep all referenced files when updating fonts;
 the site makes no runtime requests to an external font provider.
 
 The four card icons use Juicy Fish's outline designs: location pin, pencil,
