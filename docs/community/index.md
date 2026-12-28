@@ -46,7 +46,7 @@ Other nearby park amentities:
 
 ## Top-Rated Schools
 
-The Alpharetta area is served by some of the highest-performing public schools in Georgia. Students living in Westminster at Crabapple are zoned for the following Fulton County Board of Education schools:
+The Crabapple area is served by some of the highest-performing public schools in Georgia. Students living in Westminster at Crabapple are zoned for the following Fulton County Board of Education schools which are all covenantly adjacent to each another:
 
 • Elementary: [Crabapple Crossing Elementary School](https://crabapplecrossing.fultonschools.org)
 
