@@ -632,30 +632,6 @@ html.is-homepage .md-main__inner {
   pointer-events: none;
 }
 
-.wm-hero-clouds {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask: url("/assets/images/hero-sky-mask.png") center / cover no-repeat;
-  mask: url("/assets/images/hero-sky-mask.png") center / cover no-repeat;
-}
-
-.wm-hero-clouds span {
-  position: absolute;
-  inset: 0 -15%;
-  background: url("/assets/images/hero-clouds.webp") center / cover no-repeat;
-  opacity: 0.42;
-  animation: wm-cloud-drift 28s linear infinite alternate;
-  will-change: transform;
-}
-
-@keyframes wm-cloud-drift {
-  from { transform: translate3d(-8%, 0, 0) scale(1.06); }
-  to { transform: translate3d(8%, 0, 0) scale(1.06); }
-}
-
 .wm-hero-copy {
   position: relative;
   z-index: 1;
