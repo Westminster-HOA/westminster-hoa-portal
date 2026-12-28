@@ -34,7 +34,7 @@ Westminster at Crabapple is surrounded by a variety of parks and outdoor spaces 
 • The Green On Crabapple Market: Located right next door, this city park and organic educational farm features community garden plots, an orchard, woodland walking trails, and seasonal workshops.
 
 ![Stage on the Green](../assets/images/Stage-On-Green.webp)
-<small> Photo by John Phelan, CC BY 4.0, via Wikimedia Commons
+<small> Photo by John Phelan, CC BY 4.0, via Wikimedia Commons</small>
 
 Other nearby park amentities:
 
@@ -61,4 +61,4 @@ Additionally, rising 9th-grade students in North Fulton County are eligible to a
 Built in 2015 and just minutes away on Mayfield Road, this 25,000-square-foot Fulton County library branch features barn-inspired architecture, bright reading rooms with views of a historic oak and community green, quiet study spaces, and year-round programs for all ages and further serves as the early voting location for our area.
 
 ![Milton Library](../assets/images/milton-library.webp)
-<small> Photo by John Phelan, CC BY 4.0, via Wikimedia Commons
+<small> Photo by John Phelan, CC BY 4.0, via Wikimedia Commons</small>
