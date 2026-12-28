@@ -32,13 +32,16 @@ Where applicable, the original images were cropped, resized, and converted to We
 
 ## Icon Credits
 
-The homepage shovel, directory/table, and calendar icons are original inline
-SVGs created for this website.
+The homepage icons are from the Noun Project:
 
-The Governing Documents card uses "Folder" by Juicy Fish from
+- **ACC Request:** "Shovel" by Justin, [Noun Project](https://thenounproject.com/icon/shovel-5777050/).
+- **Directory:** "spreadsheet" by A M, [Noun Project](https://thenounproject.com/icon/spreadsheet-23444/), Public Domain.
+- **Governing Documents:** "Folder" by Juicy Fish,
 [Noun Project](https://thenounproject.com/icon/folder-6652998/), under the
 [Creative Commons Attribution 3.0 license (CC BY 3.0)](https://creativecommons.org/licenses/by/3.0/).
-The original PNG icon was converted to WebP for web display.
+- **Community Events:** "Calendar" by Moch Rizki Eko Waluyo, [Noun Project](https://thenounproject.com/icon/calendar-8424545/).
+
+The PNG icon files were converted to WebP for web display.
 
 ## Font Credits
 
