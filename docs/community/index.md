@@ -26,10 +26,10 @@ Designed as a true quality-of-life neighborhood, Westminster at Crabapple is siz
 
 The Alpharetta area is served by some of the highest-performing public schools in Georgia. Students living in Westminster at Crabapple are zoned for the following Fulton County Board of Education schools:
 
-• Elementary: Crabapple Crossing Elementary School
+• Elementary: [Crabapple Crossing Elementary School](https://crabapplecrossing.fultonschools.org)
 
-• Middle: Northwestern Middle School
+• Middle: [Northwestern Middle School](https://northwestern.fultonschools.org)
 
-• High: Milton High School
+• High: [Milton High School](https://milton.fultonschools.org)
 
 Additionally, rising 9th-grade students in North Fulton County are eligible to apply for Innovation Academy (IA), a lottery-based public STEM magnet high school located in downtown Alpharetta.
