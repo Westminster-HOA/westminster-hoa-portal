@@ -72,9 +72,13 @@
               const title = url
                 ? `<a href="${url}" target="_blank" rel="noopener">${escapeHtml(event.title)}</a>`
                 : escapeHtml(event.title);
+              const locationUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location || `${event.title} ${event.source}`)}`;
+              const imageUrl = safeUrl(event.image);
               return `
                 <article class="event-card event-card--${index % 2 ? "right" : "left"}">
-                  <span class="event-card__mark event-card__mark--${sourceTone(event.source || "")}" aria-hidden="true">${escapeHtml((sourceTone(event.source || "") === "appen" ? "A" : sourceTone(event.source || "").charAt(0).toUpperCase()))}</span>
+                  ${imageUrl
+                    ? `<img class="event-card__thumbnail" src="${imageUrl}" alt="" loading="lazy">`
+                    : `<span class="event-card__mark event-card__mark--${sourceTone(event.source || "")}" aria-hidden="true">${escapeHtml(sourceTone(event.source || "").charAt(0).toUpperCase())}</span>`}
                   <div class="event-card__meta">
                     <time datetime="${escapeHtml(event.start)}">${escapeHtml(time)}</time>
                     <span class="event-source event-source--${sourceTone(event.source || "")}">${escapeHtml(event.source)}</span>
@@ -82,7 +86,7 @@
                   <h3>${title}</h3>
                   <p class="event-location">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-13a7 7 0 1 0-14 0c0 6.9 7 13 7 13Zm0-10a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
-                    ${escapeHtml(event.location)}
+                    <a href="${locationUrl}" target="_blank" rel="noopener">${escapeHtml(event.location)}</a>
                   </p>
                 </article>`;
             }).join("")}

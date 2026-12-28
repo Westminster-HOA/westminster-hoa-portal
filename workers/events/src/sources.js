@@ -19,7 +19,8 @@ export function normalizeEvents(events, source, now = Date.now()) {
       end: parseDate(event.end)?.toISOString() || null,
       location: clean(event.location) || `${source.name} area`,
       source: source.name,
-      url: absoluteUrl(event.url, source.url)
+      url: absoluteUrl(event.url, source.url),
+      image: absoluteUrl(event.image, source.url)
     };
     const key = `${title.toLowerCase()}|${normalized.start}|${normalized.location.toLowerCase()}`;
     if (!unique.has(key)) unique.set(key, normalized);
@@ -43,14 +44,44 @@ export async function extractSource(page, source) {
   return [];
 }
 
+export async function enrichImages(events, limit = 30) {
+  const candidates = events.filter(event => event.url && !event.image).slice(0, limit);
+  await Promise.all(candidates.map(async event => {
+    try {
+      const response = await fetch(event.url, {
+        headers: { "User-Agent": "WestminsterHOAEvents/1.0 (+https://westminsterhoa.com)" }
+      });
+      if (!response.ok) return;
+      const html = await response.text();
+      const image = html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)?.[1] ||
+        html.match(/<meta\s+content=["']([^"']+)["']\s+property=["']og:image["']/i)?.[1];
+      if (image) event.image = image.replace(/&amp;/g, "&");
+    } catch (error) {
+      console.error(`Event image enrichment failed for ${event.url}`, error);
+    }
+  }));
+  return events;
+}
+
 async function extractMilton(page) {
-  return page.evaluate(() => [...document.querySelectorAll('a[href*="/Home/Components/Calendar/Event/"]')].map(link => {
+  const current = await page.evaluate(() => [...document.querySelectorAll('a[href*="/Home/Components/Calendar/Event/"]')].map(link => {
     const cell = link.closest("td");
     const parentText = link.parentElement?.textContent || "";
     const time = parentText.match(/\b\d{1,2}:\d{2}\s*[AP]M\b/i)?.[0] || "";
     const dateLabel = cell?.getAttribute("aria-label")?.replace(/^Scheduled events,\s*/i, "") || "";
     return { title: link.textContent.trim(), start: `${dateLabel} ${time}`.trim(), location: "", url: link.href };
   }));
+  const next = await page.$eval('.calendar-module--right a[href*="calendar"], a[href*="curm-"]', link => link.href).catch(() => "");
+  if (!next) return current;
+  await page.goto(next, { waitUntil: "networkidle2", timeout: 45_000 });
+  await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1_500)));
+  const upcoming = await page.evaluate(() => [...document.querySelectorAll('a[href*="/Home/Components/Calendar/Event/"]')].map(link => {
+    const cell = link.closest("td");
+    const time = link.parentElement?.textContent.match(/\b\d{1,2}:\d{2}\s*[AP]M\b/i)?.[0] || "";
+    const dateLabel = cell?.getAttribute("aria-label")?.replace(/^Scheduled events,\s*/i, "") || "";
+    return { title: link.textContent.trim(), start: `${dateLabel} ${time}`.trim(), location: "", url: link.href };
+  }));
+  return [...current, ...upcoming];
 }
 
 async function extractAlpharetta(page) {
@@ -75,14 +106,28 @@ async function extractAlpharetta(page) {
 }
 
 async function extractAwesomeAlpharetta(page) {
-  return page.evaluate(() => [...document.querySelectorAll("article")].flatMap(article => {
+  const collect = () => page.evaluate(() => [...document.querySelectorAll("article")].flatMap(article => {
     const titleLink = article.querySelector('a[href*="/event/"]');
     const time = article.querySelector("time")?.textContent.trim() || "";
     const location = article.querySelector('a[href*="/venue/"], a[href*="maps"]')?.textContent.trim() ||
       article.textContent.match(/(?:Venue|Location):?\s*([^\n]+)/i)?.[1]?.trim() || "";
+    const image = article.querySelector("img")?.currentSrc || article.querySelector("img")?.src || "";
     if (!titleLink || !time) return [];
-    return [{ title: titleLink.textContent.trim(), start: time, location, url: titleLink.href }];
+    return [{ title: titleLink.textContent.trim(), start: time, location, url: titleLink.href, image }];
   }));
+  const events = await collect();
+  for (let index = 2; index <= 3; index += 1) {
+    const nextUrl = await page.evaluate(pageNumber =>
+      [...document.querySelectorAll('a[href]')].find(link =>
+        link.textContent.trim().toLowerCase().includes("next events") ||
+        link.href.endsWith(`/calendar/list/page/${pageNumber}/`)
+      )?.href || "", index).catch(() => "");
+    if (!nextUrl) break;
+    await page.goto(nextUrl, { waitUntil: "networkidle2", timeout: 45_000 });
+    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1_500)));
+    events.push(...await collect());
+  }
+  return events;
 }
 
 function clean(value) {
