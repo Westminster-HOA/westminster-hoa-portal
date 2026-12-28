@@ -3,7 +3,7 @@ site_name = "Westminster at Crabapple"
 site_url = "https://westminsterhoa.com"
 extra_css = [
 "stylesheets/fonts.css",
-"assets/westminster-theme.css",
+"assets/westminster-theme.css?v=20261228-logo20",
 "assets/file-explorer.css",
 "assets/gemini-chat.css",
 "assets/community-events.css"
