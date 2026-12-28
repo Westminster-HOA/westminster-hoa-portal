@@ -8,11 +8,6 @@ hide:
 
 # News & Events
 
-
-*Introductory summary coming soon.*
-
-## Overview
-
 <section class="community-events-intro">
   <p>Upcoming civic, cultural, and community happenings from Milton, Alpharetta, and Awesome Alpharetta.</p>
   <p class="community-events-meta" id="community-events-meta">Checking the latest sources…</p>
@@ -25,10 +20,3 @@ hide:
   </div>
 </div>
 
-## HOA Announcements
-
-*HOA announcements will appear here.*
-
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
