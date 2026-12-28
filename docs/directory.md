@@ -178,7 +178,3 @@ Need to update your contact information or household listing? Submit a request t
   if (savedPassword) unlockDirectory(savedPassword);
 })();
 </script>
-
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
