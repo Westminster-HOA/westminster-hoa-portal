@@ -31,6 +31,13 @@ Westminster at Crabapple is surrounded by a variety of parks and outdoor spaces 
 
 • Old Rucker Park & Farm: Located right next door, this city park and organic educational farm features community garden plots, an orchard, woodland walking trails, and seasonal workshops.
 
+• The Green On Crabapple Market: Located right next door, this city park and organic educational farm features community garden plots, an orchard, woodland walking trails, and seasonal workshops.
+
+![Stage on the Green](../assets/images/Stage-On-Green.webp)
+<small> Photo by John Phelan, CC BY 4.0, via Wikimedia Commons
+
+Other nearby park amentities:
+
 • Broadwell Pavilion: Within walking distance at the Crabapple crossroads, this open-air pavilion, playground, and green space hosts local gatherings and seasonal community festivals.
 
 • Mid-Broadwell Park: A nearby pocket park offering a nature-themed playground, interactive water table, open lawn space, and a paved walking loop.
@@ -54,3 +61,4 @@ Additionally, rising 9th-grade students in North Fulton County are eligible to a
 Built in 2015 and just minutes away on Mayfield Road, this 25,000-square-foot Fulton County library branch features barn-inspired architecture, bright reading rooms with views of a historic oak and community green, quiet study spaces, and year-round programs for all ages and further serves as the early voting location for our area.
 
 ![Milton Library](../assets/images/milton-library.webp)
+<small> Photo by John Phelan, CC BY 4.0, via Wikimedia Commons

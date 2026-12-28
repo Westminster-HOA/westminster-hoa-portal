@@ -18,6 +18,15 @@ title: Legal Notices & Disclosures
 - [Privacy & Cookie Policy](privacy.md)
 - [Terms of Use](terms.md)
 
+## Photo Credits
+
+This site uses the following third-party photos under their respective licenses:
+
+- Milton Branch Library by John Phelan, from [Wikimedia](https://commons.wikimedia.org/wiki/File:Milton_Branch_Library,_Milton_GA.jpg/), CC BY 4.0.
+
+
+Where applicable, the original images were cropped, resized, and converted to WebP for web display.
+
 ## Icon Credits
 
 The homepage uses these icons under the
