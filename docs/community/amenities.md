@@ -7,7 +7,7 @@ title: Pool & Tennis Amenities
 # Pool & Tennis Amenities
 
 
-Swimming Pool
+**Swimming Pool**
 
 Our neighborhood swimming pool serves as a central gathering spot during the warmer months. Amenities at the pool area include:
 
@@ -19,7 +19,7 @@ Our neighborhood swimming pool serves as a central gathering spot during the war
 
 The neighborhood social committee regularly holds events in the common area such as our annual end of summer slash party for the kids.
 
-Tennis Courts
+**Tennis Courts**
 
 The community features two lighted/hard-surface tennis courts maintained for year-round neighborhood play. Our courts actively host ALTA (Atlanta Lawn Tennis Association) league matches alongside casual games and practice sessions for residents of all skill levels.
 
