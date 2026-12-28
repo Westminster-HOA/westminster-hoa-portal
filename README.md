@@ -116,7 +116,7 @@ which may be an undeployed or rolled-back revision.
 ## Plat Map Viewer
 
 Governance's Plat Map Viewer embeds the existing `westminster-plat-map` Worker at
-`https://westminster-plat-map.westminster-hoa.workers.dev/`. The map fills the
+`https://plats.westminsterhoa.com/`, its Worker Custom Domain. The map fills the
 content column beside the normal left navigation, below a Relevant Documents
 widget scoped to the `Plat Maps` folder. Its `hide: [toc]` front matter removes the
 right sidebar; the template's `has-no-toc` class also removes that grid track.

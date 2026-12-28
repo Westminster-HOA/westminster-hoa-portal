@@ -62,8 +62,8 @@ custom_dir = "overrides"
   assert.ok(primary);
   assert.doesNotMatch(primary, /\bhidden\b/);
   assert.match(html, /<div[^>]*class="md-sidebar md-sidebar--secondary"[^>]*\bhidden\b/);
-  assert.match(html, /<iframe[^>]*src="https:\/\/westminster-plat-map\.westminster-hoa\.workers\.dev\/"[^>]*title="[^"]+"[^>]*>/);
-  assert.match(html, /<a[^>]*href="https:\/\/westminster-plat-map\.westminster-hoa\.workers\.dev\/"[^>]*target="_blank"/);
+  assert.match(html, /<iframe[^>]*src="https:\/\/plats\.westminsterhoa\.com\/"[^>]*title="[^"]+"[^>]*>/);
+  assert.match(html, /<a[^>]*href="https:\/\/plats\.westminsterhoa\.com\/"[^>]*target="_blank"/);
   assert.match(html, /data-relevant-folder="Plat Maps"/);
   const home = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
   assert.doesNotMatch(home, /classList\.add\("has-no-toc"\)/);
