@@ -113,9 +113,12 @@ stylesheet controls the iframe size. For CSS-only Worker updates, inherit
 bindings from the currently deployed version, not the latest uploaded version,
 which may be an undeployed or rolled-back revision.
 
-## Plat Map Viewer
+## Governing Documents and Plat Maps
 
-Governance's Plat Map Viewer embeds the existing `westminster-plat-map` Worker at
+Governance groups its governing-document overview, Articles of Incorporation,
+Bylaws, CC&Rs, and Plat Maps under Governing Documents. Each page's Relevant
+Documents widget points to its corresponding Data Room folder.
+Plat Maps retains the `/governance/plat-map-viewer/` URL and embeds the existing `westminster-plat-map` Worker at
 `https://plats.westminsterhoa.com/`, its Worker Custom Domain. The map fills the
 content column beside the normal left navigation, above a Relevant Documents
 widget scoped to `Real Estate & Property/Site Plans and Surveys/Final Plats and

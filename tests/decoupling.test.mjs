@@ -56,12 +56,20 @@ test("plat map builds with an accessible embed, left navigation, and no right si
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, "docs/governance"), { recursive: true });
   fs.writeFileSync(path.join(root, "docs/index.md"), "# Home");
-  fs.copyFileSync(new URL("../docs/governance/plat-map-viewer.md", import.meta.url), path.join(root, "docs/governance/plat-map-viewer.md"));
+  for (const name of ["documents.md", "articles.md", "bylaws.md", "ccrs.md", "plat-map-viewer.md"]) {
+    fs.copyFileSync(new URL(`../docs/governance/${name}`, import.meta.url), path.join(root, "docs/governance", name));
+  }
   fs.cpSync(new URL("../overrides", import.meta.url), path.join(root, "overrides"), { recursive: true });
   fs.writeFileSync(path.join(root, "zensical.toml"), `
 [project]
 site_name = "Portal fixture"
-nav = [{ "Home" = "index.md" }, { "Governance" = [{ "Plat Map Viewer" = "governance/plat-map-viewer.md" }] }]
+nav = [{ "Home" = "index.md" }, { "Governance" = [{ "Governing Documents" = [
+  { "Governing Documents Overview" = "governance/documents.md" },
+  { "Articles of Incorporation" = "governance/articles.md" },
+  { "Bylaws" = "governance/bylaws.md" },
+  { "CC&Rs" = "governance/ccrs.md" },
+  { "Plat Maps" = "governance/plat-map-viewer.md" }
+] }] }]
 [project.theme]
 name = "zensical"
 custom_dir = "overrides"
@@ -77,6 +85,17 @@ custom_dir = "overrides"
   assert.match(html, /<iframe[^>]*src="https:\/\/plats\.westminsterhoa\.com\/"[^>]*title="[^"]+"[^>]*>/);
   assert.match(html, /<a[^>]*href="https:\/\/plats\.westminsterhoa\.com\/"[^>]*target="_blank"/);
   assert.match(html, /data-relevant-folder="Real Estate &amp; Property\/Site Plans and Surveys\/Final Plats and Boundaries"/);
+  assert.match(html, /<h1[^>]*>Plat Maps/);
+  for (const [page, folder] of [
+    ["articles", "Corporate Records/Charter Documents"],
+    ["bylaws", "Corporate Records/By-Laws"],
+    ["ccrs", "Corporate Records/Covenants, Conditions, and Restrictions"]
+  ]) {
+    const built = fs.readFileSync(path.join(root, `site/governance/${page}/index.html`), "utf8");
+    assert.ok(built.includes(`data-relevant-folder="${folder}"`), page);
+    assert.match(built, /Governing Documents Overview/);
+    assert.match(built, /Plat Maps/);
+  }
   const home = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
   assert.doesNotMatch(home, /classList\.add\("has-no-toc"\)/);
 });

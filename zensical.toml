@@ -37,8 +37,13 @@ nav = [
 { "Governance" = [
 { "Board of Directors" = "governance/index.md" },
 { "Meetings & Minutes" = "governance/meetings.md" },
-{ "Governing Documents" = "governance/documents.md" },
-{ "Plat Map Viewer" = "governance/plat-map-viewer.md" },
+{ "Governing Documents" = [
+{ "Governing Documents Overview" = "governance/documents.md" },
+{ "Articles of Incorporation" = "governance/articles.md" },
+{ "Bylaws" = "governance/bylaws.md" },
+{ "CC&Rs" = "governance/ccrs.md" },
+{ "Plat Maps" = "governance/plat-map-viewer.md" }
+]},
 { "Budgets & Financial Reports" = "governance/financials.md" }
 ]},
 { "Legal" = [

@@ -1,13 +1,12 @@
 ---
-title: Plat Map Viewer
+title: Plat Maps
 hide:
   - toc
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Governance / <a href="/governance/documents/">Governing Documents</a></div>
 
-# Plat Map Viewer
-
+# Plat Maps
 
 ## Interactive Map
 
