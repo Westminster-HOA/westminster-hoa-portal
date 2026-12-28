@@ -17,6 +17,49 @@
     }
   }
 
+  function icsEscape(value) {
+    return String(value || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/\n/g, "\\n")
+      .replace(/,/g, "\\,")
+      .replace(/;/g, "\\;");
+  }
+
+  function icsTimestamp(value) {
+    return new Date(value).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  }
+
+  function downloadCalendarEvent(event) {
+    const start = new Date(event.start);
+    const end = event.end ? new Date(event.end) : new Date(start.getTime() + 60 * 60 * 1000);
+    const calendar = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Westminster HOA//Community Events//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${icsEscape(`${event.id || event.url}-${start.getTime()}@westminsterhoa.com`)}`,
+      `DTSTAMP:${icsTimestamp(new Date())}`,
+      `DTSTART:${icsTimestamp(start)}`,
+      `DTEND:${icsTimestamp(end)}`,
+      `SUMMARY:${icsEscape(event.title)}`,
+      `LOCATION:${icsEscape(event.location)}`,
+      `DESCRIPTION:${icsEscape(`${event.source}${event.url ? `\\n${event.url}` : ""}`)}`,
+      event.url ? `URL:${event.url}` : "",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].filter(Boolean).join("\r\n");
+    const blob = new Blob([calendar], { type: "text/calendar;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `${event.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "event"}.ics`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(link.href);
+  }
+
   function sourceTone(source) {
     if (source.includes("Milton")) return "milton";
     if (source.includes("Alpharetta")) return "alpharetta";
@@ -88,11 +131,18 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-13a7 7 0 1 0-14 0c0 6.9 7 13 7 13Zm0-10a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
                     <a href="${locationUrl}" target="_blank" rel="noopener">${escapeHtml(event.location)}</a>
                   </p>
+                  <button class="event-calendar-button" type="button" data-event-id="${escapeHtml(event.id)}">Add to calendar</button>
                 </article>`;
             }).join("")}
           </div>
         </section>`;
     }).join("")}</div>`;
+    root.querySelectorAll("[data-event-id]").forEach(button => {
+      button.addEventListener("click", () => {
+        const event = events.find(item => item.id === button.dataset.eventId);
+        if (event) downloadCalendarEvent(event);
+      });
+    });
   }
 
   async function loadEvents() {

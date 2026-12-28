@@ -275,6 +275,22 @@
   text-decoration: underline;
 }
 
+.event-calendar-button {
+  margin-top: 0.65rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #2f6750;
+  font: inherit;
+  font-size: 0.64rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.event-calendar-button:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 700px) {
   .community-events-intro {
     align-items: start;
