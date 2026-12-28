@@ -1,0 +1,27 @@
+{
+  "name": "westminster-hoa-events",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "browser": {
+    "binding": "MYBROWSER"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "EVENTS_CACHE",
+      "id": "def7d5bb8e41485d9d25aed828047ea1"
+    }
+  ],
+  "triggers": {
+    "crons": ["0 10 * * *"]
+  },
+  "routes": [
+    {
+      "pattern": "events.westminsterhoa.com",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

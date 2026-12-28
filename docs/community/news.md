@@ -1,5 +1,7 @@
 ---
 title: News & Events
+hide:
+  - toc
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>

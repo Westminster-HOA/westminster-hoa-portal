@@ -36,7 +36,7 @@ export function sortEvents(events) {
 
 export async function extractSource(page, source) {
   await page.goto(source.url, { waitUntil: "networkidle2", timeout: 45_000 });
-  await page.waitForTimeout(2_500);
+  await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 2_500)));
   if (source.id === "milton") return extractMilton(page);
   if (source.id === "alpharetta") return extractAlpharetta(page);
   if (source.id === "awesome-alpharetta") return extractAwesomeAlpharetta(page);
@@ -63,8 +63,12 @@ async function extractAlpharetta(page) {
       const id = link.getAttribute("data-id") || `${title}:${label}`;
       if (seen.has(id)) return;
       seen.add(id);
-      const dateMatch = label.match(/((?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),[^,]+,\s*\d{4})(?:\s+(\d{1,2}:\d{2}\s*[AP]M))?/i);
-      results.push({ id, title, start: dateMatch ? `${dateMatch[1]} ${dateMatch[2] || ""}`.trim() : label, location: "", url: location.href });
+      const date = link.closest("[data-date]")?.getAttribute("data-date") || "";
+      const rawTime = link.querySelector(".fc-event-time")?.textContent.trim() || "";
+      const time = rawTime
+        .replace(/^(\d+)([ap])$/i, "$1:00 $2m")
+        .replace(/^(\d{1,2}:\d{2})([ap])$/i, "$1 $2m");
+      results.push({ id, title, start: `${date} ${time}`.trim(), location: "", url: location.href });
     });
     return results;
   });
@@ -87,17 +91,42 @@ function clean(value) {
 
 function parseDate(value) {
   if (!value) return null;
-  let cleaned = clean(value)
+  const cleaned = clean(value)
     .replace(/\s*@\s*/g, " ")
     .replace(/\s+-\s+\d{1,2}:\d{2}\s*[AP]M.*$/i, "")
     .replace(/\s+to\s+.*/i, "")
     .replace(/\b(\d{1,2})([ap])\b/i, "$1:00 $2m");
-  if (!/\b20\d{2}\b/.test(cleaned)) {
-    const currentYear = new Date().getFullYear();
-    cleaned = `${cleaned}, ${currentYear}`;
+  const monthName = "(January|February|March|April|May|June|July|August|September|October|November|December)";
+  const named = cleaned.match(new RegExp(`(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\\s*${monthName}\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?\\s*(\\d{1,2}:\\d{2}\\s*[AP]M)?`, "i"))
+    || cleaned.match(new RegExp(`${monthName}\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?\\s*(\\d{1,2}:\\d{2}\\s*[AP]M)?`, "i"));
+  const iso = cleaned.match(/(\d{4})-(\d{2})-(\d{2})\s*(\d{1,2}:\d{2}\s*[AP]M)?/i);
+  if (named) {
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const month = months.findIndex(item => item.toLowerCase() === named[1].toLowerCase()) + 1;
+    const year = Number(named[3]) || new Date().getFullYear();
+    return easternDate(year, month, Number(named[2]), named[4] || "12:00 AM");
   }
+  if (iso) return easternDate(Number(iso[1]), Number(iso[2]), Number(iso[3]), iso[4] || "12:00 AM");
   const parsed = Date.parse(cleaned);
   return Number.isFinite(parsed) ? new Date(parsed) : null;
+}
+
+function easternDate(year, month, day, time) {
+  const match = String(time).match(/(\d{1,2}):(\d{2})\s*([AP]M)/i);
+  if (!match) return null;
+  let hour = Number(match[1]) % 12;
+  if (match[3].toUpperCase() === "PM") hour += 12;
+  const offset = isEasternDaylightTime(year, month, day) ? "-04:00" : "-05:00";
+  return new Date(`${String(year).padStart(4, "0")}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}T${String(hour).padStart(2, "0")}:${match[2]}:00${offset}`);
+}
+
+function isEasternDaylightTime(year, month, day) {
+  const march = new Date(Date.UTC(year, 2, 8));
+  const marchSecondSunday = 8 + ((7 - march.getUTCDay()) % 7);
+  const november = new Date(Date.UTC(year, 10, 1));
+  const novemberFirstSunday = 1 + ((7 - november.getUTCDay()) % 7);
+  const point = Date.UTC(year, month - 1, day);
+  return point >= Date.UTC(year, 2, marchSecondSunday) && point < Date.UTC(year, 10, novemberFirstSunday);
 }
 
 function absoluteUrl(value, base) {

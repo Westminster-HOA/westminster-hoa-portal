@@ -9,6 +9,7 @@ import { buildPortal } from "../scripts/build.mjs";
 import worker from "../src/worker.js";
 import { onRequestPost } from "../functions/api/chat.js";
 import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
+import { normalizeEvents, sortEvents } from "../workers/events/src/sources.js";
 
 test("builds without archive input and removes documents from old combined output", t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "hoa-portal-test-"));
@@ -242,4 +243,48 @@ test("directory unlocks live records from the published Zoho worksheet", async t
     email2: "resident2@example.test",
     phone2: "(770) 555-0101"
   }]);
+});
+
+test("event collector normalizes and deduplicates upcoming local events", () => {
+  const source = {
+    id: "milton",
+    name: "City of Milton",
+    url: "https://www.miltonga.gov/residents/calendar"
+  };
+  const now = new Date("2026-12-28T12:00:00-05:00").getTime();
+  const events = normalizeEvents([
+    {
+      title: "Community Market",
+      start: "Saturday, January 9, 2027 9:00 AM",
+      location: "Crabapple Green",
+      url: "/Home/Components/Calendar/Event/1/18"
+    },
+    {
+      title: "Community Market",
+      start: "Saturday, January 9, 2027 9:00 AM",
+      location: "Crabapple Green",
+      url: "/Home/Components/Calendar/Event/1/18"
+    },
+    {
+      title: "Past Event",
+      start: "Saturday, December 1, 2026 9:00 AM",
+      location: "Milton"
+    }
+  ], source, now);
+  assert.equal(events.length, 1);
+  assert.equal(events[0].title, "Community Market");
+  assert.equal(events[0].location, "Crabapple Green");
+  assert.equal(events[0].url, "https://www.miltonga.gov/Home/Components/Calendar/Event/1/18");
+  assert.deepEqual(sortEvents(events).map(event => event.title), ["Community Market"]);
+
+  const awesome = normalizeEvents([{
+    title: "Morning Market",
+    start: "December 28 @ 8:30 am - 1:00 pm",
+    location: "Alpharetta"
+  }], {
+    id: "awesome-alpharetta",
+    name: "Awesome Alpharetta",
+    url: "https://www.awesomealpharetta.com/calendar/"
+  }, now);
+  assert.equal(awesome[0].start, "2026-12-28T13:30:00.000Z");
 });
