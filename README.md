@@ -23,8 +23,8 @@ WebP favicon cache.
 
 The header uses an 80px row (72px on phones) with the logo, desktop navigation links,
 search, and the homepage weather widget. From 76em (1,216px at the default browser
-font size), the homepage search button shows its magnifying glass and Search
-label inside a visible box. Smaller screens and interior pages keep the compact
+font size), the homepage search button shows its magnifying glass inside a
+36px-high visible box without text. Smaller screens and interior pages keep the compact
 icon-only button. Both open the same search dialog.
 It keeps 16px of padding at both edges. Below 360px, the homepage uses two rows:
 logo and weather above, menu and search below, retaining all four controls.

@@ -401,9 +401,7 @@ html.is-homepage .wm-header-actions .md-search__button {
   }
 
   html.is-homepage .wm-header-actions .md-search__button {
-    padding-inline: 38px 12px;
-    font-size: 0.7rem;
-    text-align: left;
+    height: 36px;
     background: rgba(0, 0, 0, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.45);
   }
