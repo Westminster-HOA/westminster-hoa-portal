@@ -11,31 +11,31 @@ is_homepage: true
 
   <div id="quick-access" class="wm-home-section" aria-label="Quick access">
     <div class="wm-grid">
-      <a href="directory/" class="wm-card">
-        <div class="wm-card-heading">
-          <img src="assets/images/noun-community.webp" class="wm-card-icon" width="28" height="28" alt="">
-          <div class="wm-card-label">Community</div>
-          <div class="wm-card-title">Neighborhood Directory</div>
-        </div>
-        <div class="wm-card-desc">Find neighbors, get connected, and build a stronger community.</div>
-        <span class="wm-card-arrow" aria-hidden="true">→</span>
-      </a>
-      <a href="data-room/" class="wm-card">
-        <div class="wm-card-heading">
-          <img src="assets/images/noun-data-room.webp" class="wm-card-icon" width="28" height="28" alt="">
-          <div class="wm-card-label">Documents</div>
-          <div class="wm-card-title">HOA Documents</div>
-        </div>
-        <div class="wm-card-desc">View governing documents, forms, and important community resources.</div>
-        <span class="wm-card-arrow" aria-hidden="true">→</span>
-      </a>
       <a href="acc/submit-request/" class="wm-card">
         <div class="wm-card-heading">
           <img src="assets/images/noun-acc.webp" class="wm-card-icon" width="28" height="28" alt="">
           <div class="wm-card-label">Maintenance</div>
-          <div class="wm-card-title">Report a Concern</div>
+          <div class="wm-card-title">ACC Request</div>
         </div>
-        <div class="wm-card-desc">Submit a request for maintenance, repairs, or common area issues.</div>
+        <div class="wm-card-desc">Submit architectural, maintenance, and common-area requests.</div>
+        <span class="wm-card-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="directory/" class="wm-card">
+        <div class="wm-card-heading">
+          <img src="assets/images/noun-community.webp" class="wm-card-icon" width="28" height="28" alt="">
+          <div class="wm-card-label">Community</div>
+          <div class="wm-card-title">Directory</div>
+        </div>
+        <div class="wm-card-desc">Find neighbors and resident contact information.</div>
+        <span class="wm-card-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="governance/documents/" class="wm-card">
+        <div class="wm-card-heading">
+          <img src="assets/images/noun-data-room.webp" class="wm-card-icon" width="28" height="28" alt="">
+          <div class="wm-card-label">Documents</div>
+          <div class="wm-card-title">Governing Documents</div>
+        </div>
+        <div class="wm-card-desc">View articles, bylaws, covenants, and plat maps.</div>
         <span class="wm-card-arrow" aria-hidden="true">→</span>
       </a>
       <a href="community/news/" class="wm-card">

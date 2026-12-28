@@ -761,15 +761,12 @@ html.is-homepage .md-main__inner {
   flex-shrink: 0;
   object-fit: contain;
   border-radius: 16px;
-  background: #e5efe9;
+  background: transparent;
   box-shadow: none;
   filter: none;
 }
 
-.wm-card:nth-child(1) .wm-card-icon { background: #e2eee5; color: #49745a; }
-.wm-card:nth-child(2) .wm-card-icon { background: #e2ebf6; color: #3567a2; }
-.wm-card:nth-child(3) .wm-card-icon { background: #f5e6dc; color: #b65f2c; }
-.wm-card:nth-child(4) .wm-card-icon { background: #ece5f5; color: #7752a3; }
+.wm-card:nth-child(n) .wm-card-icon { background: transparent; }
 
 .wm-card-heading {
   display: flex;
