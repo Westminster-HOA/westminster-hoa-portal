@@ -779,7 +779,6 @@ html.is-homepage .md-main__inner {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  filter: brightness(0);
   overflow: visible;
 }
 
