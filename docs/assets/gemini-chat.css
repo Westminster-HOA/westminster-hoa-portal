@@ -7,20 +7,32 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 10px 17px 10px 11px;
   border: none;
   border-radius: 999px;
-  background-color: var(--md-primary-fg-color, #4051b5);
-  color: var(--md-primary-bg-color, #ffffff);
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(112deg, #6c8cff 0%, #a56cf2 34%, #ef7eb5 66%, #efb14d 100%) border-box;
+  border: 1px solid transparent;
+  color: #202124;
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 5px 18px rgba(23, 27, 33, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 #gemini-chat-toggle:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 24px rgba(23, 27, 33, 0.2);
+}
+#gemini-chat-toggle svg {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, #708bff, #a55eea 46%, #eb82aa 74%, #efb04d);
 }
 #gemini-chat-window {
   position: fixed;
@@ -43,8 +55,11 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
-  background-color: var(--md-primary-fg-color, #4051b5);
-  color: var(--md-primary-bg-color, #ffffff);
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(110deg, #6c8cff, #a56cf2 42%, #ef7eb5 72%, #efb14d) border-box;
+  border-bottom: 1px solid transparent;
+  color: #202124;
   font-size: 14px;
   font-weight: 600;
 }
@@ -58,7 +73,8 @@
   font-weight: 500;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: #f1f3f4;
+  color: #5f6368;
 }
 #gemini-chat-close {
   background: none;
