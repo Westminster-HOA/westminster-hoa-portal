@@ -32,16 +32,13 @@ Where applicable, the original images were cropped, resized, and converted to We
 
 ## Icon Credits
 
-The homepage uses these icons under the
-[Creative Commons Attribution 3.0 license (CC BY 3.0)](https://creativecommons.org/licenses/by/3.0/):
+The homepage shovel, directory/table, and calendar icons are original inline
+SVGs created for this website.
 
-- **Community:** "location pin" by Juicy Fish, from [Noun Project](https://thenounproject.com/icon/location-pin-6756239/), CC BY 3.0.
-- **ACC:** "Pencil" by Juicy Fish, from [Noun Project](https://thenounproject.com/icon/pencil-6756736/), CC BY 3.0.
-- **Directory:** "two people" by Juicy Fish, from [Noun Project](https://thenounproject.com/icon/two-people-6756250/), CC BY 3.0.
-- **Data Room:** "Folder" by Juicy Fish, from [Noun Project](https://thenounproject.com/icon/folder-6652998/), CC BY 3.0.
-
-The original PNG icons were converted losslessly to WebP and are displayed
-in white at a smaller size.
+The Governing Documents card uses "Folder" by Juicy Fish from
+[Noun Project](https://thenounproject.com/icon/folder-6652998/), under the
+[Creative Commons Attribution 3.0 license (CC BY 3.0)](https://creativecommons.org/licenses/by/3.0/).
+The original PNG icon was converted to WebP for web display.
 
 ## Font Credits
 
