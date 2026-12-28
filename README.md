@@ -165,8 +165,8 @@ grid views and also sorts cards. Folders stay above files and unknown dates/size
 stay last in either direction. View and sort choices persist while navigating
 within the widget. On small screens, the list hides Size to preserve readable
 names and dates; grid view still shows sizes.
-Both the full explorer and Relevant Documents headers display "Hosted on
-Cloudflare" beside the existing orange cloud, including empty widget states.
+Both the full explorer and Relevant Documents headers display "Cloudflare"
+beside the existing orange cloud, including empty widget states.
 
 Modified dates come from the independent archive's `modifiedAt` field, captured
 from Drive during sync, and display in the visitor's local timezone. Hovering a

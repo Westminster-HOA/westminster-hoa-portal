@@ -39,7 +39,7 @@
     const brand = element("span", "cfw-hosting-brand");
     const cloud = icon("cloud");
     cloud.setAttribute("aria-hidden", "true");
-    brand.append(cloud, element("span", "", "Hosted on Cloudflare"));
+    brand.append(cloud, element("span", "", "Cloudflare"));
     return brand;
   }
 
