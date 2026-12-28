@@ -26,6 +26,7 @@ This site uses the following third-party photos under their respective licenses:
 
 - Stage on the Green by John Phelan, from [Wikimedia](https://commons.wikimedia.org/wiki/File:Stage_on_the_Green,_Crabapple_GA.jpg#/media/File:Stage_on_the_Green,_Crabapple_GA.jpg), CC BY 4.0.
 
+- Westminster at Crabapple Satellite Image from Google Earth Pro ©2026 Google, Airbus
 
 Where applicable, the original images were cropped, resized, and converted to WebP for web display.
 

@@ -12,14 +12,15 @@ Nestled in the heart of Alpharetta, Georgia, Westminster at Crabapple is an inti
 
 Built in the late 1990s, the community features classic, well-kept homes on a third an acre lots (0.39 acre average). Its modest scale of 79 properties creates a neighborly environment that stands apart from larger, higher-density subdivisions.
 
+![Milton Library](../assets/images/Westminster-at-Crabapple.webp)
+<small> Imagery ©2026 Google, Airbus</small>
+
 
 ## Location & Local Lifestyle
 
 Westminster at Crabapple puts the best of North Fulton right at your doorstep:
 
 • Walkable Crabapple: Located within walking distance of the historic Crabapple crossroads, residents can walk to neighborhood restaurants, coffee spots, boutiques, and local services.
-
-
 
 • Downtown Alpharetta: Roughly 3.5 miles away, downtown Alpharetta offers regular city events, restaurants, and access to the Alpha Loop trail.
 
