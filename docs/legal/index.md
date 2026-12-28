@@ -22,7 +22,9 @@ title: Legal Notices & Disclosures
 
 This site uses the following third-party photos under their respective licenses:
 
-- Milton Branch Library by John Phelan, from [Wikimedia](https://commons.wikimedia.org/wiki/File:Milton_Branch_Library,_Milton_GA.jpg/), CC BY 4.0.
+- Milton Branch Library by John Phelan, from [Wikimedia](https://commons.wikimedia.org/wiki/File:Milton_City_Hall,_Milton_GA.jpg#/media/File:Milton_City_Hall,_Milton_GA.jpg), CC BY 4.0.
+
+- Stage on the Green by John Phelan, from [Wikimedia](https://commons.wikimedia.org/wiki/File:Stage_on_the_Green,_Crabapple_GA.jpg#/media/File:Stage_on_the_Green,_Crabapple_GA.jpg), CC BY 4.0.
 
 
 Where applicable, the original images were cropped, resized, and converted to WebP for web display.
