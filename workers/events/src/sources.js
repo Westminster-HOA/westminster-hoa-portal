@@ -44,25 +44,6 @@ export async function extractSource(page, source) {
   return [];
 }
 
-export async function enrichImages(events, limit = 30) {
-  const candidates = events.filter(event => event.url && !event.image).slice(0, limit);
-  await Promise.all(candidates.map(async event => {
-    try {
-      const response = await fetch(event.url, {
-        headers: { "User-Agent": "WestminsterHOAEvents/1.0 (+https://westminsterhoa.com)" }
-      });
-      if (!response.ok) return;
-      const html = await response.text();
-      const image = html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']+)["']/i)?.[1] ||
-        html.match(/<meta\s+content=["']([^"']+)["']\s+property=["']og:image["']/i)?.[1];
-      if (image) event.image = image.replace(/&amp;/g, "&");
-    } catch (error) {
-      console.error(`Event image enrichment failed for ${event.url}`, error);
-    }
-  }));
-  return events;
-}
-
 async function extractMilton(page) {
   const current = await page.evaluate(() => [...document.querySelectorAll('a[href*="/Home/Components/Calendar/Event/"]')].map(link => {
     const cell = link.closest("td");

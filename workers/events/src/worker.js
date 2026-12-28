@@ -1,5 +1,5 @@
 import puppeteer from "@cloudflare/puppeteer";
-import { enrichImages, extractSource, normalizeEvents, sortEvents, SOURCES } from "./sources.js";
+import { extractSource, normalizeEvents, sortEvents, SOURCES } from "./sources.js";
 
 const CACHE_KEY = "latest";
 const TTL_SECONDS = 36 * 60 * 60;
@@ -35,7 +35,6 @@ export async function refreshEvents(env) {
         await page.setUserAgent("Mozilla/5.0 (compatible; WestminsterHOAEvents/1.0; +https://westminsterhoa.com)");
         const raw = await extractSource(page, source);
         const events = normalizeEvents(raw, source);
-        if (source.id === "awesome-alpharetta") await enrichImages(events);
         collected.push(...events);
         console.log(`Event source ${source.id} extracted`, { rawCount: raw.length, normalizedCount: events.length });
         sources[source.id] = { status: "ok", count: events.length, rawCount: raw.length };
