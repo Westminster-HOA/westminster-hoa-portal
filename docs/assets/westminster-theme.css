@@ -632,32 +632,6 @@ html.is-homepage .md-main__inner {
   pointer-events: none;
 }
 
-.wm-hero-clouds {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.wm-hero-clouds::before {
-  position: absolute;
-  inset: 0 -12%;
-  background-image: url("/assets/images/hero-clouds.webp");
-  background-position: center;
-  background-size: cover;
-  content: "";
-  opacity: 0.32;
-  mix-blend-mode: screen;
-  animation: wm-cloud-drift 38s linear infinite alternate;
-  will-change: transform;
-}
-
-@keyframes wm-cloud-drift {
-  from { transform: translate3d(-2.5%, 0, 0) scale(1.04); }
-  to { transform: translate3d(2.5%, 0, 0) scale(1.04); }
-}
-
 .wm-hero-copy {
   width: calc(100% - 4rem);
   max-width: 1140px;

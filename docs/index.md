@@ -4,7 +4,6 @@ is_homepage: true
 ---
 
 <div class="wm-full-hero">
-  <div class="wm-hero-clouds" aria-hidden="true"></div>
   <div class="wm-hero-copy">
     <h1>Westminster at <em>Crabapple.</em></h1>
     <p class="wm-hero-sub">Your neighborhood. Your community. Your home.</p>
