@@ -635,7 +635,7 @@ html.is-homepage .md-main__inner {
 .wm-hero-clouds {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   -webkit-mask: url("/assets/images/hero-sky-mask.png") center / cover no-repeat;
@@ -657,6 +657,8 @@ html.is-homepage .md-main__inner {
 }
 
 .wm-hero-copy {
+  position: relative;
+  z-index: 1;
   width: calc(100% - 4rem);
   max-width: 1140px;
   margin: 5vh auto 0;
@@ -742,6 +744,8 @@ html.is-homepage .md-main__inner {
 
 /* Quick-access cards stay inside the landing image. */
 .wm-home-section {
+  position: relative;
+  z-index: 1;
   width: calc(100% - 9.5rem);
   max-width: 1230px;
   margin: 3rem auto 0;
