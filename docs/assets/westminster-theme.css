@@ -620,8 +620,8 @@ html.is-homepage .md-main__inner {
 .wm-hero-copy {
   width: calc(100% - 4rem);
   max-width: 1140px;
-  margin: auto auto 0;
-  padding-bottom: clamp(2rem, 5vh, 4rem);
+  margin: 7vh auto 0;
+  padding-bottom: clamp(1rem, 3vh, 2rem);
   animation: wm-hero-reveal 0.85s ease both;
 }
 
