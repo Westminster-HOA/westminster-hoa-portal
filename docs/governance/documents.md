@@ -2,7 +2,7 @@
 title: Governing Documents
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Governance</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>
 
 # Governing Documents
 

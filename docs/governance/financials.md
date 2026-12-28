@@ -2,7 +2,7 @@
 title: Budgets & Financial Reports
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Governance</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>
 
 # Budgets & Financial Reports
 

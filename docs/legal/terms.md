@@ -2,7 +2,7 @@
 title: Terms of Use
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Legal</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Legal</div>
 
 # Terms of Use
 

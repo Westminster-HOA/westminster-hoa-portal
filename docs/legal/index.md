@@ -2,7 +2,7 @@
 title: Legal Notices & Disclosures
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Legal</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Legal</div>
 
 # Legal Notices & Disclosures
 

@@ -2,7 +2,7 @@
 title: Pool & Tennis Amenities
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Community</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>
 
 # Pool & Tennis Amenities
 

@@ -2,7 +2,7 @@
 title: How to Submit a Request
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Architectural Control</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Architectural Control</div>
 
 # How to Submit a Request
 

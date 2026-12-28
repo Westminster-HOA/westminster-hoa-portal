@@ -2,7 +2,7 @@
 title: Meetings & Minutes
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Governance</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>
 
 # Meetings & Minutes
 

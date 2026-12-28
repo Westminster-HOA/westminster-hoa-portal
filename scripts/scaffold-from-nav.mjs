@@ -31,7 +31,7 @@ for (const match of navSection.matchAll(entryRegex)) {
 title: ${title}
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; ${eyebrow}</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / ${eyebrow}</div>
 
 # ${title}
 

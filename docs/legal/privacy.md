@@ -2,7 +2,7 @@
 title: Privacy & Cookie Policy
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Legal</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Legal</div>
 
 # Privacy & Cookie Policy
 

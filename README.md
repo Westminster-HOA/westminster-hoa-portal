@@ -47,7 +47,7 @@ duplicated inline styles. The template sets the page class in the head before
 content renders. Interior article typography uses a compact, rem-based scale:
 12px breadcrumbs, 28px page titles, 22px section headings, and 18px subheadings
 at the default root size. Breadcrumbs retain their normal capitalization
-(for example, "Home > Governance"), without all-caps styling or extra letter spacing.
+(for example, "Home / Governance"), without all-caps styling or extra letter spacing.
 Below 600px, titles become 24px and section headings
 20px. Headings use medium weight and tighter spacing; body text, navigation,
 the homepage, and the Data Room are unchanged. The Data Room keeps its wider

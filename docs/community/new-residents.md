@@ -2,7 +2,7 @@
 title: New Resident & Realtor Guide
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Community</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>
 
 # New Resident & Realtor Guide
 

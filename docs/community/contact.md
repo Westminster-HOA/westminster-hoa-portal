@@ -2,7 +2,7 @@
 title: Contact & Emergency Info
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Community</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>
 
 # Contact & Emergency Info
 

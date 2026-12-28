@@ -2,7 +2,7 @@
 title: Mailboxes, Trash & Utilities
 ---
 
-<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Community</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>
 
 # Mailboxes, Trash & Utilities
 
