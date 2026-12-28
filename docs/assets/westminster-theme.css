@@ -789,3 +789,270 @@ html.is-homepage .md-main__inner {
     justify-self: end;
   }
 }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.directory-access-card.hidden,
+.directory-roster.hidden,
+.directory-error.hidden {
+  display: none !important;
+}
+
+.directory-access-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 1.1rem 0 1.9rem;
+  padding: 20px 22px;
+  border: 1px solid rgba(25, 83, 61, 0.15);
+  border-radius: 10px;
+  background: #f0f8f4;
+  color: #183a2d;
+}
+
+.directory-access-card h3 {
+  margin: 0 0 2px;
+  color: inherit;
+  font-size: 0.9rem;
+}
+
+.directory-access-card p {
+  margin: 0;
+  color: #48635a;
+  font-size: 0.78rem;
+}
+
+.directory-access-icon {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(20, 92, 64, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #276f51;
+}
+
+.directory-access-icon svg,
+.directory-lock-button svg,
+.directory-search svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.directory-access-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.directory-login-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.directory-password-field {
+  flex: 1;
+}
+
+.directory-password-field input,
+.directory-search input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5d0;
+  background: #ffffff;
+  color: #111827;
+  font: inherit;
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.directory-password-field input {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
+}
+
+.directory-password-field input:focus,
+.directory-search input:focus {
+  border-color: #276f51;
+  box-shadow: 0 0 0 3px rgba(39, 111, 81, 0.14);
+}
+
+.directory-primary-button,
+.directory-lock-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.directory-primary-button {
+  padding: 0 18px;
+  border: 1px solid #174f38;
+  background: #174f38;
+  color: #ffffff;
+}
+
+.directory-primary-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.directory-lock-button {
+  flex: 0 0 auto;
+  padding: 0 13px;
+  border: 1px solid #cbd5d0;
+  background: #ffffff;
+  color: #25332d;
+}
+
+.directory-lock-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.directory-error {
+  margin-top: 8px;
+  color: #b42318;
+  font-size: 0.75rem;
+}
+
+.directory-roster {
+  margin: 0.8rem 0 2rem;
+  overflow: hidden;
+  border: 1px solid #dde3e8;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.directory-roster-placeholder {
+  margin: 0.8rem 0 2rem;
+  padding: 22px;
+  border: 1px dashed #cbd5d0;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.directory-search {
+  position: relative;
+  display: block;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.directory-search svg {
+  position: absolute;
+  top: 22px;
+  left: 23px;
+  width: 15px;
+  height: 15px;
+  color: #64748b;
+  transform: translateY(-50%);
+}
+
+.directory-search input {
+  height: 36px;
+  padding: 0 12px 0 36px;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+.directory-table-scroll {
+  overflow-x: auto;
+}
+
+.directory-table {
+  width: 100%;
+  margin: 0 !important;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.directory-table th {
+  padding: 11px 14px !important;
+  border-bottom: 1px solid #dce3e8;
+  background: #f4f7f9;
+  color: #263544;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.directory-table td {
+  padding: 12px 14px !important;
+  border-bottom: 1px solid #e8edf1;
+  color: #1f2937;
+  vertical-align: middle;
+}
+
+.directory-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.directory-table td a {
+  color: #285f8f;
+}
+
+.directory-subtext {
+  display: block;
+  margin-top: 1px;
+  color: #6b7280;
+  font-size: 0.67rem;
+  line-height: 1.25;
+}
+
+.directory-lot {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.directory-empty {
+  padding: 28px !important;
+  color: #64748b !important;
+  text-align: center;
+}
+
+@media (max-width: 699px) {
+  .directory-access-card {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .directory-access-card--unlocked {
+    flex-wrap: wrap;
+  }
+
+  .directory-login-form {
+    flex-direction: column;
+  }
+
+  .directory-lock-button {
+    margin-left: 50px;
+  }
+
+  .directory-table {
+    min-width: 720px;
+  }
+}

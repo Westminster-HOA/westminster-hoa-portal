@@ -24,7 +24,7 @@ export async function onRequestPost(context) {
 
     const sheetForm = new URLSearchParams({
       method: "worksheet.records.fetch",
-      worksheet_name: "Directory"
+      worksheet_name: env.ZOHO_SHEET_WORKSHEET_NAME || "Member Directory (Update May26)"
     });
     const sheetHost = ["https:/", "zoho.com", "api", "v2", env.ZOHO_SHEET_WORKBOOK_ID].join("/");
     const sheetRes = await fetch(sheetHost, {
@@ -40,14 +40,22 @@ export async function onRequestPost(context) {
       return Response.json({ error: "Failed to load directory records." }, { status: 502 });
     }
 
-    const residents = (sheetData.records || []).map(r => ({
-      name: r["Full Name"] || "",
-      address: r["Street Address"] || "",
-      lot: r["Lot / Unit"] || "",
-      email: r["Email"] || "",
-      phone: r["Phone"] || "",
-      type: r["Resident Type"] || ""
-    }));
+    const getField = (record, names) => {
+      for (const name of names) {
+        if (record[name] != null && String(record[name]).trim()) return String(record[name]).trim();
+      }
+      return "";
+    };
+    const residents = (sheetData.records || [])
+      .map(r => ({
+        name: getField(r, ["Full Name", "Name", "Household / Resident"]),
+        address: getField(r, ["Street Address", "Address"]),
+        lot: getField(r, ["Lot / Unit", "Lot", "Lot Number", "Unit"]),
+        email: getField(r, ["Email", "Email Address"]),
+        phone: getField(r, ["Phone", "Phone Number", "Mobile"]),
+        type: getField(r, ["Resident Type", "Type", "Household Type"])
+      }))
+      .filter(resident => resident.name);
 
     return Response.json(
       { residents, count: residents.length },

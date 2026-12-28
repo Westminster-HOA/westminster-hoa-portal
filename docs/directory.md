@@ -2,153 +2,66 @@
 title: Resident Directory
 ---
 
-<style>
-  .dir-card {
-    border: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.12));
-    border-radius: 8px;
-    padding: 1.25rem;
-    margin: 1rem 0 1.5rem 0;
-    background: var(--md-default-bg-color, #fff);
-  }
-  .dir-form-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 0.75rem;
-  }
-  .dir-input {
-    flex: 1;
-    min-width: 210px;
-    padding: 9px 12px;
-    border: 1px solid var(--md-default-fg-color--lightest, #cbd5e1);
-    border-radius: 6px;
-    background: var(--md-code-bg-color, rgba(0, 0, 0, 0.03));
-    color: var(--md-default-fg-color, inherit);
-    font-size: 0.85rem;
-  }
-  .dir-btn {
-    padding: 9px 18px;
-    border: none;
-    border-radius: 6px;
-    background: var(--md-primary-fg-color, #4051b5);
-    color: var(--md-primary-bg-color, #fff);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .dir-btn:hover { filter: brightness(1.08); }
-  .dir-btn-outline {
-    padding: 6px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.2));
-    background: transparent;
-    color: var(--md-default-fg-color, inherit);
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .dir-status-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 0.85rem;
-  }
-  .dir-table-card {
-    border: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.12));
-    border-radius: 8px;
-    overflow: hidden;
-    margin: 1rem 0;
-  }
-  .dir-table-header {
-    padding: 10px 12px;
-    background: var(--md-code-bg-color, rgba(0, 0, 0, 0.04));
-    border-bottom: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.12));
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .dir-search {
-    flex: 1;
-    min-width: 200px;
-    padding: 7px 10px;
-    border: 1px solid var(--md-default-fg-color--lightest, #cbd5e1);
-    border-radius: 6px;
-    background: var(--md-default-bg-color, #fff);
-    color: var(--md-default-fg-color, inherit);
-    font-size: 0.82rem;
-  }
-  .dir-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.8rem;
-  }
-  .dir-table th {
-    text-align: left;
-    padding: 8px 10px;
-    background: var(--md-code-bg-color, rgba(0, 0, 0, 0.02));
-    border-bottom: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.12));
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .dir-table td {
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--md-default-fg-color--lightest, rgba(0, 0, 0, 0.08));
-    vertical-align: top;
-  }
-  .dir-table tr:last-child td { border-bottom: none; }
-  .dir-lot { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .dir-sub { font-size: 0.74rem; opacity: 0.7; }
-  .dir-err { color: #dc2626; font-size: 0.8rem; margin-top: 8px; }
-  .hidden { display: none !important; }
-</style>
-
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Residents Only</div>
 
 # Resident Directory
-
 
 Contact information for Westminster HOA households, synced directly from our community roster.
 
 ## Directory Access
 
-<div id="dir-lock-card" class="dir-card">
-  <strong>🔒 Password Required</strong>
-  <div class="dir-sub" style="margin-top:4px;">Enter the community directory password provided by the HOA Board to unlock neighbor contact details.</div>
-  <form id="dir-login-form" class="dir-form-row">
-    <input type="password" id="dir-password" class="dir-input" aria-label="Community directory password" placeholder="Enter directory password" required />
-    <button type="submit" id="dir-submit-btn" class="dir-btn">Unlock Directory</button>
-  </form>
-  <div id="dir-error" class="dir-err hidden"></div>
-</div>
-
-<div id="dir-unlocked-card" class="dir-card hidden">
-  <div class="dir-status-bar">
-    <span>🔓 <strong>Directory Unlocked</strong> · <span id="dir-count">0 households</span></span>
-    <button type="button" id="dir-lock-btn" class="dir-btn-outline">Lock Directory</button>
+<section id="dir-lock-card" class="directory-access-card directory-access-card--locked" aria-labelledby="dir-access-title">
+  <div class="directory-access-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
   </div>
-</div>
+  <div class="directory-access-copy">
+    <h3 id="dir-access-title">Directory Locked</h3>
+    <p>Enter the community password provided by the HOA Board to view resident contact information.</p>
+    <form id="dir-login-form" class="directory-login-form">
+      <label class="directory-password-field">
+        <span class="visually-hidden">Community directory password</span>
+        <input type="password" id="dir-password" autocomplete="current-password" placeholder="Directory password" required>
+      </label>
+      <button type="submit" id="dir-submit-btn" class="directory-primary-button">Unlock Directory</button>
+    </form>
+    <div id="dir-error" class="directory-error hidden" role="alert"></div>
+  </div>
+</section>
+
+<section id="dir-unlocked-card" class="directory-access-card directory-access-card--unlocked hidden" aria-live="polite">
+  <div class="directory-access-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M17 9H8V7a4 4 0 0 1 7.83-1.16l1.92-.56A6 6 0 0 0 6 7v2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-4 7.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
+  </div>
+  <div class="directory-access-copy">
+    <h3>Directory Unlocked</h3>
+    <p><span id="dir-count">0 households</span> &middot; Synced moments ago from the HOA roster</p>
+  </div>
+  <button type="button" id="dir-lock-btn" class="directory-lock-button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
+    Lock Directory
+  </button>
+</section>
 
 ## Household Roster
 
-<div id="dir-roster-placeholder" class="dir-card" style="text-align:center;opacity:0.7;font-size:0.85rem;">
-  Unlock the directory above to view and search the household roster.
+<div id="dir-roster-placeholder" class="directory-roster-placeholder">
+  Unlock the directory to view and search the household roster.
 </div>
 
-<div id="dir-roster-box" class="dir-table-card hidden">
-  <div class="dir-table-header">
-    <input type="search" id="dir-search-input" class="dir-search" aria-label="Filter directory" placeholder="Filter by name, street, lot, or email..." />
-  </div>
-  <div style="overflow-x:auto;">
-    <table class="dir-table">
+<div id="dir-roster-box" class="directory-roster hidden">
+  <label class="directory-search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20.71 19.29-4.16-4.16A7.5 7.5 0 1 0 15.13 16.55l4.16 4.16 1.42-1.42ZM5 10.5a5.5 5.5 0 1 1 11 0 5.5 5.5 0 0 1-11 0Z"/></svg>
+    <span class="visually-hidden">Filter directory</span>
+    <input type="search" id="dir-search-input" placeholder="Filter by name, street, lot, or email...">
+  </label>
+  <div class="directory-table-scroll">
+    <table class="directory-table">
       <thead>
         <tr>
-          <th>Household / Resident</th>
-          <th>Street Address</th>
-          <th>Lot / Unit</th>
-          <th>Contact</th>
+          <th scope="col">Household / Resident</th>
+          <th scope="col">Street Address</th>
+          <th scope="col">Lot / Unit</th>
+          <th scope="col">Contact</th>
         </tr>
       </thead>
       <tbody id="dir-tbody"></tbody>
@@ -158,7 +71,7 @@ Contact information for Westminster HOA households, synced directly from our com
 
 ## Updating Your Listing
 
-Need to update your email address, phone number, or household listing? Submit a request through the **Submit a Request** page or contact the HOA Board, and your directory entry will update automatically.
+Need to update your contact information or household listing? Submit a request through the [ACC request page](/acc/submit-request/) or contact the HOA Board. The directory reflects approved roster updates.
 
 <script>
 (function () {
@@ -176,27 +89,36 @@ Need to update your email address, phone number, or household listing? Submit a 
 
   let allResidents = [];
 
-  function esc(str) {
-    return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-  }
+  const escapeHtml = value => String(value || "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
 
   function renderRows(list) {
     countLabel.textContent = `${list.length} of ${allResidents.length} households`;
     tbody.innerHTML = list.length
-      ? list.map(r => `
+      ? list.map(resident => `
           <tr>
             <td>
-              <strong>${esc(r.name)}</strong>
-              ${r.type ? `<div class="dir-sub">${esc(r.type)}</div>` : ""}
+              <strong>${escapeHtml(resident.name)}</strong>
+              ${resident.type ? `<span class="directory-subtext">${escapeHtml(resident.type)}</span>` : ""}
             </td>
-            <td>${esc(r.address)}</td>
-            <td class="dir-lot">${esc(r.lot)}</td>
+            <td>${escapeHtml(resident.address)}</td>
+            <td class="directory-lot">${escapeHtml(resident.lot)}</td>
             <td>
-              ${r.email ? `<div><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>` : ""}
-              ${r.phone ? `<div class="dir-sub"><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></div>` : ""}
+              ${resident.email ? `<a href="mailto:${escapeHtml(resident.email)}">${escapeHtml(resident.email)}</a>` : ""}
+              ${resident.phone ? `<span class="directory-subtext"><a href="tel:${escapeHtml(resident.phone)}">${escapeHtml(resident.phone)}</a></span>` : ""}
             </td>
           </tr>`).join("")
-      : `<tr><td colspan="4" style="text-align:center;opacity:0.65;padding:18px;">No matching residents found.</td></tr>`;
+      : `<tr><td colspan="4" class="directory-empty">No matching residents found.</td></tr>`;
+  }
+
+  function showUnlocked() {
+    lockCard.classList.add("hidden");
+    unlockedCard.classList.remove("hidden");
+    rosterPlaceholder.classList.add("hidden");
+    rosterBox.classList.remove("hidden");
+    searchInput.value = "";
+    renderRows(allResidents);
   }
 
   async function unlockDirectory(password) {
@@ -204,13 +126,13 @@ Need to update your email address, phone number, or household listing? Submit a 
     submitBtn.textContent = "Verifying...";
     errorBox.classList.add("hidden");
     try {
-      const res = await fetch("/api/directory", {
+      const response = await fetch("/api/directory", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password })
       });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await response.json();
+      if (!response.ok) {
         sessionStorage.removeItem("hoa_dir_pw");
         errorBox.textContent = data.error || "Incorrect password.";
         errorBox.classList.remove("hidden");
@@ -218,13 +140,9 @@ Need to update your email address, phone number, or household listing? Submit a 
       }
       sessionStorage.setItem("hoa_dir_pw", password);
       allResidents = (data.residents || []).sort((a, b) => a.name.localeCompare(b.name));
-      renderRows(allResidents);
-      lockCard.classList.add("hidden");
-      unlockedCard.classList.remove("hidden");
-      rosterPlaceholder.classList.add("hidden");
-      rosterBox.classList.remove("hidden");
-    } catch (e) {
-      errorBox.textContent = "Network error. Please try again.";
+      showUnlocked();
+    } catch {
+      errorBox.textContent = "The directory could not be loaded. Please try again.";
       errorBox.classList.remove("hidden");
     } finally {
       submitBtn.disabled = false;
@@ -232,17 +150,16 @@ Need to update your email address, phone number, or household listing? Submit a 
     }
   }
 
-  form.addEventListener("submit", e => {
-    e.preventDefault();
+  form.addEventListener("submit", event => {
+    event.preventDefault();
     unlockDirectory(passInput.value);
   });
 
   searchInput.addEventListener("input", () => {
-    const q = searchInput.value.toLowerCase().trim();
-    const filtered = allResidents.filter(r =>
-      `${r.name} ${r.address} ${r.lot} ${r.email} ${r.phone}`.toLowerCase().includes(q)
-    );
-    renderRows(filtered);
+    const query = searchInput.value.toLowerCase().trim();
+    renderRows(allResidents.filter(resident =>
+      `${resident.name} ${resident.address} ${resident.lot} ${resident.email} ${resident.phone}`.toLowerCase().includes(query)
+    ));
   });
 
   document.getElementById("dir-lock-btn").addEventListener("click", () => {
@@ -255,8 +172,8 @@ Need to update your email address, phone number, or household listing? Submit a 
     rosterPlaceholder.classList.remove("hidden");
   });
 
-  const saved = sessionStorage.getItem("hoa_dir_pw");
-  if (saved) unlockDirectory(saved);
+  const savedPassword = sessionStorage.getItem("hoa_dir_pw");
+  if (savedPassword) unlockDirectory(savedPassword);
 })();
 </script>
 

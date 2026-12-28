@@ -8,6 +8,7 @@ import test from "node:test";
 import { buildPortal } from "../scripts/build.mjs";
 import worker from "../src/worker.js";
 import { onRequestPost } from "../functions/api/chat.js";
+import { onRequestPost as onDirectoryPost } from "../functions/api/directory.js";
 
 test("builds without archive input and removes documents from old combined output", t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "hoa-portal-test-"));
@@ -165,4 +166,47 @@ test("chat reports unavailable archive indexes instead of silently omitting docu
   });
   assert.equal(response.status, 503);
   assert.match((await response.json()).error, /temporarily unavailable/);
+});
+
+test("directory unlocks live records from the published Zoho worksheet", async t => {
+  let requestCount = 0;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    requestCount += 1;
+    if (requestCount === 1) return Response.json({ access_token: "sheet-token" });
+    const form = new URLSearchParams(options.body);
+    assert.equal(form.get("worksheet_name"), "Member Directory (Update May26)");
+    assert.equal(options.headers.Authorization, "Zoho-oauthtoken sheet-token");
+    return Response.json({
+      records: [{
+        Name: "Resident One",
+        Address: "1 Crabapple Crossing",
+        "Lot Number": "Lot 1",
+        "Email Address": "resident@example.test",
+        Mobile: "(770) 555-0100",
+        Type: "Homeowner"
+      }]
+    });
+  });
+  const response = await onDirectoryPost({
+    request: new Request("https://portal.example/api/directory", {
+      method: "POST",
+      body: JSON.stringify({ password: "community-password" })
+    }),
+    env: {
+      DIRECTORY_PASSWORD: "community-password",
+      ZOHO_REFRESH_TOKEN: "refresh",
+      ZOHO_CLIENT_ID: "client",
+      ZOHO_CLIENT_SECRET: "secret",
+      ZOHO_SHEET_WORKBOOK_ID: "workbook"
+    }
+  });
+  assert.equal(response.status, 200);
+  assert.deepEqual((await response.json()).residents, [{
+    name: "Resident One",
+    address: "1 Crabapple Crossing",
+    lot: "Lot 1",
+    email: "resident@example.test",
+    phone: "(770) 555-0100",
+    type: "Homeowner"
+  }]);
 });
