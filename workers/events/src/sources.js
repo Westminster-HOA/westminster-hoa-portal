@@ -14,7 +14,8 @@ export function normalizeEvents(events, source, now = Date.now()) {
     const start = parseDate(event.start);
     const end = parseDate(event.end);
     const title = clean(event.title);
-    if (!start || start < cutoff || start >= horizon || !title || /^canceled\b/i.test(title)) continue;
+    if (!start || start < cutoff || start >= horizon || !title ||
+        /^(?:canceled|city hall closed for holiday)\b/i.test(title)) continue;
     const normalized = {
       id: `${source.id}:${event.id || event.url || `${title}:${start.toISOString()}`}`,
       title,
@@ -59,22 +60,22 @@ async function extractMilton(page) {
         !/calendar\.aspx\?[^#]*(?:eid|eventid)=/i.test(href)) return [];
     const title = link.textContent.replace(/\s+/g, " ").trim();
     if (!title) return [];
-    const container = link.closest("[data-date], td, li, article") || link.parentElement;
+    const container = link.closest("td, [data-date], li, article") || link.parentElement;
     const dateElement = link.closest("[data-date]") || [container, ...(container?.querySelectorAll("[data-date], [aria-label]") || [])]
       .find(element => /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b/i.test(element.getAttribute("data-date") || element.getAttribute("aria-label") || ""));
     const dateLabel = (dateElement?.getAttribute("data-date") || dateElement?.getAttribute("aria-label") || "")
       .replace(/^Scheduled events,\s*/i, "");
-    const context = `${dateLabel} ${container?.textContent || link.parentElement?.textContent || ""}`;
-    const time = context.match(/\b\d{1,2}:\d{2}\s*[AP]M\b/i)?.[0] || "";
-    return [{ title, start: `${dateLabel} ${time}`.trim(), location: "", url: link.href }];
+    const wrapperText = link.parentElement?.textContent || "";
+    const time = wrapperText.match(/\b\d{1,2}:\d{2}\s*[AP]M\b/i)?.[0] || "";
+    return [{ title, start: `${dateLabel} ${time}`.trim(), location: "City of Milton area", url: link.href }];
   }));
   await page.waitForTimeout(2_000);
   const current = await collect();
   const next = await page.evaluate(() => {
     const candidates = [...document.querySelectorAll("a[href]")];
     return candidates.find(link =>
-      /(?:next month|next events|go to next)/i.test(`${link.getAttribute("aria-label") || ""} ${link.title || ""} ${link.textContent}`) ||
-      /[?&]curm=(?:0?[2-9]|1[0-2])\b/i.test(link.href)
+      /(?:next month|next events|go to the next)/i.test(`${link.getAttribute("aria-label") || ""} ${link.textContent}`) ||
+      /\/-curm-\d+\/-cury-\d+/.test(link.href)
     )?.href || "";
   });
   if (!next) return current;

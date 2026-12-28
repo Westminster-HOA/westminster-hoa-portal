@@ -260,6 +260,10 @@ test("event collector normalizes and deduplicates upcoming local events", () => 
       url: "/Home/Components/Calendar/Event/1/18"
     },
     {
+      title: "City Hall Closed for Holiday",
+      start: "Friday, January 1, 2027"
+    },
+    {
       title: "Community Market",
       start: "Saturday, January 9, 2027 9:00 AM",
       location: "Crabapple Green",
