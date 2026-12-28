@@ -19,6 +19,10 @@ html.is-dataroom .md-sidebar--secondary {
   display: none !important;
 }
 
+.md-nav--primary > .md-nav__title {
+  display: none;
+}
+
 @media screen and (min-width: 60em) {
   html.is-homepage .md-sidebar,
   html.is-dataroom .md-sidebar {
@@ -26,21 +30,126 @@ html.is-dataroom .md-sidebar--secondary {
   }
 }
 
-@media screen and (min-width: 76.25em) {
+html.is-document .md-main__inner {
+  width: calc(100% - 2.4rem);
+  max-width: 62rem;
+  margin: 2rem auto 3rem;
+}
+
+html.is-document .md-content > .md-content__inner {
+  margin: 0 !important;
+  padding: 0;
+}
+
+html.is-document .md-content__inner::before {
+  display: none;
+}
+
+html.is-document .md-content__inner h1 {
+  margin: 0.4rem 0 1.2rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+html.is-document .md-sidebar .md-nav__link {
+  margin: 0.1rem 0;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: #595959;
+  border-radius: 0.3rem;
+}
+
+html.is-document .md-sidebar .md-nav__link:hover {
+  background: #f3f5f7;
+  color: #202124;
+}
+
+html.is-document .md-sidebar--primary .md-nav__link--active {
+  background: #edf2f7;
+  color: #1e3a5f;
+  font-weight: 600;
+}
+
+html.is-document .md-sidebar--secondary .md-nav__title {
+  padding: 0.4rem 0.6rem 0.7rem;
+  color: #666666;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html.is-document .md-sidebar--secondary .md-nav__link {
+  border-left: 2px solid transparent;
+  border-radius: 0;
+}
+
+html.is-document .md-sidebar--secondary .md-nav__link--active {
+  border-left-color: #2b6cb0;
+  color: #1e3a5f;
+}
+
+@media screen and (min-width: 60em) {
   html.is-document .md-main__inner {
     display: grid;
-    grid-template-columns: 12.1rem minmax(0, 1fr) 12.1rem;
-    gap: 1rem;
+    grid-template-columns: 11rem minmax(0, 1fr) 10rem;
+    gap: 1.5rem;
     align-items: start;
   }
 
   html.is-document .md-sidebar {
     display: block;
     position: sticky;
+    inset: auto;
     top: 4.8rem;
-    height: auto;
-    width: 12.1rem;
+    height: auto !important;
+    width: auto;
+    min-width: 0;
+    padding: 0;
     align-self: start;
+    transform: none !important;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  html.is-document .md-sidebar .md-sidebar__scrollwrap,
+  html.is-document .md-sidebar .md-sidebar__inner {
+    position: static;
+    width: auto;
+    height: auto !important;
+    max-height: calc(100vh - 6rem);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html.is-document .md-sidebar--primary .md-sidebar__inner {
+    overflow: visible;
+  }
+
+  html.is-document .md-sidebar-button__wrapper {
+    display: none;
+  }
+
+  html.is-document .md-nav--primary > .md-nav__list > .md-nav__item {
+    display: block;
+  }
+
+  html.is-document .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link {
+    display: flex;
+  }
+
+  html.is-document .wm-header-row [for="__drawer"] {
+    display: none;
   }
 
   html.is-document .md-sidebar--primary {
@@ -60,7 +169,7 @@ html.is-dataroom .md-sidebar--secondary {
   }
 }
 
-@media screen and (width < 76.25em) {
+@media screen and (width < 60em) {
   html.is-document .md-main__inner {
     display: block;
   }
@@ -103,6 +212,13 @@ html.is-dataroom .md-sidebar--secondary {
 
   html.is-document .md-sidebar--secondary {
     bottom: 4.8rem;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  html.is-document .md-main__inner {
+    width: calc(100% - 2rem);
+    margin-top: 1.4rem;
   }
 }
 

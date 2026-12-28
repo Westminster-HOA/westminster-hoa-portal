@@ -178,11 +178,7 @@
           else link.removeAttribute("aria-current");
         });
       };
-      const drawerMedia = window.matchMedia(
-        document.documentElement.classList.contains("is-document")
-          ? "(width < 76.25em)"
-          : "(width < 60em)"
-      );
+      const drawerMedia = window.matchMedia("(width < 60em)");
       const syncDrawer = () => {
         const drawer = document.querySelector("#__drawer");
         const sidebar = document.querySelector(".md-sidebar--primary");

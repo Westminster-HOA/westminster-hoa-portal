@@ -24,13 +24,17 @@ The search icon is centered without a filled button background, with a visible
 keyboard-focus outline. The homepage's active navigation item uses a short,
 subtle white indicator.
 Top navigation appears from 60em (960px at the default browser font size).
-Below that width, the homepage and Data Room use the hamburger drawer; widening
-the window closes an open drawer. Document pages also retain their drawer button
-up to 76.25em (1,220px), keeping nested section links accessible until the desktop
-sidebars appear. The three-column document layout keeps its existing breakpoint.
+Below that width, every page uses the hamburger drawer; widening the window
+closes an open drawer. Interior pages use three columns from 960px: a 220px
+navigation rail, flexible content column, and 200px table of contents, separated
+by 30px gutters. The centered layout has a 1,240px maximum width and 24px outer
+margins (20px on phones). Sidebar positioning is explicitly reset at this same
+breakpoint so the native drawer and floating table of contents cannot overlap
+the desktop article. The homepage and Data Room keep their separate layouts.
 Sidebar groups use Zensical's native collapsible navigation. Only the current
 page's ancestor groups start expanded; unrelated sections and subgroups stay
 collapsed. User toggles are not reset when the drawer opens or the page updates.
+The menu starts with Home; the theme's duplicate site-name heading is hidden.
 Do not force nested navigation lists visible or check every navigation toggle.
 Shared page layouts, sidebar breakpoints, section labels (`wm-page-eyebrow`),
 header, and footer styling live in `docs/assets/westminster-theme.css`, not
