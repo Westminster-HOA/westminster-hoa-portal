@@ -7,12 +7,12 @@
 
   const toggleBtn = document.createElement("button");
   toggleBtn.id = "gemini-chat-toggle";
-  toggleBtn.setAttribute("aria-label", "Ask AI Assistant");
+  toggleBtn.setAttribute("aria-label", "Ask HOA Assistant");
   toggleBtn.innerHTML = `
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
     </svg>
-    <span>Ask AI</span>
+    <span>Ask HOA</span>
   `;
 
   const chatBox = document.createElement("div");
