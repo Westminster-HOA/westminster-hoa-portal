@@ -292,6 +292,9 @@
 }
 
 .event-listings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
   margin-top: 0.35rem;
   color: #78817e;
   font-size: 0.6rem;
@@ -299,6 +302,12 @@
 
 .event-listings a {
   color: #2f6750;
+  text-decoration: none;
+}
+
+.event-listings .event-source {
+  max-width: none;
+  flex: 0 0 auto;
 }
 
 @media (max-width: 700px) {

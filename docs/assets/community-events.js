@@ -125,7 +125,6 @@
                     : `<span class="event-card__mark event-card__mark--${sourceTone(event.source || "")}" aria-hidden="true">${escapeHtml(sourceTone(event.source || "").charAt(0).toUpperCase())}</span>`}
                   <div class="event-card__meta">
                     <time datetime="${escapeHtml(event.start)}">${escapeHtml(time)}</time>
-                    <span class="event-source event-source--${sourceTone(event.source || "")}">${event.sources?.length > 1 ? `Listed by ${event.sources.length} sources` : escapeHtml(event.source)}</span>
                   </div>
                   <h3>${title}</h3>
                   <p class="event-location">
@@ -133,9 +132,9 @@
                     <a href="${locationUrl}" target="_blank" rel="noopener">${escapeHtml(event.location)}</a>
                   </p>
                   <button class="event-calendar-button" type="button" data-event-id="${escapeHtml(event.id)}">Add to calendar</button>
-                  ${listings.length > 1 ? `<div class="event-listings">Sources: ${listings.map(item =>
-                    `<a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a>`
-                  ).join(" · ")}</div>` : ""}
+                  ${listings.length ? `<div class="event-listings">${listings.map(item =>
+                    `<a class="event-source event-source--${sourceTone(item.name)}" href="${safeUrl(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a>`
+                  ).join(" ")}</div>` : ""}
                 </article>`;
             }).join("")}
           </div>
