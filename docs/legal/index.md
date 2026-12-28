@@ -34,12 +34,10 @@ Where applicable, the original images were cropped, resized, and converted to We
 
 The homepage icons are from the Noun Project:
 
-- **ACC Request:** "Shovel" by Justin, [Noun Project](https://thenounproject.com/icon/shovel-5777050/).
-- **Directory:** "spreadsheet" by A M, [Noun Project](https://thenounproject.com/icon/spreadsheet-23444/), Public Domain.
-- **Governing Documents:** "Folder" by Juicy Fish,
-[Noun Project](https://thenounproject.com/icon/folder-6652998/), under the
-[Creative Commons Attribution 3.0 license (CC BY 3.0)](https://creativecommons.org/licenses/by/3.0/).
-- **Community Events:** "calendar icon" by Muhammad Vivaldi, [Noun Project](https://thenounproject.com/icon/calendar-icon-2016573/).
+- **ACC Request:** "Shovel" by Icon Designer, [Noun Project](https://thenounproject.com/icon/shovel-6486696/).
+- **Directory:** "spreadsheet" by Icon Designer, [Noun Project](https://thenounproject.com/icon/spreadsheet-5687138/).
+- **Governing Documents:** "archive" by Icon Designer, [Noun Project](https://thenounproject.com/icon/archive-5483790/).
+- **Community Events:** "Calendar" by Icon Designer, [Noun Project](https://thenounproject.com/icon/calendar-8139111/).
 
 The PNG icon files were converted to WebP for web display.
 
