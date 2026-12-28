@@ -755,15 +755,16 @@ html.is-homepage .md-main__inner {
 .wm-card-icon {
   display: block;
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   flex-shrink: 0;
   object-fit: contain;
-  border-radius: 16px;
+  border-radius: 0;
   background: transparent;
   box-shadow: none;
   filter: brightness(0);
+  overflow: visible;
 }
 
 .wm-card:nth-child(n) .wm-card-icon { background: transparent; }
@@ -995,8 +996,8 @@ html.is-homepage .md-main__inner {
   }
 
   .wm-card-icon {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     padding: 0;
   }
 
