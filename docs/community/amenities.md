@@ -7,12 +7,19 @@ title: Pool & Tennis Amenities
 # Pool & Tennis Amenities
 
 
-*Introductory summary coming soon.*
+Swimming Pool
 
-## Overview
+Our neighborhood swimming pool serves as a central gathering spot during the warmer months. Amenities at the pool area include:
 
-*Content coming soon.*
+• Restrooms conveniently located on-site for residents and guests.
 
-## Relevant Documents
+• Complimentary Wi-Fi so you can stay connected poolside.
 
-<div data-relevant-folder=""></div>
+• Outdoor Television for catching live games and events while relaxing by the water.
+
+Tennis Courts
+
+The community features two lighted/hard-surface tennis courts maintained for year-round neighborhood play. Our courts actively host ALTA (Atlanta Lawn Tennis Association) league matches alongside casual games and practice sessions for residents of all skill levels.
+
+![Tennis Courts](../assets/images/Tennis-Courts.webp)
+
