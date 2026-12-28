@@ -53,4 +53,4 @@ Additionally, rising 9th-grade students in North Fulton County are eligible to a
 
 Built in 2015 and just minutes away on Mayfield Road, this 25,000-square-foot Fulton County library branch features barn-inspired architecture, bright reading rooms with views of a historic oak and community green, quiet study spaces, and year-round programs for all ages and further serves as the early voting location for our area.
 
-![Milton Library](docs/assets/images/milton-library.webp)
+![Milton Library](../assets/images/milton-library.webp)
