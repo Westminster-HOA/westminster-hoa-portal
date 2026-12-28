@@ -2,7 +2,7 @@
 title: Approved Colors & Standards
 ---
 
-<div class="wm-page-eyebrow">Westminster at Crabapple • Architectural Control</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Architectural Control</div>
 
 # Approved Colors & Standards
 

@@ -35,7 +35,7 @@ html.is-dataroom .md-main__inner {
 .cfw-crumb {
   background: none;
   border: none;
-  color: var(--md-primary-fg-color, #4051b5);
+  color: #202124;
   font-weight: 600;
   cursor: pointer;
   padding: 2px 4px;
@@ -114,7 +114,7 @@ html.is-dataroom .md-main__inner {
   cursor: pointer;
 }
 .cfw-view[aria-pressed="true"] {
-  color: var(--md-primary-fg-color, #1e3a5f);
+  color: #202124;
   background: rgba(43, 103, 172, 0.12);
 }
 .cfw-card .cfw-table {
@@ -202,7 +202,7 @@ html.is-dataroom .md-main__inner {
 }
 .cfw-dl-icon:hover {
   background: rgba(0, 0, 0, 0.08);
-  color: var(--md-primary-fg-color, #4051b5) !important;
+  color: #202124 !important;
 }
 .cfw-empty {
   padding: 18px;
@@ -413,13 +413,13 @@ html.is-dataroom .md-main__inner {
   cursor: pointer;
 }
 .cfw-open .cfw-folder {
-  color: #3984cb;
+  color: #202124;
 }
 .cfw-open .cfw-folder svg {
-  fill: rgba(57, 132, 203, 0.16);
+  fill: rgba(0, 0, 0, 0.16);
 }
 .cfw-open .cfw-file {
-  color: #778494;
+  color: #202124;
 }
 .cfw-icon {
   display: inline-flex;
@@ -441,12 +441,12 @@ html.is-dataroom .md-main__inner {
 .cfw-card select:focus-visible,
 .cfw-modal button:focus-visible,
 .cfw-modal a:focus-visible {
-  outline: 3px solid #2b6cb0;
+  outline: 3px solid #202124;
   outline-offset: -3px;
 }
 .cfw-error {
   padding: 18px;
-  color: var(--md-typeset-a-color, #9b2323);
+  color: #9b2323;
 }
 .cfw-modal-title-group {
   flex: 1;

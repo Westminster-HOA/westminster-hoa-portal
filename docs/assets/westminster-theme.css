@@ -2,16 +2,22 @@
   --md-primary-fg-color: #1e3a5f;
   --md-primary-fg-color--light: #2c5282;
   --md-primary-fg-color--dark: #142842;
-  --md-accent-fg-color: #2b6cb0;
+  --md-accent-fg-color: #202124;
+  --md-typeset-a-color: #202124;
+  --wm-header-logo-height: 72px;
 }
 
 .wm-page-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--md-primary-fg-color, #1e3a5f);
+  color: #202124;
   margin-bottom: 0.35rem;
+}
+
+.md-typeset .wm-page-eyebrow a {
+  color: inherit;
 }
 
 html.is-homepage .md-sidebar--secondary,
@@ -68,7 +74,7 @@ html.is-document .md-sidebar .md-nav__link:hover {
 
 html.is-document .md-sidebar--primary .md-nav__link--active {
   background: #edf2f7;
-  color: #1e3a5f;
+  color: #202124;
   font-weight: 600;
 }
 
@@ -87,8 +93,8 @@ html.is-document .md-sidebar--secondary .md-nav__link {
 }
 
 html.is-document .md-sidebar--secondary .md-nav__link--active {
-  border-left-color: #2b6cb0;
-  color: #1e3a5f;
+  border-left-color: #202124;
+  color: #202124;
 }
 
 @media screen and (min-width: 60em) {
@@ -207,7 +213,7 @@ html.is-document .md-sidebar--secondary .md-nav__link--active {
 
   .md-sidebar--primary .md-nav__link--active {
     background-color: rgba(43, 103, 172, 0.12);
-    color: var(--md-primary-fg-color, #1e3a5f);
+    color: #202124;
   }
 
   html.is-document .md-sidebar--secondary {
@@ -223,7 +229,7 @@ html.is-document .md-sidebar--secondary .md-nav__link--active {
 }
 
 img.wm-header-logo {
-  height: 72px;
+  height: var(--wm-header-logo-height);
   width: auto;
   display: block;
 }
@@ -312,36 +318,14 @@ img.wm-header-logo {
   display: none;
 }
 
-html.is-homepage .wm-header-actions .md-search__button::before {
-  background-color: #ffffff;
-}
-
-html.is-homepage .wm-header-actions .md-search__button {
-  color: #ffffff;
-}
-
-html.is-homepage .md-tabs__item--active {
-  border-bottom-color: transparent;
-}
-
-html.is-homepage .md-tabs__item--active::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0.35rem;
-  width: 1rem;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.65);
-  transform: translateX(-50%);
-}
-
 .wm-weather-frame {
   width: 210px;
-  height: 72px;
+  height: var(--wm-header-logo-height);
   border: none;
   background: transparent;
   overflow: hidden;
   display: block;
+  filter: invert(1);
 }
 
 .md-footer {
@@ -370,32 +354,7 @@ html.is-homepage .md-tabs__item--active::after {
 
 .md-footer .wm-footer-layout {
   display: block;
-  padding: 2.4rem 1.2rem 1.6rem;
-}
-
-.wm-footer-logo {
-  display: inline-flex;
-  flex-shrink: 0;
-}
-
-.wm-footer-details {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  font-size: 0.7rem;
-  line-height: 1.5;
-}
-
-.wm-footer-address {
-  font-style: normal;
-  margin: 0;
-}
-
-.wm-footer-address span {
-  display: block;
-  margin-bottom: 0.15rem;
-  font-size: 0.65rem;
-  font-weight: 500;
+  padding: 0.8rem 1.2rem;
 }
 
 .md-footer .md-footer-meta.md-typeset .wm-footer-legal a {
@@ -417,7 +376,7 @@ html.is-homepage .md-tabs__item--active::after {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 1.6rem;
+  flex-wrap: wrap;
 }
 
 html.is-document .wm-footer-bottom {
@@ -434,54 +393,13 @@ html.is-document .wm-footer-bottom {
   font-size: 0.64rem;
 }
 
-html.is-homepage {
-  --wm-landing-surface: transparent;
-  --wm-landing-blur: 0px;
-}
-
-html.is-homepage.is-scrolled {
-  --wm-landing-surface: rgba(20, 20, 20, 0.88);
-  --wm-landing-blur: 10px;
-}
-
 html.is-homepage body,
 html.is-homepage .md-container,
 html.is-homepage .md-main {
   background: #000000;
 }
 
-/* Transparent top header & navigation on homepage (zensical.org style) */
-html.is-homepage .md-header {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  backdrop-filter: blur(var(--wm-landing-blur));
-}
-
-html.is-homepage .md-header,
-html.is-homepage .md-tabs {
-  background-color: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  border-bottom: none !important;
-  color: #ffffff !important;
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-html.is-homepage .md-header__button,
-html.is-homepage .md-header__title,
-html.is-homepage .md-tabs__link,
-html.is-homepage .md-search__input::placeholder {
-  color: #ffffff !important;
-}
-
-/* Neutral translucent header once scrolled past 24px */
-html.is-homepage.is-scrolled .md-header {
-  background-color: var(--wm-landing-surface) !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2) !important;
-}
-
-/* Remove top padding on homepage so hero reaches the top edge of viewport */
+/* Remove the theme's content spacing around the homepage hero. */
 html.is-homepage .md-main,
 html.is-homepage .md-main__inner,
 html.is-homepage .md-content,
@@ -506,8 +424,8 @@ html.is-homepage .md-main__inner {
   position: relative;
   width: 100%;
   margin-top: 0;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100svh - 80px);
   box-sizing: border-box;
   padding: 5.5rem 0 1.5rem;
   display: flex;
@@ -586,8 +504,7 @@ html.is-homepage .md-main__inner {
   padding: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 10px;
-  background: var(--wm-landing-surface);
-  backdrop-filter: blur(var(--wm-landing-blur));
+  background: transparent;
   text-decoration: none !important;
   color: #ffffff !important;
   transition: background-color 0.25s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
@@ -634,8 +551,8 @@ html.is-homepage .md-main__inner {
 }
 
 @media (max-width: 768px) {
-  img.wm-header-logo {
-    height: 64px;
+  :root {
+    --wm-header-logo-height: 64px;
   }
 
   .wm-header-row {
@@ -651,10 +568,10 @@ html.is-homepage .md-main__inner {
 
   .wm-weather-frame {
     width: 148px;
-    height: 64px;
   }
 
   .wm-full-hero {
+    min-height: calc(100svh - 72px);
     padding: 5.5rem 0 1rem;
   }
   .wm-home-section {
@@ -676,6 +593,10 @@ html.is-homepage .md-main__inner {
 }
 
 @media (max-width: 359px) {
+  .wm-full-hero {
+    min-height: calc(100svh - 124px);
+  }
+
   html.is-homepage .wm-header-row {
     display: grid;
     grid-template-columns: 1fr 1fr;

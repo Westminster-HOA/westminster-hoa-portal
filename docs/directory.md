@@ -105,7 +105,7 @@ title: Resident Directory
   .hidden { display: none !important; }
 </style>
 
-<div class="wm-page-eyebrow">Westminster at Crabapple • Residents Only</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Residents Only</div>
 
 # Resident Directory
 

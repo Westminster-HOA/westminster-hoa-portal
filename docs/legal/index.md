@@ -2,7 +2,7 @@
 title: Legal Notices & Disclosures
 ---
 
-<div class="wm-page-eyebrow">Westminster at Crabapple • Legal</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Legal</div>
 
 # Legal Notices & Disclosures
 

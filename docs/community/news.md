@@ -2,7 +2,7 @@
 title: News & Events
 ---
 
-<div class="wm-page-eyebrow">Westminster at Crabapple • Community</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Community</div>
 
 # News & Events
 

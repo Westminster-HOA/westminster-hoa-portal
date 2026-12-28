@@ -2,7 +2,7 @@
 title: Meetings & Minutes
 ---
 
-<div class="wm-page-eyebrow">Westminster at Crabapple • Governance</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Governance</div>
 
 # Meetings & Minutes
 

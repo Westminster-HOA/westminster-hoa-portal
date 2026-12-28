@@ -4,13 +4,12 @@ Westminster at Crabapple HOA website, built with Zensical.
 
 ## Header logo
 
-Use WebP for site image assets. Pages marked `is_homepage: true` use
-`Westminster-Logo-White.webp`. All other pages use `Westminster-Logo-Black.webp`.
-Both are 384px lossless WebP exports from the original high-resolution artwork,
-with excess transparent padding trimmed and transparency preserved. Keep these
-high-density exports rather than enlarging the old 250px black logo.
-Header and footer logos render at 72px high, or 64px on screens up to 768px wide,
-with their original aspect ratios.
+Use WebP for site image assets. All pages use `Westminster-Logo-Black.webp` in
+the header. It is a 384px lossless WebP export from the original high-resolution
+artwork, with excess transparent padding trimmed and transparency preserved.
+Keep this high-density export rather than enlarging the old 250px black logo.
+The header logo renders at 72px high, or 64px on screens up to 768px wide,
+with its original aspect ratio.
 
 The transparent 64px WebP favicon is derived from the black logo, with its
 padding trimmed and the mark centered on a square canvas. Dark browser themes
@@ -21,8 +20,7 @@ an icon-only search button, and the homepage weather widget.
 It keeps 16px of padding at both edges. Below 360px, the homepage uses two rows:
 logo and weather above, menu and search below, retaining all four controls.
 The search icon is centered without a filled button background, with a visible
-keyboard-focus outline. The homepage's active navigation item uses a short,
-subtle white indicator.
+keyboard-focus outline.
 Top navigation appears from 60em (960px at the default browser font size).
 Below that width, every page uses the hamburger drawer; widening the window
 closes an open drawer. Interior pages use three columns from 960px: a 220px
@@ -44,10 +42,11 @@ Room keeps its wider layout. On compact screens, the floating table-of-contents
 control sits above the AI button rather than underneath it.
 Interior copyright and Legal links wrap together on the left so floating controls
 cannot cover the Legal link.
-The homepage header starts transparent and gains a neutral charcoal tint and
-blur after scrolling 24px; its navigation tabs remain transparent.
-The landing cards share the header's clear background at the top and its
-translucent charcoal background and blur when scrolled.
+The homepage header uses the same styling and scroll behavior as interior pages.
+The weather iframe's white artwork is inverted for the light header. Section
+labels link to Home before the section name and use regular-weight dark text.
+Links, navigation indicators, scrollbar hover states, and document-explorer
+icons use dark foregrounds; existing background shading remains unchanged.
 
 ## Landing layout
 
@@ -62,13 +61,9 @@ and a decorative icon to the left of its title. Noun Project icons are converted
 losslessly to WebP. Their creator credits, source
 links, and CC BY 3.0 license are listed in the Legal page's Icon Credits section.
 Previous/next-page navigation stays white with dark links, matching the body on
-every document page. The mailing-address and legal footer below it stays black
-with light text. Its white logo sits to the left of the
-mailing address, vertically centered with a 16px gap. The address uses 14px text
-and 1.5 line spacing, with a smaller 13px label. A separate bottom row pairs the 2027
-copyright with one Legal link; the copyright can wrap on narrow screens.
+every document page. The thin black footer below it contains the copyright and
+one Legal link; the copyright can wrap on narrow screens.
 The Legal page links to the privacy/cookie policy and terms.
-The footer logo uses the same responsive sizing as the header logo.
 
 ## Fonts and icons
 

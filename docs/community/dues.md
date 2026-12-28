@@ -2,7 +2,7 @@
 title: Dues & Assessments
 ---
 
-<div class="wm-page-eyebrow">Westminster at Crabapple • Community</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; Community</div>
 
 # Dues & Assessments
 
