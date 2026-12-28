@@ -102,9 +102,13 @@ html.is-document .md-sidebar .md-nav__link:hover {
   color: #202124;
 }
 
+html.is-document .md-sidebar--primary .md-nav__link:hover {
+  color: #595959;
+}
+
 html.is-document .md-sidebar--primary .md-nav__link--active {
   background: #edf2f7;
-  color: #202124;
+  color: #595959;
   font-weight: 600;
 }
 
