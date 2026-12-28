@@ -17,6 +17,8 @@ Our neighborhood swimming pool serves as a central gathering spot during the war
 
 • Outdoor Television for catching live games and events while relaxing by the water.
 
+The neighborhood social committee regularly holds events in the common area such as our annual end of summer slash party for the kids.
+
 Tennis Courts
 
 The community features two lighted/hard-surface tennis courts maintained for year-round neighborhood play. Our courts actively host ALTA (Atlanta Lawn Tennis Association) league matches alongside casual games and practice sessions for residents of all skill levels.
