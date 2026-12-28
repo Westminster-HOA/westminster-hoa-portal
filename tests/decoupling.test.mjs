@@ -62,10 +62,8 @@ test("plat map builds with an accessible embed, left navigation, and no right si
   }
   fs.cpSync(new URL("../overrides", import.meta.url), path.join(root, "overrides"), { recursive: true });
   const config = fs.readFileSync(new URL("../zensical.toml", import.meta.url), "utf8");
-  assert.match(config, /^favicon = "\/assets\/images\/westminster-favicon-sharp-32\.png"$/m);
-  for (const size of [16, 32]) {
-    assert.ok(fs.existsSync(new URL(`../docs/assets/images/westminster-favicon-sharp-${size}.png`, import.meta.url)));
-  }
+  assert.match(config, /^favicon = "\/assets\/images\/westminster-site-favicon-2026\.png"$/m);
+  assert.ok(fs.existsSync(new URL("../docs/assets/images/westminster-site-favicon-2026.png", import.meta.url)));
   fs.writeFileSync(path.join(root, "zensical.toml"), `
 [project]
 site_name = "Portal fixture"
@@ -79,7 +77,7 @@ nav = [{ "Home" = "index.md" }, { "Governance" = [{ "Governing Documents" = [
 [project.theme]
 name = "zensical"
 custom_dir = "overrides"
-favicon = "/assets/images/westminster-favicon-sharp-32.png"
+favicon = "/assets/images/westminster-site-favicon-2026.png"
 `);
   buildPortal({ projectDir: root });
   const html = fs.readFileSync(path.join(root, "site/governance/plat-map-viewer/index.html"), "utf8");
@@ -109,10 +107,9 @@ favicon = "/assets/images/westminster-favicon-sharp-32.png"
     fs.readFileSync(path.join(root, `site/governance/${page}/index.html`), "utf8")
   )]) {
     const icons = [...built.matchAll(/<link\s+rel="icon"[^>]*>/g)].map(match => match[0]);
-    assert.equal(icons.length, 2);
-    assert.ok(icons.some(icon => icon.includes('href="/assets/images/westminster-favicon-sharp-32.png"')));
-    assert.ok(icons.some(icon => icon.includes('sizes="16x16"') && icon.includes('href="/assets/images/westminster-favicon-sharp-16.png"')));
-    assert.doesNotMatch(icons.join("\n"), /media=|\.\.\/assets/);
+    assert.equal(icons.length, 1);
+    assert.ok(icons[0].includes('href="/assets/images/westminster-site-favicon-2026.png"'));
+    assert.doesNotMatch(icons[0], /media=|\.\.\/assets/);
   }
 });
 
