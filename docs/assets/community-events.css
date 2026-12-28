@@ -291,6 +291,16 @@
   text-decoration: underline;
 }
 
+.event-listings {
+  margin-top: 0.35rem;
+  color: #78817e;
+  font-size: 0.6rem;
+}
+
+.event-listings a {
+  color: #2f6750;
+}
+
 @media (max-width: 700px) {
   .community-events-intro {
     align-items: start;

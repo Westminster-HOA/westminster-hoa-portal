@@ -1,5 +1,5 @@
 import puppeteer from "@cloudflare/puppeteer";
-import { extractSource, normalizeEvents, sortEvents, SOURCES } from "./sources.js";
+import { extractSource, normalizeEvents, sortEvents, SOURCES, summarizeUnnormalized } from "./sources.js";
 
 const CACHE_KEY = "latest";
 const TTL_SECONDS = 36 * 60 * 60;
@@ -32,12 +32,12 @@ export async function refreshEvents(env) {
     for (const source of SOURCES) {
       const page = await browser.newPage();
       try {
-        await page.setUserAgent("Mozilla/5.0 (compatible; WestminsterHOAEvents/1.0; +https://westminsterhoa.com)");
+        await page.setUserAgent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
         const raw = await extractSource(page, source);
         const events = normalizeEvents(raw, source);
         collected.push(...events);
         console.log(`Event source ${source.id} extracted`, { rawCount: raw.length, normalizedCount: events.length });
-        sources[source.id] = { status: "ok", count: events.length, rawCount: raw.length };
+        sources[source.id] = { status: "ok", count: events.length, rawCount: raw.length, sample: events.length ? [] : summarizeUnnormalized(raw) };
       } catch (error) {
         console.error(`Event source ${source.id} failed`, error);
         sources[source.id] = { status: "error", message: "Source unavailable" };
@@ -48,10 +48,39 @@ export async function refreshEvents(env) {
   } finally {
     await browser.close();
   }
-  const payload = { events: sortEvents(collected), refreshedAt: new Date().toISOString(), sources };
+  const payload = { events: sortEvents(mergeDuplicateEvents(collected)), refreshedAt: new Date().toISOString(), sources };
   await env.EVENTS_CACHE.put(CACHE_KEY, JSON.stringify(payload), { expirationTtl: TTL_SECONDS });
   await env.EVENTS_CACHE.delete("refreshing");
   return payload;
+}
+
+function mergeDuplicateEvents(events) {
+  const merged = new Map();
+  for (const event of events) {
+    const key = `${normalizeText(event.title)}|${event.start.slice(0, 16)}|${normalizeText(event.location)}`;
+    const existing = merged.get(key);
+    if (!existing) {
+      merged.set(key, {
+        ...event,
+        sources: [{ name: event.source, url: event.url }]
+      });
+      continue;
+    }
+    if (!existing.sources.some(source => source.name === event.source)) {
+      existing.sources.push({ name: event.source, url: event.url });
+    }
+  }
+  return [...merged.values()].map(event => ({
+    ...event,
+    source: event.sources.length > 1 ? `${event.sources.length} sources` : event.source
+  }));
+}
+
+function normalizeText(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 }
 
 function corsHeaders() {

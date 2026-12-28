@@ -7,11 +7,13 @@ export const SOURCES = [
 export function normalizeEvents(events, source, now = Date.now()) {
   const cutoff = new Date(now);
   cutoff.setHours(0, 0, 0, 0);
+  const horizon = new Date(cutoff);
+  horizon.setDate(horizon.getDate() + 30);
   const unique = new Map();
   for (const event of events) {
     const start = parseDate(event.start);
     const title = clean(event.title);
-    if (!start || start < cutoff || !title || /^canceled\b/i.test(title)) continue;
+    if (!start || start < cutoff || start >= horizon || !title || /^canceled\b/i.test(title)) continue;
     const normalized = {
       id: `${source.id}:${event.id || event.url || `${title}:${start.toISOString()}`}`,
       title,
@@ -25,7 +27,12 @@ export function normalizeEvents(events, source, now = Date.now()) {
     const key = `${title.toLowerCase()}|${normalized.start}|${normalized.location.toLowerCase()}`;
     if (!unique.has(key)) unique.set(key, normalized);
   }
+
   return [...unique.values()];
+}
+
+export function summarizeUnnormalized(events) {
+  return events.slice(0, 5).map(event => ({ title: event.title, start: event.start }));
 }
 
 export function sortEvents(events) {
@@ -97,7 +104,7 @@ async function extractAwesomeAlpharetta(page) {
     return [{ title: titleLink.textContent.trim(), start: time, location, url: titleLink.href, image }];
   }));
   const events = await collect();
-  for (let index = 2; index <= 3; index += 1) {
+  for (let index = 2; index <= 6; index += 1) {
     const nextUrl = await page.evaluate(pageNumber =>
       [...document.querySelectorAll('a[href]')].find(link =>
         link.textContent.trim().toLowerCase().includes("next events") ||
