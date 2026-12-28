@@ -42,10 +42,10 @@ Contact information for Westminster HOA households, synced directly from our com
   </button>
 </section>
 
-## Household Roster
+## Household Directory
 
 <div id="dir-roster-placeholder" class="directory-roster-placeholder">
-  Unlock the directory to view and search the household roster.
+  Unlock the directory to view and search the household directory.
 </div>
 
 <div id="dir-roster-box" class="directory-roster hidden">
