@@ -146,7 +146,8 @@
 }
 
 .events-date__items {
-  display: block;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 0.15rem 0;
 }
 
@@ -162,6 +163,10 @@
 }
 
 .event-card:last-child { border-bottom: 0; }
+
+.event-card:nth-child(even) {
+  border-left: 1px solid #edf1ef;
+}
 
 .event-card__mark {
   position: absolute;
@@ -324,6 +329,20 @@
   .events-date__rail span { left: 4px; }
   .event-card--right { margin-left: 0.45rem; }
   .event-card { max-width: none; padding-right: 0.75rem; }
+}
+
+@media (max-width: 900px) {
+  .events-date__items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .event-card:nth-child(even) {
+    border-left: 0;
+  }
+
+  .event-card:nth-last-child(2) {
+    border-bottom: 1px solid #edf1ef;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
