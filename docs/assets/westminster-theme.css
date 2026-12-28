@@ -22,7 +22,8 @@
 }
 
 html.is-homepage .md-sidebar--secondary,
-html.is-dataroom .md-sidebar--secondary {
+html.is-dataroom .md-sidebar--secondary,
+html.is-document.has-no-toc .md-sidebar--secondary {
   display: none !important;
 }
 
@@ -50,6 +51,13 @@ html.is-document .md-content > .md-content__inner {
 
 html.is-document .md-content__inner::before {
   display: none;
+}
+
+.wm-plat-map-frame {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 72vh, 42rem);
+  border: 0;
 }
 
 html.is-document .md-content__inner .wm-page-eyebrow {
@@ -141,6 +149,10 @@ html.is-document .md-sidebar--secondary .md-nav__link--active {
     grid-template-columns: 11rem minmax(0, 1fr) 10rem;
     gap: 1.5rem;
     align-items: start;
+  }
+
+  html.is-document.has-no-toc .md-main__inner {
+    grid-template-columns: 11rem minmax(0, 1fr);
   }
 
   html.is-document .md-sidebar {
@@ -668,7 +680,8 @@ html.is-homepage .md-main__inner {
 }
 
 .wm-card-title {
-  font-size: 1.05rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
   font-weight: 700;
   margin: 0;
 }

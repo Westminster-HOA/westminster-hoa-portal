@@ -75,7 +75,9 @@ and street unobstructed. The hero aligns its cards to the bottom.
 Cards use four columns on desktop, two on tablets, and one on phones;
 the landing area can grow vertically on small screens to avoid clipping.
 Cards show Community, ACC, Directory, and Data Room, each with a short description
-and a decorative icon to the left of its title. Noun Project icons are converted
+and a decorative icon to the left of its title. Titles use 18px type above 16px
+descriptions at the default root size, both with 1.4 line height.
+Noun Project icons are converted
 losslessly to WebP. Their creator credits, source
 links, and CC BY 3.0 license are listed in the Legal page's Icon Credits section.
 Previous/next-page navigation stays white with dark links, matching the body on
@@ -110,6 +112,18 @@ These internal styles live in the separate Worker's source; the portal
 stylesheet controls the iframe size. For CSS-only Worker updates, inherit
 bindings from the currently deployed version, not the latest uploaded version,
 which may be an undeployed or rolled-back revision.
+
+## Plat Map Viewer
+
+Governance's Plat Map Viewer embeds the existing `westminster-plat-map` Worker at
+`https://westminster-plat-map.westminster-hoa.workers.dev/`. The map fills the
+content column beside the normal left navigation, below a Relevant Documents
+widget scoped to the `Plat Maps` folder. Its `hide: [toc]` front matter removes the
+right sidebar; the template's `has-no-toc` class also removes that grid track.
+Other interior pages retain their three-column layout. On small screens, the
+map stays within the content width and navigation uses the normal drawer.
+A separate link opens the full map even if the embed is unavailable.
+Map content and controls remain managed by the independent Worker.
 
 ## Independent portal and Data Room deployment
 

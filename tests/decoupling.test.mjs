@@ -39,6 +39,36 @@ test("every interior page has a configurable relevant documents widget at the to
   }
 });
 
+test("plat map builds with an accessible embed, left navigation, and no right sidebar", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "hoa-plat-map-test-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "docs/governance"), { recursive: true });
+  fs.writeFileSync(path.join(root, "docs/index.md"), "# Home");
+  fs.copyFileSync(new URL("../docs/governance/plat-map-viewer.md", import.meta.url), path.join(root, "docs/governance/plat-map-viewer.md"));
+  fs.cpSync(new URL("../overrides", import.meta.url), path.join(root, "overrides"), { recursive: true });
+  fs.writeFileSync(path.join(root, "zensical.toml"), `
+[project]
+site_name = "Portal fixture"
+nav = [{ "Home" = "index.md" }, { "Governance" = [{ "Plat Map Viewer" = "governance/plat-map-viewer.md" }] }]
+[project.theme]
+name = "zensical"
+custom_dir = "overrides"
+`);
+  buildPortal({ projectDir: root });
+  const html = fs.readFileSync(path.join(root, "site/governance/plat-map-viewer/index.html"), "utf8");
+  assert.match(html, /classList\.add\("is-document"\)/);
+  assert.match(html, /classList\.add\("has-no-toc"\)/);
+  const primary = html.match(/<div[^>]*class="md-sidebar md-sidebar--primary"[^>]*>/)?.[0];
+  assert.ok(primary);
+  assert.doesNotMatch(primary, /\bhidden\b/);
+  assert.match(html, /<div[^>]*class="md-sidebar md-sidebar--secondary"[^>]*\bhidden\b/);
+  assert.match(html, /<iframe[^>]*src="https:\/\/westminster-plat-map\.westminster-hoa\.workers\.dev\/"[^>]*title="[^"]+"[^>]*>/);
+  assert.match(html, /<a[^>]*href="https:\/\/westminster-plat-map\.westminster-hoa\.workers\.dev\/"[^>]*target="_blank"/);
+  assert.match(html, /data-relevant-folder="Plat Maps"/);
+  const home = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
+  assert.doesNotMatch(home, /classList\.add\("has-no-toc"\)/);
+});
+
 test("redirects legacy archive URLs while portal pages do not call the archive", async () => {
   const env = { ASSETS: { fetch: async () => new Response("Portal") } };
   for (const pathname of ["/files/ACC/Notes%20%231.pdf?download=1", "/files_manifest.json", "/repo_index.json"]) {
