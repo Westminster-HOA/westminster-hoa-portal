@@ -42,8 +42,8 @@ Sidebar groups use Zensical's native collapsible navigation. The current page's
 ancestor groups start expanded so its highlighted link is visible; unrelated
 groups start collapsed. Header navigation and sidebar links share the navigation
 tree in `zensical.toml`. User toggles are not reset when the drawer opens.
-Left-sidebar navigation text stays gray, including selected and hovered links;
-the current page retains its shaded background and heavier weight.
+The left-sidebar scrollbar retains the theme's default gray thumb, including
+hover and keyboard-focus states, instead of adopting the dark accent color.
 The menu starts with Home; the theme's duplicate site-name heading is hidden.
 Do not force nested navigation lists visible or check every navigation toggle.
 Shared page layouts, sidebar breakpoints, section labels (`wm-page-eyebrow`),
@@ -63,7 +63,7 @@ appears on the right, with space for floating controls on smaller screens.
 The homepage header remains transparent as the page scrolls, with the hero
 extending behind it. Section labels link to Home before the section name and
 use regular-weight dark text.
-Links, navigation indicators, scrollbar hover states, and document-explorer
+Links, navigation indicators, and document-explorer
 icons use dark foregrounds; existing background shading remains unchanged.
 
 ## Landing layout

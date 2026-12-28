@@ -102,14 +102,18 @@ html.is-document .md-sidebar .md-nav__link:hover {
   color: #202124;
 }
 
-html.is-document .md-sidebar--primary .md-nav__link:hover {
-  color: #595959;
-}
-
 html.is-document .md-sidebar--primary .md-nav__link--active {
   background: #edf2f7;
-  color: #595959;
+  color: #202124;
   font-weight: 600;
+}
+
+html.is-document .md-sidebar--primary .md-sidebar__scrollwrap {
+  scrollbar-color: var(--md-default-fg-color--lighter) transparent;
+}
+
+html.is-document .md-sidebar--primary .md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
+  background-color: var(--md-default-fg-color--lighter);
 }
 
 html.is-document .md-sidebar--secondary .md-nav__title {
