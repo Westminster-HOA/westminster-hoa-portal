@@ -643,7 +643,7 @@ html.is-homepage .md-main__inner {
   pointer-events: none;
   background: url("/assets/images/hero-clouds.webp") center top / cover no-repeat;
   opacity: 0.62;
-  animation: wm-cloud-drift 24s ease-in-out infinite alternate;
+  animation: wm-cloud-drift 24s linear infinite alternate;
   will-change: transform;
 }
 
