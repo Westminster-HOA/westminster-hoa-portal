@@ -125,28 +125,38 @@ async function extractAlpharettaFeed(source) {
 
 async function extractAwesomeAlpharetta(page) {
   const collect = () => page.evaluate(() => [...document.querySelectorAll("article")].flatMap(article => {
-    const titleLink = article.querySelector('a[href*="/event/"]');
-    const time = article.querySelector("time")?.textContent.trim() || "";
+    const titleLinks = [...article.querySelectorAll('a[href*="/event/"]')];
+    const titleLink = titleLinks.find(link => link.textContent.trim()) || titleLinks[0];
+    const titleText = titleLink?.textContent.trim() || "";
+    const titleSlug = titleLink?.href.match(/\/event\/([^/]+)/)?.[1] || "";
+    const title = titleText || titleSlug
+      .replace(/-\d{4}-\d{2}-\d{2}$/, "")
+      .replace(/-/g, " ")
+      .replace(/\b\w/g, character => character.toUpperCase());
+    const time = [...article.querySelectorAll("time")]
+      .map(element => element.textContent.trim())
+      .find(text => /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b.*@\s*\d/i.test(text)) ||
+      article.querySelector("time")?.textContent.trim() || "";
     const location = article.querySelector('a[href*="/venue/"], a[href*="maps"]')?.textContent.trim() ||
       article.textContent.match(/(?:Venue|Location):?\s*([^\n]+)/i)?.[1]?.trim() || "";
     const image = article.querySelector("img")?.currentSrc || article.querySelector("img")?.src || "";
-    if (!titleLink || !time) return [];
-    return [{ title: titleLink.textContent.trim(), start: time, location, url: titleLink.href, image }];
+    if (!titleLink || !title || !time) return [];
+    return [{ title, start: time, location, url: titleLink.href, image }];
   }));
   const events = await collect();
-  for (let index = 2; index <= 6; index += 1) {
-    const nextUrl = await page.evaluate(pageNumber => {
-      const links = [...document.querySelectorAll("a[href]")];
-      return (
-        links.find(link => link.getAttribute("rel")?.split(/\s+/).includes("next")) ||
-        links.find(link => /next(?:\s+events)?/i.test(`${link.textContent} ${link.getAttribute("aria-label") || ""}`)) ||
-        links.find(link => link.href.endsWith(`/page/${pageNumber}/`) || link.href.includes(`/page/${pageNumber}/`))
-      )?.href || "";
-    }, index).catch(() => "");
-    if (!nextUrl) break;
+  const horizon = new Date();
+  horizon.setDate(horizon.getDate() + 30);
+  for (let index = 2; index <= 24; index += 1) {
+    const nextUrl = `https://www.awesomealpharetta.com/calendar/list/page/${index}/`;
     await page.goto(nextUrl, { waitUntil: "networkidle2", timeout: 45_000 });
     await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1_500)));
-    events.push(...await collect());
+    const pageEvents = await collect();
+    if (!pageEvents.length) break;
+    events.push(...pageEvents);
+    if (pageEvents.some(event => {
+      const start = parseDate(event.start);
+      return start && start >= horizon;
+    })) break;
   }
   return events;
 }
@@ -201,5 +211,10 @@ function isEasternDaylightTime(year, month, day) {
 
 function absoluteUrl(value, base) {
   if (!value) return "";
-  try { return new URL(value, base).toString(); } catch { return ""; }
+  try {
+    const url = new URL(value, base);
+    return ["http:", "https:"].includes(url.protocol) ? url.toString() : "";
+  } catch {
+    return "";
+  }
 }

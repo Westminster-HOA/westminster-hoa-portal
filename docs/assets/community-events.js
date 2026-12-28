@@ -61,6 +61,7 @@
   }
 
   function sourceTone(source) {
+    if (source.includes("Awesome")) return "appen";
     if (source.includes("Milton")) return "milton";
     if (source.includes("Alpharetta")) return "alpharetta";
     return "appen";

@@ -5,7 +5,7 @@
   --md-accent-fg-color: #202124;
   --md-typeset-a-color: #202124;
   --wm-header-logo-height: 69.12px;
-  --wm-weather-height: 103.68px;
+  --wm-weather-height: 82.944px;
 }
 
 .wm-page-eyebrow {
@@ -454,7 +454,7 @@ html.is-homepage .md-tabs__item--active::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 302.4px;
+  width: 241.92px;
   height: var(--wm-weather-height);
   flex: 0 0 auto;
 }
@@ -467,7 +467,7 @@ html.is-homepage .md-tabs__item--active::after {
   overflow: hidden;
   display: block;
   flex: 0 0 auto;
-  transform: scale(1.44);
+  transform: scale(1.152);
 }
 
 .md-footer {
@@ -916,7 +916,7 @@ html.is-homepage .md-main__inner {
 @media (max-width: 768px) {
   :root {
     --wm-header-logo-height: 57.6px;
-    --wm-weather-height: 92.16px;
+    --wm-weather-height: 73.728px;
   }
 
   .wm-header-row {
@@ -931,7 +931,7 @@ html.is-homepage .md-main__inner {
   }
 
   .wm-weather-frame-wrap {
-    width: 213.12px;
+    width: 170.496px;
   }
 
   .wm-weather-frame {

@@ -107,8 +107,8 @@ The homepage embeds the existing `tempest-widget` Cloudflare Worker at
 `https://weather.westminsterhoa.com/`. That hostname is configured as a Worker
 Custom Domain, not a portal route. Weather Worker updates do not require a
 portal rebuild; the iframe loads independently in the browser.
-The widget stays proportional to the header logo with a 103.68px frame height
-(86.4px on phones). Temperature and
+The widget uses a centered 20%-reduced scale with an 82.944px frame height
+(73.728px on phones). Temperature and
 conditions both use 12px type (11px on phones) with regular (400) weight.
 Conditions wrap within the available space rather than running off the edge.
 These internal styles live in the separate Worker's source; the portal
