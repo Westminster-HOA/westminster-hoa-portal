@@ -38,8 +38,12 @@ Do not force nested navigation lists visible or check every navigation toggle.
 Shared page layouts, sidebar breakpoints, section labels (`wm-page-eyebrow`),
 header, and footer styling live in `docs/assets/westminster-theme.css`, not
 duplicated inline styles. The template sets the page class in the head before
-content renders. Interior pages retain the theme's shared typography; the Data
-Room keeps its wider layout. On compact screens, the floating table-of-contents
+content renders. Interior article typography uses a compact, rem-based scale:
+12px breadcrumbs, 28px page titles, 22px section headings, and 18px subheadings
+at the default root size. Below 600px, titles become 24px and section headings
+20px. Headings use medium weight and tighter spacing; body text, navigation,
+the homepage, and the Data Room are unchanged. The Data Room keeps its wider
+layout. On compact screens, the floating table-of-contents
 control sits above the AI button rather than underneath it.
 Copyright and Legal links wrap together on the left; a Made with Zensical credit
 appears on the right, with space for floating controls on smaller screens.
