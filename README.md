@@ -9,7 +9,7 @@ Use WebP for site image assets. The homepage header uses
 Both are 384px lossless WebP exports from the original high-resolution artwork,
 with excess transparent padding trimmed and transparency preserved.
 Keep these high-density exports rather than enlarging the old 250px black logo.
-The header logo renders at 57.6px high, or 48px on screens up to 768px wide,
+The header logo renders at 69.12px high, or 57.6px on screens up to 768px wide,
 with its original aspect ratio and 16px of vertical breathing room.
 
 The favicon is derived from the black logo, with its padding trimmed and the

@@ -4,7 +4,7 @@
   --md-primary-fg-color--dark: #142842;
   --md-accent-fg-color: #202124;
   --md-typeset-a-color: #202124;
-  --wm-header-logo-height: 57.6px;
+  --wm-header-logo-height: 69.12px;
   --wm-weather-height: 72px;
 }
 
@@ -904,7 +904,7 @@ html.is-homepage .md-main__inner {
 
 @media (max-width: 768px) {
   :root {
-    --wm-header-logo-height: 48px;
+    --wm-header-logo-height: 57.6px;
     --wm-weather-height: 64px;
   }
 
