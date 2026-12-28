@@ -12,13 +12,14 @@ Keep these high-density exports rather than enlarging the old 250px black logo.
 The header logo renders at 48px high, or 40px on screens up to 768px wide,
 with its original aspect ratio and 16px of vertical breathing room.
 
-The transparent 64px favicon is derived from the black logo, with its padding
-trimmed and the mark centered on a square canvas. Every portal page uses the
-same black PNG (`westminster-favicon-black.png`), including in dark browser
-themes; other site images remain WebP. The new filename avoids stale cached
-icons. A root `favicon.ico`
-provides transparent 16px, 32px, 48px, and 64px fallback sizes for browsers that
-request the conventional icon URL.
+The favicon is derived from the black logo, with its padding trimmed and the
+mark centered on a transparent square canvas. Every portal page uses the same
+root-absolute 16px and 32px PNG variants so Safari cannot associate different
+relative icon URLs with different page paths. The marks are contrast-adjusted
+at native favicon sizes so their fine lines remain visible. A root
+`favicon.ico` provides matching 16px, 32px, 48px, and 64px fallback sizes for
+browsers that request the conventional icon URL. Other site images remain
+WebP.
 
 The header uses an 80px row (72px on phones) with the logo, desktop navigation links,
 search, and the homepage weather widget. From 76em (1,216px at the default browser

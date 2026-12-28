@@ -56,7 +56,7 @@ nav = [
 [project.theme]
 name = "zensical"
 custom_dir = "overrides"
-favicon = "assets/images/westminster-favicon-black.png"
+favicon = "/assets/images/westminster-favicon-black-32.png"
 features = [
 "navigation.tabs",
 "navigation.tabs.sticky",

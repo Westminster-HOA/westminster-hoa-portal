@@ -61,9 +61,10 @@ test("plat map builds with an accessible embed, left navigation, and no right si
   }
   fs.cpSync(new URL("../overrides", import.meta.url), path.join(root, "overrides"), { recursive: true });
   const config = fs.readFileSync(new URL("../zensical.toml", import.meta.url), "utf8");
-  const favicon = config.match(/^favicon = "([^"]+)"$/m)?.[1];
-  assert.equal(favicon, "assets/images/westminster-favicon-black.png");
-  assert.ok(fs.existsSync(new URL(`../docs/${favicon}`, import.meta.url)));
+  assert.match(config, /^favicon = "\/assets\/images\/westminster-favicon-black-32\.png"$/m);
+  for (const size of [16, 32]) {
+    assert.ok(fs.existsSync(new URL(`../docs/assets/images/westminster-favicon-black-${size}.png`, import.meta.url)));
+  }
   fs.writeFileSync(path.join(root, "zensical.toml"), `
 [project]
 site_name = "Portal fixture"
@@ -77,7 +78,7 @@ nav = [{ "Home" = "index.md" }, { "Governance" = [{ "Governing Documents" = [
 [project.theme]
 name = "zensical"
 custom_dir = "overrides"
-favicon = "${favicon}"
+favicon = "/assets/images/westminster-favicon-black-32.png"
 `);
   buildPortal({ projectDir: root });
   const html = fs.readFileSync(path.join(root, "site/governance/plat-map-viewer/index.html"), "utf8");
@@ -107,9 +108,10 @@ favicon = "${favicon}"
     fs.readFileSync(path.join(root, `site/governance/${page}/index.html`), "utf8")
   )]) {
     const icons = [...built.matchAll(/<link\s+rel="icon"[^>]*>/g)].map(match => match[0]);
-    assert.equal(icons.length, 1);
-    assert.ok(icons[0].includes(favicon));
-    assert.doesNotMatch(icons[0], /media=/);
+    assert.equal(icons.length, 2);
+    assert.ok(icons.some(icon => icon.includes('href="/assets/images/westminster-favicon-black-32.png"')));
+    assert.ok(icons.some(icon => icon.includes('sizes="16x16"') && icon.includes('href="/assets/images/westminster-favicon-black-16.png"')));
+    assert.doesNotMatch(icons.join("\n"), /media=|\.\.\/assets/);
   }
 });
 
