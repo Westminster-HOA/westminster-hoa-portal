@@ -9,8 +9,8 @@ Use WebP for site image assets. The homepage header uses
 Both are 384px lossless WebP exports from the original high-resolution artwork,
 with excess transparent padding trimmed and transparency preserved.
 Keep these high-density exports rather than enlarging the old 250px black logo.
-The header logo renders at 72px high, or 64px on screens up to 768px wide,
-with its original aspect ratio.
+The header logo renders at 48px high, or 40px on screens up to 768px wide,
+with its original aspect ratio and 16px of vertical breathing room.
 
 The transparent 64px favicon is derived from the black logo, with its padding
 trimmed and the mark centered on a square canvas. Browser icons use PNG
@@ -22,11 +22,14 @@ request the conventional icon URL. The new PNG filenames also avoid the old
 WebP favicon cache.
 
 The header uses an 80px row (72px on phones) with the logo, desktop navigation links,
-an icon-only search button, and the homepage weather widget.
+search, and the homepage weather widget. From 76em (1,216px at the default browser
+font size), the homepage search button shows its magnifying glass and Search
+label inside a visible box. Smaller screens and interior pages keep the compact
+icon-only button. Both open the same search dialog.
 It keeps 16px of padding at both edges. Below 360px, the homepage uses two rows:
 logo and weather above, menu and search below, retaining all four controls.
-The search icon is centered without a filled button background, with a visible
-keyboard-focus outline.
+The icon-only search control is centered without a filled button background;
+both search styles retain a visible keyboard-focus outline.
 Top navigation appears from 60em (960px at the default browser font size).
 Below that width, every page uses the hamburger drawer; widening the window
 closes an open drawer. Interior pages use three columns from 960px: a 220px
@@ -97,7 +100,8 @@ The homepage embeds the existing `tempest-widget` Cloudflare Worker at
 `https://weather.westminsterhoa.com/`. That hostname is configured as a Worker
 Custom Domain, not a portal route. Weather Worker updates do not require a
 portal rebuild; the iframe loads independently in the browser.
-The widget matches the logo's 72px height (64px on phones). Temperature and
+The widget keeps a separate 72px frame height (64px on phones), so reducing the
+logo does not shrink the weather graphic along with it. Temperature and
 conditions both use 12px type (11px on phones) with regular (400) weight.
 Conditions wrap within the available space rather than running off the edge.
 These internal styles live in the separate Worker's source; the portal
