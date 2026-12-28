@@ -54,7 +54,7 @@
 
 {% block extrahead %}
   {{ super() }}
-  <link rel="icon" type="image/webp" sizes="64x64" href="{{ 'assets/images/favicon-dark.webp' | url }}" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ 'assets/images/westminster-favicon-dark.png' | url }}" media="(prefers-color-scheme: dark)">
   <script>
     document.documentElement.classList.add("{% if page.meta is defined and page.meta.is_homepage %}is-homepage{% elif page.meta is defined and page.meta.is_dataroom %}is-dataroom{% else %}is-document{% endif %}");
   </script>

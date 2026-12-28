@@ -12,9 +12,14 @@ Keep these high-density exports rather than enlarging the old 250px black logo.
 The header logo renders at 72px high, or 64px on screens up to 768px wide,
 with its original aspect ratio.
 
-The transparent 64px WebP favicon is derived from the black logo, with its
-padding trimmed and the mark centered on a square canvas. Dark browser themes
-use a white version of the same mark; both retain transparent backgrounds.
+The transparent 64px favicon is derived from the black logo, with its padding
+trimmed and the mark centered on a square canvas. Browser icons use PNG
+(`westminster-favicon.png` and `westminster-favicon-dark.png`) for compatibility;
+other site images remain WebP. Dark browser themes use the white variant.
+Both PNGs preserve the original WebP icons' transparency. A root `favicon.ico`
+provides transparent 16px, 32px, 48px, and 64px fallback sizes for browsers that
+request the conventional icon URL. The new PNG filenames also avoid the old
+WebP favicon cache.
 
 The header uses an 80px row (72px on phones) with the logo, desktop navigation links,
 an icon-only search button, and the homepage weather widget.
