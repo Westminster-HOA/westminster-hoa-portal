@@ -646,14 +646,14 @@ html.is-homepage .md-main__inner {
   position: absolute;
   inset: 0 -15%;
   background: url("/assets/images/hero-clouds.webp") center / cover no-repeat;
-  opacity: 0.58;
-  animation: wm-cloud-drift 12s linear infinite alternate;
+  opacity: 0.42;
+  animation: wm-cloud-drift 28s linear infinite alternate;
   will-change: transform;
 }
 
 @keyframes wm-cloud-drift {
-  from { transform: translate3d(-14%, 0, 0) scale(1.08); }
-  to { transform: translate3d(14%, 0, 0) scale(1.08); }
+  from { transform: translate3d(-8%, 0, 0) scale(1.06); }
+  to { transform: translate3d(8%, 0, 0) scale(1.06); }
 }
 
 .wm-hero-copy {
