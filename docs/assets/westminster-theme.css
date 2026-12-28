@@ -54,7 +54,8 @@ html.is-document .md-content__inner::before {
 html.is-document .md-content__inner .wm-page-eyebrow {
   font-size: 0.6rem;
   line-height: 1.5;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 html.is-document .md-content__inner h1 {

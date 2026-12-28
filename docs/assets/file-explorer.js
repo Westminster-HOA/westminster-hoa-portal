@@ -35,6 +35,14 @@
     return node;
   }
 
+  function hostingBrand() {
+    const brand = element("span", "cfw-hosting-brand");
+    const cloud = icon("cloud");
+    cloud.setAttribute("aria-hidden", "true");
+    brand.append(cloud, element("span", "", "Hosted on Cloudflare"));
+    return brand;
+  }
+
   function button(className, label, action) {
     const node = element("button", className, label);
     node.type = "button";
@@ -315,9 +323,7 @@
         const items = sortedItems(data[currentFolder]);
         const header = element("div", "cfw-header");
         const left = element("div", "cfw-header-left");
-        const brand = icon("cloud");
-        brand.setAttribute("aria-label", "Hosted on Cloudflare");
-        brand.setAttribute("role", "img");
+        const brand = hostingBrand();
         const crumbs = element("nav", "cfw-breadcrumbs");
         crumbs.setAttribute("aria-label", "Document folders");
         const trail = [{ name: rootFolder.split("/").at(-1) || "Data Room", path: rootFolder }];
@@ -475,9 +481,7 @@
     const rootFolder = container.dataset.relevantFolder.trim();
     function branding(folder, onlyArchive = false) {
       const row = element("div", "relevant-documents-branding");
-      const brand = icon("cloud");
-      brand.setAttribute("aria-label", "Hosted on Cloudflare");
-      brand.setAttribute("role", "img");
+      const brand = hostingBrand();
       const github = externalLink("cfw-github-link", "", githubUrl(DEFAULT_REPO, "tree", onlyArchive ? "" : folder));
       github.setAttribute("aria-label", onlyArchive ? "View synced documents on GitHub" : "View this folder on GitHub");
       github.append(icon("github"), element("span", "", "Source"));

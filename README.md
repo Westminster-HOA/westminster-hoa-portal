@@ -41,7 +41,9 @@ header, and footer styling live in `docs/assets/westminster-theme.css`, not
 duplicated inline styles. The template sets the page class in the head before
 content renders. Interior article typography uses a compact, rem-based scale:
 12px breadcrumbs, 28px page titles, 22px section headings, and 18px subheadings
-at the default root size. Below 600px, titles become 24px and section headings
+at the default root size. Breadcrumbs retain their normal capitalization
+(for example, "Home > Governance"), without all-caps styling or extra letter spacing.
+Below 600px, titles become 24px and section headings
 20px. Headings use medium weight and tighter spacing; body text, navigation,
 the homepage, and the Data Room are unchanged. The Data Room keeps its wider
 layout. On compact screens, the floating table-of-contents
@@ -163,6 +165,8 @@ grid views and also sorts cards. Folders stay above files and unknown dates/size
 stay last in either direction. View and sort choices persist while navigating
 within the widget. On small screens, the list hides Size to preserve readable
 names and dates; grid view still shows sizes.
+Both the full explorer and Relevant Documents headers display "Hosted on
+Cloudflare" beside the existing orange cloud, including empty widget states.
 
 Modified dates come from the independent archive's `modifiedAt` field, captured
 from Drive during sync, and display in the visitor's local timezone. Hovering a

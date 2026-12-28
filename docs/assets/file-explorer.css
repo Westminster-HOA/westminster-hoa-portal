@@ -142,8 +142,19 @@ html.is-dataroom .md-main__inner {
 .cfw-header-left {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   min-width: 0;
+}
+.cfw-hosting-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  color: var(--md-default-fg-color--light, #555);
 }
 .cfw-breadcrumbs {
   display: flex;
