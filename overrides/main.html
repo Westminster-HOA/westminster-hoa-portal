@@ -214,7 +214,6 @@
           const nav = toggle.parentElement.querySelector(":scope > .md-nav");
           if (label) label.tabIndex = 0;
           const syncExpanded = () => nav?.setAttribute("aria-expanded", String(toggle.checked));
-          toggle.checked = false;
           toggle.addEventListener("change", syncExpanded);
           syncExpanded();
         });

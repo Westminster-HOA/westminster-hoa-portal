@@ -30,9 +30,10 @@ by 30px gutters. The centered layout has a 1,240px maximum width and 24px outer
 margins (20px on phones). Sidebar positioning is explicitly reset at this same
 breakpoint so the native drawer and floating table of contents cannot overlap
 the desktop article. The homepage and Data Room keep their separate layouts.
-Sidebar groups use Zensical's native collapsible navigation. All groups start
-collapsed on interior pages, including the current page's ancestors. User
-toggles are not reset when the drawer opens.
+Sidebar groups use Zensical's native collapsible navigation. The current page's
+ancestor groups start expanded so its highlighted link is visible; unrelated
+groups start collapsed. Header navigation and sidebar links share the navigation
+tree in `zensical.toml`. User toggles are not reset when the drawer opens.
 The menu starts with Home; the theme's duplicate site-name heading is hidden.
 Do not force nested navigation lists visible or check every navigation toggle.
 Shared page layouts, sidebar breakpoints, section labels (`wm-page-eyebrow`),
