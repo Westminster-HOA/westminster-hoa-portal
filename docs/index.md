@@ -11,36 +11,40 @@ is_homepage: true
 
   <div id="quick-access" class="wm-home-section" aria-label="Quick access">
     <div class="wm-grid">
-      <a href="community/" class="wm-card">
-        <div class="wm-card-heading">
-          <img src="assets/images/noun-community.webp" class="wm-card-icon" width="28" height="28" alt="">
-          <div class="wm-card-title">Community</div>
-        </div>
-        <div class="wm-card-desc">Neighborhood news, amenities, and services.</div>
-        <span class="wm-card-arrow" aria-hidden="true">→</span>
-      </a>
-      <a href="acc/submit-request/" class="wm-card">
-        <div class="wm-card-heading">
-          <img src="assets/images/noun-acc.webp" class="wm-card-icon" width="28" height="28" alt="">
-          <div class="wm-card-title">ACC</div>
-        </div>
-        <div class="wm-card-desc">Design guidelines and project requests.</div>
-        <span class="wm-card-arrow" aria-hidden="true">→</span>
-      </a>
       <a href="directory/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-directory.webp" class="wm-card-icon" width="28" height="28" alt="">
-          <div class="wm-card-title">Directory</div>
+          <img src="assets/images/noun-community.webp" class="wm-card-icon" width="28" height="28" alt="">
+          <div class="wm-card-label">Community</div>
+          <div class="wm-card-title">Neighborhood Directory</div>
         </div>
-        <div class="wm-card-desc">Find neighbors and resident contact details.</div>
+        <div class="wm-card-desc">Find neighbors, get connected, and build a stronger community.</div>
         <span class="wm-card-arrow" aria-hidden="true">→</span>
       </a>
       <a href="data-room/" class="wm-card">
         <div class="wm-card-heading">
           <img src="assets/images/noun-data-room.webp" class="wm-card-icon" width="28" height="28" alt="">
-          <div class="wm-card-title">Data Room</div>
+          <div class="wm-card-label">Documents</div>
+          <div class="wm-card-title">HOA Documents</div>
         </div>
-        <div class="wm-card-desc">HOA documents, records, and maps.</div>
+        <div class="wm-card-desc">View governing documents, forms, and important community resources.</div>
+        <span class="wm-card-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="acc/submit-request/" class="wm-card">
+        <div class="wm-card-heading">
+          <img src="assets/images/noun-acc.webp" class="wm-card-icon" width="28" height="28" alt="">
+          <div class="wm-card-label">Maintenance</div>
+          <div class="wm-card-title">Report a Concern</div>
+        </div>
+        <div class="wm-card-desc">Submit a request for maintenance, repairs, or common area issues.</div>
+        <span class="wm-card-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="community/news/" class="wm-card">
+        <div class="wm-card-heading">
+          <img src="assets/images/noun-directory.webp" class="wm-card-icon" width="28" height="28" alt="">
+          <div class="wm-card-label">Events</div>
+          <div class="wm-card-title">Community Events</div>
+        </div>
+        <div class="wm-card-desc">Stay informed about upcoming events, meetings, and neighborhood news.</div>
         <span class="wm-card-arrow" aria-hidden="true">→</span>
       </a>
     </div>
