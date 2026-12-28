@@ -10,7 +10,7 @@ Nestled in the heart of Alpharetta, Georgia, Westminster at Crabapple is an inti
 
 ## Homes and Character
 
-Built in the late 1990s, the community features classic, well-kept homes on a third an acre lots (0.39 acre average). Its modest scale of 79 properties creates a neighborly environment that stands apart from larger, higher-density subdivisions.
+Built in the late 1990s, the community features classic, well-kept homes on third of an acre lots (0.39 acre average). Its modest scale of 79 properties creates a neighborly environment that stands apart from larger, higher-density subdivisions.
 
 ![Milton Library](../assets/images/Westminster-at-Crabapple.webp)
 <small> Imagery ©2026 Google, Airbus</small>
