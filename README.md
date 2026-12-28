@@ -188,7 +188,7 @@ Focused checks: `node --test tests/decoupling.test.mjs`.
 ## Explorer
 
 The Data Room uses a centered, Dropbox-inspired read-only browser while retaining
-the Cloudflare badge, GitHub source links, and full-screen preview. List view has
+the Cloudflare badge, GitHub source links, and overlay preview. List view has
 sortable Name, Modified, and Size columns; a toolbar switches between list and
 grid views and also sorts cards. Folders stay above files and unknown dates/sizes
 stay last in either direction. View and sort choices persist while navigating
@@ -251,12 +251,17 @@ window.CloudflareFileWidget = window.CloudflareFileWidget || {
 CloudflareFileWidget.mount({ target: "#page-files", folder: "Corporate Records" });
 ```
 
-The full-screen dialog supports image, PDF, sandboxed text, and Microsoft Office
+The overlay dialog supports image, PDF, sandboxed text, and Microsoft Office
 previews; Previous/Next and Left/Right cycle through files in the current folder.
 Escape closes the dialog, and focus returns to the originating file button.
+Clicking outside the dialog also closes it. DOCX files are fetched directly from
+the archive and rendered in a script-disabled sandbox in the browser; formatting
+may differ from Word. The bundled `docx-preview` 0.4.1 (Apache-2.0) and JSZip
+3.10.2 (MIT) libraries load only for DOCX previews. Their licenses are in
+`docs/assets/vendor/`. Failed or timed-out previews offer a download instead.
 An embedded viewer can consume keyboard events while it has focus; the dialog
-buttons remain available. Office preview requires a publicly reachable file URL
-and sends that URL to Microsoft's Office Web Viewer when opened.
+buttons remain available. Other Office formats use Microsoft's Office Web Viewer,
+which requires a publicly reachable file URL and receives that URL when opened.
 
 Folder/file GitHub links target the data-room repository's `shared-files/`
 directory. 

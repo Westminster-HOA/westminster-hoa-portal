@@ -21,6 +21,7 @@
   };
   let manifestPromise;
   let modal;
+  let docxRendererPromise;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -144,6 +145,32 @@
     return manifestPromise;
   }
 
+  function loadDocxRenderer() {
+    if (!docxRendererPromise) {
+      const loadScript = src => new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          reject(new Error(`Unable to load DOCX preview library: ${src}`));
+        };
+        document.head.append(script);
+      });
+      const loading = (async () => {
+        if (!window.JSZip) await loadScript("/assets/vendor/jszip-3.10.2.min.js");
+        if (!window.docx?.renderAsync) await loadScript("/assets/vendor/docx-preview-0.4.1.min.js");
+        if (!window.docx?.renderAsync) throw new Error("DOCX preview library did not initialize.");
+        return window.docx;
+      })();
+      docxRendererPromise = loading;
+      loading.catch(() => {
+        if (docxRendererPromise === loading) docxRendererPromise = undefined;
+      });
+    }
+    return docxRendererPromise;
+  }
+
   function createModal() {
     const dialog = element("dialog", "cfw-modal");
     dialog.setAttribute("aria-labelledby", "cfw-preview-title");
@@ -193,8 +220,9 @@
 
     async function renderPreview() {
       previewRequest?.abort();
-      previewRequest = new AbortController();
-      const { signal } = previewRequest;
+      const request = new AbortController();
+      previewRequest = request;
+      const { signal } = request;
       const file = files[index];
       title.textContent = file.name;
       meta.textContent = `${index + 1} of ${files.length} / ${metadata(file)}`;
@@ -218,6 +246,57 @@
         image.src = absoluteUrl;
         wrap.append(image);
         body.append(wrap);
+      } else if (file.ext === "docx") {
+        const status = element("p", "cfw-status", "Loading document preview...");
+        status.setAttribute("role", "status");
+        body.append(status);
+        const timeout = setTimeout(() => {
+          if (signal.aborted) return;
+          if (!window.docx?.renderAsync) docxRendererPromise = undefined;
+          request.abort();
+          fallback(file, "The document preview timed out. Try downloading it.", true);
+        }, 30000);
+        signal.addEventListener("abort", () => clearTimeout(timeout), { once: true });
+        try {
+          const [response, renderer] = await Promise.all([
+            fetch(absoluteUrl, { signal }),
+            loadDocxRenderer()
+          ]);
+          if (!response.ok) throw new Error(`DOCX preview request failed (${response.status}).`);
+          const data = await response.arrayBuffer();
+          if (signal.aborted) return;
+          const frame = element("iframe", "cfw-preview-frame");
+          frame.title = `Preview of ${file.name}`;
+          frame.setAttribute("sandbox", "allow-same-origin");
+          frame.hidden = true;
+          frame.addEventListener("load", async () => {
+            if (signal.aborted) return;
+            try {
+              const doc = frame.contentDocument;
+              if (!doc?.body || !doc.head) throw new Error("DOCX preview frame is unavailable.");
+              await renderer.renderAsync(data, doc.body, doc.head, {
+                renderAltChunks: false,
+                useBase64URL: true
+              });
+              if (signal.aborted) return;
+              clearTimeout(timeout);
+              status.remove();
+              frame.hidden = false;
+            } catch (error) {
+              clearTimeout(timeout);
+              if (signal.aborted) return;
+              console.error("File explorer DOCX preview:", error);
+              fallback(file, "The document preview could not be loaded. Try downloading it.", true);
+            }
+          }, { once: true });
+          frame.srcdoc = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data: blob:"><style>body{margin:0;background:#e8e8e8}.docx-wrapper{padding:16px!important}</style>`;
+          body.append(frame);
+        } catch (error) {
+          clearTimeout(timeout);
+          if (signal.aborted) return;
+          console.error("File explorer DOCX preview:", error);
+          fallback(file, "The document preview could not be loaded. Try downloading it.", true);
+        }
       } else if (file.ext === "pdf" || officeTypes.has(file.ext)) {
         const frame = element("iframe", "cfw-preview-frame");
         frame.title = `Preview of ${file.name}`;
@@ -258,6 +337,9 @@
         event.preventDefault();
         cycle(event.key === "ArrowLeft" ? -1 : 1);
       }
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", () => {
       previewRequest?.abort();
