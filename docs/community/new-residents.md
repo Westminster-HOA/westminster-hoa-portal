@@ -6,12 +6,12 @@ title: New Resident & Realtor Guide
 
 # New Resident & Realtor Guide
 
+## Relevant Documents
+
+<div data-relevant-folder="Insurance"></div>
+
 *Introductory summary coming soon.*
 
 ## Overview
 
 *Content coming soon.*
-
-## Documents & Resources
-
-<div id="page-files" data-cfw-folder="Insurance"></div>

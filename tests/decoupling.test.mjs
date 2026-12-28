@@ -25,6 +25,20 @@ test("builds without archive input and removes documents from old combined outpu
   }
 });
 
+test("every interior page has a configurable relevant documents widget at the top", () => {
+  const nav = fs.readFileSync(new URL("../zensical.toml", import.meta.url), "utf8");
+  const pages = [...nav.matchAll(/"([^"]+\.md)"/g)]
+    .map(match => match[1])
+    .filter(page => page !== "index.md" && page !== "data-room.md");
+  assert.ok(pages.includes("directory.md"));
+  for (const page of pages) {
+    const source = fs.readFileSync(new URL(`../docs/${page}`, import.meta.url), "utf8");
+    assert.match(source, /^# .+\n\n## Relevant Documents\n\n<div data-relevant-folder="[^"]*"><\/div>/m, page);
+    assert.equal((source.match(/data-relevant-folder=/g) || []).length, 1, page);
+    assert.doesNotMatch(source, /## Documents & Resources/, page);
+  }
+});
+
 test("redirects legacy archive URLs while portal pages do not call the archive", async () => {
   const env = { ASSETS: { fetch: async () => new Response("Portal") } };
   for (const pathname of ["/files/ACC/Notes%20%231.pdf?download=1", "/files_manifest.json", "/repo_index.json"]) {

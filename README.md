@@ -166,15 +166,24 @@ in Drive.
 The Data Room is served directly at `/data-room/`. Do not add a redirect from
 that path to itself: Workers processes redirect rules before serving the page.
 
-The Data Room automatically mounts at the root. Scoped widgets use
-`Corporate Records`, `Corporate Governance/Minutes`, `Finance`, and `Insurance`.
-These names must exactly match Drive folders; a missing folder displays an
-explicit error with a Retry button.
-ACC forms have no matching archive folder yet, so that page explicitly says
-they are not published and links to the Data Room instead of mounting a broken
-widget.
+The Data Room automatically mounts the full explorer at the root. Interior pages
+use a separate, compact Relevant Documents widget. To choose its folder, edit
+the page's Markdown and set the folder path relative to the Data Room root:
 
-Use declarative mounts for pages, including instant-navigation compatibility:
+```html
+<div data-relevant-folder="Corporate Governance/Minutes"></div>
+```
+
+Paths must match the folder names exactly, including capitalization. Escape
+`&` as `&amp;` and quotation marks as `&quot;` in the HTML attribute. An empty
+value displays a message that no documents have been added; it does not display
+the whole archive. A nonexistent folder displays an error. When a folder is
+renamed or moved in the archive, update any pages that reference it. The widget
+can browse subfolders and preview or download files, while the full Data Room
+retains its own explorer controls. Its Cloudflare and GitHub header links back
+to the source folder; list and grid views show available file metadata.
+
+The full explorer also supports declarative mounts:
 
 ```html
 <div id="page-files" data-cfw-folder="Corporate Records"></div>

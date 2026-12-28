@@ -468,6 +468,117 @@
     }
   }
 
+  async function mountRelevantDocuments(container) {
+    if (mounted.has(container)) return;
+    mounted.add(container);
+    container.classList.add("relevant-documents");
+    const rootFolder = container.dataset.relevantFolder.trim();
+    function branding(folder, onlyArchive = false) {
+      const row = element("div", "relevant-documents-branding");
+      const brand = icon("cloud");
+      brand.setAttribute("aria-label", "Hosted on Cloudflare");
+      brand.setAttribute("role", "img");
+      const github = externalLink("cfw-github-link", "", githubUrl(DEFAULT_REPO, "tree", onlyArchive ? "" : folder));
+      github.setAttribute("aria-label", onlyArchive ? "View synced documents on GitHub" : "View this folder on GitHub");
+      github.append(icon("github"), element("span", "", "Source"));
+      row.append(brand, github);
+      return row;
+    }
+    if (!rootFolder) {
+      const header = element("div", "relevant-documents-header");
+      header.append(branding("", true));
+      container.replaceChildren(header, element("p", "relevant-documents-message", "No relevant documents have been added to this page yet."));
+      return;
+    }
+
+    const loading = element("p", "relevant-documents-message", "Loading documents...");
+    loading.setAttribute("role", "status");
+    container.replaceChildren(loading);
+    try {
+      const data = await loadManifest();
+      if (!Object.hasOwn(data, rootFolder)) throw new Error(`Document folder "${rootFolder}" was not found.`);
+      let view = "list";
+
+      function render(folder) {
+        const items = [...data[folder]].sort((a, b) =>
+          (a.type === b.type ? 0 : a.type === "folder" ? -1 : 1) ||
+          a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
+        );
+        const header = element("div", "relevant-documents-header");
+        const onlyArchive = items.length > 0 && items.every(item => item.external);
+        const titleRow = element("div", "relevant-documents-title-row");
+        const title = element("div", "relevant-documents-title");
+        const path = element("span", "relevant-documents-path",
+          folder === rootFolder ? rootFolder.split("/").at(-1) : folder.slice(rootFolder.length + 1));
+        if (folder !== rootFolder) {
+          const parent = folder.slice(0, folder.lastIndexOf("/"));
+          title.append(button("relevant-documents-back", "Back", () => {
+            render(parent);
+            container.querySelector(".relevant-documents-path").focus();
+          }));
+        }
+        path.tabIndex = -1;
+        title.append(path, element("span", "relevant-documents-count", `${items.length} ${items.length === 1 ? "item" : "items"}`));
+        const views = element("div", "cfw-views");
+        views.setAttribute("role", "group");
+        views.setAttribute("aria-label", "Document view");
+        for (const mode of ["list", "grid"]) {
+          const toggle = button(`cfw-view relevant-documents-view-${mode}`, "", () => {
+            view = mode;
+            render(folder);
+            container.querySelector(`.relevant-documents-view-${mode}`).focus();
+          });
+          toggle.append(icon(mode));
+          toggle.setAttribute("aria-label", `${mode === "list" ? "List" : "Grid"} view`);
+          toggle.setAttribute("aria-pressed", String(view === mode));
+          views.append(toggle);
+        }
+        titleRow.append(title, views);
+        header.append(branding(folder, onlyArchive), titleRow);
+        const list = element("ul", `relevant-documents-list relevant-documents-${view}`);
+        const files = items.filter(item => item.type === "file");
+        for (const item of items) {
+          const row = element("li", "relevant-documents-row");
+          const open = button("relevant-documents-open", "", () => {
+            if (item.type === "folder") {
+              render(item.path);
+              container.querySelector(".relevant-documents-path").focus();
+            } else {
+              modal ||= createModal();
+              modal.open(files, item, DEFAULT_REPO);
+            }
+          });
+          open.setAttribute("aria-label", `${item.type === "folder" ? "Open folder" : "Preview"} ${item.name}`);
+          const details = element("span", "relevant-documents-details");
+          details.append(element("span", "relevant-documents-name", item.name));
+          const meta = element("span", "relevant-documents-meta", item.type === "folder" ? "Folder" : metadata(item));
+          if (item.modifiedAt) {
+            meta.append(document.createTextNode(" · "), modifiedDate(item));
+          }
+          details.append(meta);
+          open.append(icon(item.type), details);
+          row.append(open);
+          if (item.type === "file") row.append(downloadLink(item));
+          list.append(row);
+        }
+        container.replaceChildren(header);
+        if (items.length) container.append(list);
+        else container.append(element("p", "relevant-documents-message", "This folder is empty."));
+      }
+      render(rootFolder);
+    } catch (error) {
+      console.error("Relevant documents:", error);
+      const message = element("p", "relevant-documents-message", `Unable to load documents. ${error.message}`);
+      message.setAttribute("role", "alert");
+      const retry = button("relevant-documents-back", "Retry", () => {
+        manifestPromise = undefined;
+        mounted.delete(container);
+        mountRelevantDocuments(container);
+      });
+      container.replaceChildren(message, retry);
+    }
+  }
+
   function initialize() {
     modal?.close();
     pending.splice(0).forEach(options => mount(options));
@@ -476,6 +587,7 @@
       folder: container.dataset.cfwFolder,
       repoUrl: container.dataset.cfwRepoUrl || DEFAULT_REPO
     }));
+    document.querySelectorAll("[data-relevant-folder]").forEach(mountRelevantDocuments);
   }
 
   window.CloudflareFileWidget = { mount, _ready: true };

@@ -6,13 +6,17 @@ title: Legal Notices & Disclosures
 
 # Legal Notices & Disclosures
 
+## Relevant Documents
+
+<div data-relevant-folder=""></div>
+
 *Introductory summary coming soon.*
 
 ## Overview
 
 *Content coming soon.*
 
-## Documents & Resources
+## Site Policies
 
 - [Privacy & Cookie Policy](privacy.md)
 - [Terms of Use](terms.md)
@@ -36,11 +40,3 @@ IBM Plex Sans and IBM Plex Mono are by IBM and are distributed under the
 [SIL Open Font License 1.1](../images/fonts/OFL.txt).
 The fonts are hosted on this website; your browser does not need to contact
 an external font service.
-
-<!-- Optional: Uncomment and set folder path to embed a scoped Cloudflare File Explorer widget
-<div id="page-files"></div>
-<script>
-  window.CloudflareFileWidget = window.CloudflareFileWidget || { _queue: [], mount(c) { this._queue.push(c); } };
-  CloudflareFileWidget.mount({ target: "#page-files", folder: "" });
-</script>
--->

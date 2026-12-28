@@ -24,16 +24,20 @@ for (const match of navSection.matchAll(entryRegex)) {
   if (fs.existsSync(fullPath)) continue;
 
   const topFolder = relPath.split("/")[0];
-  const eyebrow = SECTION_LABELS[topFolder] || "Westminster at Crabapple";
+  const eyebrow = SECTION_LABELS[topFolder] || "Community";
 
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
   const stub = `---
 title: ${title}
 ---
 
-<div class="wm-page-eyebrow">Westminster at Crabapple • ${eyebrow}</div>
+<div class="wm-page-eyebrow"><a href="/">Home</a> &gt; ${eyebrow}</div>
 
 # ${title}
+
+## Relevant Documents
+
+<div data-relevant-folder=""></div>
 
 *Introductory summary coming soon.*
 
@@ -41,15 +45,6 @@ title: ${title}
 
 *Content coming soon.*
 
-## Documents & Resources
-
-<!-- Optional: Uncomment and set folder path to embed a scoped Cloudflare File Explorer widget
-<div id="page-files"></div>
-<script>
-  window.CloudflareFileWidget = window.CloudflareFileWidget || { _queue: [], mount(c) { this._queue.push(c); } };
-  CloudflareFileWidget.mount({ target: "#page-files", folder: "" });
-</script>
--->
 `;
   fs.writeFileSync(fullPath, stub);
   console.log(`Created: ${fullPath}`);
