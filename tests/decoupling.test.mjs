@@ -64,6 +64,9 @@ test("plat map builds with an accessible embed, left navigation, and no right si
   const config = fs.readFileSync(new URL("../zensical.toml", import.meta.url), "utf8");
   assert.match(config, /^favicon = "\/assets\/images\/westminster-site-favicon-2026\.png"$/m);
   assert.ok(fs.existsSync(new URL("../docs/assets/images/westminster-site-favicon-2026.png", import.meta.url)));
+  const theme = fs.readFileSync(new URL("../docs/assets/westminster-theme.css", import.meta.url), "utf8");
+  assert.match(theme, /@media screen and \(min-width: 76em\)[\s\S]*?\.wm-header-actions \.md-search,\s*\.wm-header-actions \.md-search__button/);
+  assert.doesNotMatch(theme, /@media screen and \(min-width: 76em\)[\s\S]*?html\.is-homepage \.wm-header-actions \.md-search,\s*html\.is-homepage \.wm-header-actions \.md-search__button/);
   fs.writeFileSync(path.join(root, "zensical.toml"), `
 [project]
 site_name = "Portal fixture"

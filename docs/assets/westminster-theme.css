@@ -394,23 +394,39 @@ html.is-homepage .wm-header-actions .md-search__button {
 }
 
 @media screen and (min-width: 76em) {
-  html.is-homepage .wm-header-actions .md-search,
-  html.is-homepage .wm-header-actions .md-search__button {
+  .wm-header-actions .md-search,
+  .wm-header-actions .md-search__button {
     width: 178px;
     min-width: 178px;
   }
 
-  html.is-homepage .wm-header-actions .md-search__button {
+  .wm-header-actions .md-search__button {
     height: 36px;
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    min-height: 36px;
   }
 
   html.is-homepage .wm-header-actions .md-search__button:hover {
     background: rgba(0, 0, 0, 0.4);
   }
 
-  html.is-homepage .wm-header-actions .md-search__button::before {
+  html.is-homepage .wm-header-actions .md-search__button {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  html.is-document .wm-header-actions .md-search__button,
+  html.is-dataroom .wm-header-actions .md-search__button {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    color: #000000;
+  }
+
+  html.is-document .wm-header-actions .md-search__button::before,
+  html.is-dataroom .wm-header-actions .md-search__button::before {
+    background-color: #000000;
+  }
+
+  .wm-header-actions .md-search__button::before {
     inset: 50% auto auto 10px;
     transform: translateY(-50%);
   }
