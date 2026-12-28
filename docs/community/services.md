@@ -67,12 +67,12 @@ Natural gas in Georgia is deregulated, allowing homeowners to choose from severa
 ### Wired Internet & TV
 Two high-speed wired internet providers service the community:
 
-- **AT&T Fiber**
-  - **Website & Availability Check:** [AT&T Home Internet](https://www.att.com/internet/)
+**AT&T Fiber**
+  - Website & Availability Check: [AT&T Home Internet](https://www.att.com/internet/)
   - **New Service:** **1-866-861-6075**
   - **Billing & Tech Support:** **1-800-288-2020** or the [AT&T Internet Support](https://www.att.com/support/internet/) portal
 
-- **Comcast Xfinity**
+**Comcast Xfinity**
   - **Website & Plans:** [Xfinity](https://www.xfinity.com)
   - **New Service:** **1-855-870-1311**
   - **24/7 Customer & Tech Support:** **1-800-XFINITY (1-800-934-6489)** or the [Xfinity Support](https://www.xfinity.com/support/) portal
