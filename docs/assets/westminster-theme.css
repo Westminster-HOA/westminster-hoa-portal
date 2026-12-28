@@ -720,10 +720,10 @@ html.is-homepage .md-main__inner {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.75rem;
-  height: 236px;
-  min-height: 236px;
-  padding: 22px;
+  gap: 0.6rem;
+  height: 204px;
+  min-height: 204px;
+  padding: 19px 22px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.64);
   border-radius: 28px;
@@ -790,7 +790,7 @@ html.is-homepage .md-main__inner {
 .wm-card:nth-child(4) .wm-card-label { color: #7752a3; }
 
 .wm-card-title {
-  min-height: 2.5em;
+  min-height: 2.3em;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.2rem;
   line-height: 1.15;
