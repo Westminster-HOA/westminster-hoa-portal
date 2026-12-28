@@ -27,7 +27,10 @@ export async function handleDirectoryRequest(request, env) {
 
     const sheetForm = new URLSearchParams({
       method: "worksheet.records.fetch",
-      worksheet_name: env.ZOHO_SHEET_WORKSHEET_NAME || "Member Directory (Update May26)"
+      worksheet_name: env.ZOHO_SHEET_WORKSHEET_NAME || "Member Directory (Update May26)",
+      header_row: "1",
+      records_start_index: "1",
+      count: "500"
     });
     const sheetRes = await fetch(`https://sheet.zoho.com/api/v2/${env.ZOHO_SHEET_WORKBOOK_ID}`, {
       method: "POST",
@@ -48,16 +51,24 @@ export async function handleDirectoryRequest(request, env) {
       }
       return "";
     };
+    const joinFields = (record, names) => names
+      .map(name => getField(record, [name]))
+      .filter(Boolean)
+      .join(" ");
     const residents = (sheetData.records || [])
       .map(record => ({
-        name: getField(record, ["Full Name", "Name", "Household / Resident"]),
-        address: getField(record, ["Street Address", "Address"]),
-        lot: getField(record, ["Lot / Unit", "Lot", "Lot Number", "Unit"]),
-        email: getField(record, ["Email", "Email Address"]),
-        phone: getField(record, ["Phone", "Phone Number", "Mobile"]),
-        type: getField(record, ["Resident Type", "Type", "Household Type"])
+        name: [
+          joinFields(record, ["First Name", "Last Name"]),
+          joinFields(record, ["First Name 2", "Last Name 2"])
+        ].filter(Boolean).join(" & "),
+        address: joinFields(record, ["Street Number", "Street Name"]),
+        lot: getField(record, ["LOT", "Lot / Unit", "Lot", "Lot Number", "Unit"]),
+        email: getField(record, ["Homeowner Email", "Email", "Email Address"]),
+        email2: getField(record, ["Homeowner Email 2", "Email 2"]),
+        phone: getField(record, ["Homeowner Phone", "Phone", "Phone Number", "Mobile"]),
+        phone2: getField(record, ["Homeowner 2 Phone", "Phone 2"])
       }))
-      .filter(resident => resident.name);
+      .filter(resident => resident.name || resident.address);
 
     return Response.json(
       { residents, count: residents.length },

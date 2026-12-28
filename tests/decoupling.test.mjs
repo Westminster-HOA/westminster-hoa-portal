@@ -199,15 +199,23 @@ test("directory unlocks live records from the published Zoho worksheet", async t
     assert.equal(endpoint.hostname, "sheet.zoho.com");
     const form = new URLSearchParams(options.body);
     assert.equal(form.get("worksheet_name"), "Member Directory (Update May26)");
+    assert.equal(form.get("header_row"), "1");
+    assert.equal(form.get("records_start_index"), "1");
+    assert.equal(form.get("count"), "500");
     assert.equal(options.headers.Authorization, "Zoho-oauthtoken sheet-token");
     return Response.json({
       records: [{
-        Name: "Resident One",
-        Address: "1 Crabapple Crossing",
-        "Lot Number": "Lot 1",
-        "Email Address": "resident@example.test",
-        Mobile: "(770) 555-0100",
-        Type: "Homeowner"
+        "Street Number": "1",
+        "Street Name": "Crabapple Crossing",
+        LOT: "Lot 1",
+        "First Name": "Resident",
+        "Last Name": "One",
+        "First Name 2": "Resident",
+        "Last Name 2": "Two",
+        "Homeowner Email": "resident@example.test",
+        "Homeowner Phone": "(770) 555-0100",
+        "Homeowner Email 2": "resident2@example.test",
+        "Homeowner 2 Phone": "(770) 555-0101"
       }]
     });
   });
@@ -226,11 +234,12 @@ test("directory unlocks live records from the published Zoho worksheet", async t
   );
   assert.equal(response.status, 200);
   assert.deepEqual((await response.json()).residents, [{
-    name: "Resident One",
+    name: "Resident One & Resident Two",
     address: "1 Crabapple Crossing",
     lot: "Lot 1",
     email: "resident@example.test",
     phone: "(770) 555-0100",
-    type: "Homeowner"
+    email2: "resident2@example.test",
+    phone2: "(770) 555-0101"
   }]);
 });

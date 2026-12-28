@@ -100,13 +100,15 @@ Need to update your contact information or household listing? Submit a request t
           <tr>
             <td>
               <strong>${escapeHtml(resident.name)}</strong>
-              ${resident.type ? `<span class="directory-subtext">${escapeHtml(resident.type)}</span>` : ""}
+              <span class="directory-subtext">Homeowner</span>
             </td>
             <td>${escapeHtml(resident.address)}</td>
             <td class="directory-lot">${escapeHtml(resident.lot)}</td>
             <td>
               ${resident.email ? `<a href="mailto:${escapeHtml(resident.email)}">${escapeHtml(resident.email)}</a>` : ""}
               ${resident.phone ? `<span class="directory-subtext"><a href="tel:${escapeHtml(resident.phone)}">${escapeHtml(resident.phone)}</a></span>` : ""}
+              ${resident.email2 ? `<a class="directory-secondary-contact" href="mailto:${escapeHtml(resident.email2)}">${escapeHtml(resident.email2)}</a>` : ""}
+              ${resident.phone2 ? `<span class="directory-subtext"><a href="tel:${escapeHtml(resident.phone2)}">${escapeHtml(resident.phone2)}</a></span>` : ""}
             </td>
           </tr>`).join("")
       : `<tr><td colspan="4" class="directory-empty">No matching residents found.</td></tr>`;
@@ -158,7 +160,7 @@ Need to update your contact information or household listing? Submit a request t
   searchInput.addEventListener("input", () => {
     const query = searchInput.value.toLowerCase().trim();
     renderRows(allResidents.filter(resident =>
-      `${resident.name} ${resident.address} ${resident.lot} ${resident.email} ${resident.phone}`.toLowerCase().includes(query)
+      `${resident.name} ${resident.address} ${resident.lot} ${resident.email} ${resident.email2} ${resident.phone} ${resident.phone2}`.toLowerCase().includes(query)
     ));
   });
 

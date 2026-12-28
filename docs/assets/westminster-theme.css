@@ -1028,6 +1028,11 @@ html.is-homepage .md-main__inner {
   font-variant-numeric: tabular-nums;
 }
 
+.directory-secondary-contact {
+  display: block;
+  margin-top: 6px;
+}
+
 .directory-empty {
   padding: 28px !important;
   color: #64748b !important;
