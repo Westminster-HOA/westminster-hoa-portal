@@ -1,6 +1,5 @@
 // src/worker.js
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
-import { onRequestPost as handleDirectoryPost } from "../functions/api/directory.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -18,7 +17,7 @@ export default {
       if (request.method !== "POST") {
         return new Response("Method Not Allowed", { status: 405 });
       }
-      return handleDirectoryPost({ request, env, ctx });
+      return env.DIRECTORY.fetch(request);
     }
 
     // Redirect bookmarks and cached clients from the old combined deployment.

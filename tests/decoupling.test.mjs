@@ -8,7 +8,7 @@ import test from "node:test";
 import { buildPortal } from "../scripts/build.mjs";
 import worker from "../src/worker.js";
 import { onRequestPost } from "../functions/api/chat.js";
-import { onRequestPost as onDirectoryPost } from "../functions/api/directory.js";
+import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
 
 test("builds without archive input and removes documents from old combined output", t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "hoa-portal-test-"));
@@ -164,8 +164,27 @@ test("chat reports unavailable archive indexes instead of silently omitting docu
       DATA_ROOM: { fetch: async () => new Response("Unavailable", { status: 503 }) }
     }
   });
+
   assert.equal(response.status, 503);
   assert.match((await response.json()).error, /temporarily unavailable/);
+});
+
+test("portal proxies directory requests through the dedicated service", async () => {
+  const expected = Response.json({ residents: [] });
+  const request = new Request("https://portal.example/api/directory", {
+    method: "POST",
+    body: JSON.stringify({ password: "provided-by-resident" })
+  });
+  const response = await worker.fetch(request, {
+    DIRECTORY: {
+      fetch: async forwarded => {
+        assert.equal(forwarded, request);
+        return expected;
+      }
+    },
+    ASSETS: { fetch: async () => assert.fail("Directory requests must not reach static assets") }
+  });
+  assert.equal(response, expected);
 });
 
 test("directory unlocks live records from the published Zoho worksheet", async t => {
@@ -187,19 +206,19 @@ test("directory unlocks live records from the published Zoho worksheet", async t
       }]
     });
   });
-  const response = await onDirectoryPost({
-    request: new Request("https://portal.example/api/directory", {
+  const response = await handleDirectoryRequest(
+    new Request("https://portal.example/api/directory", {
       method: "POST",
       body: JSON.stringify({ password: "community-password" })
     }),
-    env: {
+    {
       DIRECTORY_PASSWORD: "community-password",
       ZOHO_REFRESH_TOKEN: "refresh",
       ZOHO_CLIENT_ID: "client",
       ZOHO_CLIENT_SECRET: "secret",
       ZOHO_SHEET_WORKBOOK_ID: "workbook"
     }
-  });
+  );
   assert.equal(response.status, 200);
   assert.deepEqual((await response.json()).residents, [{
     name: "Resident One",

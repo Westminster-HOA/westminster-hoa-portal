@@ -130,9 +130,10 @@ map stays within the content width and navigation uses the normal drawer.
 A separate link opens the full map even if the embed is unavailable.
 Map content and controls remain managed by the independent Worker.
 
-## Independent portal and Data Room deployment
+## Independent portal, Directory, and Data Room deployment
 
-This repository builds only the portal. The separate public
+This repository builds the portal and keeps the independent Directory Worker
+source under `workers/directory/`. The separate public
 `justin-lelacheur/westminster-hoa-data-room` repository owns the daily read-only
 Drive sync, document assets, manifests, oversized R2 uploads, and its own Worker.
 Neither pipeline clones or rebuilds the other repository.
@@ -165,6 +166,14 @@ Archive outages do not prevent portal builds or ordinary page loads; the
 explorer shows its existing Retry state and chat reports index failures.
 No Office/PDF text extraction is performed for AI indexing.
 
+The resident directory is isolated behind the `DIRECTORY` service binding to
+`westminster-hoa-directory`. The portal's `/api/directory` route is only a proxy;
+the directory password and Zoho credentials belong to the Directory Worker, not
+the portal. The custom hostname `directory.westminsterhoa.com` routes to that
+standalone Worker and accepts only `POST /api/directory`. The Worker reads the
+current Zoho worksheet on unlock and returns only the displayed resident fields;
+it does not retain or synchronize a second roster copy.
+
 ### Cloudflare Workers (current deployment)
 
 1. Deploy `westminster-hoa-data-room` first, following that repository's README.
@@ -175,8 +184,11 @@ No Office/PDF text extraction is performed for AI indexing.
    checked-in custom build configuration and uploads the `site/` static assets.
 3. Set `PYTHON_VERSION=3.11` and `NODE_VERSION=22` in the build environment.
    Keep the existing API secrets on the Worker.
-4. Deploy the portal with its checked-in `DATA_ROOM` service binding pointing at
-   `westminster-hoa-data-room`. Keep both Workers in the same Cloudflare account.
+4. Deploy `westminster-hoa-directory` from `workers/directory/`. Configure its
+   `DIRECTORY_PASSWORD`, `ZOHO_REFRESH_TOKEN`, `ZOHO_CLIENT_ID`,
+   `ZOHO_CLIENT_SECRET`, and `ZOHO_SHEET_WORKBOOK_ID` secrets in that Worker.
+5. Deploy the portal with its checked-in `DATA_ROOM` and `DIRECTORY` service
+   bindings. Keep all Workers in the same Cloudflare account.
 5. Verify the archive manifest, preview/download links, and chat. Running the
    Drive workflow must deploy only the Data Room Worker, not this portal.
 

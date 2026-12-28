@@ -14,6 +14,10 @@
     {
       "binding": "DATA_ROOM",
       "service": "westminster-hoa-data-room"
+    },
+    {
+      "binding": "DIRECTORY",
+      "service": "westminster-hoa-directory"
     }
   ],
   "observability": {

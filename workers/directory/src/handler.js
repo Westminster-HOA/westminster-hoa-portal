@@ -1,6 +1,8 @@
-// functions/api/directory.js
-export async function onRequestPost(context) {
-  const { request, env } = context;
+export async function handleDirectoryRequest(request, env) {
+  if (request.method !== "POST") {
+    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
+  }
+
   try {
     const body = await request.json().catch(() => ({}));
     const submittedPassword = String(body.password || "").trim();
@@ -47,13 +49,13 @@ export async function onRequestPost(context) {
       return "";
     };
     const residents = (sheetData.records || [])
-      .map(r => ({
-        name: getField(r, ["Full Name", "Name", "Household / Resident"]),
-        address: getField(r, ["Street Address", "Address"]),
-        lot: getField(r, ["Lot / Unit", "Lot", "Lot Number", "Unit"]),
-        email: getField(r, ["Email", "Email Address"]),
-        phone: getField(r, ["Phone", "Phone Number", "Mobile"]),
-        type: getField(r, ["Resident Type", "Type", "Household Type"])
+      .map(record => ({
+        name: getField(record, ["Full Name", "Name", "Household / Resident"]),
+        address: getField(record, ["Street Address", "Address"]),
+        lot: getField(record, ["Lot / Unit", "Lot", "Lot Number", "Unit"]),
+        email: getField(record, ["Email", "Email Address"]),
+        phone: getField(record, ["Phone", "Phone Number", "Mobile"]),
+        type: getField(record, ["Resident Type", "Type", "Household Type"])
       }))
       .filter(resident => resident.name);
 
@@ -61,7 +63,7 @@ export async function onRequestPost(context) {
       { residents, count: residents.length },
       { headers: { "Cache-Control": "no-store" } }
     );
-  } catch (err) {
+  } catch {
     return Response.json({ error: "Server error loading directory." }, { status: 500 });
   }
 }
