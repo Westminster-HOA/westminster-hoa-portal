@@ -35,8 +35,8 @@ Where applicable, the original images were cropped, resized, and converted to We
 The homepage icons are from the Noun Project:
 
 - **ACC Request:** "Shovel" by Icon Designer, [Noun Project](https://thenounproject.com/icon/shovel-6486696/).
-- **Directory:** "spreadsheet" by Icon Designer, [Noun Project](https://thenounproject.com/icon/spreadsheet-5687138/).
-- **Governing Documents:** "archive" by Icon Designer, [Noun Project](https://thenounproject.com/icon/archive-5483790/).
+- **Directory:** "action items" by Icon Designer, [Noun Project](https://thenounproject.com/icon/action-items-6104151/).
+- **Governing Documents:** "balance scale" by Icon Designer, [Noun Project](https://thenounproject.com/icon/balance-scale-6127974/).
 - **Community Events:** "Calendar" by Icon Designer, [Noun Project](https://thenounproject.com/icon/calendar-8139111/).
 
 The PNG icon files were converted to WebP for web display.
