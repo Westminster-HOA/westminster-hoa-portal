@@ -191,7 +191,12 @@ test("directory unlocks live records from the published Zoho worksheet", async t
   let requestCount = 0;
   t.mock.method(globalThis, "fetch", async (url, options) => {
     requestCount += 1;
-    if (requestCount === 1) return Response.json({ access_token: "sheet-token" });
+    const endpoint = new URL(url);
+    if (requestCount === 1) {
+      assert.equal(endpoint.hostname, "accounts.zoho.com");
+      return Response.json({ access_token: "sheet-token" });
+    }
+    assert.equal(endpoint.hostname, "sheet.zoho.com");
     const form = new URLSearchParams(options.body);
     assert.equal(form.get("worksheet_name"), "Member Directory (Update May26)");
     assert.equal(options.headers.Authorization, "Zoho-oauthtoken sheet-token");

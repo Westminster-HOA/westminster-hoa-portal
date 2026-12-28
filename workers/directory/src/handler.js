@@ -17,8 +17,9 @@ export async function handleDirectoryRequest(request, env) {
       client_secret: env.ZOHO_CLIENT_SECRET,
       grant_type: "refresh_token"
     });
-    const tokenHost = ["https:/", "zoho.com", "oauth", "v2", "token"].join("/");
-    const tokenRes = await fetch(`${tokenHost}?${tokenParams}`, { method: "POST" });
+    const tokenRes = await fetch(`https://accounts.zoho.com/oauth/v2/token?${tokenParams}`, {
+      method: "POST"
+    });
     const tokenData = await tokenRes.json();
     if (!tokenData.access_token) {
       return Response.json({ error: "Unable to authenticate with directory service." }, { status: 502 });
@@ -28,8 +29,7 @@ export async function handleDirectoryRequest(request, env) {
       method: "worksheet.records.fetch",
       worksheet_name: env.ZOHO_SHEET_WORKSHEET_NAME || "Member Directory (Update May26)"
     });
-    const sheetHost = ["https:/", "zoho.com", "api", "v2", env.ZOHO_SHEET_WORKBOOK_ID].join("/");
-    const sheetRes = await fetch(sheetHost, {
+    const sheetRes = await fetch(`https://sheet.zoho.com/api/v2/${env.ZOHO_SHEET_WORKBOOK_ID}`, {
       method: "POST",
       headers: {
         "Authorization": `Zoho-oauthtoken ${tokenData.access_token}`,
