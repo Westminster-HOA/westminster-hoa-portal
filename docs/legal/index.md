@@ -39,7 +39,7 @@ The homepage icons are from the Noun Project:
 - **Governing Documents:** "Folder" by Juicy Fish,
 [Noun Project](https://thenounproject.com/icon/folder-6652998/), under the
 [Creative Commons Attribution 3.0 license (CC BY 3.0)](https://creativecommons.org/licenses/by/3.0/).
-- **Community Events:** "Calendar" by Moch Rizki Eko Waluyo, [Noun Project](https://thenounproject.com/icon/calendar-8424545/).
+- **Community Events:** "calendar icon" by Muhammad Vivaldi, [Noun Project](https://thenounproject.com/icon/calendar-icon-2016573/).
 
 The PNG icon files were converted to WebP for web display.
 
