@@ -800,7 +800,7 @@ html.is-homepage .md-main__inner {
 
 .wm-card-desc {
   max-width: none;
-  padding-right: 0;
+  padding-right: 3rem;
   font-size: 0.74rem;
   line-height: 1.5;
   color: #5d6865;
