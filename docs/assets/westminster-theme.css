@@ -450,13 +450,24 @@ html.is-homepage .md-tabs__item--active::after {
   transform: translateX(-50%);
 }
 
-.wm-weather-frame {
+.wm-weather-frame-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 302.4px;
   height: var(--wm-weather-height);
+  flex: 0 0 auto;
+}
+
+.wm-weather-frame {
+  width: 210px;
+  height: 72px;
   border: none;
   background: transparent;
   overflow: hidden;
   display: block;
+  flex: 0 0 auto;
+  transform: scale(1.44);
 }
 
 .md-footer {
@@ -905,7 +916,7 @@ html.is-homepage .md-main__inner {
 @media (max-width: 768px) {
   :root {
     --wm-header-logo-height: 57.6px;
-    --wm-weather-height: 86.4px;
+    --wm-weather-height: 92.16px;
   }
 
   .wm-header-row {
@@ -919,8 +930,13 @@ html.is-homepage .md-main__inner {
     gap: 0.2rem;
   }
 
-  .wm-weather-frame {
+  .wm-weather-frame-wrap {
     width: 213.12px;
+  }
+
+  .wm-weather-frame {
+    width: 148px;
+    height: 64px;
   }
 
   .wm-full-hero {
@@ -1062,7 +1078,7 @@ html.is-homepage .md-main__inner {
   html.is-homepage .wm-header-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 88px 44px;
+    grid-template-rows: 92px 44px;
     gap: 4px 16px;
     height: auto;
     padding-block: 4px 8px;
@@ -1078,9 +1094,10 @@ html.is-homepage .md-main__inner {
     justify-self: start;
   }
 
-  html.is-homepage .wm-weather-frame {
+  html.is-homepage .wm-weather-frame-wrap {
     grid-area: 1 / 2;
     justify-self: end;
+    align-self: center;
   }
 
   html.is-homepage .wm-header-row [for="__drawer"] {

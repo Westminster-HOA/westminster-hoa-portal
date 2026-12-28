@@ -25,7 +25,9 @@
           {% include "partials/search.html" %}
         {% endif %}
         {% if page.meta is defined and page.meta.is_homepage %}
-          <iframe src="https://weather.westminsterhoa.com/" title="Westminster neighborhood weather" class="wm-weather-frame" scrolling="no" allowtransparency="true"></iframe>
+          <span class="wm-weather-frame-wrap">
+            <iframe src="https://weather.westminsterhoa.com/" title="Westminster neighborhood weather" class="wm-weather-frame" scrolling="no" allowtransparency="true"></iframe>
+          </span>
         {% endif %}
       </div>
     </div>
