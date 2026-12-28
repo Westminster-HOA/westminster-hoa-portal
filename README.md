@@ -41,8 +41,8 @@ duplicated inline styles. The template sets the page class in the head before
 content renders. Interior pages retain the theme's shared typography; the Data
 Room keeps its wider layout. On compact screens, the floating table-of-contents
 control sits above the AI button rather than underneath it.
-Interior copyright and Legal links wrap together on the left so floating controls
-cannot cover the Legal link.
+Copyright and Legal links wrap together on the left; a Made with Zensical credit
+appears on the right, with space for floating controls on smaller screens.
 The homepage header remains transparent as the page scrolls, with the hero
 extending behind it. Section labels link to Home before the section name and
 use regular-weight dark text.
@@ -62,8 +62,8 @@ and a decorative icon to the left of its title. Noun Project icons are converted
 losslessly to WebP. Their creator credits, source
 links, and CC BY 3.0 license are listed in the Legal page's Icon Credits section.
 Previous/next-page navigation stays white with dark links, matching the body on
-every document page. The thin black footer below it contains the copyright and
-one Legal link; the copyright can wrap on narrow screens.
+every document page. The thin black footer below it contains the copyright, a
+Legal link, and the Zensical credit; content can wrap on narrow screens.
 The Legal page links to the privacy/cookie policy and terms.
 
 ## Fonts and icons
