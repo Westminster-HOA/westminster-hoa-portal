@@ -640,9 +640,9 @@ html.is-homepage .md-main__inner {
   max-width: 930px;
   margin: 0;
   color: #ffffff;
-  font-family: "Abril Fatface", Georgia, "Times New Roman", serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(3.1rem, 5.8vw, 5.7rem);
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 0.96;
   text-shadow: 0 4px 32px rgba(0, 0, 0, 0.28);
@@ -650,8 +650,8 @@ html.is-homepage .md-main__inner {
 
 .wm-hero-copy h1 em {
   color: #ffffff;
-  font-style: normal;
-  font-weight: 400;
+  font-style: italic;
+  font-weight: 700;
 }
 
 .wm-hero-sub {
