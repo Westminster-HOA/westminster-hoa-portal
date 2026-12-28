@@ -706,8 +706,8 @@ html.is-homepage .md-main__inner {
   width: calc(100% - 9.5rem);
   max-width: 1230px;
   margin: 3rem auto 0;
-  padding-bottom: 1.5rem;
   padding: 0;
+  padding-bottom: 1.5rem;
 }
 
 .wm-grid {
