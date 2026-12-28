@@ -635,14 +635,23 @@ html.is-homepage .md-main__inner {
 .wm-hero-clouds {
   position: absolute;
   top: 0;
-  right: -15%;
+  right: 0;
   bottom: auto;
-  left: -15%;
+  left: 0;
   z-index: 0;
   height: 25%;
+  overflow: hidden;
   pointer-events: none;
-  background: url("/assets/images/hero-clouds.webp") center top / cover no-repeat;
   opacity: 0.62;
+  -webkit-mask: url("/assets/images/hero-sky-mask.webp") 0 0 / 100% 100% no-repeat;
+  mask: url("/assets/images/hero-sky-mask.webp") 0 0 / 100% 100% no-repeat;
+}
+
+.wm-hero-clouds::before {
+  position: absolute;
+  inset: 0 -15%;
+  content: "";
+  background: url("/assets/images/hero-clouds.webp") center top / cover no-repeat;
   animation: wm-cloud-drift 24s linear infinite alternate;
   will-change: transform;
 }
