@@ -9,7 +9,7 @@
           {% include ".icons/material/menu.svg" %}
         </label>
         <a href="/" title="Westminster at Crabapple" style="display:inline-flex; align-items:center; text-decoration:none;">
-          <img src="/assets/images/Westminster-Logo-Black.webp" alt="Westminster at Crabapple" class="wm-header-logo" width="384" height="384">
+          <img src="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %}" alt="Westminster at Crabapple" class="wm-header-logo" width="384" height="384">
         </a>
       </div>
 
@@ -207,6 +207,17 @@
           scrollFrame = 0;
         });
       };
+      if (document.documentElement.classList.contains("is-document")) {
+        document.querySelectorAll(".md-sidebar--primary .md-nav__item--nested > .md-nav__toggle").forEach((toggle) => {
+          const label = toggle.parentElement.querySelector(":scope > label.md-nav__link");
+          const nav = toggle.parentElement.querySelector(":scope > .md-nav");
+          if (label) label.tabIndex = 0;
+          const syncExpanded = () => nav?.setAttribute("aria-expanded", String(toggle.checked));
+          toggle.checked = false;
+          toggle.addEventListener("change", syncExpanded);
+          syncExpanded();
+        });
+      }
       buildDocumentToc();
       syncDrawer();
       normalizeAccessibility();

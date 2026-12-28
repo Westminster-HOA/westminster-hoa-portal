@@ -4,10 +4,11 @@ Westminster at Crabapple HOA website, built with Zensical.
 
 ## Header logo
 
-Use WebP for site image assets. All pages use `Westminster-Logo-Black.webp` in
-the header. It is a 384px lossless WebP export from the original high-resolution
-artwork, with excess transparent padding trimmed and transparency preserved.
-Keep this high-density export rather than enlarging the old 250px black logo.
+Use WebP for site image assets. The homepage header uses
+`Westminster-Logo-White.webp`; other pages use `Westminster-Logo-Black.webp`.
+Both are 384px lossless WebP exports from the original high-resolution artwork,
+with excess transparent padding trimmed and transparency preserved.
+Keep these high-density exports rather than enlarging the old 250px black logo.
 The header logo renders at 72px high, or 64px on screens up to 768px wide,
 with its original aspect ratio.
 
@@ -29,9 +30,9 @@ by 30px gutters. The centered layout has a 1,240px maximum width and 24px outer
 margins (20px on phones). Sidebar positioning is explicitly reset at this same
 breakpoint so the native drawer and floating table of contents cannot overlap
 the desktop article. The homepage and Data Room keep their separate layouts.
-Sidebar groups use Zensical's native collapsible navigation. Only the current
-page's ancestor groups start expanded; unrelated sections and subgroups stay
-collapsed. User toggles are not reset when the drawer opens or the page updates.
+Sidebar groups use Zensical's native collapsible navigation. All groups start
+collapsed on interior pages, including the current page's ancestors. User
+toggles are not reset when the drawer opens.
 The menu starts with Home; the theme's duplicate site-name heading is hidden.
 Do not force nested navigation lists visible or check every navigation toggle.
 Shared page layouts, sidebar breakpoints, section labels (`wm-page-eyebrow`),
@@ -42,9 +43,9 @@ Room keeps its wider layout. On compact screens, the floating table-of-contents
 control sits above the AI button rather than underneath it.
 Interior copyright and Legal links wrap together on the left so floating controls
 cannot cover the Legal link.
-The homepage header uses the same styling and scroll behavior as interior pages.
-The weather iframe's white artwork is inverted for the light header. Section
-labels link to Home before the section name and use regular-weight dark text.
+The homepage header remains transparent as the page scrolls, with the hero
+extending behind it. Section labels link to Home before the section name and
+use regular-weight dark text.
 Links, navigation indicators, scrollbar hover states, and document-explorer
 icons use dark foregrounds; existing background shading remains unchanged.
 

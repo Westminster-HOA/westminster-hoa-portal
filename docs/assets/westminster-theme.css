@@ -154,6 +154,15 @@ html.is-document .md-sidebar--secondary .md-nav__link--active {
     display: flex;
   }
 
+  html.is-document .md-sidebar--primary .md-nav__item--nested > label.md-nav__link {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  html.is-document .md-sidebar--primary .md-nav__toggle:not(:checked) ~ .md-nav {
+    display: none;
+  }
+
   html.is-document .wm-header-row [for="__drawer"] {
     display: none;
   }
@@ -318,6 +327,29 @@ img.wm-header-logo {
   display: none;
 }
 
+html.is-homepage .wm-header-actions .md-search__button::before {
+  background-color: #ffffff;
+}
+
+html.is-homepage .wm-header-actions .md-search__button {
+  color: #ffffff;
+}
+
+html.is-homepage .md-tabs__item--active {
+  border-bottom-color: transparent;
+}
+
+html.is-homepage .md-tabs__item--active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.35rem;
+  width: 1rem;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.65);
+  transform: translateX(-50%);
+}
+
 .wm-weather-frame {
   width: 210px;
   height: var(--wm-header-logo-height);
@@ -325,7 +357,6 @@ img.wm-header-logo {
   background: transparent;
   overflow: hidden;
   display: block;
-  filter: invert(1);
 }
 
 .md-footer {
@@ -399,6 +430,28 @@ html.is-homepage .md-main {
   background: #000000;
 }
 
+html.is-homepage .md-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+
+html.is-homepage .md-header,
+html.is-homepage .md-tabs {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  color: #ffffff !important;
+}
+
+html.is-homepage .md-header__button,
+html.is-homepage .md-header__title,
+html.is-homepage .md-tabs__link,
+html.is-homepage .md-search__input::placeholder {
+  color: #ffffff !important;
+}
+
 /* Remove the theme's content spacing around the homepage hero. */
 html.is-homepage .md-main,
 html.is-homepage .md-main__inner,
@@ -424,8 +477,8 @@ html.is-homepage .md-main__inner {
   position: relative;
   width: 100%;
   margin-top: 0;
-  min-height: calc(100vh - 80px);
-  min-height: calc(100svh - 80px);
+  min-height: 100vh;
+  min-height: 100svh;
   box-sizing: border-box;
   padding: 5.5rem 0 1.5rem;
   display: flex;
@@ -571,7 +624,6 @@ html.is-homepage .md-main__inner {
   }
 
   .wm-full-hero {
-    min-height: calc(100svh - 72px);
     padding: 5.5rem 0 1rem;
   }
   .wm-home-section {
@@ -593,10 +645,6 @@ html.is-homepage .md-main__inner {
 }
 
 @media (max-width: 359px) {
-  .wm-full-hero {
-    min-height: calc(100svh - 124px);
-  }
-
   html.is-homepage .wm-header-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
