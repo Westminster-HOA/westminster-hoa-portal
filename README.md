@@ -10,7 +10,7 @@ Both are 384px lossless WebP exports from the original high-resolution artwork,
 with excess transparent padding trimmed and transparency preserved.
 Keep these high-density exports rather than enlarging the old 250px black logo.
 The header logo renders at 69.12px high, or 57.6px on screens up to 768px wide,
-with its original aspect ratio and 16px of vertical breathing room.
+with its original aspect ratio and proportional vertical breathing room.
 
 The favicon is derived from the black logo, with its padding trimmed and the
 mark centered on a transparent square canvas. Every portal page uses one
@@ -107,8 +107,8 @@ The homepage embeds the existing `tempest-widget` Cloudflare Worker at
 `https://weather.westminsterhoa.com/`. That hostname is configured as a Worker
 Custom Domain, not a portal route. Weather Worker updates do not require a
 portal rebuild; the iframe loads independently in the browser.
-The widget keeps a separate 72px frame height (64px on phones), so reducing the
-logo does not shrink the weather graphic along with it. Temperature and
+The widget stays proportional to the header logo with a 103.68px frame height
+(86.4px on phones). Temperature and
 conditions both use 12px type (11px on phones) with regular (400) weight.
 Conditions wrap within the available space rather than running off the edge.
 These internal styles live in the separate Worker's source; the portal

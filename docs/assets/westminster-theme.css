@@ -5,7 +5,7 @@
   --md-accent-fg-color: #202124;
   --md-typeset-a-color: #202124;
   --wm-header-logo-height: 69.12px;
-  --wm-weather-height: 72px;
+  --wm-weather-height: 103.68px;
 }
 
 .wm-page-eyebrow {
@@ -307,8 +307,8 @@ img.wm-header-logo {
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem;
-  height: 80px;
-  min-height: 80px;
+  height: 112px;
+  min-height: 112px;
   padding-top: 0;
   padding-bottom: 0;
   padding-inline: 16px;
@@ -451,7 +451,7 @@ html.is-homepage .md-tabs__item--active::after {
 }
 
 .wm-weather-frame {
-  width: 210px;
+  width: 302.4px;
   height: var(--wm-weather-height);
   border: none;
   background: transparent;
@@ -905,12 +905,12 @@ html.is-homepage .md-main__inner {
 @media (max-width: 768px) {
   :root {
     --wm-header-logo-height: 57.6px;
-    --wm-weather-height: 64px;
+    --wm-weather-height: 86.4px;
   }
 
   .wm-header-row {
-    height: 72px;
-    min-height: 72px;
+    height: 96px;
+    min-height: 96px;
   }
 
   .wm-header-row,
@@ -920,7 +920,7 @@ html.is-homepage .md-main__inner {
   }
 
   .wm-weather-frame {
-    width: 148px;
+    width: 213.12px;
   }
 
   .wm-full-hero {
@@ -1062,7 +1062,7 @@ html.is-homepage .md-main__inner {
   html.is-homepage .wm-header-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 64px 44px;
+    grid-template-rows: 88px 44px;
     gap: 4px 16px;
     height: auto;
     padding-block: 4px 8px;
