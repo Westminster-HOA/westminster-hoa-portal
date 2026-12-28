@@ -541,6 +541,13 @@ html.is-homepage .md-main {
   background: #000000;
 }
 
+html.is-homepage .md-footer,
+html.is-homepage .md-footer-meta,
+html.is-homepage .md-footer-meta__inner {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 html.is-homepage .md-header {
   position: fixed;
   top: 0;
