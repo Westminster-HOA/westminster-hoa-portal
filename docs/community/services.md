@@ -53,26 +53,28 @@ Residents in Westminster at Crabapple have access to the following electric, nat
 ### Electric Service
 - **Georgia Power** is the sole electric utility provider for the neighborhood.
   - **Website & Account Management:** [Georgia Power](https://www.georgiapower.com)
-  - **Customer Service & Starting Service:** **1-888-660-5890** *(Mon–Fri, 7:00 AM–7:00 PM)*
-  - **24/7 Power Outages & Downed Lines:** **1-888-891-0938**, text `OUT` to **42797**, or check the [Georgia Power Outage & Storm Center](https://www.georgiapower.com/about/outages.html)
+  - **Customer Service & Starting Service:** 1-888-660-5890 (Mon–Fri, 7:00 AM–7:00 PM)
+  - **24/7 Power Outages & Downed Lines:** 1-888-891-0938, text `OUT` to **42797**, or check the [Georgia Power Outage & Storm Center](https://www.georgiapower.com/about/outages.html)
 
 ### Natural Gas
 Natural gas in Georgia is deregulated, allowing homeowners to choose from several certified marketers (such as **Georgia Natural Gas**, **Gas South**, **SCANA Energy**, or **Constellation**), with physical pipeline delivery managed by **Atlanta Gas Light (AGL)**.
 
 - **Georgia Natural Gas (GNG)** *(Popular local provider)*
   - **Website & Account Management:** [Georgia Natural Gas](https://gng.com)
-  - **Customer Service & Starting Service:** **770-850-6200** *(Metro Atlanta)* or **1-877-850-6200** *(Mon–Fri, 7:00 AM–8:00 PM; Sat, 8:00 AM–5:00 PM)*
-  - **24/7 Gas Leak / Emergency Line:** **770-907-4231** *(Metro Atlanta)* or **1-877-427-4321**
+  - **Customer Service & Starting Service:**770-850-6200(Metro Atlanta) or 1-877-850-6200 (Mon–Fri, 7:00 AM–8:00 PM; Sat, 8:00 AM–5:00 PM)
+  - **24/7 Gas Leak / Emergency Line:** 770-907-4231 (Metro Atlanta) or 1-877-427-4321
 
 ### Wired Internet & TV
 Two high-speed wired internet providers service the community:
 
 **AT&T Fiber**
   - Website & Availability Check: [AT&T Home Internet](https://www.att.com/internet/)
-  - **New Service:** **1-866-861-6075**
-  - **Billing & Tech Support:** **1-800-288-2020** or the [AT&T Internet Support](https://www.att.com/support/internet/) portal
+  - **New Service:** 1-866-861-6075
+  - **Billing & Tech Support:** 1-800-288-2020 
+  - or the [AT&T Internet Support](https://www.att.com/support/internet/) portal
 
 **Comcast Xfinity**
   - **Website & Plans:** [Xfinity](https://www.xfinity.com)
-  - **New Service:** **1-855-870-1311**
-  - **24/7 Customer & Tech Support:** **1-800-XFINITY (1-800-934-6489)** or the [Xfinity Support](https://www.xfinity.com/support/) portal
+  - **New Service:** 1-855-870-1311
+  - **24/7 Customer & Tech Support:** 1-800-XFINITY (1-800-934-6489) 
+  - or the [Xfinity Support](https://www.xfinity.com/support/) portal

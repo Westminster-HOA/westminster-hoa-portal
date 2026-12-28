@@ -43,53 +43,81 @@ export function sortEvents(events) {
 }
 
 export async function extractSource(page, source) {
+  if (source.id === "alpharetta") return extractAlpharettaFeed(source);
   await page.goto(source.url, { waitUntil: "networkidle2", timeout: 45_000 });
   await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 2_500)));
   if (source.id === "milton") return extractMilton(page);
-  if (source.id === "alpharetta") return extractAlpharetta(page);
   if (source.id === "awesome-alpharetta") return extractAwesomeAlpharetta(page);
   return [];
 }
 
 async function extractMilton(page) {
-  const current = await page.evaluate(() => [...document.querySelectorAll('a[href*="/Home/Components/Calendar/Event/"]')].map(link => {
-    const cell = link.closest("td");
-    const parentText = link.parentElement?.textContent || "";
-    const time = parentText.match(/\b\d{1,2}:\d{2}\s*[AP]M\b/i)?.[0] || "";
-    const dateLabel = cell?.getAttribute("aria-label")?.replace(/^Scheduled events,\s*/i, "") || "";
-    return { title: link.textContent.trim(), start: `${dateLabel} ${time}`.trim(), location: "", url: link.href };
+  const collect = () => page.evaluate(() => [...document.querySelectorAll("a[href]")].flatMap(link => {
+    const href = link.getAttribute("href") || "";
+    if (!/\/(?:home\/components\/)?calendar\/event\//i.test(href) &&
+        !/calendar\.aspx\?[^#]*(?:eid|eventid)=/i.test(href)) return [];
+    const title = link.textContent.replace(/\s+/g, " ").trim();
+    if (!title) return [];
+    const container = link.closest("[data-date], td, li, article") || link.parentElement;
+    const dateElement = link.closest("[data-date]") || [container, ...(container?.querySelectorAll("[data-date], [aria-label]") || [])]
+      .find(element => /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b/i.test(element.getAttribute("data-date") || element.getAttribute("aria-label") || ""));
+    const dateLabel = (dateElement?.getAttribute("data-date") || dateElement?.getAttribute("aria-label") || "")
+      .replace(/^Scheduled events,\s*/i, "");
+    const context = `${dateLabel} ${container?.textContent || link.parentElement?.textContent || ""}`;
+    const time = context.match(/\b\d{1,2}:\d{2}\s*[AP]M\b/i)?.[0] || "";
+    return [{ title, start: `${dateLabel} ${time}`.trim(), location: "", url: link.href }];
   }));
-  const next = await page.$eval('.calendar-module--right a[href*="calendar"], a[href*="curm-"]', link => link.href).catch(() => "");
+  await page.waitForTimeout(2_000);
+  const current = await collect();
+  const next = await page.evaluate(() => {
+    const candidates = [...document.querySelectorAll("a[href]")];
+    return candidates.find(link =>
+      /(?:next month|next events|go to next)/i.test(`${link.getAttribute("aria-label") || ""} ${link.title || ""} ${link.textContent}`) ||
+      /[?&]curm=(?:0?[2-9]|1[0-2])\b/i.test(link.href)
+    )?.href || "";
+  });
   if (!next) return current;
   await page.goto(next, { waitUntil: "networkidle2", timeout: 45_000 });
-  await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1_500)));
-  const upcoming = await page.evaluate(() => [...document.querySelectorAll('a[href*="/Home/Components/Calendar/Event/"]')].map(link => {
-    const cell = link.closest("td");
-    const time = link.parentElement?.textContent.match(/\b\d{1,2}:\d{2}\s*[AP]M\b/i)?.[0] || "";
-    const dateLabel = cell?.getAttribute("aria-label")?.replace(/^Scheduled events,\s*/i, "") || "";
-    return { title: link.textContent.trim(), start: `${dateLabel} ${time}`.trim(), location: "", url: link.href };
-  }));
-  return [...current, ...upcoming];
+  await page.waitForTimeout(2_000);
+  return [...current, ...await collect()];
 }
 
-async function extractAlpharetta(page) {
-  return page.evaluate(() => {
-    const results = [];
-    const seen = new Set();
-    document.querySelectorAll(".fc-event").forEach(link => {
-      const label = link.getAttribute("aria-label") || "";
-      const title = link.querySelector(".fc-event-title")?.textContent.trim() || "";
-      const id = link.getAttribute("data-id") || `${title}:${label}`;
-      if (seen.has(id)) return;
-      seen.add(id);
-      const date = link.closest("[data-date]")?.getAttribute("data-date") || "";
-      const rawTime = link.querySelector(".fc-event-time")?.textContent.trim() || "";
-      const time = rawTime
-        .replace(/^(\d+)([ap])$/i, "$1:00 $2m")
-        .replace(/^(\d{1,2}:\d{2})([ap])$/i, "$1 $2m");
-      results.push({ id, title, start: `${date} ${time}`.trim(), location: "", url: location.href });
-    });
-    return results;
+async function extractAlpharettaFeed(source) {
+  const pageResponse = await fetch(source.url);
+  if (!pageResponse.ok) throw new Error(`Alpharetta page request failed (${pageResponse.status})`);
+  const html = await pageResponse.text();
+  const token = html.match(/"userToken":"(Bearer [^"]+)"/)?.[1];
+  if (!token) throw new Error("Alpharetta calendar token was not found");
+  const start = new Date();
+  start.setUTCHours(0, 0, 0, 0);
+  const end = new Date(start);
+  end.setUTCDate(end.getUTCDate() + 31);
+  const query = new URLSearchParams({
+    "$top": "100",
+    "$skip": "0",
+    "$orderby": "data/eventdate/iv/startDate asc",
+    "$filter": `data/eventdate/iv/endDate ge ${start.toISOString()} and data/eventdate/iv/startDate le ${end.toISOString()}`
+  });
+  const response = await fetch(`https://content.civicplus.com/api/content/ga-alpharetta/event?${query}`, {
+    headers: { Authorization: token }
+  });
+  if (!response.ok) throw new Error(`Alpharetta event feed failed (${response.status})`);
+  const payload = await response.json();
+  return (payload.items || []).map(item => {
+    const data = item.data || {};
+    const title = data.title?.en || item.titles?.title?.en || "";
+    const eventDate = data.eventdate?.iv || {};
+    const link = data.EventLink?.iv || {};
+    const imageId = data.image?.iv?.[0];
+    return {
+      id: item.id || item.slug,
+      title,
+      start: eventDate.startDate,
+      end: eventDate.endDate,
+      location: data.location?.iv || data.EventLocation?.iv || "",
+      url: link.url || source.url,
+      image: imageId ? `https://content.civicplus.com/api/assets/ga-alpharetta/${imageId}?width=320&height=220&mode=crop` : ""
+    };
   });
 }
 
@@ -105,11 +133,14 @@ async function extractAwesomeAlpharetta(page) {
   }));
   const events = await collect();
   for (let index = 2; index <= 6; index += 1) {
-    const nextUrl = await page.evaluate(pageNumber =>
-      [...document.querySelectorAll('a[href]')].find(link =>
-        link.textContent.trim().toLowerCase().includes("next events") ||
-        link.href.endsWith(`/calendar/list/page/${pageNumber}/`)
-      )?.href || "", index).catch(() => "");
+    const nextUrl = await page.evaluate(pageNumber => {
+      const links = [...document.querySelectorAll("a[href]")];
+      return (
+        links.find(link => link.getAttribute("rel")?.split(/\s+/).includes("next")) ||
+        links.find(link => /next(?:\s+events)?/i.test(`${link.textContent} ${link.getAttribute("aria-label") || ""}`)) ||
+        links.find(link => link.href.endsWith(`/page/${pageNumber}/`) || link.href.includes(`/page/${pageNumber}/`))
+      )?.href || "";
+    }, index).catch(() => "");
     if (!nextUrl) break;
     await page.goto(nextUrl, { waitUntil: "networkidle2", timeout: 45_000 });
     await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1_500)));

@@ -25,14 +25,28 @@ export default {
 };
 
 export async function refreshEvents(env) {
-  const browser = await puppeteer.launch(env.MYBROWSER);
   const collected = [];
   const sources = {};
+  const previous = await env.EVENTS_CACHE.get(CACHE_KEY, "json");
+  let browser;
+  let browserLaunchError;
   try {
     for (const source of SOURCES) {
-      const page = await browser.newPage();
+      let page;
       try {
-        await page.setUserAgent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
+        if (source.id !== "alpharetta") {
+          if (!browser) {
+            if (browserLaunchError) throw browserLaunchError;
+            try {
+              browser = await puppeteer.launch(env.MYBROWSER);
+            } catch (error) {
+              browserLaunchError = error;
+              throw error;
+            }
+          }
+          page = await browser.newPage();
+          await page.setUserAgent("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
+        }
         const raw = await extractSource(page, source);
         const events = normalizeEvents(raw, source);
         collected.push(...events);
@@ -40,18 +54,24 @@ export async function refreshEvents(env) {
         sources[source.id] = { status: "ok", count: events.length, rawCount: raw.length, sample: events.length ? [] : summarizeUnnormalized(raw) };
       } catch (error) {
         console.error(`Event source ${source.id} failed`, error);
-        sources[source.id] = { status: "error", message: "Source unavailable" };
+        const staleEvents = source.id === "alpharetta"
+          ? []
+          : (previous?.events || []).filter(event => event.id.startsWith(`${source.id}:`));
+        collected.push(...staleEvents);
+        sources[source.id] = staleEvents.length
+          ? { status: "degraded", count: staleEvents.length, stale: true, message: "Using the last successful snapshot" }
+          : { status: "error", message: "Source unavailable" };
       } finally {
-        await page.close();
+        await page?.close();
       }
     }
+    const payload = { events: sortEvents(mergeDuplicateEvents(collected)), refreshedAt: new Date().toISOString(), sources };
+    await env.EVENTS_CACHE.put(CACHE_KEY, JSON.stringify(payload), { expirationTtl: TTL_SECONDS });
+    return payload;
   } finally {
-    await browser.close();
+    await browser?.close();
+    await env.EVENTS_CACHE.delete("refreshing");
   }
-  const payload = { events: sortEvents(mergeDuplicateEvents(collected)), refreshedAt: new Date().toISOString(), sources };
-  await env.EVENTS_CACHE.put(CACHE_KEY, JSON.stringify(payload), { expirationTtl: TTL_SECONDS });
-  await env.EVENTS_CACHE.delete("refreshing");
-  return payload;
 }
 
 function mergeDuplicateEvents(events) {
