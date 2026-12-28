@@ -627,7 +627,7 @@ html.is-homepage .md-main__inner {
 .wm-hero-copy {
   width: calc(100% - 4rem);
   max-width: 1140px;
-  margin: calc(5vh + 6rem) auto 0;
+  margin: 5vh auto 0;
   padding-bottom: clamp(1rem, 3vh, 2rem);
   animation: wm-hero-reveal 0.85s ease both;
 }
@@ -800,7 +800,7 @@ html.is-homepage .md-main__inner {
 .wm-card-title {
   min-height: 2.3em;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.2rem;
+  font-size: 1.08rem;
   line-height: 1.15;
   font-weight: 700;
   margin: 0;
@@ -811,8 +811,8 @@ html.is-homepage .md-main__inner {
   max-width: none;
   margin-top: auto;
   padding-right: 3.2rem;
-  font-size: 0.74rem;
-  line-height: 1.5;
+  font-size: 0.68rem;
+  line-height: 1.4;
   color: #5d6865;
   text-align: left;
 }
