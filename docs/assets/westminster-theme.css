@@ -721,10 +721,10 @@ html.is-homepage .md-main__inner {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.45rem;
-  height: 184px;
-  min-height: 184px;
-  padding: 16px 22px;
+  gap: 0.35rem;
+  height: 208px;
+  min-height: 208px;
+  padding: 18px 22px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.64);
   border-radius: 28px;
@@ -802,7 +802,8 @@ html.is-homepage .md-main__inner {
 
 .wm-card-desc {
   max-width: none;
-  padding-right: 3rem;
+  margin-top: auto;
+  padding-right: 3.2rem;
   font-size: 0.74rem;
   line-height: 1.5;
   color: #5d6865;
@@ -812,7 +813,7 @@ html.is-homepage .md-main__inner {
 .wm-card-arrow {
   position: absolute;
   right: 1.15rem;
-  bottom: 1.05rem;
+  bottom: 0.95rem;
   display: grid;
   width: 34px;
   height: 34px;
