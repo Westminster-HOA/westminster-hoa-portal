@@ -643,13 +643,13 @@ html.is-homepage .md-main__inner {
   pointer-events: none;
   background: url("/assets/images/hero-clouds.webp") center top / cover no-repeat;
   opacity: 0.62;
-  animation: wm-cloud-drift 42s ease-in-out infinite alternate;
+  animation: wm-cloud-drift 24s ease-in-out infinite alternate;
   will-change: transform;
 }
 
 @keyframes wm-cloud-drift {
-  from { transform: translate3d(-5%, 0, 0); }
-  to { transform: translate3d(5%, 0, 0); }
+  from { transform: translate3d(-9%, 0, 0); }
+  to { transform: translate3d(9%, 0, 0); }
 }
 
 .wm-hero-copy {
