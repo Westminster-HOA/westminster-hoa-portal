@@ -1,5 +1,5 @@
 (function () {
-  const API_URL = "https://events.westminsterhoa.com/api/events";
+  const API_URL = "https://events.westminsterhoa.com/api/events?channel=portal";
   let loadPromise;
 
   function escapeHtml(value) {

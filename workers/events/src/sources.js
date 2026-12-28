@@ -12,13 +12,14 @@ export function normalizeEvents(events, source, now = Date.now()) {
   const unique = new Map();
   for (const event of events) {
     const start = parseDate(event.start);
+    const end = parseDate(event.end);
     const title = clean(event.title);
     if (!start || start < cutoff || start >= horizon || !title || /^canceled\b/i.test(title)) continue;
     const normalized = {
       id: `${source.id}:${event.id || event.url || `${title}:${start.toISOString()}`}`,
       title,
       start: start.toISOString(),
-      end: parseDate(event.end)?.toISOString() || null,
+      end: end && end.getTime() - start.getTime() > 60_000 ? end.toISOString() : null,
       location: clean(event.location) || `${source.name} area`,
       source: source.name,
       url: absoluteUrl(event.url, source.url),
@@ -160,6 +161,10 @@ function parseDate(value) {
     .replace(/\s+-\s+\d{1,2}:\d{2}\s*[AP]M.*$/i, "")
     .replace(/\s+to\s+.*/i, "")
     .replace(/\b(\d{1,2})([ap])\b/i, "$1:00 $2m");
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/i.test(cleaned)) {
+    const timestamp = new Date(cleaned);
+    return Number.isFinite(timestamp.getTime()) ? timestamp : null;
+  }
   const monthName = "(January|February|March|April|May|June|July|August|September|October|November|December)";
   const named = cleaned.match(new RegExp(`(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\\s*${monthName}\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?\\s*(\\d{1,2}:\\d{2}\\s*[AP]M)?`, "i"))
     || cleaned.match(new RegExp(`${monthName}\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?\\s*(\\d{1,2}:\\d{2}\\s*[AP]M)?`, "i"));

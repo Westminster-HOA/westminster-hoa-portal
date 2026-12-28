@@ -287,4 +287,18 @@ test("event collector normalizes and deduplicates upcoming local events", () => 
     url: "https://www.awesomealpharetta.com/calendar/"
   }, now);
   assert.equal(awesome[0].start, "2026-12-28T13:30:00.000Z");
+
+  const alpharetta = normalizeEvents([{
+    id: "feed-event",
+    title: "City Council Meeting",
+    start: "2027-01-04T23:30:00Z",
+    end: "2027-01-05T01:00:00Z",
+    location: "City Hall"
+  }], {
+    id: "alpharetta",
+    name: "City of Alpharetta",
+    url: "https://www.alpharetta.ga.us/city-events"
+  }, now);
+  assert.equal(alpharetta[0].start, "2027-01-04T23:30:00.000Z");
+  assert.equal(alpharetta[0].end, "2027-01-05T01:00:00.000Z");
 });

@@ -54,9 +54,7 @@ export async function refreshEvents(env) {
         sources[source.id] = { status: "ok", count: events.length, rawCount: raw.length, sample: events.length ? [] : summarizeUnnormalized(raw) };
       } catch (error) {
         console.error(`Event source ${source.id} failed`, error);
-        const staleEvents = source.id === "alpharetta"
-          ? []
-          : (previous?.events || []).filter(event => event.id.startsWith(`${source.id}:`));
+        const staleEvents = (previous?.events || []).filter(event => event.id.startsWith(`${source.id}:`));
         collected.push(...staleEvents);
         sources[source.id] = staleEvents.length
           ? { status: "degraded", count: staleEvents.length, stale: true, message: "Using the last successful snapshot" }
@@ -106,6 +104,6 @@ function normalizeText(value) {
 function corsHeaders() {
   return {
     "Access-Control-Allow-Origin": "https://westminster-hoa-portal.westminster-hoa.workers.dev",
-    "Cache-Control": "public, max-age=300"
+    "Cache-Control": "public, max-age=60"
   };
 }
