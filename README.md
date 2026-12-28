@@ -16,8 +16,10 @@ The transparent 64px WebP favicon is derived from the black logo, with its
 padding trimmed and the mark centered on a square canvas. Dark browser themes
 use a white version of the same mark; both retain transparent backgrounds.
 
-The header uses a single 80px row (72px on phones) with the logo, desktop navigation links,
+The header uses an 80px row (72px on phones) with the logo, desktop navigation links,
 an icon-only search button, and the homepage weather widget.
+It keeps 16px of padding at both edges. Below 360px, the homepage uses two rows:
+logo and weather above, menu and search below, retaining all four controls.
 The search icon is centered without a filled button background, with a visible
 keyboard-focus outline. The homepage's active navigation item uses a short,
 subtle white indicator.
@@ -83,8 +85,10 @@ The homepage embeds the existing `tempest-widget` Cloudflare Worker at
 `https://weather.westminsterhoa.com/`. That hostname is configured as a Worker
 Custom Domain, not a portal route. Weather Worker updates do not require a
 portal rebuild; the iframe loads independently in the browser.
-The widget's temperature uses regular (400) font weight; this styling lives in
-the separate Worker's source, not the portal stylesheet.
+The widget matches the logo's 72px height (64px on phones). Its temperature uses
+36px type (28px on phones) with regular (400) weight. Conditions wrap within the
+available space rather than running off the edge. These internal styles live in
+the separate Worker's source; the portal stylesheet controls the iframe size.
 
 ## Independent portal and Data Room deployment
 

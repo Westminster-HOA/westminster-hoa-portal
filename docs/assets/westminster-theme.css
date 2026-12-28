@@ -122,6 +122,7 @@ img.wm-header-logo {
   min-height: 80px;
   padding-top: 0;
   padding-bottom: 0;
+  padding-inline: 16px;
 }
 
 .wm-header-brand,
@@ -219,8 +220,8 @@ html.is-homepage .md-tabs__item--active::after {
 }
 
 .wm-weather-frame {
-  width: 190px;
-  height: 64px;
+  width: 210px;
+  height: 72px;
   border: none;
   background: transparent;
   overflow: hidden;
@@ -526,8 +527,15 @@ html.is-homepage .md-main__inner {
     min-height: 72px;
   }
 
+  .wm-header-row,
+  .wm-header-brand,
+  .wm-header-actions {
+    gap: 0.2rem;
+  }
+
   .wm-weather-frame {
-    width: 140px;
+    width: 148px;
+    height: 64px;
   }
 
   .wm-full-hero {
@@ -552,13 +560,37 @@ html.is-homepage .md-main__inner {
 }
 
 @media (max-width: 359px) {
-  .wm-header-row,
-  .wm-header-brand,
-  .wm-header-actions {
-    gap: 0.2rem;
+  html.is-homepage .wm-header-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 64px 44px;
+    gap: 4px 16px;
+    height: auto;
+    padding-block: 4px 8px;
   }
 
-  .wm-weather-frame {
-    width: 125px;
+  html.is-homepage .wm-header-brand,
+  html.is-homepage .wm-header-actions {
+    display: contents;
+  }
+
+  html.is-homepage .wm-header-brand > a {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+
+  html.is-homepage .wm-weather-frame {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  html.is-homepage .wm-header-row [for="__drawer"] {
+    grid-area: 2 / 1;
+    justify-self: start;
+  }
+
+  html.is-homepage .wm-header-row [for="__search"] {
+    grid-area: 2 / 2;
+    justify-self: end;
   }
 }
