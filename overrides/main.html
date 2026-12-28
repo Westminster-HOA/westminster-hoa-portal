@@ -54,7 +54,7 @@
 
 {% block extrahead %}
   {{ super() }}
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/westminster-favicon-black-16.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/westminster-favicon-sharp-16.png">
   <script>
     document.documentElement.classList.add("{% if page.meta is defined and page.meta.is_homepage %}is-homepage{% elif page.meta is defined and page.meta.is_dataroom %}is-dataroom{% else %}is-document{% endif %}");
     {% if page.meta is defined and page.meta.hide is defined and "toc" in page.meta.hide %}

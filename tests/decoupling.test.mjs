@@ -56,14 +56,15 @@ test("plat map builds with an accessible embed, left navigation, and no right si
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, "docs/governance"), { recursive: true });
   fs.writeFileSync(path.join(root, "docs/index.md"), "# Home");
+  fs.copyFileSync(new URL("../docs/data-room.md", import.meta.url), path.join(root, "docs/data-room.md"));
   for (const name of ["documents.md", "articles.md", "bylaws.md", "ccrs.md", "plat-map-viewer.md"]) {
     fs.copyFileSync(new URL(`../docs/governance/${name}`, import.meta.url), path.join(root, "docs/governance", name));
   }
   fs.cpSync(new URL("../overrides", import.meta.url), path.join(root, "overrides"), { recursive: true });
   const config = fs.readFileSync(new URL("../zensical.toml", import.meta.url), "utf8");
-  assert.match(config, /^favicon = "\/assets\/images\/westminster-favicon-black-32\.png"$/m);
+  assert.match(config, /^favicon = "\/assets\/images\/westminster-favicon-sharp-32\.png"$/m);
   for (const size of [16, 32]) {
-    assert.ok(fs.existsSync(new URL(`../docs/assets/images/westminster-favicon-black-${size}.png`, import.meta.url)));
+    assert.ok(fs.existsSync(new URL(`../docs/assets/images/westminster-favicon-sharp-${size}.png`, import.meta.url)));
   }
   fs.writeFileSync(path.join(root, "zensical.toml"), `
 [project]
@@ -74,11 +75,11 @@ nav = [{ "Home" = "index.md" }, { "Governance" = [{ "Governing Documents" = [
   { "Bylaws" = "governance/bylaws.md" },
   { "CC&Rs" = "governance/ccrs.md" },
   { "Plat Maps" = "governance/plat-map-viewer.md" }
-] }] }]
+] }] }, { "Data Room" = "data-room.md" }]
 [project.theme]
 name = "zensical"
 custom_dir = "overrides"
-favicon = "/assets/images/westminster-favicon-black-32.png"
+favicon = "/assets/images/westminster-favicon-sharp-32.png"
 `);
   buildPortal({ projectDir: root });
   const html = fs.readFileSync(path.join(root, "site/governance/plat-map-viewer/index.html"), "utf8");
@@ -104,13 +105,13 @@ favicon = "/assets/images/westminster-favicon-black-32.png"
   }
   const home = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
   assert.doesNotMatch(home, /classList\.add\("has-no-toc"\)/);
-  for (const built of [home, html, ...["documents", "articles", "bylaws", "ccrs"].map(page =>
+  for (const built of [home, fs.readFileSync(path.join(root, "site/data-room/index.html"), "utf8"), html, ...["documents", "articles", "bylaws", "ccrs"].map(page =>
     fs.readFileSync(path.join(root, `site/governance/${page}/index.html`), "utf8")
   )]) {
     const icons = [...built.matchAll(/<link\s+rel="icon"[^>]*>/g)].map(match => match[0]);
     assert.equal(icons.length, 2);
-    assert.ok(icons.some(icon => icon.includes('href="/assets/images/westminster-favicon-black-32.png"')));
-    assert.ok(icons.some(icon => icon.includes('sizes="16x16"') && icon.includes('href="/assets/images/westminster-favicon-black-16.png"')));
+    assert.ok(icons.some(icon => icon.includes('href="/assets/images/westminster-favicon-sharp-32.png"')));
+    assert.ok(icons.some(icon => icon.includes('sizes="16x16"') && icon.includes('href="/assets/images/westminster-favicon-sharp-16.png"')));
     assert.doesNotMatch(icons.join("\n"), /media=|\.\.\/assets/);
   }
 });

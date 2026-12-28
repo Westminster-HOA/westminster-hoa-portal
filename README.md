@@ -15,8 +15,10 @@ with its original aspect ratio and 16px of vertical breathing room.
 The favicon is derived from the black logo, with its padding trimmed and the
 mark centered on a transparent square canvas. Every portal page uses the same
 root-absolute 16px and 32px PNG variants so Safari cannot associate different
-relative icon URLs with different page paths. The marks are contrast-adjusted
-at native favicon sizes so their fine lines remain visible. A root
+relative icon URLs with different page paths. The versioned sharp asset names
+force browsers to replace any favicon cached under an earlier URL. The marks
+are contrast-adjusted at native favicon sizes so their fine lines remain
+visible. A root
 `favicon.ico` provides matching 16px, 32px, 48px, and 64px fallback sizes for
 browsers that request the conventional icon URL. Other site images remain
 WebP.
