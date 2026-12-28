@@ -788,7 +788,7 @@ html.is-homepage .md-main__inner {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.55rem;
+  gap: 0.4rem;
 }
 
 .wm-card-label {
@@ -805,7 +805,7 @@ html.is-homepage .md-main__inner {
 .wm-card:nth-child(4) .wm-card-label { color: #7752a3; }
 
 .wm-card-title {
-  min-height: 2.3em;
+  min-height: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.08rem;
   line-height: 1.15;
@@ -816,7 +816,7 @@ html.is-homepage .md-main__inner {
 
 .wm-card-desc {
   max-width: none;
-  margin-top: auto;
+  margin-top: 0.45rem;
   padding-right: 3.2rem;
   font-size: 0.68rem;
   line-height: 1.4;
