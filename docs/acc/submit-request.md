@@ -6,12 +6,13 @@ title: How to Submit a Request
 
 # How to Submit a Request
 
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
 
 *Introductory summary coming soon.*
 
 ## Overview
 
 *Content coming soon.*
+
+## Relevant Documents
+
+<div data-relevant-folder=""></div>

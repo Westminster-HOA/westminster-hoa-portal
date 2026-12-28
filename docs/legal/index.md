@@ -6,9 +6,6 @@ title: Legal Notices & Disclosures
 
 # Legal Notices & Disclosures
 
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
 
 *Introductory summary coming soon.*
 
@@ -40,3 +37,7 @@ IBM Plex Sans and IBM Plex Mono are by IBM and are distributed under the
 [SIL Open Font License 1.1](../images/fonts/OFL.txt).
 The fonts are hosted on this website; your browser does not need to contact
 an external font service.
+
+## Relevant Documents
+
+<div data-relevant-folder=""></div>

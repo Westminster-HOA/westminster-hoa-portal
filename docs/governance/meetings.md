@@ -6,12 +6,13 @@ title: Meetings & Minutes
 
 # Meetings & Minutes
 
-## Relevant Documents
-
-<div data-relevant-folder="Corporate Governance/Minutes"></div>
 
 *Introductory summary coming soon.*
 
 ## Overview
 
 *Content coming soon.*
+
+## Relevant Documents
+
+<div data-relevant-folder="Corporate Governance/Minutes"></div>

@@ -117,8 +117,9 @@ which may be an undeployed or rolled-back revision.
 
 Governance's Plat Map Viewer embeds the existing `westminster-plat-map` Worker at
 `https://plats.westminsterhoa.com/`, its Worker Custom Domain. The map fills the
-content column beside the normal left navigation, below a Relevant Documents
-widget scoped to the `Plat Maps` folder. Its `hide: [toc]` front matter removes the
+content column beside the normal left navigation, above a Relevant Documents
+widget scoped to `Real Estate & Property/Site Plans and Surveys/Final Plats and
+Boundaries`. Its `hide: [toc]` front matter removes the
 right sidebar; the template's `has-no-toc` class also removes that grid track.
 Other interior pages retain their three-column layout. On small screens, the
 map stays within the content width and navigation uses the normal drawer.
@@ -204,7 +205,8 @@ The Data Room is served directly at `/data-room/`. Do not add a redirect from
 that path to itself: Workers processes redirect rules before serving the page.
 
 The Data Room automatically mounts the full explorer at the root. Interior pages
-use a separate, compact Relevant Documents widget. To choose its folder, edit
+use a separate, compact Relevant Documents widget at the bottom of their content.
+To choose its folder, edit
 the page's Markdown and set the folder path relative to the Data Room root:
 
 ```html
@@ -271,17 +273,7 @@ variable as documented in that repository. The automated upload step uses the
 `files/` prefix and preserves the original relative paths. It publishes metadata
 only after successful uploads, then the Workers deploy hook rebuilds the site.
 
-Upload `Plat_Map_1.tiff` through `Plat_Map_5.tiff` to the bucket root so they are
-served from `https://data.westminsterhoa.com/`. Download the originals from Drive
-or upload local originals directly; these large TIFFs intentionally never pass
-through GitHub. The manifest makes the Plat Maps folder
-reachable even when Drive has no such folder. R2 sizes are shown as unknown
-instead of publishing unverified placeholder sizes.
-
-TIFF previews fall back to download. Configure each R2 object's
-`Content-Disposition: attachment; filename="Plat_Map_N.tiff"` metadata for
-reliable cross-origin downloads; browsers may ignore the HTML download attribute
-on another origin. Confirm the five public URLs return successfully before launch.
+TIFF previews fall back to download in browsers without TIFF support.
 
 ## Checks
 

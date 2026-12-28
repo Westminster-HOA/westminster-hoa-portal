@@ -6,12 +6,13 @@ title: Contact & Emergency Info
 
 # Contact & Emergency Info
 
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
 
 *Introductory summary coming soon.*
 
 ## Overview
 
 *Content coming soon.*
+
+## Relevant Documents
+
+<div data-relevant-folder=""></div>

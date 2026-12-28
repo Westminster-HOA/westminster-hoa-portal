@@ -6,9 +6,6 @@ title: ACC Forms & Checklists
 
 # ACC Forms & Checklists
 
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
 
 ACC forms and checklists have not yet been published. You can browse other
 available documents in the [Data Room](../data-room.md).
@@ -18,3 +15,7 @@ available documents in the [Data Room](../data-room.md).
 ## Overview
 
 *Content coming soon.*
+
+## Relevant Documents
+
+<div data-relevant-folder=""></div>

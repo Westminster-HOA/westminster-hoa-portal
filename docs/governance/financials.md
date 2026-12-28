@@ -6,12 +6,13 @@ title: Budgets & Financial Reports
 
 # Budgets & Financial Reports
 
-## Relevant Documents
-
-<div data-relevant-folder="Finance"></div>
 
 *Introductory summary coming soon.*
 
 ## Overview
 
 *Content coming soon.*
+
+## Relevant Documents
+
+<div data-relevant-folder="Finance"></div>

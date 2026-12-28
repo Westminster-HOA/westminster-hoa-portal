@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { buildPortal } from "../scripts/build.mjs";
 import worker from "../src/worker.js";
@@ -25,7 +27,7 @@ test("builds without archive input and removes documents from old combined outpu
   }
 });
 
-test("every interior page has a configurable relevant documents widget at the top", () => {
+test("every interior page has a configurable relevant documents widget at the bottom", () => {
   const nav = fs.readFileSync(new URL("../zensical.toml", import.meta.url), "utf8");
   const pages = [...nav.matchAll(/"([^"]+\.md)"/g)]
     .map(match => match[1])
@@ -33,10 +35,20 @@ test("every interior page has a configurable relevant documents widget at the to
   assert.ok(pages.includes("directory.md"));
   for (const page of pages) {
     const source = fs.readFileSync(new URL(`../docs/${page}`, import.meta.url), "utf8");
-    assert.match(source, /^# .+\n\n## Relevant Documents\n\n<div data-relevant-folder="[^"]*"><\/div>/m, page);
+    assert.match(source, /\n## Relevant Documents\n\n<div data-relevant-folder="[^"]*"><\/div>\s*$/, page);
     assert.equal((source.match(/data-relevant-folder=/g) || []).length, 1, page);
+    assert.equal((source.match(/^## Relevant Documents$/gm) || []).length, 1, page);
     assert.doesNotMatch(source, /## Documents & Resources/, page);
   }
+});
+
+test("newly scaffolded pages place relevant documents after their content", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "hoa-scaffold-test-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(root, "zensical.toml"), 'nav = [{ "Example" = "community/example.md" }]\n');
+  execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/scaffold-from-nav.mjs", import.meta.url))], { cwd: root });
+  const source = fs.readFileSync(path.join(root, "docs/community/example.md"), "utf8");
+  assert.match(source, /## Overview\n\n\*Content coming soon\.\*\n\n## Relevant Documents\n\n<div data-relevant-folder=""><\/div>\s*$/);
 });
 
 test("plat map builds with an accessible embed, left navigation, and no right sidebar", t => {
@@ -64,7 +76,7 @@ custom_dir = "overrides"
   assert.match(html, /<div[^>]*class="md-sidebar md-sidebar--secondary"[^>]*\bhidden\b/);
   assert.match(html, /<iframe[^>]*src="https:\/\/plats\.westminsterhoa\.com\/"[^>]*title="[^"]+"[^>]*>/);
   assert.match(html, /<a[^>]*href="https:\/\/plats\.westminsterhoa\.com\/"[^>]*target="_blank"/);
-  assert.match(html, /data-relevant-folder="Plat Maps"/);
+  assert.match(html, /data-relevant-folder="Real Estate &amp; Property\/Site Plans and Surveys\/Final Plats and Boundaries"/);
   const home = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
   assert.doesNotMatch(home, /classList\.add\("has-no-toc"\)/);
 });

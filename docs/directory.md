@@ -109,9 +109,6 @@ title: Resident Directory
 
 # Resident Directory
 
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
 
 Contact information for Westminster HOA households, synced directly from our community roster.
 
@@ -262,3 +259,7 @@ Need to update your email address, phone number, or household listing? Submit a 
   if (saved) unlockDirectory(saved);
 })();
 </script>
+
+## Relevant Documents
+
+<div data-relevant-folder=""></div>

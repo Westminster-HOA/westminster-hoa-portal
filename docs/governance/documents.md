@@ -6,12 +6,13 @@ title: Governing Documents
 
 # Governing Documents
 
-## Relevant Documents
-
-<div data-relevant-folder="Corporate Records"></div>
 
 *Introductory summary coming soon.*
 
 ## Overview
 
 *Content coming soon.*
+
+## Relevant Documents
+
+<div data-relevant-folder="Corporate Records"></div>

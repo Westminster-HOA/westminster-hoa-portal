@@ -8,12 +8,13 @@ hide:
 
 # Plat Map Viewer
 
-## Relevant Documents
-
-<div data-relevant-folder="Plat Maps"></div>
 
 ## Interactive Map
 
 <iframe class="wm-plat-map-frame" src="https://plats.westminsterhoa.com/" title="Westminster at Crabapple interactive plat map" allowfullscreen></iframe>
 
 [Open the plat map in a new tab](https://plats.westminsterhoa.com/){: target="_blank" rel="noopener noreferrer" }
+
+## Relevant Documents
+
+<div data-relevant-folder="Real Estate &amp; Property/Site Plans and Surveys/Final Plats and Boundaries"></div>

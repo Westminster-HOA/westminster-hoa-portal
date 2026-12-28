@@ -6,12 +6,13 @@ title: Approved Colors & Standards
 
 # Approved Colors & Standards
 
-## Relevant Documents
-
-<div data-relevant-folder="Corporate Records/Design Standards"></div>
 
 *Introductory summary coming soon.*
 
 ## Overview
 
 *Content coming soon.*
+
+## Relevant Documents
+
+<div data-relevant-folder="Corporate Records/Design Standards"></div>
