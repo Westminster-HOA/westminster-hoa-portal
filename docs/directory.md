@@ -1,5 +1,7 @@
 ---
 title: Resident Directory
+hide:
+  - toc
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Residents Only</div>
