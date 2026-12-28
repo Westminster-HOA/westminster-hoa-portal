@@ -60,6 +60,10 @@ test("plat map builds with an accessible embed, left navigation, and no right si
     fs.copyFileSync(new URL(`../docs/governance/${name}`, import.meta.url), path.join(root, "docs/governance", name));
   }
   fs.cpSync(new URL("../overrides", import.meta.url), path.join(root, "overrides"), { recursive: true });
+  const config = fs.readFileSync(new URL("../zensical.toml", import.meta.url), "utf8");
+  const favicon = config.match(/^favicon = "([^"]+)"$/m)?.[1];
+  assert.equal(favicon, "assets/images/westminster-favicon-black.png");
+  assert.ok(fs.existsSync(new URL(`../docs/${favicon}`, import.meta.url)));
   fs.writeFileSync(path.join(root, "zensical.toml"), `
 [project]
 site_name = "Portal fixture"
@@ -73,6 +77,7 @@ nav = [{ "Home" = "index.md" }, { "Governance" = [{ "Governing Documents" = [
 [project.theme]
 name = "zensical"
 custom_dir = "overrides"
+favicon = "${favicon}"
 `);
   buildPortal({ projectDir: root });
   const html = fs.readFileSync(path.join(root, "site/governance/plat-map-viewer/index.html"), "utf8");
@@ -98,6 +103,14 @@ custom_dir = "overrides"
   }
   const home = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
   assert.doesNotMatch(home, /classList\.add\("has-no-toc"\)/);
+  for (const built of [home, html, ...["documents", "articles", "bylaws", "ccrs"].map(page =>
+    fs.readFileSync(path.join(root, `site/governance/${page}/index.html`), "utf8")
+  )]) {
+    const icons = [...built.matchAll(/<link\s+rel="icon"[^>]*>/g)].map(match => match[0]);
+    assert.equal(icons.length, 1);
+    assert.ok(icons[0].includes(favicon));
+    assert.doesNotMatch(icons[0], /media=/);
+  }
 });
 
 test("redirects legacy archive URLs while portal pages do not call the archive", async () => {
