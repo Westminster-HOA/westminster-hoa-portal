@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 
+{% block fonts %}{% endblock %}
 {% block htmltitle %}{% if page.meta is defined and page.meta.is_homepage %}<title>Westminster at Crabapple</title>{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block header %}
   <header class="md-header md-header--shadow" data-md-component="header">
@@ -56,6 +57,15 @@
 
 {% block extrahead %}
   {{ super() }}
+  <link rel="preload" href="/images/fonts/ibm-plex-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/file-explorer.css?v=20261228-deferred" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261228-deferred" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/community-events.css?v=20261228-two-column-events" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="/assets/file-explorer.css?v=20261228-deferred">
+    <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261228-deferred">
+    <link rel="stylesheet" href="/assets/community-events.css?v=20261228-two-column-events">
+  </noscript>
   <script>
     document.documentElement.classList.add("{% if page.meta is defined and page.meta.is_homepage %}is-homepage{% elif page.meta is defined and page.meta.is_dataroom %}is-dataroom{% else %}is-document{% endif %}");
     {% if page.meta is defined and page.meta.hide is defined and "toc" in page.meta.hide %}
