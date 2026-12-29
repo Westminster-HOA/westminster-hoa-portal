@@ -1329,9 +1329,9 @@ html.is-homepage .md-main__inner {
   box-sizing: border-box;
   border: 1px solid rgba(0, 0, 0, 0.05);
   background: #ffffff;
-  color: #111827;
+  color: var(--wm-ui-text);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   outline: none;
 }
 
@@ -1356,7 +1356,7 @@ html.is-homepage .md-main__inner {
   min-height: 40px;
   border-radius: 6px;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
 }
