@@ -201,13 +201,39 @@
           sidebar.style.removeProperty("transform");
         }
       };
+      const walkSearchShadows = (root, callback) => {
+        root.querySelectorAll("*").forEach((element) => {
+          if (!element.shadowRoot) return;
+          callback(element.shadowRoot);
+          walkSearchShadows(element.shadowRoot, callback);
+        });
+      };
       const normalizeAccessibility = () => {
-        document.querySelectorAll('[role="combobox"]').forEach((input) => {
+        const normalizeComboboxes = (root) => root.querySelectorAll('[role="combobox"]').forEach((input) => {
+          const list = input.closest(".y")?.querySelector("ol") ||
+            input.parentElement?.parentElement?.parentElement?.querySelector("ol");
+          if (list && !list.id) {
+            list.id = "zensical-search-results";
+            list.setAttribute("role", "listbox");
+            list.setAttribute("aria-label", "Search results");
+          }
           input.setAttribute("aria-label", "Search");
           input.setAttribute("aria-expanded", input.getAttribute("aria-expanded") || "false");
           input.setAttribute("aria-autocomplete", input.getAttribute("aria-autocomplete") || "list");
-          input.setAttribute("aria-controls", input.getAttribute("aria-controls") || "__search-results");
+          input.setAttribute("aria-haspopup", "listbox");
+          if (list) input.setAttribute("aria-controls", list.id);
+          if (!input.dataset.wmComboboxEvents) {
+            input.dataset.wmComboboxEvents = "true";
+            input.addEventListener("focus", () => input.setAttribute("aria-expanded", "true"));
+            input.addEventListener("blur", () => input.setAttribute("aria-expanded", "false"));
+          }
+          [...(list?.querySelectorAll("li") || [])].forEach((item, index) => {
+            item.id ||= `zensical-search-result-${index + 1}`;
+            if (item.getAttribute("role") !== "option") item.setAttribute("role", "option");
+          });
         });
+        normalizeComboboxes(document);
+        walkSearchShadows(document, normalizeComboboxes);
         document.querySelectorAll(".md-search button, [data-md-component=\"search\"] button").forEach((button) => {
           if (!button.textContent.trim() && !button.getAttribute("aria-label")) {
             button.setAttribute("aria-label", "Search");
@@ -246,6 +272,14 @@
       }).observe(document.body, {
         childList: true,
         subtree: true
+      });
+      walkSearchShadows(document, (root) => {
+        new MutationObserver(normalizeAccessibility).observe(root, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["class", "role"]
+        });
       });
   </script>
 {% endblock %}
