@@ -20,6 +20,9 @@
       "service": "westminster-hoa-directory-staging"
     }
   ],
+  "ai": {
+    "binding": "AI"
+  },
   "vars": {
     "ENVIRONMENT": "staging"
   },

@@ -143,44 +143,38 @@ test("portal caches static assets without caching HTML", async () => {
   assert.equal(document.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
 });
 
-test("chat combines portal pages and independent archive links without prefixing absolute URLs", async t => {
-  t.mock.method(globalThis, "fetch", async (url, options) => {
-    assert.equal(new URL(url).hostname, "generativelanguage.googleapis.com");
-    const prompt = JSON.parse(options.body).systemInstruction.parts[0].text;
-    assert.match(prompt, /https:\/\/portal.example\/acc\//);
-    assert.match(prompt, /https:\/\/data.westminsterhoa.com\/files\/ACC\/Notes.txt/);
-    assert.doesNotMatch(prompt, /portal.examplehttps/);
-    return Response.json({ candidates: [{ content: { parts: [{ text: "Approval guidance" }] } }] });
-  });
+test("chat combines portal pages, documents, and public financial data with Workers AI", async () => {
   const env = {
-    GEMINI_API_KEY: "test-key",
-    ASSETS: { fetch: async request => {
-      assert.equal(new URL(request.url).pathname, "/search.json");
-      return Response.json({ items: [{ title: "ACC", location: "acc/", text: "Approval guidance" }] });
+    AI: { run: async (model, input) => {
+      assert.equal(model, "@cf/google/gemma-4-26b-a4b-it");
+      assert.match(input.messages[0].content, /https:\/\/portal.example\/acc\//);
+      assert.match(input.messages[0].content, /https:\/\/data.westminsterhoa.com\/files\/ACC\/Notes.txt/);
+      assert.match(input.messages[0].content, /Public Financial Snapshot/);
+      return { response: "Approval guidance" };
     } },
+    ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
+      ? Response.json({ as_of_date: "2026-12-29", transactions: [{ merchant: "Georgia Power", amount: 125 }] })
+      : Response.json({ items: [{ title: "ACC", location: "acc/", text: "Approval guidance" }] }) },
     DATA_ROOM: { fetch: async request => {
       assert.equal(request.url, "https://data.westminsterhoa.com/repo_index.json");
       return Response.json({ files: [{ title: "ACC Notes", url: "https://data.westminsterhoa.com/files/ACC/Notes.txt", text: "Approval guidance" }] });
     } }
   };
   const response = await onRequestPost({
-    request: new Request("https://portal.example/api/chat", { method: "POST", body: JSON.stringify({ messages: [{ text: "Approval guidance" }] }) }),
+    request: new Request("https://portal.example/api/chat", { method: "POST", body: JSON.stringify({ messages: [{ text: "Approval guidance Georgia Power" }] }) }),
     env
   });
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { text: "Approval guidance" });
 });
 
-test("chat uses staging archive and sends Gemini credentials only as a header", async t => {
-  t.mock.method(globalThis, "fetch", async (url, options) => {
-    assert.equal(options.headers["x-goog-api-key"], "staging-key");
-    assert.doesNotMatch(String(url), /key=/);
-    return Response.json({ candidates: [{ content: { parts: [{ text: "Staging answer" }] } }] });
-  });
+test("chat uses staging archive and returns Alexa-safe speech", async () => {
   const env = {
     ENVIRONMENT: "staging",
-    GEMINI_API_KEY: "staging-key",
-    ASSETS: { fetch: async () => Response.json({ items: [{ title: "ACC", location: "acc/", text: "Request" }] }) },
+    AI: { run: async () => ({ response: "See [ACC](https://example.test/acc). **Board approved** it." }) },
+    ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
+      ? new Response("Not Found", { status: 404 })
+      : Response.json({ items: [{ title: "ACC", location: "acc/", text: "Request" }] }) },
     DATA_ROOM: { fetch: async request => {
       assert.equal(request.url, "https://westminster-hoa-data-room-staging.westminster-hoa.workers.dev/repo_index.json");
       return Response.json({ files: [] });
@@ -189,14 +183,15 @@ test("chat uses staging archive and sends Gemini credentials only as a header", 
   const response = await onRequestPost({
     request: new Request("https://portal-staging.example/api/chat", {
       method: "POST",
-      body: JSON.stringify({ messages: [{ text: "ACC request" }] })
+      body: JSON.stringify({ channel: "alexa", messages: [{ text: "ACC request" }] })
     }),
     env
   });
   assert.equal(response.status, 200);
+  assert.equal((await response.json()).text, "See ACC. Board approved it.");
 });
 
-test("chat uses deterministic search without Gemini and rejects oversized conversations", async () => {
+test("chat uses deterministic search without Workers AI and rejects oversized conversations", async () => {
   const request = new Request("https://portal.example/api/chat", {
     method: "POST",
     body: JSON.stringify({ messages: [{ text: "hello" }] })
@@ -204,18 +199,20 @@ test("chat uses deterministic search without Gemini and rejects oversized conver
   const searchOnly = await onRequestPost({
     request: request.clone(),
     env: {
-      ASSETS: { fetch: async () => Response.json({ items: [{ title: "Hello", location: "hello/", text: "hello" }] }) },
+      ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
+        ? new Response("Not Found", { status: 404 })
+        : Response.json({ items: [{ title: "Hello", location: "hello/", text: "hello" }] }) },
       DATA_ROOM: { fetch: async () => Response.json({ files: [] }) }
     }
   });
   assert.equal(searchOnly.status, 200);
-  assert.match((await searchOnly.json()).text, /I found these HOA resources/);
+  assert.match((await searchOnly.json()).text, /I found these public HOA resources/);
   const oversized = await onRequestPost({
     request: new Request("https://portal.example/api/chat", {
       method: "POST",
       body: JSON.stringify({ messages: [{ text: "x".repeat(4001) }] })
     }),
-    env: { GEMINI_API_KEY: "test-key" }
+    env: {}
   });
   assert.equal(oversized.status, 413);
 });
@@ -226,8 +223,10 @@ test("chat reports unavailable archive indexes instead of silently omitting docu
   const response = await onRequestPost({
     request: new Request("https://portal.example/api/chat", { method: "POST", body: JSON.stringify({ messages: [{ text: "Approval" }] }) }),
     env: {
-      GEMINI_API_KEY: "test-key",
-      ASSETS: { fetch: async () => Response.json({ items: [] }) },
+      AI: { run: async () => ({ response: "Should not run" }) },
+      ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
+        ? new Response("Not Found", { status: 404 })
+        : Response.json({ items: [] }) },
       DATA_ROOM: { fetch: async () => new Response("Unavailable", { status: 503 }) }
     }
   });

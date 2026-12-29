@@ -29,7 +29,7 @@ The portal staging Workers also require one-time Cloudflare secrets:
 - Directory Worker: `DIRECTORY_PASSWORD`, `ZOHO_CLIENT_ID`,
   `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`, `ZOHO_SHEET_WORKBOOK_ID`
 - Weather Worker: `TEMPEST_TOKEN`
-- Portal Worker: `GEMINI_API_KEY`
+- Portal Worker: no external AI secret is required
 - Plat Map Worker: `MAPBOX_PUBLIC_TOKEN`
 
 Set these directly on the corresponding staging Workers with Wrangler secret
@@ -38,9 +38,10 @@ test/read-only Zoho credentials. Do not copy production credentials into
 staging unless their upstream permissions are read-only and doing so is
 explicitly approved.
 
-Ask HOA runs as deterministic, $0 public-site search when `GEMINI_API_KEY` is
-absent. Setting the optional key enables Gemini-generated answers through the
-same grounded index contract.
+Ask HOA uses the Cloudflare `AI` binding for optional synthesis and falls back
+to deterministic, $0 public-site search when inference is unavailable or its
+free daily allowance is exhausted. Alexa requests use `channel: "alexa"` and
+receive plain speech without Markdown or URLs.
 
 ## Isolation
 
