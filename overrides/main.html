@@ -6,7 +6,7 @@
   <header class="md-header md-header--shadow" data-md-component="header">
     <div class="md-header__inner md-grid wm-header-row">
       <div class="wm-header-brand">
-        <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+        <label class="md-header__button md-icon" for="__drawer" role="button" tabindex="0" aria-label="Navigation" aria-controls="__drawer">
           {% include ".icons/material/menu.svg" %}
         </label>
         <a href="/" title="Westminster at Crabapple" style="display:inline-flex; align-items:center; text-decoration:none;">
@@ -20,7 +20,7 @@
 
       <div class="wm-header-actions">
         {% if "search" in config.plugins and (config.plugins["search"] | attr("config")).enabled %}
-          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          <label class="md-header__button md-icon" for="__search" role="button" tabindex="0" aria-label="Search" aria-controls="__search">
             {% include ".icons/material/magnify.svg" %}
           </label>
           {% include "partials/search.html" %}
@@ -209,6 +209,17 @@
         });
       };
       const normalizeAccessibility = () => {
+        document.querySelector(".md-overlay")?.removeAttribute("aria-label");
+        document.querySelectorAll('label[for="__drawer"][role="button"], label[for="__search"][role="button"]').forEach((control) => {
+          const target = document.getElementById(control.htmlFor);
+          if (!target || control.dataset.wmToggleEvents) return;
+          control.dataset.wmToggleEvents = "true";
+          control.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            target.click();
+          });
+        });
         const normalizeComboboxes = (root) => root.querySelectorAll('[role="combobox"]').forEach((input) => {
           const list = input.closest(".y")?.querySelector("ol") ||
             input.parentElement?.parentElement?.parentElement?.querySelector("ol");
