@@ -124,41 +124,36 @@ async function extractAlpharettaFeed(source) {
 }
 
 async function extractAwesomeAlpharetta(page) {
-  const collect = () => page.evaluate(() => [...document.querySelectorAll("article")].flatMap(article => {
-    const titleLinks = [...article.querySelectorAll('a[href*="/event/"]')];
-    const titleLink = titleLinks.find(link => link.textContent.trim()) || titleLinks[0];
-    const titleText = titleLink?.textContent.trim() || "";
-    const titleSlug = titleLink?.href.match(/\/event\/([^/]+)/)?.[1] || "";
-    const title = titleText || titleSlug
-      .replace(/-\d{4}-\d{2}-\d{2}$/, "")
-      .replace(/-/g, " ")
-      .replace(/\b\w/g, character => character.toUpperCase());
-    const time = [...article.querySelectorAll("time")]
-      .map(element => element.textContent.trim())
-      .find(text => /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b.*@\s*\d/i.test(text)) ||
-      article.querySelector("time")?.textContent.trim() || "";
-    const location = article.querySelector('a[href*="/venue/"], a[href*="maps"]')?.textContent.trim() ||
-      article.textContent.match(/(?:Venue|Location):?\s*([^\n]+)/i)?.[1]?.trim() || "";
-    const image = article.querySelector("img")?.currentSrc || article.querySelector("img")?.src || "";
-    if (!titleLink || !title || !time) return [];
-    return [{ title, start: time, location, url: titleLink.href, image }];
-  }));
-  const events = await collect();
-  const horizon = new Date();
-  horizon.setDate(horizon.getDate() + 30);
-  for (let index = 2; index <= 24; index += 1) {
-    const nextUrl = `https://www.awesomealpharetta.com/calendar/list/page/${index}/`;
-    await page.goto(nextUrl, { waitUntil: "networkidle2", timeout: 45_000 });
-    await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 1_500)));
-    const pageEvents = await collect();
-    if (!pageEvents.length) break;
-    events.push(...pageEvents);
-    if (pageEvents.some(event => {
-      const start = parseDate(event.start);
-      return start && start >= horizon;
-    })) break;
-  }
-  return events;
+  return page.evaluate(async () => {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 30);
+    const startDate = start.toISOString().slice(0, 10);
+    const endDate = end.toISOString().slice(0, 10);
+    const events = [];
+    let pageNumber = 1;
+    while (pageNumber <= 8) {
+      const response = await fetch(
+        `/wp-json/tribe/events/v1/events?start_date=${startDate}&end_date=${endDate}&per_page=50&page=${pageNumber}`,
+        { headers: { Accept: "application/json" } }
+      );
+      if (!response.ok) throw new Error(`Awesome Alpharetta API failed (${response.status})`);
+      const payload = await response.json();
+      events.push(...(payload.events || []).map(event => ({
+        id: event.id,
+        title: event.title,
+        start: `${event.utc_start_date.replace(" ", "T")}Z`,
+        end: event.utc_end_date ? `${event.utc_end_date.replace(" ", "T")}Z` : "",
+        location: event.venue?.venue || "",
+        url: event.url,
+        image: event.image?.url || event.image?.sizes?.medium?.url || ""
+      })));
+      if (pageNumber >= Number(payload.total_pages || 1)) break;
+      pageNumber += 1;
+    }
+    return events;
+  });
 }
 
 function clean(value) {
