@@ -6,9 +6,9 @@
   <header class="md-header md-header--shadow" data-md-component="header">
     <div class="md-header__inner md-grid wm-header-row">
       <div class="wm-header-brand">
-        <label class="md-header__button md-icon" for="__drawer" role="button" tabindex="0" aria-label="Navigation" aria-controls="__drawer">
+        <button type="button" class="md-header__button md-icon" aria-label="Navigation" aria-controls="__drawer" aria-expanded="false">
           {% include ".icons/material/menu.svg" %}
-        </label>
+        </button>
         <a href="/" title="Westminster at Crabapple" style="display:inline-flex; align-items:center; text-decoration:none;">
           <img
             src="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %}"
@@ -27,9 +27,9 @@
 
       <div class="wm-header-actions">
         {% if "search" in config.plugins and (config.plugins["search"] | attr("config")).enabled %}
-          <label class="md-header__button md-icon" for="__search" role="button" tabindex="0" aria-label="Search" aria-controls="__search">
+          <button type="button" class="md-header__button md-icon" aria-label="Search" aria-controls="__search" aria-expanded="false">
             {% include ".icons/material/magnify.svg" %}
-          </label>
+          </button>
           {% include "partials/search.html" %}
         {% endif %}
         {% if page.meta is defined and page.meta.is_homepage %}
@@ -227,15 +227,17 @@
       };
       const normalizeAccessibility = () => {
         document.querySelector(".md-overlay")?.removeAttribute("aria-label");
-        document.querySelectorAll('label[for="__drawer"][role="button"], label[for="__search"][role="button"]').forEach((control) => {
-          const target = document.getElementById(control.htmlFor);
+        document.querySelectorAll('button[aria-controls="__drawer"], button[aria-controls="__search"]').forEach((control) => {
+          const target = document.getElementById(control.getAttribute("aria-controls"));
           if (!target || control.dataset.wmToggleEvents) return;
           control.dataset.wmToggleEvents = "true";
-          control.addEventListener("keydown", (event) => {
-            if (event.key !== "Enter" && event.key !== " ") return;
-            event.preventDefault();
+          const syncExpanded = () => control.setAttribute("aria-expanded", String(target.checked));
+          control.addEventListener("click", () => {
             target.click();
+            syncExpanded();
           });
+          target.addEventListener("change", syncExpanded);
+          syncExpanded();
         });
         const normalizeComboboxes = (root) => root.querySelectorAll('[role="combobox"]').forEach((input) => {
           const list = input.closest(".y")?.querySelector("ol") ||
