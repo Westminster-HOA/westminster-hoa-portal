@@ -1,15 +1,5 @@
 // docs/assets/gemini-chat.js
 (function () {
-  let chatLoaded = false;
-  const loadChat = () => {
-    if (chatLoaded) return;
-    chatLoaded = true;
-    const script = document.createElement("script");
-    script.type = "module";
-    script.src = "/assets/vendor/deepChat-2.5.1.bundle.js";
-    document.head.appendChild(script);
-  };
-
   const toggleBtn = document.createElement("button");
   toggleBtn.id = "gemini-chat-toggle";
   toggleBtn.setAttribute("aria-label", "Ask HOA Assistant");
@@ -34,25 +24,99 @@
       </div>
       <button id="gemini-chat-close" aria-label="Close chat">&times;</button>
     </div>
-    <deep-chat
-      id="zensical-deep-chat"
-      connect='{"url": "/api/chat", "method": "POST"}'
-      style="border: none; width: 100%; height: 420px; font-family: inherit;"
-      textInput='{"placeholder": {"text": "Ask about our docs or shared files..."}, "styles": {"text": {"whiteSpace": "pre-wrap", "overflowWrap": "anywhere"}}}'
-      introPanel='{
-        "html": "<div style=\"text-align:center; padding: 16px; color: #555;\"><div style=\"font-weight:600; margin-bottom:4px;\">Ask anything about our public HOA records</div><div style=\"font-size:12px; opacity:0.8;\">Cloudflare</div></div>"
-      }'
-    ></deep-chat>
+    <div class="gemini-chat-body">
+      <div id="gemini-chat-messages" aria-live="polite">
+        <div class="gemini-chat-intro">
+          <strong>Ask anything about our public HOA records</strong>
+          <small>Powered by Cloudflare</small>
+        </div>
+      </div>
+      <form id="gemini-chat-form">
+        <label class="gemini-visually-hidden" for="gemini-chat-input">Ask the HOA Assistant</label>
+        <textarea id="gemini-chat-input" rows="1" maxlength="4000"
+          placeholder="Ask about our docs or shared files..."></textarea>
+        <button type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="m2 21 21-9L2 3v7l15 2-15 2v7Z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
   `;
 
   document.body.appendChild(toggleBtn);
   document.body.appendChild(chatBox);
 
   toggleBtn.addEventListener("click", () => {
-    loadChat();
     chatBox.classList.toggle("hidden");
+    if (!chatBox.classList.contains("hidden")) {
+      document.getElementById("gemini-chat-input").focus();
+    }
   });
   document.getElementById("gemini-chat-close").addEventListener("click", () => {
     chatBox.classList.add("hidden");
+  });
+
+  const messages = [];
+  const input = document.getElementById("gemini-chat-input");
+  const messageList = document.getElementById("gemini-chat-messages");
+  const form = document.getElementById("gemini-chat-form");
+  const submit = form.querySelector("button");
+
+  function addMessage(role, text) {
+    const item = document.createElement("div");
+    item.className = `gemini-message gemini-message-${role}`;
+    item.textContent = text;
+    messageList.appendChild(item);
+    messageList.scrollTop = messageList.scrollHeight;
+  }
+
+  function resizeInput() {
+    input.style.height = "auto";
+    input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+  }
+
+  input.addEventListener("input", resizeInput);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text || submit.disabled) return;
+    input.value = "";
+    resizeInput();
+    addMessage("user", text);
+    messages.push({ role: "user", text });
+    submit.disabled = true;
+    const pending = document.createElement("div");
+    pending.className = "gemini-message gemini-message-ai";
+    pending.textContent = "Thinking...";
+    messageList.appendChild(pending);
+    messageList.scrollTop = messageList.scrollHeight;
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages })
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.text) {
+        throw new Error(payload.error || "The assistant is temporarily unavailable.");
+      }
+      pending.remove();
+      addMessage("ai", payload.text);
+      messages.push({ role: "ai", text: payload.text });
+    } catch (error) {
+      pending.remove();
+      addMessage("ai", error.message || "The assistant is temporarily unavailable.");
+    } finally {
+      submit.disabled = false;
+      input.focus();
+    }
   });
 })();
