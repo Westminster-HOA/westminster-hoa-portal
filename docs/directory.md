@@ -132,16 +132,16 @@ Need to update your contact information or household listing? Submit a request t
       const response = await fetch("/api/directory", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ password }),
+        credentials: "same-origin"
       });
       const data = await response.json();
       if (!response.ok) {
-        sessionStorage.removeItem("hoa_dir_pw");
         errorBox.textContent = data.error || "Incorrect password.";
         errorBox.classList.remove("hidden");
         return;
       }
-      sessionStorage.setItem("hoa_dir_pw", password);
+      passInput.value = "";
       allResidents = (data.residents || []).sort((a, b) => a.name.localeCompare(b.name));
       showUnlocked();
     } catch {
@@ -166,7 +166,12 @@ Need to update your contact information or household listing? Submit a request t
   });
 
   document.getElementById("dir-lock-btn").addEventListener("click", () => {
-    sessionStorage.removeItem("hoa_dir_pw");
+    fetch("/api/directory", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ lock: true })
+    });
     allResidents = [];
     passInput.value = "";
     unlockedCard.classList.add("hidden");
@@ -175,8 +180,7 @@ Need to update your contact information or household listing? Submit a request t
     rosterPlaceholder.classList.remove("hidden");
   });
 
-  const savedPassword = sessionStorage.getItem("hoa_dir_pw");
-  if (savedPassword) unlockDirectory(savedPassword);
+  unlockDirectory("");
 })();
 </script>
 ## Relevant Documents

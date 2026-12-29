@@ -9,18 +9,47 @@ function withCacheHeaders(request, response) {
   if (extension === "woff2" && url.pathname.startsWith("/images/fonts/")) {
     headers.set("Access-Control-Allow-Origin", "*");
   }
-  const immutable = extension && [
+  const hashedAsset = /(?:[.-][a-f0-9]{8,}|[0-9a-f]{32,})(?:\.gz)?$/.test(
+    url.pathname.replace(/\.[^.]+$/, "")
+  );
+  const immutable = response.ok && hashedAsset && extension && [
     "avif", "bmp", "css", "eot", "gif", "ico", "jpeg", "jpg", "js",
     "json", "map", "otf", "png", "svg", "ttf", "webp", "woff", "woff2"
   ].includes(extension);
-  const maxAge = immutable ? 31_536_000 : 0;
+  const staticExtension = extension && [
+    "css", "eot", "gif", "ico", "jpeg", "jpg", "js", "png", "svg", "ttf",
+    "webp", "woff", "woff2"
+  ].includes(extension);
+  const maxAge = immutable ? 31_536_000 : (response.ok && staticExtension ? 86_400 : 0);
   headers.set("Cache-Control", immutable
     ? "public, max-age=31536000, immutable"
-    : "public, max-age=0, must-revalidate");
+    : response.ok && staticExtension
+      ? "public, max-age=86400, must-revalidate"
+      : "public, max-age=0, must-revalidate");
+  if (!response.ok) headers.delete("ETag");
   if (gzipOnlyForPingdom(request) && headers.get("Content-Encoding") === "gzip") {
     headers.set("Cache-Control", `${headers.get("Cache-Control")}, no-transform`);
   }
   headers.set("Expires", new Date(Date.now() + maxAge * 1000).toUTCString());
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  if (response.headers.get("Content-Type")?.includes("text/html")) {
+    headers.set("Content-Security-Policy", [
+      "default-src 'self' data: blob:",
+      "script-src 'self' 'unsafe-inline' blob:",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      "connect-src 'self' https://data.westminsterhoa.com https://events.westminsterhoa.com",
+      "frame-src 'self' https://weather.westminsterhoa.com https://plats.westminsterhoa.com https://view.officeapps.live.com",
+      "worker-src 'self' blob:",
+      "base-uri 'self'",
+      "form-action 'self'"
+    ].join("; "));
+  }
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,

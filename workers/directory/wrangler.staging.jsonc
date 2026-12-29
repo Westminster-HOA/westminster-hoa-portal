@@ -6,8 +6,15 @@
     "ENVIRONMENT": "staging",
     "DIRECTORY_MOCK_DATA": "true",
     "DIRECTORY_PASSWORD": "staging-only",
+    "PUBLIC_ORIGIN": "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev",
     "ZOHO_SHEET_WORKSHEET_NAME": "Member Directory (Update May26)"
   },
+  "kv_namespaces": [
+    {
+      "binding": "ASSISTANT_USAGE",
+      "id": "0177aaf2621040318d52adee201d2596"
+    }
+  ],
   "observability": {
     "enabled": true,
     "head_sampling_rate": 0.1,

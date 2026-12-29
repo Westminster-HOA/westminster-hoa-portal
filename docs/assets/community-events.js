@@ -170,6 +170,12 @@
           : `Sources update daily; next check scheduled after ${refreshed}.`;
       }
       if (payload.events?.length) root.querySelector(".events-waterfall")?.setAttribute("aria-label", `${payload.events.length} upcoming local events`);
+      if (response.status === 202) {
+        setTimeout(() => {
+          loadPromise = null;
+          loadEvents();
+        }, 10_000);
+      }
     })().catch(error => {
       const root = document.querySelector("[data-events-widget]");
       if (root) renderEmpty(root, "Events are temporarily unavailable. Please check again shortly.");

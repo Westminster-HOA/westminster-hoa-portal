@@ -136,11 +136,13 @@ test("portal caches static assets without caching HTML", async () => {
       })
     }
   };
-  const asset = await worker.fetch(new Request("https://portal.example/assets/site.css"), env);
+  const asset = await worker.fetch(new Request("https://portal.example/assets/site.abcdef1234567890.css"), env);
   assert.equal(asset.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
   assert.ok(asset.headers.get("Expires"));
   const document = await worker.fetch(new Request("https://portal.example/community/"), env);
   assert.equal(document.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+  const unversioned = await worker.fetch(new Request("https://portal.example/assets/site.css"), env);
+  assert.equal(unversioned.headers.get("Cache-Control"), "public, max-age=86400, must-revalidate");
 });
 
 test("chat combines portal pages, documents, and public financial data with Workers AI", async () => {
@@ -297,6 +299,9 @@ test("directory unlocks live records from the published Zoho worksheet", async t
     const endpoint = new URL(url);
     if (requestCount === 1) {
       assert.equal(endpoint.hostname, "accounts.zoho.com");
+      const tokenForm = new URLSearchParams(options.body);
+      assert.equal(tokenForm.get("refresh_token"), "refresh");
+      assert.equal(endpoint.search, "");
       return Response.json({ access_token: "sheet-token" });
     }
     assert.equal(endpoint.hostname, "sheet.zoho.com");
@@ -336,6 +341,7 @@ test("directory unlocks live records from the published Zoho worksheet", async t
     }
   );
   assert.equal(response.status, 200);
+  assert.match(response.headers.get("Set-Cookie"), /^hoa_directory=/);
   assert.deepEqual((await response.json()).residents, [{
     name: "Resident One & Resident Two",
     address: "1 Crabapple Crossing",
@@ -393,6 +399,17 @@ test("event collector normalizes and deduplicates upcoming local events", () => 
     url: "https://www.awesomealpharetta.com/calendar/"
   }, now);
   assert.equal(awesome[0].start, "2026-12-28T13:30:00.000Z");
+
+  const nextYear = normalizeEvents([{
+    title: "New Year Market",
+    start: "January 9, 9:00 AM",
+    location: "Crabapple Green"
+  }], {
+    id: "milton",
+    name: "City of Milton",
+    url: "https://www.miltonga.gov/residents/calendar"
+  }, now);
+  assert.equal(nextYear[0].start, "2027-01-09T14:00:00.000Z");
 
   const alpharetta = normalizeEvents([{
     id: "feed-event",

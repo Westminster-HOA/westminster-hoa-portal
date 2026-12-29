@@ -11,8 +11,8 @@ export function normalizeEvents(events, source, now = Date.now()) {
   horizon.setDate(horizon.getDate() + 30);
   const unique = new Map();
   for (const event of events) {
-    const start = parseDate(event.start);
-    const end = parseDate(event.end);
+    const start = parseDate(event.start, cutoff);
+    const end = parseDate(event.end, start || cutoff);
     const title = clean(event.title);
     if (!start || start < cutoff || start >= horizon || !title ||
         /^(?:canceled|city hall closed for holiday)\b/i.test(title)) continue;
@@ -160,7 +160,7 @@ function clean(value) {
   return String(value || "").replace(/\s+/g, " ").trim();
 }
 
-function parseDate(value) {
+function parseDate(value, reference = new Date()) {
   if (!value) return null;
   const cleaned = clean(value)
     .replace(/\s*@\s*/g, " ")
@@ -172,14 +172,28 @@ function parseDate(value) {
     return Number.isFinite(timestamp.getTime()) ? timestamp : null;
   }
   const monthName = "(January|February|March|April|May|June|July|August|September|October|November|December)";
+  const yearless = cleaned.match(new RegExp(`^${monthName}\\s+(\\d{1,2}),?\\s+(\\d{1,2}:\\d{2}\\s*[AP]M)$`, "i"));
   const named = cleaned.match(new RegExp(`(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\\s*${monthName}\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?\\s*(\\d{1,2}:\\d{2}\\s*[AP]M)?`, "i"))
     || cleaned.match(new RegExp(`${monthName}\\s+(\\d{1,2})(?:,\\s*(\\d{4}))?\\s*(\\d{1,2}:\\d{2}\\s*[AP]M)?`, "i"));
   const iso = cleaned.match(/(\d{4})-(\d{2})-(\d{2})\s*(\d{1,2}:\d{2}\s*[AP]M)?/i);
+  if (yearless) {
+    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const month = months.findIndex(item => item.toLowerCase() === yearless[1].toLowerCase()) + 1;
+    let year = reference.getFullYear();
+    let candidate = easternDate(year, month, Number(yearless[2]), yearless[3]);
+    if (candidate && candidate < reference) candidate = easternDate(year += 1, month, Number(yearless[2]), yearless[3]);
+    return candidate;
+  }
   if (named) {
     const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const month = months.findIndex(item => item.toLowerCase() === named[1].toLowerCase()) + 1;
-    const year = Number(named[3]) || new Date().getFullYear();
-    return easternDate(year, month, Number(named[2]), named[4] || "12:00 AM");
+    const explicitYear = Number(named[3]);
+    let year = explicitYear || reference.getFullYear();
+    let candidate = easternDate(year, month, Number(named[2]), named[4] || "12:00 AM");
+    if (!explicitYear && candidate && candidate < reference) {
+      candidate = easternDate(year += 1, month, Number(named[2]), named[4] || "12:00 AM");
+    }
+    return candidate;
   }
   if (iso) return easternDate(Number(iso[1]), Number(iso[2]), Number(iso[3]), iso[4] || "12:00 AM");
   const parsed = Date.parse(cleaned);

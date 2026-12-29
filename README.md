@@ -138,7 +138,7 @@ Map content and controls remain managed by the independent Worker.
 
 ## Independent portal, Directory, and Data Room deployment
 
-See [ops/OPERATIONS.md](ops/OPERATIONS.md) for the centralized six-Worker
+See [ops/OPERATIONS.md](ops/OPERATIONS.md) for the centralized seven-Worker
 staging, approval, monitoring, and rollback workflow. Production names remain
 canonical; staging Workers use a `-staging` suffix and isolated stateful
 resources.
@@ -196,19 +196,19 @@ it does not retain or synchronize a second roster copy.
    `python3 -m pip install -r requirements.txt` and deploy command to
    `npx wrangler deploy`. Wrangler runs `node scripts/build.mjs` through the
    checked-in custom build configuration and uploads the `site/` static assets.
-3. Set `PYTHON_VERSION=3.11` and `NODE_VERSION=22` in the build environment.
-   Keep the existing API secrets on the Worker.
+3. Keep direct Cloudflare Builds disabled. Run the reviewed GitHub
+   `Release Workers` workflow instead; it uses Node 22 and Python 3.11.
 4. Deploy `westminster-hoa-directory` from `workers/directory/`. Configure its
    `DIRECTORY_PASSWORD`, `ZOHO_REFRESH_TOKEN`, `ZOHO_CLIENT_ID`,
    `ZOHO_CLIENT_SECRET`, and `ZOHO_SHEET_WORKBOOK_ID` secrets in that Worker.
 5. Deploy the portal with its checked-in `DATA_ROOM` and `DIRECTORY` service
    bindings. Keep all Workers in the same Cloudflare account.
-5. Verify the archive manifest, preview/download links, and chat. Running the
+6. Verify the archive manifest, preview/download links, and chat. Running the
    Drive workflow must deploy only the Data Room Worker, not this portal.
 
-Do not configure a portal deploy hook in the Drive workflow. Its replacement,
-`DATA_ROOM_DEPLOY_HOOK`, belongs to the Data Room Worker. After verifying the
-cutover, the unused `CF_WORKERS_DEPLOY_HOOK` repository secret can be removed.
+Do not configure any portal deploy hook in the Drive workflow. It invokes the
+reviewed Data Room release workflow, and production promotion remains gated in
+GitHub.
 
 Focused checks: `node --test tests/decoupling.test.mjs`.
 

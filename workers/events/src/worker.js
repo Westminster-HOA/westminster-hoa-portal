@@ -3,7 +3,6 @@ import { extractSource, normalizeEvents, sortEvents, SOURCES, summarizeUnnormali
 import { handleHealthRequest } from "../../../src/worker-health.js";
 
 const CACHE_KEY = "latest";
-const TTL_SECONDS = 36 * 60 * 60;
 
 export default {
   async fetch(request, env, ctx) {
@@ -22,9 +21,9 @@ export default {
         await env.EVENTS_CACHE.put("refreshing", "1", { expirationTtl: 300 });
         ctx.waitUntil(refreshEvents(env));
       }
-      return Response.json({ events: [], refreshedAt: null, sources: {}, message: "Events are being collected." }, { status: 202, headers: corsHeaders(env) });
+      return Response.json({ events: [], refreshedAt: null, sources: {}, message: "Events are being collected." }, { status: 202, headers: corsHeaders(request, env) });
     }
-    return Response.json(payload, { headers: corsHeaders(env) });
+    return Response.json(payload, { headers: corsHeaders(request, env) });
   },
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(refreshEvents(env));
@@ -71,7 +70,7 @@ export async function refreshEvents(env) {
       }
     }
     const payload = { events: sortEvents(mergeDuplicateEvents(collected)), refreshedAt: new Date().toISOString(), sources };
-    await env.EVENTS_CACHE.put(CACHE_KEY, JSON.stringify(payload), { expirationTtl: TTL_SECONDS });
+    await env.EVENTS_CACHE.put(CACHE_KEY, JSON.stringify(payload));
     return payload;
   } finally {
     await browser?.close();
@@ -108,12 +107,20 @@ function normalizeText(value) {
     .trim();
 }
 
-function corsHeaders(env) {
-  const origin = env.ENVIRONMENT === "staging"
-    ? "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev"
-    : "https://westminster-hoa-portal.westminster-hoa.workers.dev";
+function corsHeaders(request, env) {
+  const allowed = new Set(env.ENVIRONMENT === "staging"
+    ? ["https://westminster-hoa-portal-staging.westminster-hoa.workers.dev"]
+    : [
+      "https://westminsterhoa.com",
+      "https://www.westminsterhoa.com",
+      "https://westminster-hoa-portal.westminster-hoa.workers.dev"
+    ]);
+  const origin = allowed.has(request.headers.get("Origin") || "")
+    ? request.headers.get("Origin")
+    : [...allowed][0];
   return {
     "Access-Control-Allow-Origin": origin,
+    "Vary": "Origin",
     "Cache-Control": "public, max-age=60"
   };
 }

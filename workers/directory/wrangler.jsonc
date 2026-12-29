@@ -2,6 +2,15 @@
   "name": "westminster-hoa-directory",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  "vars": {
+    "PUBLIC_ORIGIN": "https://westminster-hoa-portal.westminster-hoa.workers.dev"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "ASSISTANT_USAGE",
+      "id": "459eba147d0a4c16925989d507769fbf"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

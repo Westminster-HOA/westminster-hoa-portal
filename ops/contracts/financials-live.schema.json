@@ -13,7 +13,12 @@
     "approvals"
   ],
   "properties": {
-    "as_of_date": { "type": "string", "format": "date-time" },
+    "as_of_date": {
+      "oneOf": [
+        { "type": "string", "format": "date" },
+        { "type": "string", "format": "date-time" }
+      ]
+    },
     "publication_status": { "const": "board-approved-public" },
     "cash": {
       "type": "object",
@@ -40,7 +45,12 @@
           "category": { "type": "string", "minLength": 1, "maxLength": 200 },
           "amount": { "type": "number" },
           "source": { "enum": ["Digits", "Ramp"] },
-          "approval_id": { "type": ["string", "null"] }
+          "approval_id": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              { "type": "null" }
+            ]
+          }
         }
       }
     },

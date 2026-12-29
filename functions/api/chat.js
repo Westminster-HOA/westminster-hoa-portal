@@ -1,11 +1,11 @@
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
-    const contentLength = Number(request.headers.get("Content-Length") || 0);
-    if (contentLength > 32_768) {
+    const rawBody = await request.text();
+    if (rawBody.length > 32_768) {
       return Response.json({ error: "Request is too large." }, { status: 413 });
     }
-    const body = await request.json();
+    const body = JSON.parse(rawBody);
     const messages = body.messages;
     const channel = body.channel === "alexa" ? "alexa" : "web";
     if (!Array.isArray(messages) || messages.length < 1 || messages.length > 12) {
@@ -132,13 +132,18 @@ async function buildCandidates({ origin, dataRoomOrigin, docsRes, repoRes, finan
   }
 
   if (financialsRes.ok) {
-    const financials = await financialsRes.json();
-    candidates.push({
-      source: "Public Financial Snapshot",
-      title: `Public HOA Financial Snapshot ${financials.as_of_date || ""}`.trim(),
-      url: `${origin}/financials_live.json`,
-      text: JSON.stringify(financials)
+    const financials = await financialsRes.json().catch(error => {
+      console.error(JSON.stringify({ message: "Invalid public financial snapshot", error: String(error) }));
+      return null;
     });
+    if (financials) {
+      candidates.push({
+        source: "Public Financial Snapshot",
+        title: `Public HOA Financial Snapshot ${financials.as_of_date || ""}`.trim(),
+        url: `${origin}/financials_live.json`,
+        text: JSON.stringify(financials)
+      });
+    }
   }
   return candidates;
 }

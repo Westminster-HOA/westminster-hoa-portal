@@ -42,7 +42,7 @@ function createServer(env) {
   }, async ({ url }) => {
     const allowedOrigin = new URL(env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN).origin;
     if (new URL(url).origin !== allowedOrigin) throw new Error("Document URL is outside the public HOA Data Room.");
-    const response = await fetch(url);
+    const response = await env.DATA_ROOM.fetch(new Request(url));
     if (!response.ok) throw new Error(`Document request failed: ${response.status}`);
     const contentType = response.headers.get("Content-Type") || "";
     if (!/text\/|json|xml/.test(contentType)) {
@@ -99,7 +99,7 @@ function createServer(env) {
       .replace(/\s+/g, " ")
       .trim()
       .slice(0, 500);
-    return textResult({ url: WEATHER_ORIGIN, status: response.status, text });
+    return textResult({ url: env.WEATHER_ORIGIN || WEATHER_ORIGIN, status: response.status, text });
   });
 
   server.registerTool("list_public_capabilities", {
@@ -118,13 +118,21 @@ export default {
   fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path === "/health" || path === "/ready") {
+      const checks = {
+        portal: Boolean(env.PORTAL),
+        dataRoom: Boolean(env.DATA_ROOM),
+        events: Boolean(env.EVENTS),
+        weather: Boolean(env.WEATHER)
+      };
+      const ready = Object.values(checks).every(Boolean);
       return Response.json({
         service: "public-mcp",
         environment: env.ENVIRONMENT || "production",
         version: env.RELEASE_VERSION || "unknown",
-        status: "ready",
-        readOnly: true
-      }, { headers: { "Cache-Control": "no-store" } });
+        status: ready ? "ready" : "not-ready",
+        readOnly: true,
+        checks: path === "/ready" ? checks : undefined
+      }, { status: path === "/ready" && !ready ? 503 : 200, headers: { "Cache-Control": "no-store" } });
     }
     return createMcpHandler(() => createServer(env))(request, env, ctx);
   }

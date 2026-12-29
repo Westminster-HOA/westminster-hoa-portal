@@ -14,14 +14,15 @@ otherwise.
    at 100% after approval.
 6. Production smoke checks verify each Worker.
 
-The portal repository owns Portal, Directory, Events, Weather, and Plat Map.
+The portal repository owns Portal, Directory, Events, Weather, Plat Map, and
+the public MCP server.
 The Data Room repository owns Data Room and its Drive synchronization.
 
 ## Required GitHub Environment configuration
 
 Create a `CLOUDFLARE_API_TOKEN` secret in the `staging` and `production`
 environments of both repositories. Use an account-owned token with only the
-Workers permissions required to upload/deploy these six Workers and access the
+Workers permissions required to upload/deploy these seven Workers and access the
 three staging resources. Never store the token in source or chat.
 
 The portal staging Workers also require one-time Cloudflare secrets:

@@ -6,7 +6,7 @@
     chatLoaded = true;
     const script = document.createElement("script");
     script.type = "module";
-    script.src = ["https:/", "cdn.jsdelivr.net", "npm", "deep-chat@2.1.1", "dist", "deepChat.bundle.js"].join("/");
+    script.src = "/assets/vendor/deepChat-2.1.1.bundle.js";
     document.head.appendChild(script);
   };
 

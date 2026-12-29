@@ -15,11 +15,11 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.11"
       - run: python3 -m pip install -r requirements.txt
@@ -41,16 +41,16 @@ jobs:
       - run: npx wrangler@4.177.0 deploy --dry-run --config workers/mcp/wrangler.staging.jsonc
 
   stage:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.11"
       - run: python3 -m pip install -r requirements.txt
@@ -66,24 +66,24 @@ jobs:
           npx wrangler@4.177.0 deploy --config workers/plat-map/wrangler.staging.jsonc --var RELEASE_VERSION:${GITHUB_SHA}
           npx wrangler@4.177.0 deploy --config workers/mcp/wrangler.staging.jsonc --var RELEASE_VERSION:${GITHUB_SHA}
           npx wrangler@4.177.0 deploy --config wrangler.staging.jsonc --var RELEASE_VERSION:${GITHUB_SHA}
-      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=directory
-      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=events
-      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=weather
-      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=plat-map
-      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=portal
-      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=mcp
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=directory --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=events --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=weather --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=plat-map --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=portal --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=mcp --version=${GITHUB_SHA}
 
   promote:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: stage
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.11"
       - run: python3 -m pip install -r requirements.txt
@@ -105,15 +105,23 @@ jobs:
               --message "GitHub release ${GITHUB_SHA}" \
               --var RELEASE_VERSION:${GITHUB_SHA} \
               --keep-vars
+          done
+          for config in \
+            workers/directory/wrangler.jsonc \
+            workers/events/wrangler.jsonc \
+            workers/weather/wrangler.jsonc \
+            workers/plat-map/wrangler.jsonc \
+            workers/mcp/wrangler.jsonc \
+            wrangler.jsonc; do
             npx wrangler@4.177.0 versions deploy --config "$config" \
               --version-tag "${GITHUB_SHA}-${GITHUB_RUN_ID}" \
               --percentage 100 \
               --message "Promote reviewed release ${GITHUB_SHA}" \
               --yes
           done
-      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=directory
-      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=events
-      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=weather
-      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=plat-map
-      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=portal
-      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=mcp
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=directory --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=events --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=weather --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=plat-map --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=portal --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=mcp --version=${GITHUB_SHA}

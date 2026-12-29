@@ -4,11 +4,35 @@ export async function handleDirectoryRequest(request, env) {
   }
 
   try {
+    const origin = request.headers.get("Origin");
+    const allowedOrigin = new URL(env.PUBLIC_ORIGIN || "https://westminster-hoa-portal.westminster-hoa.workers.dev").origin;
+    if (origin && origin !== allowedOrigin) {
+      return Response.json({ error: "Origin not allowed." }, { status: 403 });
+    }
     const body = await request.json().catch(() => ({}));
+    if (body.lock === true) {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Set-Cookie": "hoa_directory=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0"
+        }
+      });
+    }
+    if (!await allowDirectoryAttempt(request, env)) {
+      return Response.json(
+        { error: "Too many access attempts. Please wait a few minutes." },
+        { status: 429, headers: { "Retry-After": "300" } }
+      );
+    }
     const submittedPassword = String(body.password || "").trim();
 
-    if (!env.DIRECTORY_PASSWORD || submittedPassword !== env.DIRECTORY_PASSWORD) {
+    const session = await validSession(request, env.DIRECTORY_PASSWORD);
+    if (!session && (!env.DIRECTORY_PASSWORD || !timingSafeEqual(submittedPassword, env.DIRECTORY_PASSWORD))) {
       return Response.json({ error: "Invalid resident directory password." }, { status: 401 });
+    }
+    const responseHeaders = new Headers({ "Cache-Control": "no-store" });
+    if (!session) {
+      responseHeaders.append("Set-Cookie", await createSessionCookie(env.DIRECTORY_PASSWORD));
     }
     if (env.DIRECTORY_MOCK_DATA === "true") {
       return Response.json({
@@ -22,7 +46,7 @@ export async function handleDirectoryRequest(request, env) {
           phone2: ""
         }],
         count: 1
-      }, { headers: { "Cache-Control": "no-store", "X-Staging-Fixture": "true" } });
+      }, { headers: { ...Object.fromEntries(responseHeaders), "X-Staging-Fixture": "true" } });
     }
 
     const tokenParams = new URLSearchParams({
@@ -31,8 +55,10 @@ export async function handleDirectoryRequest(request, env) {
       client_secret: env.ZOHO_CLIENT_SECRET,
       grant_type: "refresh_token"
     });
-    const tokenRes = await fetch(`https://accounts.zoho.com/oauth/v2/token?${tokenParams}`, {
-      method: "POST"
+    const tokenRes = await fetch("https://accounts.zoho.com/oauth/v2/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: tokenParams.toString()
     });
     const tokenData = await tokenRes.json();
     if (!tokenData.access_token) {
@@ -84,11 +110,65 @@ export async function handleDirectoryRequest(request, env) {
       }))
       .filter(resident => resident.name || resident.address);
 
-    return Response.json(
+    const directoryResponse = Response.json(
       { residents, count: residents.length },
-      { headers: { "Cache-Control": "no-store" } }
+      { headers: responseHeaders }
     );
+    directoryResponse.headers.set("X-Content-Type-Options", "nosniff");
+    directoryResponse.headers.set("Referrer-Policy", "no-referrer");
+    directoryResponse.headers.set("X-Frame-Options", "DENY");
+    directoryResponse.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    return directoryResponse;
   } catch {
     return Response.json({ error: "Server error loading directory." }, { status: 500 });
   }
+}
+
+function timingSafeEqual(left, right) {
+  const a = new TextEncoder().encode(String(left || ""));
+  const b = new TextEncoder().encode(String(right || ""));
+  if (a.length !== b.length) return false;
+  let mismatch = 0;
+  for (let index = 0; index < a.length; index++) mismatch |= a[index] ^ b[index];
+  return mismatch === 0;
+}
+
+async function sign(secret, value) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return btoa(String.fromCharCode(...new Uint8Array(signature)))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function validSession(request, secret) {
+  if (!secret) return false;
+  const cookie = request.headers.get("Cookie")?.match(/(?:^|;\s*)hoa_directory=([^;]+)/)?.[1];
+  if (!cookie) return false;
+  const [expires, signature] = cookie.split(".");
+  if (!expires || !signature || Number(expires) <= Date.now()) return false;
+  return timingSafeEqual(signature, await sign(secret, expires));
+}
+
+async function createSessionCookie(secret) {
+  const expires = String(Date.now() + 15 * 60 * 1000);
+  const signature = await sign(secret, expires);
+  return `hoa_directory=${expires}.${signature}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=900`;
+}
+
+async function allowDirectoryAttempt(request, env) {
+  if (!env.ASSISTANT_USAGE || env.DIRECTORY_MOCK_DATA === "true") return true;
+  const client = request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "unknown";
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(client.split(",")[0].trim()));
+  const clientHash = [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 20);
+  const key = `directory:${new Date().toISOString().slice(0, 16)}:${clientHash}`;
+  const count = Number(await env.ASSISTANT_USAGE.get(key) || 0);
+  if (count >= 10) return false;
+  await env.ASSISTANT_USAGE.put(key, String(count + 1), { expirationTtl: 600 });
+  return true;
 }
