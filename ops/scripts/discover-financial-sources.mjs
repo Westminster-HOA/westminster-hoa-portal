@@ -95,6 +95,23 @@ try {
   rampBankingWarning = "Ramp Treasury banking data is unavailable for this account (HTTP 403).";
   console.error(rampBankingWarning);
 }
+async function probeRamp(path) {
+  try {
+    const url = new URL(`https://api.ramp.com${path}`);
+    url.searchParams.set("page_size", "2");
+    const body = await requestJson(url, {
+      headers: { authorization: `Bearer ${ramp.access_token}` }
+    }, `Ramp probe ${path}`);
+    return { accessible: true, recordsSeen: Array.isArray(body.data) ? body.data.length : 0 };
+  } catch (error) {
+    if (![401, 403].includes(error.status)) throw error;
+    return { accessible: false, httpStatus: error.status };
+  }
+}
+const [rampTransactions, rampBills] = await Promise.all([
+  probeRamp("/developer/v1/transactions"),
+  probeRamp("/developer/v1/bills")
+]);
 
 const output = {
   digits: entities.map(entity => ({
@@ -108,6 +125,9 @@ const output = {
     }))
   })),
   ramp: {
+    grantedScopes: ramp.scope,
+    transactions: rampTransactions,
+    bills: rampBills,
     bankingAccounts: rampAccounts.map(account => ({
       id: account.id,
       name: account.name,
