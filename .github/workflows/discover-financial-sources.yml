@@ -28,6 +28,6 @@ jobs:
           {
             echo '## Discovered financial sources'
             echo '```json'
-            cat financial-sources.json
+            cat financial-sources.json | tee -a /dev/stderr
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
