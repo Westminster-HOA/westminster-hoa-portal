@@ -72,12 +72,8 @@ var worker_default = {
       condText = "Missing Secret";
     } else {
       try {
-        const apiHost = ["swd", "weatherflow", "com"].join(".");
-        const apiPath = ["swd", "rest", "better_forecast"].join("/");
-        const apiUrl = `https://${apiHost}/${apiPath}?station_id=${STATION_ID}&units_temp=f&units_wind=mph&token=${token}`;
-        const res = await fetch(apiUrl, { cf: { cacheTtl: 120 } });
-        if (res.ok) {
-          const data = await res.json();
+        const data = await fetchTempestWeather(token, STATION_ID);
+        if (data) {
           const c = data.current_conditions;
           tempText = `${Math.round(c.air_temperature)}\xB0F`;
           condText = c.conditions;
@@ -183,14 +179,10 @@ export {
 async function weatherJson({ token, stationId }) {
   if (!token) return Response.json({ available: false, message: "Weather station is not configured." }, { status: 503 });
   try {
-    const response = await fetch(
-      `https://swd.weatherflow.com/swd/rest/better_forecast?station_id=${stationId}&units_temp=f&units_wind=mph&token=${encodeURIComponent(token)}`,
-      { cf: { cacheTtl: 120 } }
-    );
-    if (!response.ok) {
+    const data = await fetchTempestWeather(token, stationId);
+    if (!data) {
       return Response.json({ available: false, message: "Weather station is temporarily unavailable." }, { status: 503 });
     }
-    const data = await response.json();
     const current = data.current_conditions || {};
     return Response.json({
       available: true,
@@ -230,5 +222,13 @@ async function weatherJson({ token, stationId }) {
     console.error(JSON.stringify({ message: "Structured weather request failed", error: String(error) }));
     return Response.json({ available: false, message: "Weather station is temporarily unavailable." }, { status: 503 });
   }
+}
+
+async function fetchTempestWeather(token, stationId) {
+  const response = await fetch(
+    `https://swd.weatherflow.com/swd/rest/better_forecast?station_id=${stationId}&units_temp=f&units_wind=mph&token=${encodeURIComponent(token)}`,
+    { cf: { cacheTtl: 120 } }
+  );
+  return response.ok ? response.json() : null;
 }
 //# sourceMappingURL=worker.js.map
