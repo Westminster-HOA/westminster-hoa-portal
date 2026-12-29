@@ -17,9 +17,15 @@ const searchRequest = z.object({
 
 export default {
   async fetch(request, env) {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
     if (path === "/health" || path === "/ready") return health(path, env);
-    if (path === "/search") return search(request, env);
+    if (path === "/search") {
+      if (url.hostname === "rag.westminsterhoa.com") {
+        return Response.json({ error: "Not Found" }, { status: 404 });
+      }
+      return search(request, env);
+    }
     if (path === "/sync") return syncVectors(request, env);
     return Response.json({ error: "Not Found" }, { status: 404 });
   }

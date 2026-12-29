@@ -51,6 +51,10 @@ test("search only accepts bounded JSON POST requests", async () => {
     method: "POST",
     body: JSON.stringify({ query: "dues", limit: 21 })
   }), env)).status, 400);
+  assert.equal((await worker.fetch(new Request("https://rag.westminsterhoa.com/search", {
+    method: "POST",
+    body: JSON.stringify({ query: "dues" })
+  }), env)).status, 404);
 });
 
 test("MCP profile federates semantic documents, portal, events, and weather", async () => {
