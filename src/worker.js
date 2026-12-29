@@ -70,7 +70,7 @@ export default {
       assets: Boolean(env.ASSETS),
       dataRoom: Boolean(env.DATA_ROOM),
       directory: Boolean(env.DIRECTORY),
-      gemini: Boolean(env.GEMINI_API_KEY)
+      chat: Boolean(env.ASSETS && env.DATA_ROOM)
     });
     if (health) return health;
 

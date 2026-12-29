@@ -30,7 +30,7 @@
           <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
         </svg>
         <span>HOA Assistant</span>
-        <span class="gemini-badge">Powered by Gemini</span>
+        <span class="gemini-badge">HOA Site Search</span>
       </div>
       <button id="gemini-chat-close" aria-label="Close chat">&times;</button>
     </div>
@@ -40,7 +40,7 @@
       style="border: none; width: 100%; height: 420px; font-family: inherit;"
       textInput='{"placeholder": {"text": "Ask about our docs or shared files..."}}'
       introPanel='{
-        "html": "<div style=\"text-align:center; padding: 16px; color: #555;\"><div style=\"font-weight:600; margin-bottom:4px;\">Ask anything about our docs & files</div><div style=\"font-size:12px; opacity:0.8;\">✨ Powered by Gemini</div></div>"
+        "html": "<div style=\"text-align:center; padding: 16px; color: #555;\"><div style=\"font-weight:600; margin-bottom:4px;\">Ask anything about our docs & files</div><div style=\"font-size:12px; opacity:0.8;\">Searches public HOA pages and documents</div></div>"
       }'
     ></deep-chat>
   `;

@@ -153,6 +153,7 @@ test("chat combines portal pages and independent archive links without prefixing
     return Response.json({ candidates: [{ content: { parts: [{ text: "Approval guidance" }] } }] });
   });
   const env = {
+    GEMINI_API_KEY: "test-key",
     ASSETS: { fetch: async request => {
       assert.equal(new URL(request.url).pathname, "/search.json");
       return Response.json({ items: [{ title: "ACC", location: "acc/", text: "Approval guidance" }] });
@@ -170,12 +171,62 @@ test("chat combines portal pages and independent archive links without prefixing
   assert.deepEqual(await response.json(), { text: "Approval guidance" });
 });
 
+test("chat uses staging archive and sends Gemini credentials only as a header", async t => {
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(options.headers["x-goog-api-key"], "staging-key");
+    assert.doesNotMatch(String(url), /key=/);
+    return Response.json({ candidates: [{ content: { parts: [{ text: "Staging answer" }] } }] });
+  });
+  const env = {
+    ENVIRONMENT: "staging",
+    GEMINI_API_KEY: "staging-key",
+    ASSETS: { fetch: async () => Response.json({ items: [{ title: "ACC", location: "acc/", text: "Request" }] }) },
+    DATA_ROOM: { fetch: async request => {
+      assert.equal(request.url, "https://westminster-hoa-data-room-staging.westminster-hoa.workers.dev/repo_index.json");
+      return Response.json({ files: [] });
+    } }
+  };
+  const response = await onRequestPost({
+    request: new Request("https://portal-staging.example/api/chat", {
+      method: "POST",
+      body: JSON.stringify({ messages: [{ text: "ACC request" }] })
+    }),
+    env
+  });
+  assert.equal(response.status, 200);
+});
+
+test("chat uses deterministic search without Gemini and rejects oversized conversations", async () => {
+  const request = new Request("https://portal.example/api/chat", {
+    method: "POST",
+    body: JSON.stringify({ messages: [{ text: "hello" }] })
+  });
+  const searchOnly = await onRequestPost({
+    request: request.clone(),
+    env: {
+      ASSETS: { fetch: async () => Response.json({ items: [{ title: "Hello", location: "hello/", text: "hello" }] }) },
+      DATA_ROOM: { fetch: async () => Response.json({ files: [] }) }
+    }
+  });
+  assert.equal(searchOnly.status, 200);
+  assert.match((await searchOnly.json()).text, /I found these HOA resources/);
+  const oversized = await onRequestPost({
+    request: new Request("https://portal.example/api/chat", {
+      method: "POST",
+      body: JSON.stringify({ messages: [{ text: "x".repeat(4001) }] })
+    }),
+    env: { GEMINI_API_KEY: "test-key" }
+  });
+  assert.equal(oversized.status, 413);
+});
+
 test("chat reports unavailable archive indexes instead of silently omitting documents", async t => {
   t.mock.method(console, "error", () => {});
   t.mock.method(globalThis, "fetch", () => assert.fail("Do not answer using incomplete indexes"));
   const response = await onRequestPost({
     request: new Request("https://portal.example/api/chat", { method: "POST", body: JSON.stringify({ messages: [{ text: "Approval" }] }) }),
     env: {
+      GEMINI_API_KEY: "test-key",
       ASSETS: { fetch: async () => Response.json({ items: [] }) },
       DATA_ROOM: { fetch: async () => new Response("Unavailable", { status: 503 }) }
     }
