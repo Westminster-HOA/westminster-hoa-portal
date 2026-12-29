@@ -46,6 +46,9 @@ groups start collapsed. Header navigation and sidebar links share the navigation
 tree in `zensical.toml`. User toggles are not reset when the drawer opens.
 The left-sidebar scrollbar retains the theme's default gray thumb, including
 hover and keyboard-focus states, instead of adopting the dark accent color.
+Interior pages use the shared Worker-app UI tokens: IBM Plex Sans, navy primary
+actions, slate text, light borders, 6px controls, 10px content surfaces, and the
+same focus-ring and table treatment as the Data Room file explorer.
 The menu starts with Home; the theme's duplicate site-name heading is hidden.
 Do not force nested navigation lists visible or check every navigation toggle.
 Shared page layouts, sidebar breakpoints, section labels (`wm-page-eyebrow`),
