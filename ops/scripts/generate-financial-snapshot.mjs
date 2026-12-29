@@ -37,7 +37,7 @@ export async function getRampToken(fetchImpl = fetch) {
   ).toString("base64");
   const body = new URLSearchParams({
     grant_type: "client_credentials",
-    scope: "transactions:read treasury:read"
+    scope: "transactions:read treasury:read approvals:read bills:read"
   });
   return requestJson(fetchImpl, "https://api.ramp.com/developer/v1/token", {
     method: "POST",

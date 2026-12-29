@@ -64,12 +64,18 @@ environment variables:
 - `DIGITS_PUBLIC_CATEGORY_MAP`, a JSON object containing non-empty `cash`,
   `operating`, and `reserve` arrays of Digits category IDs
 
-The Ramp application needs only `transactions:read` and `treasury:read`; the
-Digits service account needs only `ledger:read`. A workflow run requires board
-approval metadata and creates `docs/financials_live.json` for normal PR review
-and release promotion. Duplicate Ramp and Digits spending is removed before
-publication; all eligible transactions within the approved lookback window are
-retained.
+The Ramp application needs `transactions:read`, `treasury:read`,
+`approvals:read`, and `bills:read`; the Digits service account needs only
+`ledger:read`. A workflow run requires board approval metadata and creates
+`docs/financials_live.json` for normal PR review and release promotion.
+Duplicate Ramp and Digits spending is removed before publication; all eligible
+transactions within the approved lookback window are retained.
+
+Run `Discover Financial Sources` once after credentials are configured. The
+protected workflow records only Digits entity/category IDs and Ramp banking
+account identifiers in the job summary and a seven-day artifact. Use those
+non-secret identifiers to set `DIGITS_ENTITY_ID` and
+`DIGITS_PUBLIC_CATEGORY_MAP`; never copy credentials into the artifact.
 
 ## Isolation
 

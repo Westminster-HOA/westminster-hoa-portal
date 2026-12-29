@@ -1,0 +1,38 @@
+name: Discover Financial Sources
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: financial-publication
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+      - name: Discover non-secret source identifiers
+        id: discover
+        env:
+          DIGITS_CLIENT_ID: ${{ secrets.DIGITS_CLIENT_ID }}
+          DIGITS_CLIENT_SECRET: ${{ secrets.DIGITS_CLIENT_SECRET }}
+          RAMP_CLIENT_ID: ${{ secrets.RAMP_CLIENT_ID }}
+          RAMP_CLIENT_SECRET: ${{ secrets.RAMP_CLIENT_SECRET }}
+        run: |
+          node ops/scripts/discover-financial-sources.mjs > financial-sources.json
+          {
+            echo '## Discovered financial sources'
+            echo '```json'
+            cat financial-sources.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@26f96dfa697d77e81fd5907df203aa23a7ce6d93
+        with:
+          name: financial-source-identifiers
+          path: financial-sources.json
+          retention-days: 7
