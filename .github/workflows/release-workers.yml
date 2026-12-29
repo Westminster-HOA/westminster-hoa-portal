@@ -87,6 +87,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: python3 -m pip install -r requirements.txt
+      - run: npm ci --prefix workers/events
+      - run: npm ci --prefix workers/mcp
       - name: Deploy reviewed production Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
