@@ -39,7 +39,7 @@ html.is-dataroom .md-main__inner {
 .relevant-documents-count,
 .relevant-documents-meta {
   display: block;
-  color: var(--md-default-fg-color--light, #606772);
+  color: var(--wm-ui-muted, #5d6c7a);
   font-size: 0.65rem;
 }
 .relevant-documents-back {
@@ -159,7 +159,7 @@ html.is-dataroom .md-main__inner {
   max-width: 100%;
   font-size: 0.65rem;
   line-height: 1.4;
-  color: var(--md-default-fg-color--light, #555);
+  color: var(--wm-ui-muted, #5d6c7a);
 }
 .cfw-breadcrumbs {
   display: flex;
@@ -170,7 +170,7 @@ html.is-dataroom .md-main__inner {
 .cfw-crumb {
   background: none;
   border: none;
-  color: #202124;
+  color: var(--wm-ui-text, #202c38);
   font-weight: 600;
   cursor: pointer;
   padding: 2px 4px;
@@ -181,7 +181,7 @@ html.is-dataroom .md-main__inner {
   text-align: left;
 }
 .cfw-crumb[aria-current="page"] {
-  color: var(--md-default-fg-color, #202124);
+  color: var(--wm-ui-primary-strong, #17283a);
 }
 .cfw-crumb:hover {
   background: rgba(0, 0, 0, 0.06);
@@ -190,7 +190,7 @@ html.is-dataroom .md-main__inner {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--md-default-fg-color--light, #555) !important;
+  color: var(--wm-ui-muted, #5d6c7a) !important;
   font-size: 0.65rem;
   line-height: 1.4;
   text-decoration: none !important;
@@ -221,7 +221,7 @@ html.is-dataroom .md-main__inner {
 .cfw-date,
 .cfw-column-size,
 .cfw-meta {
-  color: var(--md-default-fg-color--light, #606772);
+  color: var(--wm-ui-muted, #5d6c7a);
 }
 .cfw-sort-label {
   gap: 8px;
@@ -251,8 +251,8 @@ html.is-dataroom .md-main__inner {
   cursor: pointer;
 }
 .cfw-view[aria-pressed="true"] {
-  color: #202124;
-  background: rgba(43, 103, 172, 0.12);
+  color: var(--wm-ui-primary-strong, #17283a);
+  background: rgba(30, 58, 95, 0.12);
 }
 .cfw-card .cfw-table {
   width: 100%;
@@ -357,26 +357,27 @@ html.is-dataroom .md-main__inner {
   margin: auto;
   padding: 0;
   border: 0;
-  border-radius: 8px;
-  background: #1e2128;
-  color: #f3f4f6;
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--wm-ui-text, #202c38);
+  font-family: var(--wm-ui-font, "IBM Plex Sans", sans-serif);
 }
 .cfw-modal:not([open]) {
   display: none;
 }
 .cfw-modal::backdrop {
-  background: rgba(15, 18, 24, 0.82);
+  background: rgba(23, 40, 58, 0.72);
 }
 .cfw-modal-dialog {
   position: relative;
   width: 100%;
   height: 100%;
-  background: #1e2128;
-  color: #f3f4f6;
+  background: #ffffff;
+  color: var(--wm-ui-text, #202c38);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 60px rgba(23, 40, 58, 0.3);
 }
 .cfw-modal-bar {
   display: flex;
@@ -384,9 +385,9 @@ html.is-dataroom .md-main__inner {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 10px 16px;
-  background: #14161b;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 18px;
+  background: var(--wm-ui-surface, #f6f8fa);
+  border-bottom: 1px solid var(--wm-ui-border, #d8e0e8);
 }
 .cfw-modal-title-group {
   display: flex;
@@ -403,7 +404,7 @@ html.is-dataroom .md-main__inner {
 }
 .cfw-modal-meta {
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: var(--wm-ui-muted, #5d6c7a);
   flex-shrink: 0;
 }
 .cfw-modal-actions {
@@ -416,25 +417,26 @@ html.is-dataroom .md-main__inner {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f3f4f6 !important;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--wm-ui-border, #d8e0e8);
+  background: #ffffff;
+  color: var(--wm-ui-primary-strong, #17283a) !important;
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none !important;
   cursor: pointer;
 }
 .cfw-modal-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--wm-ui-surface, #f6f8fa);
 }
 .cfw-modal-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 .cfw-modal-primary {
-  background: var(--md-primary-fg-color, #4051b5);
+  background: var(--wm-ui-primary, #1e3a5f);
+  color: #ffffff !important;
   border-color: transparent;
 }
 .cfw-modal-primary:hover {
@@ -443,7 +445,7 @@ html.is-dataroom .md-main__inner {
 .cfw-modal-body {
   flex: 1;
   min-height: 0;
-  background: #262a33;
+  background: #eef2f5;
   display: flex;
   align-items: center;
   justify-content: center;
