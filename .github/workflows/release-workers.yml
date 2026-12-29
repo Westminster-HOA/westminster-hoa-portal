@@ -109,7 +109,7 @@ jobs:
             workers/mcp/wrangler.jsonc \
             wrangler.jsonc; do
             npx wrangler@4.177.0 versions upload --config "$config" \
-              --tag "${GITHUB_SHA}-${GITHUB_RUN_ID}" \
+              --tag "${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
               --message "GitHub release ${GITHUB_SHA}" \
               --var RELEASE_VERSION:${GITHUB_SHA} \
               --keep-vars
@@ -123,7 +123,7 @@ jobs:
             workers/mcp/wrangler.jsonc \
             wrangler.jsonc; do
             npx wrangler@4.177.0 versions deploy --config "$config" \
-              --version-tag "${GITHUB_SHA}-${GITHUB_RUN_ID}" \
+              --version-tag "${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
               --percentage 100 \
               --message "Promote reviewed release ${GITHUB_SHA}" \
               --yes
