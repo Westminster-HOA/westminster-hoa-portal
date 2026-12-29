@@ -1274,6 +1274,12 @@ html.is-homepage .md-main__inner {
   background: var(--wm-ui-surface);
 }
 
+.directory-access-card--unlocked .directory-access-icon {
+  color: var(--wm-ui-text);
+  background: #ffffff;
+  border-color: var(--wm-ui-border);
+}
+
 .directory-access-card h3 {
   margin: 0 0 2px;
   color: inherit;
@@ -1384,9 +1390,10 @@ html.is-homepage .md-main__inner {
 .directory-lock-button {
   flex: 0 0 auto;
   padding: 0 13px;
-  border: 1px solid #cbd5d0;
+  border: 1px solid var(--wm-ui-border);
   background: #ffffff;
-  color: #23394e;
+  color: var(--wm-ui-text);
+  border-radius: 6px;
 }
 
 .directory-lock-button svg {
@@ -1423,7 +1430,7 @@ html.is-homepage .md-main__inner {
   position: relative;
   display: block;
   padding: 10px 12px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--wm-ui-border);
 }
 
 .directory-search svg {
@@ -1432,7 +1439,7 @@ html.is-homepage .md-main__inner {
   left: 23px;
   width: 15px;
   height: 15px;
-  color: #64748b;
+  color: var(--wm-ui-muted);
   transform: translateY(-50%);
 }
 
@@ -1456,9 +1463,9 @@ html.is-homepage .md-main__inner {
 
 .directory-table th {
   padding: 11px 14px !important;
-  border-bottom: 1px solid #dce3e8;
-  background: #f4f7f9;
-  color: #263544;
+  border-bottom: 1px solid var(--wm-ui-border);
+  background: var(--wm-ui-surface);
+  color: var(--wm-ui-text);
   font-weight: 600;
   text-align: left;
   white-space: nowrap;
