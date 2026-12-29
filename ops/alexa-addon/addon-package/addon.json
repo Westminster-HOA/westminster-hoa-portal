@@ -1,0 +1,60 @@
+{
+  "manifestVersion": "1.0",
+  "storeListing": {
+    "distributionCountries": ["US"],
+    "locales": {
+      "en-US": {
+        "default": "DEFAULT",
+        "name": {
+          "value": "Westminster HOA"
+        },
+        "shortDescription": "Public Westminster at Crabapple HOA documents, financial disclosures, events, and weather.",
+        "fullDescription": "Search public Westminster at Crabapple Homeowners Association information, including HOA documents, authorized financial disclosures, community events, and weather. The add-on is read-only and does not access resident-directory, payment, approval, or credential-management functions.",
+        "examplePhrases": [
+          "Ask Westminster HOA how to submit an ACC request",
+          "Ask Westminster HOA for the current public financial snapshot",
+          "Ask Westminster HOA what community events are coming up",
+          "Ask Westminster HOA where to find pool rules"
+        ],
+        "privacyAndCompliance": {
+          "privacyPolicyUrl": "https://westminster-hoa-portal.westminster-hoa.workers.dev/legal/privacy/",
+          "termsOfUseUrl": "https://westminster-hoa-portal.westminster-hoa.workers.dev/legal/terms/"
+        },
+        "mediaAssets": {
+          "icons": {
+            "light": [
+              { "size": "72x72", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-72x72.png" },
+              { "size": "64x64", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-64x64.png" },
+              { "size": "88x88", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-88x88.png" },
+              { "size": "126x126", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-126x126.png" },
+              { "size": "180x180", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-180x180.png" },
+              { "size": "241x241", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-241x241.png" }
+            ],
+            "dark": []
+          },
+          "carouselImages": [
+            {
+              "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/carousel-600x900.png",
+              "altText": "Westminster at Crabapple neighborhood",
+              "size": "600x900"
+            }
+          ],
+          "bannerImages": []
+        }
+      }
+    }
+  },
+  "integrations": [
+    {
+      "type": "MCP",
+      "config": {
+        "endpoints": {
+          "default": {
+            "type": "HTTPS",
+            "uri": "https://mcp.westminsterhoa.com/mcp"
+          }
+        }
+      }
+    }
+  ]
+}
