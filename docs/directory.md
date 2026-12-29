@@ -10,8 +10,7 @@ hide:
 
 Contact information for Westminster HOA households, synced directly from our community roster.
 
-## Directory Access
-
+<div class="directory-panel">
 <section id="dir-lock-card" class="directory-access-card directory-access-card--locked" aria-labelledby="dir-access-title">
   <div class="directory-access-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
@@ -44,8 +43,6 @@ Contact information for Westminster HOA households, synced directly from our com
   </button>
 </section>
 
-## Household Directory
-
 <div id="dir-roster-placeholder" class="directory-roster-placeholder">
   Unlock the directory to view and search the household directory.
 </div>
@@ -69,6 +66,7 @@ Contact information for Westminster HOA households, synced directly from our com
       <tbody id="dir-tbody"></tbody>
     </table>
   </div>
+</div>
 </div>
 
 ## Updating Your Listing

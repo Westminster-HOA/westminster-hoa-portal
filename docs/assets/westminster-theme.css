@@ -1141,6 +1141,34 @@ html.is-homepage .md-main__inner {
   color: #183a2d;
 }
 
+.directory-panel {
+  margin: 1.1rem 0 2rem;
+  overflow: hidden;
+  border: 1px solid #dde3e8;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.directory-panel .directory-access-card {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.directory-panel .directory-roster,
+.directory-panel .directory-roster-placeholder {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.directory-panel .directory-access-card--unlocked {
+  padding-block: 14px;
+}
+
 .directory-access-card h3 {
   margin: 0 0 2px;
   color: inherit;
@@ -1361,6 +1389,10 @@ html.is-homepage .md-main__inner {
 }
 
 @media (max-width: 699px) {
+  .directory-panel .directory-lock-button {
+    margin-left: 50px;
+  }
+
   .directory-access-card {
     align-items: flex-start;
     padding: 16px;
