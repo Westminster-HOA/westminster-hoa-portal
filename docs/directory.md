@@ -8,7 +8,7 @@ hide:
 
 # Resident Directory
 
-Contact information for Westminster HOA households, synced directly from our community roster.
+Contact information for Westminster HOA households, synced directly from the HOA database.
 
 <div class="directory-panel">
 <section id="dir-lock-card" class="directory-access-card directory-access-card--locked" aria-labelledby="dir-access-title">
@@ -36,7 +36,7 @@ Contact information for Westminster HOA households, synced directly from our com
   <div class="directory-access-copy">
     <div class="directory-security-kicker directory-security-kicker--active">Authenticated session</div>
     <h3>Resident directory access granted</h3>
-    <p><span id="dir-count">0 households</span> &middot; Connected to the current HOA roster</p>
+    <p><span id="dir-count">0 households</span> &middot; Connected to the HOA database</p>
   </div>
   <button type="button" id="dir-lock-btn" class="directory-lock-button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
