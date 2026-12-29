@@ -95,6 +95,21 @@ export async function fetchRampTransactions({
   return transactions;
 }
 
+export async function fetchRampBills({
+  accessToken,
+  fromDate,
+  toDate,
+  fetchImpl = fetch
+}) {
+  const url = new URL("https://api.ramp.com/developer/v1/bills");
+  url.searchParams.set("approval_status", "APPROVED");
+  url.searchParams.set("payment_status", "PAID");
+  url.searchParams.set("from_issued_date", `${fromDate}T00:00:00Z`);
+  url.searchParams.set("to_issued_date", `${toDate}T23:59:59Z`);
+  url.searchParams.set("page_size", "100");
+  return fetchAllRampPages(fetchImpl, accessToken, url, "Ramp bills request");
+}
+
 export async function fetchDigitsEntries({
   accessToken,
   fromDate,
@@ -242,6 +257,29 @@ export function normalizeRampTransactions(transactions, approvalId) {
   });
 }
 
+export function normalizeRampBills(bills, approvalId) {
+  return bills.map(bill => {
+    const amount = bill.amount?.amount;
+    const date = bill.paid_at || bill.issued_at || bill.accounting_date;
+    const merchant = bill.vendor?.remote_name || bill.vendor?.remote_id;
+    if (!Number.isFinite(amount) || !date || !merchant) {
+      throw new Error(`Ramp bill ${bill.id} is incomplete.`);
+    }
+    const accountingSelection = bill.accounting_field_selections?.find(selection =>
+      selection.type === "GL_ACCOUNT"
+    );
+    return {
+      date: date.slice(0, 10),
+      merchant: merchant.slice(0, 200),
+      category: (accountingSelection?.display_name || bill.memo ||
+        "Approved bill").slice(0, 200),
+      amount: amount / 100,
+      source: "Ramp",
+      approval_id: approvalId
+    };
+  });
+}
+
 const DIGITS_EXPENSE_TYPES = new Set([
   "Expenses",
   "CostOfGoodsSold",
@@ -288,10 +326,10 @@ function transactionKey(transaction) {
   ].join(":");
 }
 
-export function mergeTransactions(digits, ramp) {
+export function mergeTransactions(...sources) {
   const merged = [];
   const seen = new Set();
-  for (const transaction of [...digits, ...ramp].sort((a, b) =>
+  for (const transaction of sources.flat().sort((a, b) =>
     b.date.localeCompare(a.date) ||
     a.source.localeCompare(b.source) ||
     a.merchant.localeCompare(b.merchant))) {
@@ -324,7 +362,7 @@ export async function generateSnapshot({
   const rampToken = await getRampToken(fetchImpl);
   const fromDate = new Date(Date.parse(`${asOfDate}T00:00:00Z`) - lookbackDays * 86400000)
     .toISOString().slice(0, 10);
-  const [balanceSheet, digitsEntries, rampTransactions, rampBalances] = await Promise.all([
+  const [balanceSheet, digitsEntries, rampTransactions, rampBills, rampBalances] = await Promise.all([
     fetchDigitsBalanceSheet({
       asOfDate,
       accessToken: digitsToken.access_token,
@@ -344,6 +382,12 @@ export async function generateSnapshot({
       toDate: asOfDate,
       fetchImpl
     }),
+    fetchRampBills({
+      accessToken: rampToken.access_token,
+      fromDate,
+      toDate: asOfDate,
+      fetchImpl
+    }),
     fetchRampBalances({
       accessToken: rampToken.access_token,
       asOfDate,
@@ -358,7 +402,8 @@ export async function generateSnapshot({
     ...balances,
     transactions: mergeTransactions(
       normalizeDigitsTransactions(digitsEntries, approvalId),
-      normalizeRampTransactions(rampTransactions, approvalId)
+      normalizeRampTransactions(rampTransactions, approvalId),
+      normalizeRampBills(rampBills, approvalId)
     ),
     approvals: [{
       id: approvalId,

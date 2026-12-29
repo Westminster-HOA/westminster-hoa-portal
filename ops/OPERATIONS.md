@@ -48,9 +48,9 @@ receive plain speech without Markdown or URLs.
 
 `Publish Financial Snapshot` is a manual workflow protected by the
 `financial-publication` GitHub Environment. It reads the Digits balance sheet
-and ledger entries plus Ramp banking balances and cleared, fully approved card
-transactions. It creates a pull request containing only the public snapshot;
-it never deploys directly.
+and ledger entries plus Ramp banking balances, cleared and fully approved card
+transactions, and approved paid bills. It creates a pull request containing
+only the public snapshot; it never deploys directly.
 
 Configure read-only credentials as environment secrets:
 

@@ -5,6 +5,7 @@ import {
   normalizeBalances,
   normalizeDigitsTransactions,
   normalizeRampBalances,
+  normalizeRampBills,
   normalizeRampTransactions
 } from "../ops/scripts/generate-financial-snapshot.mjs";
 
@@ -91,6 +92,25 @@ test("normalizes Ramp transactions and banking balances", () => {
       amount: { amount: 500000, currency_code: "USD", minor_unit_conversion_rate: 100 }
     }
   }]), { "Ramp - Reserve": 5000 });
+});
+
+test("normalizes approved paid Ramp bills without exposing invoice links", () => {
+  const bill = {
+    id: "bill-1",
+    paid_at: "2026-12-12T14:00:00Z",
+    vendor: { remote_name: "Landscaper" },
+    memo: "December service",
+    amount: { amount: 125000 },
+    invoice_urls: ["https://private.example/invoice.pdf"]
+  };
+  assert.deepEqual(normalizeRampBills([bill], "approval-1"), [{
+    date: "2026-12-12",
+    merchant: "Landscaper",
+    category: "December service",
+    amount: 1250,
+    source: "Ramp",
+    approval_id: "approval-1"
+  }]);
 });
 
 test("merges Digits and Ramp transactions and removes exact source duplicates", () => {
