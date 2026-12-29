@@ -132,6 +132,22 @@ html.is-document .md-sidebar--primary .md-nav__link--active {
   font-weight: 600;
 }
 
+html.is-document .md-sidebar--primary .md-nav__item--active > .md-nav__link:not(.md-nav__link--active) {
+  background: transparent;
+  color: var(--wm-ui-text);
+  font-weight: 500;
+}
+
+html.is-document .md-sidebar--primary .md-nav__link:not(.md-nav__link--active) {
+  color: var(--wm-ui-muted);
+  font-weight: 400;
+}
+
+html.is-document .md-sidebar--primary .md-nav__item--active > .md-nav__link:not(.md-nav__link--active) {
+  color: var(--wm-ui-text);
+  font-weight: 500;
+}
+
 html.is-document .md-sidebar--primary .md-sidebar__scrollwrap {
   scrollbar-color: var(--md-default-fg-color--lighter) transparent;
 }
@@ -152,11 +168,15 @@ html.is-document .md-sidebar--secondary .md-nav__title {
 html.is-document .md-sidebar--secondary .md-nav__link {
   border-left: 2px solid transparent;
   border-radius: 0;
+  color: var(--wm-ui-muted);
+  font-weight: 400;
 }
 
 html.is-document .md-sidebar--secondary .md-nav__link--active {
   border-left-color: var(--wm-ui-text);
+  background: transparent;
   color: var(--wm-ui-text);
+  font-weight: 500;
 }
 
 html.is-document .md-typeset table:not([class]) {
