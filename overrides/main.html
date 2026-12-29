@@ -224,8 +224,11 @@
           if (list) input.setAttribute("aria-controls", list.id);
           if (!input.dataset.wmComboboxEvents) {
             input.dataset.wmComboboxEvents = "true";
-            input.addEventListener("focus", () => input.setAttribute("aria-expanded", "true"));
-            input.addEventListener("blur", () => input.setAttribute("aria-expanded", "false"));
+            const syncPopupState = (expanded) => {
+              window.setTimeout(() => input.setAttribute("aria-expanded", String(expanded)), 0);
+            };
+            input.addEventListener("focus", () => syncPopupState(true));
+            input.addEventListener("blur", () => syncPopupState(false));
           }
           [...(list?.querySelectorAll("li") || [])].forEach((item, index) => {
             item.id ||= `zensical-search-result-${index + 1}`;
