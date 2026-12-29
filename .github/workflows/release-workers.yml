@@ -28,6 +28,8 @@ jobs:
       - run: npm ci --prefix workers/retrieval
       - run: node scripts/build.mjs
       - run: node --test tests/*.test.mjs
+      - run: npm test --prefix workers/mcp
+      - run: npm test --prefix workers/retrieval
       - run: npx wrangler@4.177.0 deploy --dry-run --config wrangler.jsonc
       - run: npx wrangler@4.177.0 deploy --dry-run --config wrangler.staging.jsonc
       - run: npx wrangler@4.177.0 deploy --dry-run --config workers/directory/wrangler.jsonc
