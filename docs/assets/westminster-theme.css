@@ -1211,9 +1211,9 @@ html.is-homepage .md-main__inner {
   margin: 1.1rem 0 2rem;
   overflow: hidden;
   border: 1px solid var(--wm-ui-border);
-  border-radius: 10px;
+  border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 8px 24px rgba(23, 40, 58, 0.06);
 }
 
 .directory-panel .directory-access-card {
@@ -1300,7 +1300,7 @@ html.is-homepage .md-main__inner {
 .directory-password-field input {
   height: 44px;
   padding: 0 14px;
-  border-radius: 6px;
+  border-radius: 9px;
 }
 
 .directory-password-field input:focus,
