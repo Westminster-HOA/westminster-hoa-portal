@@ -1,4 +1,5 @@
 .community-events-intro {
+  font-family: var(--wm-ui-font, "IBM Plex Sans", sans-serif);
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -71,9 +72,10 @@
 .events-waterfall {
   display: block;
   overflow: hidden;
-  border: 1px solid #dfe7e2;
-  border-radius: 14px;
+  border: 1px solid var(--wm-ui-border, #d8e0e8);
+  border-radius: 16px;
   background: #ffffff;
+  box-shadow: 0 8px 24px rgba(23, 40, 58, 0.06);
 }
 
 .events-date-group {
@@ -94,7 +96,7 @@
   flex-direction: column;
   align-items: center;
   padding: 1rem 0;
-  color: #20342b;
+  color: var(--wm-ui-primary-strong, #17283a);
 }
 
 .events-date__month {
@@ -106,7 +108,7 @@
 }
 
 .events-date strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--wm-ui-font, "IBM Plex Sans", sans-serif);
   font-size: 1.75rem;
   line-height: 1.1;
 }
@@ -154,7 +156,7 @@
 .event-card {
   position: relative;
   max-width: none;
-  padding: 0.85rem 1rem 0.85rem 3.9rem;
+  padding: 1rem 1.1rem 1rem 3.9rem;
   border: 0;
   border-bottom: 1px solid #edf1ef;
   border-radius: 0;
@@ -179,7 +181,7 @@
   border-radius: 11px;
   background: #edf5f0;
   color: #35664e;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--wm-ui-font, "IBM Plex Sans", sans-serif);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -211,11 +213,11 @@
 }
 
 .event-card h3 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--wm-ui-font, "IBM Plex Sans", sans-serif);
 }
 
 .event-card time {
-  color: #2f6750;
+  color: var(--wm-ui-accent, #2f6750);
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -239,8 +241,8 @@
 
 .event-card h3 {
   margin: 0 0 0.55rem;
-  color: #1f2a26;
-  font-family: Georgia, "Times New Roman", serif;
+  color: var(--wm-ui-text, #202c38);
+  font-family: var(--wm-ui-font, "IBM Plex Sans", sans-serif);
   font-size: 0.9rem;
   line-height: 1.25;
 }

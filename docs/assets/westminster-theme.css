@@ -6,6 +6,15 @@
   --md-typeset-a-color: #202124;
   --wm-header-logo-height: 69.12px;
   --wm-weather-height: 82.944px;
+  --wm-ui-font: "IBM Plex Sans", sans-serif;
+  --wm-ui-primary: #1e3a5f;
+  --wm-ui-primary-strong: #17283a;
+  --wm-ui-accent: #2f6750;
+  --wm-ui-text: #202c38;
+  --wm-ui-muted: #5d6c7a;
+  --wm-ui-border: #d8e0e8;
+  --wm-ui-surface: #f6f8fa;
+  --wm-ui-focus: rgba(30, 58, 95, 0.16);
 }
 
 .wm-page-eyebrow {
@@ -1131,6 +1140,7 @@ html.is-homepage .md-main__inner {
 }
 
 .directory-access-card {
+  font-family: var(--wm-ui-font);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -1158,10 +1168,10 @@ html.is-homepage .md-main__inner {
 .directory-panel {
   margin: 1.1rem 0 2rem;
   overflow: hidden;
-  border: 1px solid #dde3e8;
-  border-radius: 10px;
+  border: 1px solid var(--wm-ui-border);
+  border-radius: 16px;
   background: #ffffff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 8px 28px rgba(23, 40, 58, 0.08);
 }
 
 .directory-panel .directory-access-card {
@@ -1246,15 +1256,15 @@ html.is-homepage .md-main__inner {
 }
 
 .directory-password-field input {
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
 }
 
 .directory-password-field input:focus,
 .directory-search input:focus {
-  border-color: #276f51;
-  box-shadow: 0 0 0 3px rgba(39, 111, 81, 0.14);
+  border-color: var(--wm-ui-primary);
+  box-shadow: 0 0 0 3px var(--wm-ui-focus);
 }
 
 .directory-primary-button,
@@ -1263,8 +1273,8 @@ html.is-homepage .md-main__inner {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
-  border-radius: 6px;
+  min-height: 44px;
+  border-radius: 10px;
   font: inherit;
   font-size: 0.78rem;
   font-weight: 600;
@@ -1274,9 +1284,17 @@ html.is-homepage .md-main__inner {
 .directory-primary-button {
   min-width: 11rem;
   padding: 0 18px;
-  border: 1px solid #203f5c;
-  background: #203f5c;
+  border: 1px solid var(--wm-ui-primary);
+  background: var(--wm-ui-primary);
   color: #ffffff;
+  box-shadow: 0 2px 6px rgba(30, 58, 95, 0.2);
+  transition: background 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.directory-primary-button:hover:not(:disabled) {
+  background: var(--wm-ui-primary-strong);
+  box-shadow: 0 4px 10px rgba(30, 58, 95, 0.24);
+  transform: translateY(-1px);
 }
 
 .directory-primary-button:disabled {
