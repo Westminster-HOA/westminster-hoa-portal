@@ -7,14 +7,14 @@
   --wm-header-logo-height: 69.12px;
   --wm-weather-height: 82.944px;
   --wm-ui-font: "IBM Plex Sans", sans-serif;
-  --wm-ui-primary: #1e3a5f;
-  --wm-ui-primary-strong: #17283a;
+  --wm-ui-primary: #202124;
+  --wm-ui-primary-strong: #111111;
   --wm-ui-accent: #2f6750;
-  --wm-ui-text: #202c38;
-  --wm-ui-muted: #5d6c7a;
+  --wm-ui-text: rgba(0, 0, 0, 0.87);
+  --wm-ui-muted: rgba(0, 0, 0, 0.6);
   --wm-ui-border: #d8e0e8;
-  --wm-ui-surface: #f6f8fa;
-  --wm-ui-focus: rgba(30, 58, 95, 0.16);
+  --wm-ui-surface: #f5f5f5;
+  --wm-ui-focus: rgba(0, 0, 0, 0.16);
 }
 
 .wm-page-eyebrow {
@@ -122,13 +122,13 @@ html.is-document .md-sidebar .md-nav__link {
 }
 
 html.is-document .md-sidebar .md-nav__link:hover {
-  background: rgba(30, 58, 95, 0.05);
+  background: rgba(0, 0, 0, 0.06);
   color: var(--wm-ui-text);
 }
 
 html.is-document .md-sidebar--primary .md-nav__link--active {
-  background: rgba(30, 58, 95, 0.12);
-  color: var(--wm-ui-primary-strong);
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--wm-ui-text);
   font-weight: 600;
 }
 
@@ -155,8 +155,8 @@ html.is-document .md-sidebar--secondary .md-nav__link {
 }
 
 html.is-document .md-sidebar--secondary .md-nav__link--active {
-  border-left-color: var(--wm-ui-primary);
-  color: var(--wm-ui-primary-strong);
+  border-left-color: var(--wm-ui-text);
+  color: var(--wm-ui-text);
 }
 
 html.is-document .md-typeset table:not([class]) {

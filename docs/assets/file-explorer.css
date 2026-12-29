@@ -251,8 +251,8 @@ html.is-dataroom .md-main__inner {
   cursor: pointer;
 }
 .cfw-view[aria-pressed="true"] {
-  color: var(--wm-ui-primary-strong, #17283a);
-  background: rgba(30, 58, 95, 0.12);
+  color: var(--wm-ui-text, rgba(0, 0, 0, 0.87));
+  background: rgba(0, 0, 0, 0.06);
 }
 .cfw-card .cfw-table {
   width: 100%;
@@ -435,7 +435,7 @@ html.is-dataroom .md-main__inner {
   cursor: not-allowed;
 }
 .cfw-modal-primary {
-  background: var(--wm-ui-primary, #1e3a5f);
+  background: var(--wm-ui-primary, #202124);
   color: #ffffff !important;
   border-color: transparent;
 }
