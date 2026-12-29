@@ -1,5 +1,6 @@
 ---
 title: Board of Directors
+hide_relevant_documents: true
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>
@@ -46,7 +47,3 @@ Role	Name	Term Expiration	Key Duties
 ## Elections & Getting Involved
 
 Directors are elected by the membership during the Annual Homeowners Meeting held each November]. All homeowners in good standing are eligible to run for open seats or volunteer for advisory committees. Call-for-candidates notices and nomination forms are distributed prior to the annual meeting.
-
-## Relevant Documents
-
-<div data-relevant-folder="Corporate Governance"></div>

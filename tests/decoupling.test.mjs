@@ -37,6 +37,10 @@ test("every interior page has a configurable relevant documents widget at the bo
   assert.ok(pages.includes("directory.md"));
   for (const page of pages) {
     const source = fs.readFileSync(new URL(`../docs/${page}`, import.meta.url), "utf8");
+    if (/^hide_relevant_documents:\s*true$/m.test(source)) {
+      assert.doesNotMatch(source, /data-relevant-folder=/, page);
+      continue;
+    }
     assert.match(source, /\n## Relevant Documents\n\n<div data-relevant-folder="[^"]*"><\/div>\s*$/, page);
     assert.equal((source.match(/data-relevant-folder=/g) || []).length, 1, page);
     assert.equal((source.match(/^## Relevant Documents$/gm) || []).length, 1, page);
