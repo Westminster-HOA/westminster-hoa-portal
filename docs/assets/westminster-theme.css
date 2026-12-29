@@ -83,6 +83,8 @@ html.is-document .md-content__inner h1 {
   font-size: 1.4rem;
   line-height: 1.3;
   font-weight: 500;
+  color: var(--wm-ui-primary-strong);
+  font-family: var(--wm-ui-font);
 }
 
 html.is-document .md-content__inner :is(h2, h3, h4, h5, h6) {
