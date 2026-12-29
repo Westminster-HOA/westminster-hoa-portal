@@ -1,0 +1,3281 @@
+{
+  "as_of_date": "2026-12-29",
+  "publication_status": "required-public-disclosure",
+  "cash": {
+    "Chase - Operating Account (8305)": 461.99,
+    "Bank of America - Checking (1012)": 0,
+    "Bank of America - Savings (8822)": 0,
+    "Chase - Reserve Account (8306)": 28849.12,
+    "Ramp - Checking (6271)": 852.79
+  },
+  "operating": {
+    "Chase - Operating Account (8305)": 461.99,
+    "Bank of America - Checking (1012)": 0,
+    "Ramp - Checking (6271)": 852.79
+  },
+  "reserve": {
+    "Chase - Reserve Account (8306)": 28849.12,
+    "Bank of America - Savings (8822)": 0
+  },
+  "transactions": [
+    {
+      "date": "2026-12-26",
+      "merchant": "Digits",
+      "category": "SaaS / Software",
+      "amount": 100,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-24",
+      "merchant": "Christian Gochnauer",
+      "category": "Bartending services for the holiday party on December twelfth",
+      "amount": 425,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-16",
+      "merchant": "Christian Gochnauer",
+      "category": "Consultants and Contractors",
+      "amount": 425,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-15",
+      "merchant": "Christian Gochnauer",
+      "category": "Member Social Events",
+      "amount": 425,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-12",
+      "merchant": "Kroger",
+      "category": "Supermarkets and Grocery Stores",
+      "amount": 57.58,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-12",
+      "merchant": "Olde Crabapple Bottle Shoppe",
+      "category": "Alcohol and Bars",
+      "amount": 274.01,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-12",
+      "merchant": "Welcome Foods",
+      "category": "Fuel and Gas",
+      "amount": 12.43,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-11",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 5750,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-09",
+      "merchant": "Fulton County Finance Department",
+      "category": "Government Services",
+      "amount": 45.82,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-09",
+      "merchant": "Georgia Power",
+      "category": "Utilities",
+      "amount": 46.17,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-09",
+      "merchant": "Georgia Power",
+      "category": "Utilities",
+      "amount": 121.62,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-09",
+      "merchant": "Georgia Power",
+      "category": "Utilities",
+      "amount": 20.91,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-09",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 766.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-08",
+      "merchant": "Amazon",
+      "category": "Books and Newspapers",
+      "amount": 78.35,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-08",
+      "merchant": "Publix",
+      "category": "Supermarkets and Grocery Stores",
+      "amount": 227.28,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-07",
+      "merchant": "AT&T",
+      "category": "Pool Internet / Phone",
+      "amount": 60,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-02",
+      "merchant": "Amazon Web Services",
+      "category": "Office",
+      "amount": 7.78,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-01",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 7.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-12-01",
+      "merchant": "Google Workspace",
+      "category": "Business Applications & Software",
+      "amount": 4.48,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-30",
+      "merchant": "Court Makers Inc.",
+      "category": "Fixed Assets Depreciation",
+      "amount": 63.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-30",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Landscaping Maintenance",
+      "amount": 766.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-18",
+      "merchant": "Amazon",
+      "category": "Office Supplies",
+      "amount": 4.99,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-18",
+      "merchant": "Amazon",
+      "category": "Office Supplies",
+      "amount": 31.74,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-17",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 36.88,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-17",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 45.36,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-16",
+      "merchant": "Fulton County Finance Department",
+      "category": "Pool Water",
+      "amount": 11.25,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-16",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 16.82,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-14",
+      "merchant": "Republic Services",
+      "category": "Utilities",
+      "amount": 123.94,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-12",
+      "merchant": "Complete Concrete & Hardscapes",
+      "category": "Fuel surcharges and wall leveling change order work",
+      "amount": 2450,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-12",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal professional services including annual retainer and general consulting",
+      "amount": 750,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-10",
+      "merchant": "Complete Concrete & Hardscapes",
+      "category": "Repairs and Maintenance",
+      "amount": 7190,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-10",
+      "merchant": "Complete Concrete & Hardscapes",
+      "category": "Stone entrance wall installation and related site work",
+      "amount": 14380,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-10",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 766.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-10",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 750,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-09",
+      "merchant": "Complete Concrete & Hardscapes",
+      "category": "Landscaping Maintenance",
+      "amount": 1850,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-05",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Landscaping Maintenance",
+      "amount": 750,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-05",
+      "merchant": "AT&T",
+      "category": "Utilities",
+      "amount": 60,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-04",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Billable Hours",
+      "amount": 750,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-01",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 8,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-11-01",
+      "merchant": "Google Workspace",
+      "category": "Office",
+      "amount": 4.2,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-31",
+      "merchant": "Court Makers Inc.",
+      "category": "Fixed Assets Depreciation",
+      "amount": 63.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-31",
+      "merchant": "Google Workspace",
+      "category": "Business Applications & Software",
+      "amount": 4.2,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-31",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Landscaping Maintenance",
+      "amount": 766.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-28",
+      "merchant": "AT&T",
+      "category": "Pool Internet / Phone",
+      "amount": 60,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-27",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 22.27,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-27",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 45.4,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-27",
+      "merchant": "Tres Lunas Infused Tequila Bar",
+      "category": "Member Social Events",
+      "amount": 307.75,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-27",
+      "merchant": "Fulton County Finance Department",
+      "category": "Government Services",
+      "amount": 415.16,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-27",
+      "merchant": "Georgia Power",
+      "category": "Utilities",
+      "amount": 46.22,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-27",
+      "merchant": "Georgia Power",
+      "category": "Utilities",
+      "amount": 281.82,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-27",
+      "merchant": "Georgia Power",
+      "category": "Utilities",
+      "amount": 27.53,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-25",
+      "merchant": "Republic Services",
+      "category": "Pool Trash",
+      "amount": 5.95,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-22",
+      "merchant": "Ehrlich Pest Control",
+      "category": "Landscaping Pest Control",
+      "amount": 87.88,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-20",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 36.92,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-15",
+      "merchant": "Republic Services",
+      "category": "Utilities",
+      "amount": 122.61,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-13",
+      "merchant": "Fulton County Finance Department",
+      "category": "Government Services",
+      "amount": 330.24,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-10",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 23.87,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-10",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 36.84,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-10",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 45.5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-10",
+      "merchant": "Voip.Ms",
+      "category": "Pool Internet / Phone",
+      "amount": 15,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-08",
+      "merchant": "Georgia Power",
+      "category": "Utilities",
+      "amount": 580.11,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-08",
+      "merchant": "Georgia Power",
+      "category": "Utilities",
+      "amount": 46.13,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-08",
+      "merchant": "Georgia Power",
+      "category": "Utilities",
+      "amount": 29.55,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-07",
+      "merchant": "AT&T",
+      "category": "Utilities",
+      "amount": 60,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-03",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 766.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-03",
+      "merchant": "Voip.Ms",
+      "category": "Internet and Phone",
+      "amount": 15,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-01",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 7.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-10-01",
+      "merchant": "Google Workspace",
+      "category": "Business Applications & Software",
+      "amount": 4.2,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-30",
+      "merchant": "Court Makers Inc.",
+      "category": "Fixed Assets Depreciation",
+      "amount": 63.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-30",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Landscaping Maintenance",
+      "amount": 766.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-29",
+      "merchant": "Fulton County Finance Department",
+      "category": "Entrance Water",
+      "amount": 20.6,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-28",
+      "merchant": "AT&T",
+      "category": "Pool Internet / Phone",
+      "amount": 60,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-28",
+      "merchant": "Complete Concrete & Hardscapes",
+      "category": "Repairs and Maintenance",
+      "amount": 7190,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-28",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal services for document review and amendments regarding declaration",
+      "amount": 500,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-25",
+      "merchant": "Republic Services",
+      "category": "Pool Trash",
+      "amount": 5.95,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-22",
+      "merchant": "Fulton County Finance Department",
+      "category": "Entrance Water",
+      "amount": 11.25,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-21",
+      "merchant": "Acoustic Honey Music",
+      "category": "Musical performance for Westminster neighborhood pool party",
+      "amount": 300,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-20",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 23.87,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-14",
+      "merchant": "Acoustic Honey Music",
+      "category": "Member Social Events",
+      "amount": 300,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-14",
+      "merchant": "Republic Services",
+      "category": "Utilities",
+      "amount": 116.92,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-12",
+      "merchant": "Kroger",
+      "category": "Member Social Events",
+      "amount": 32.27,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-11",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Final September 2026 swim season contract payment",
+      "amount": 440,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-06",
+      "merchant": "AT&T",
+      "category": "Pool Internet / Phone",
+      "amount": 60,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-04",
+      "merchant": "Fulton County Water and Sewer",
+      "category": "Entrance Water",
+      "amount": 340.01,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-04",
+      "merchant": "Justin Lelacheur (treasurer@westminsterhoa.com)",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 326.99,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-04",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Retainer",
+      "amount": 500,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-04",
+      "merchant": "Fulton County Finance Department",
+      "category": "Government Services",
+      "amount": 340.01,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-03",
+      "merchant": "Ace Hardware",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 22.77,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-02",
+      "merchant": "Amazon Web Services",
+      "category": "Office",
+      "amount": 8,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-02",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 766.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-01",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 8,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-01",
+      "merchant": "Fuilton County Tax Pmt",
+      "category": "Taxes",
+      "amount": 1.04,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-01",
+      "merchant": "Ici Online Payment Fee",
+      "category": "Bank Fees",
+      "amount": 1,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-01",
+      "merchant": "ACI Payments",
+      "category": "Government Services",
+      "amount": 1,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-01",
+      "merchant": "Fulton County Tax Commissioner",
+      "category": "Taxes and tax preparation",
+      "amount": 1.04,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-09-01",
+      "merchant": "Google Workspace",
+      "category": "Office",
+      "amount": 0.41,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-31",
+      "merchant": "Court Makers Inc.",
+      "category": "Fixed Assets Depreciation",
+      "amount": 63.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-31",
+      "merchant": "Google Workspace",
+      "category": "Business Applications & Software",
+      "amount": 0.41,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-31",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Landscaping Maintenance",
+      "amount": 766.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-28",
+      "merchant": "DocuSign",
+      "category": "Business Applications & Software",
+      "amount": 120,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-25",
+      "merchant": "Republic Services",
+      "category": "Pool Trash",
+      "amount": 5.95,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-21",
+      "merchant": "Addresses of Distinction",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 99.07,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-20",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 33.18,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-20",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 46.05,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-20",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 537.36,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-14",
+      "merchant": "Republic Services",
+      "category": "Pool Trash",
+      "amount": 113.83,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-14",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal services for general council and design standards review",
+      "amount": 150,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-13",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 440,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-08",
+      "merchant": "Crabapple Market",
+      "category": "Member Social Events",
+      "amount": 24.86,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-08",
+      "merchant": "Kroger",
+      "category": "Member Social Events",
+      "amount": 35.28,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-08",
+      "merchant": "Welcome Foods",
+      "category": "Fuel and Gas",
+      "amount": 24.86,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-07",
+      "merchant": "Fulton County Finance Department",
+      "category": "Entrance Water",
+      "amount": 20.6,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-07",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Billable Hours",
+      "amount": 150,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-07",
+      "merchant": "Mr Moonwalk",
+      "category": "Member Social Events",
+      "amount": 240,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-06",
+      "merchant": "Amazon",
+      "category": "Office Supplies",
+      "amount": 21.06,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-06",
+      "merchant": "Amazon",
+      "category": "Office Supplies",
+      "amount": 6.57,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-06",
+      "merchant": "AT&T",
+      "category": "Pool Internet / Phone",
+      "amount": 60,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-06",
+      "merchant": "Fulton County Water and Sewer",
+      "category": "Pool Water",
+      "amount": 196.75,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-06",
+      "merchant": "Fulton County Finance Department",
+      "category": "Government Services",
+      "amount": 196.75,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-05",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Billable Hours",
+      "amount": 150,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-05",
+      "merchant": "Little Caesars",
+      "category": "Member Social Events",
+      "amount": 87.15,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-04",
+      "merchant": "Amazon",
+      "category": "Office Supplies",
+      "amount": 54.66,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-04",
+      "merchant": "Amazon",
+      "category": "Office Supplies",
+      "amount": 11.03,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-03",
+      "merchant": "Amazon",
+      "category": "Office Supplies",
+      "amount": 12.38,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-03",
+      "merchant": "Scenic Scapes",
+      "category": "Landscaping Maintenance",
+      "amount": 766.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-03",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 766.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-02",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 8,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-02",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 46.13,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-02",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 568,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-02",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 55,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-01",
+      "merchant": "Surveillance",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 53.17,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-08-01",
+      "merchant": "Surveillance-Video",
+      "category": "General Merchandise",
+      "amount": -53.17,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-31",
+      "merchant": "Court Makers Inc.",
+      "category": "Fixed Assets Depreciation",
+      "amount": 63.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-30",
+      "merchant": "Ubiquiti Networks",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 149.76,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-30",
+      "merchant": "Ubiquiti",
+      "category": "Electronics",
+      "amount": -149.76,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-27",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Replacement of pool light bulb and gasket",
+      "amount": 436,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-25",
+      "merchant": "Ubiquiti Networks",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 188.23,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-25",
+      "merchant": "Ubiquiti",
+      "category": "Electronics",
+      "amount": -188.23,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-23",
+      "merchant": "Mr Moonwalk",
+      "category": "Member Social Events",
+      "amount": 50,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-23",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 2112,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-21",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "August 1 contract payment for pool management services",
+      "amount": 1760,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-17",
+      "merchant": "Ubiquiti Networks",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 611.41,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-17",
+      "merchant": "Ubiquiti",
+      "category": "Electronics",
+      "amount": 611.41,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-16",
+      "merchant": "Ace Hardware",
+      "category": "Tennis Repairs",
+      "amount": 49,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-16",
+      "merchant": "Amazon",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 18.86,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-16",
+      "merchant": "Home Depot",
+      "category": "Tennis Repairs",
+      "amount": 16.65,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-16",
+      "merchant": "Surveillance",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 53.17,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-16",
+      "merchant": "Surveillance-Video",
+      "category": "General Merchandise",
+      "amount": 53.17,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-16",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 16.65,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-15",
+      "merchant": "Republic Services",
+      "category": "Pool Trash",
+      "amount": 118.5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-15",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal professional services for general matter and FHA research",
+      "amount": 432.5,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-14",
+      "merchant": "AT&T",
+      "category": "Pool Internet / Phone",
+      "amount": 61.71,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-14",
+      "merchant": "Bullet Fence System",
+      "category": "Tennis Repairs",
+      "amount": 49.93,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-14",
+      "merchant": "Bullet Fence Systems",
+      "category": "General Merchandise",
+      "amount": 49.93,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-10",
+      "merchant": "Zoro Tools",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 34.32,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-10",
+      "merchant": "Zoro",
+      "category": "General Merchandise",
+      "amount": 34.32,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-09",
+      "merchant": "Seritag",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 645.96,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-09",
+      "merchant": "Ubiquiti Networks",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 554.41,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-09",
+      "merchant": "Ubiquiti",
+      "category": "Electronics",
+      "amount": 554.41,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-06",
+      "merchant": "Spectrum Fence, LLC",
+      "category": "Fence and gate installation final payment and online payment fee",
+      "amount": 1890.95,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-04",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Billable Hours",
+      "amount": 432.5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-03",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Billable Hours",
+      "amount": 262.5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-03",
+      "merchant": "Wwp Rentokil/Ehrlich/Pres",
+      "category": "Landscaping Pest Control",
+      "amount": 87.88,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-03",
+      "merchant": "Ehrlich Pest Control",
+      "category": "Other",
+      "amount": 87.88,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-02",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 7.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-02",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 507.68,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-02",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 46.56,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-02",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 55,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-02",
+      "merchant": "Hoover Fence Co",
+      "category": "Tennis Repairs",
+      "amount": 109.63,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-02",
+      "merchant": "Scenic Scapes",
+      "category": "Landscaping Maintenance",
+      "amount": 766.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-02",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 766.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-01",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-07-01",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 1760,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-30",
+      "merchant": "Court Makers Inc.",
+      "category": "Fixed Assets Depreciation",
+      "amount": 63.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-29",
+      "merchant": "Spectrum Fence, LLC",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 1887,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-29",
+      "merchant": "Statement Credit",
+      "category": "Uncategorized Expense",
+      "amount": 297.36,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-29",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "July payment on pool service contract",
+      "amount": 2288,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-27",
+      "merchant": "Ace Hardware",
+      "category": "Tennis Repairs",
+      "amount": 63.54,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-27",
+      "merchant": "Bullet Fence",
+      "category": "Tennis Repairs",
+      "amount": 45.88,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-26",
+      "merchant": "Zoro Tools",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 183.84,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-26",
+      "merchant": "Zoro",
+      "category": "General Merchandise",
+      "amount": 183.84,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-25",
+      "merchant": "Provantage",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 278.95,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-22",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 2288,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-17",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 2288,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-14",
+      "merchant": "Republic Services",
+      "category": "Pool Trash",
+      "amount": 118.63,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-10",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Repairs",
+      "amount": 436,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-09",
+      "merchant": "Fulton County Water and Sewer",
+      "category": "Entrance Water",
+      "amount": 569.28,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-09",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 461.68,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-09",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 46.26,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-09",
+      "merchant": "Fulton County Finance Department",
+      "category": "Utilities",
+      "amount": 569.28,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-06",
+      "merchant": "AT&T",
+      "category": "Pool Internet / Phone",
+      "amount": 60,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-05",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "June 1 contract payment for pool maintenance",
+      "amount": 2112,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-02",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 8,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-01",
+      "merchant": "Amazon",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 544.51,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-01",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 55,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-01",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 64.25,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-01",
+      "merchant": "Provantage",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 284.93,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-01",
+      "merchant": "Provantage",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 924.67,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-01",
+      "merchant": "Scenic Scapes",
+      "category": "Landscaping Maintenance",
+      "amount": 766.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-06-01",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 766.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-31",
+      "merchant": "Court Makers Inc.",
+      "category": "Fixed Assets Depreciation",
+      "amount": 63.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-31",
+      "merchant": "Weshape",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 31,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-28",
+      "merchant": "Hoover Fence Co",
+      "category": "Tennis Repairs",
+      "amount": 278.48,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-27",
+      "merchant": "Fulton County Water and Sewer",
+      "category": "Pool Water",
+      "amount": 237.91,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-27",
+      "merchant": "Stamps.com",
+      "category": "Office Supplies",
+      "amount": 20.99,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-27",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 2112,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-27",
+      "merchant": "Fulton County Finance Department",
+      "category": "Utilities",
+      "amount": 237.91,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-26",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Rainbow Leaf Rake for pool maintenance",
+      "amount": 100.32,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-19",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Monthly payment for pool management services contract",
+      "amount": 1320,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-18",
+      "merchant": "Kroger",
+      "category": "Member Social Events",
+      "amount": 27.92,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-15",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Repairs",
+      "amount": 100.32,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-09",
+      "merchant": "Stamps.com",
+      "category": "Office Supplies",
+      "amount": 20.99,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-08",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 1320,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-07",
+      "merchant": "AT&T",
+      "category": "Pool Internet / Phone",
+      "amount": 60,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-07",
+      "merchant": "Spectrum Fence, LLC",
+      "category": "Deposit for a new fence installation and payment fee",
+      "amount": 1890.95,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-06",
+      "merchant": "Spectrum Fence, LLC",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 1890.95,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-05",
+      "merchant": "Stamps.com",
+      "category": "Office Supplies",
+      "amount": 50,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-05",
+      "merchant": "Stamps.com",
+      "category": "Office Supplies",
+      "amount": 30,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-05",
+      "merchant": "Stamps.com",
+      "category": "Office Supplies",
+      "amount": 15,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-05",
+      "merchant": "Twilio",
+      "category": "Business Applications & Software",
+      "amount": 15.33,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-05",
+      "merchant": "Zoro Tools",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 29.94,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-05",
+      "merchant": "Zoro",
+      "category": "General Merchandise",
+      "amount": 29.94,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-04",
+      "merchant": "Scenic Scapes",
+      "category": "Landscaping Maintenance",
+      "amount": 1316.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-04",
+      "merchant": "Spectrum Fence, LLC",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 1887,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-04",
+      "merchant": "Voip.Ms",
+      "category": "Pool Internet / Phone",
+      "amount": 15,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-04",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 1316.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-02",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 7.74,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-02",
+      "merchant": "Home Depot",
+      "category": "Sprinkler System Repairs & Maintenance",
+      "amount": 1.37,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-02",
+      "merchant": "Home Depot",
+      "category": "Sprinkler System Repairs & Maintenance",
+      "amount": 27.02,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-02",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 27.02,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-02",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 1.37,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-01",
+      "merchant": "Republic Services",
+      "category": "Pool Trash",
+      "amount": 570.73,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-05-01",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool equipment including pressure gauge, plugs, safety gear, and floats",
+      "amount": 716.79,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-30",
+      "merchant": "Court Makers Inc.",
+      "category": "Fixed Assets Depreciation",
+      "amount": 63.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-29",
+      "merchant": "UPS",
+      "category": "Office Supplies",
+      "amount": 5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-28",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 55,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-28",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 399.44,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-28",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 55.65,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-27",
+      "merchant": "Amazon",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 493.46,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-27",
+      "merchant": "Amazon",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 269.36,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-27",
+      "merchant": "Owens & Mitchell, P.C.",
+      "category": "Preparation of 2023 corporate tax returns Form 1120-H and GA-600",
+      "amount": 285,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-24",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Repairs",
+      "amount": 93.1,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-23",
+      "merchant": "RAY ENGINEERING, INC.",
+      "category": "Preparation of 30-Year Capital Reserve Analysis",
+      "amount": 837.5,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-21",
+      "merchant": "RAY ENGINEERING, INC.",
+      "category": "Professional Fees",
+      "amount": 837.5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-21",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 716.79,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-20",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Repairs",
+      "amount": 208.52,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-16",
+      "merchant": "Wwp Rentokil/Ehrlich/Pres",
+      "category": "Landscaping Pest Control",
+      "amount": 79.17,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-16",
+      "merchant": "COURT MAKERS INC.",
+      "category": "Tennis Court Resurfacing",
+      "amount": 11480,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-16",
+      "merchant": "Ehrlich Pest Control",
+      "category": "Other",
+      "amount": 79.17,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-15",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 1320,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-14",
+      "merchant": "USPS",
+      "category": "Office Supplies",
+      "amount": 4.2,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-14",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal disbursements for title services and document retrieval",
+      "amount": 38.5,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-13",
+      "merchant": "Stamps.com",
+      "category": "Office Supplies",
+      "amount": 85,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-09",
+      "merchant": "Amazon",
+      "category": "Office Supplies",
+      "amount": 7.97,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-09",
+      "merchant": "Fulton County Water and Sewer",
+      "category": "Entrance Water",
+      "amount": 20.6,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-09",
+      "merchant": "Stamps.com",
+      "category": "Office Supplies",
+      "amount": 39.41,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-09",
+      "merchant": "Te Certified Elect",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 550,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-09",
+      "merchant": "Fulton County Finance Department",
+      "category": "Utilities",
+      "amount": 20.6,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-09",
+      "merchant": "TE Certified Electrical, Plumbing, Heating & Cooling",
+      "category": "Office",
+      "amount": 550,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-08",
+      "merchant": "Amazon",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 30.75,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-08",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Billable Hours",
+      "amount": 38.5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-08",
+      "merchant": "Scenic Scapes",
+      "category": "Landscaping Flowers/Mulch",
+      "amount": 3080,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-08",
+      "merchant": "Scenic Scapes",
+      "category": "Landscaping Maintenance",
+      "amount": 766.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-08",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 766.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-08",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 3080,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-07",
+      "merchant": "Scenic Scapes",
+      "category": "Landscaping Maintenance",
+      "amount": 766.7,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-07",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 766.7,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-03",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Billable Hours",
+      "amount": 38.5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-04-02",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 8,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-31",
+      "merchant": "Amazon",
+      "category": "Sprinkler System Repairs & Maintenance",
+      "amount": 287.6,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-30",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Backflow prevention device replacement and plumbing repairs in pump room",
+      "amount": 1500,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-28",
+      "merchant": "Fulton County Water and Sewer",
+      "category": "Pool Water",
+      "amount": 296.9,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-28",
+      "merchant": "Fulton County Finance Department",
+      "category": "Utilities",
+      "amount": 296.9,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-26",
+      "merchant": "Chase",
+      "category": "Bank Fees",
+      "amount": 8,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-24",
+      "merchant": "State Farm",
+      "category": "Insurance",
+      "amount": 2233.79,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-23",
+      "merchant": "RAY ENGINEERING, INC.",
+      "category": "Preparation of 30-Year Capital Reserve Analysis",
+      "amount": 837.5,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-20",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 55.65,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-20",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 399.44,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-20",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 55,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-19",
+      "merchant": "RAY ENGINEERING, INC.",
+      "category": "Professional Fees",
+      "amount": 837.5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-17",
+      "merchant": "Twilio",
+      "category": "Business Applications & Software",
+      "amount": 20,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-15",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 12.62,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-15",
+      "merchant": "Vcn Fultoncohealth",
+      "category": "Pool Annual Inspection",
+      "amount": 539.44,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-15",
+      "merchant": "Fulton County Board of Health",
+      "category": "Other",
+      "amount": 539.44,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-15",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 12.62,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-14",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 48.45,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-14",
+      "merchant": "UPS",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-14",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": -48.45,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-13",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal services for governing document review and collection demand letters",
+      "amount": 600,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-12",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 6.42,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-12",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 6.42,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-11",
+      "merchant": "Gordon Electric Supply",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 58.81,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-10",
+      "merchant": "Grainger Industrial Supply",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 18.84,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-10",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 21.66,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-10",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 21.66,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-08",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 2.9,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-08",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 2.9,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-05",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 65.77,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-05",
+      "merchant": "Ramp",
+      "category": "Office Supplies",
+      "amount": 184.63,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-05",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 65.77,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-04",
+      "merchant": "Justin Lelacheur (treasurer@westminsterhoa.com)",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 158.79,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-04",
+      "merchant": "Justin Lelacheur (treasurer@westminsterhoa.com)",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 25.84,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-04",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal",
+      "amount": 600,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-03",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 399.44,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-03",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 55,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-03",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 55.65,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-03",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 11.59,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-03",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 11.59,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-02",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 7.33,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-01",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 67.47,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-03-01",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 67.47,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-28",
+      "merchant": "Awards123.Com",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 125,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-28",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 32.3,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-28",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 67.47,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-28",
+      "merchant": "Roswell Locksmith",
+      "category": "Professional Services",
+      "amount": 125,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-28",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 67.47,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-28",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 32.3,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-27",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 100.08,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-27",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 180.63,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-27",
+      "merchant": "Home Depot",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 43.05,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-27",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 43.05,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-27",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 180.63,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-27",
+      "merchant": "The Home Depot",
+      "category": "General Merchandise",
+      "amount": 100.08,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-25",
+      "merchant": "Lowe's",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 90.42,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-23",
+      "merchant": "Bank of America",
+      "category": "Bank Fees",
+      "amount": 0.19,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-23",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Plumbing repair for freeze breaks and union installation",
+      "amount": 488,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-20",
+      "merchant": "Bank of America",
+      "category": "Bank Fees",
+      "amount": 0.19,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-19",
+      "merchant": "Auto-Owners Insurance",
+      "category": "Insurance",
+      "amount": 4649,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-19",
+      "merchant": "Gordon Electric Supply",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 58.81,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-19",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Down payment on 2026 pool service contract",
+      "amount": 880,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Bank of America",
+      "category": "Bank Fees",
+      "amount": 5,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Chase",
+      "category": "Bank Fees",
+      "amount": 0.12,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Chase",
+      "category": "Bank Fees",
+      "amount": 0.34,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Chase",
+      "category": "Bank Fees",
+      "amount": 0.46,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Chase",
+      "category": "Bank Fees",
+      "amount": 0.24,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Chase",
+      "category": "Bank Fees",
+      "amount": 0.36,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Chase",
+      "category": "Bank Fees",
+      "amount": 0.6,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Ramp",
+      "category": "Bank Fees",
+      "amount": 0.12,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Ramp",
+      "category": "Bank Fees",
+      "amount": 0.34,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Ramp",
+      "category": "Bank Fees",
+      "amount": 0.46,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Ramp",
+      "category": "Bank Fees",
+      "amount": 0.42,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Ramp",
+      "category": "Bank Fees",
+      "amount": 0.58,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-17",
+      "merchant": "Reserve Account",
+      "category": "Bank Fees",
+      "amount": 1,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-13",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal services and document retrieval disbursements",
+      "amount": 100,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-11",
+      "merchant": "Brimar Industries",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 33.78,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-10",
+      "merchant": "Digi-Key Electronics",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 367.23,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-10",
+      "merchant": "IP Phone Warehouse",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 514.99,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-10",
+      "merchant": "Newegg",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 444.99,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-10",
+      "merchant": "Provantage",
+      "category": "Pool House Repairs & Maintenance",
+      "amount": 182.27,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-10",
+      "merchant": "Digi-Key",
+      "category": "General Merchandise",
+      "amount": 367.23,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-06",
+      "merchant": "Anish Alexander (anishandligy@alexinbox.com)",
+      "category": "Business Applications & Software",
+      "amount": 6,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-06",
+      "merchant": "Anish Alexander (anishandligy@alexinbox.com)",
+      "category": "Business Applications & Software",
+      "amount": 21.4,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-06",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Repairs",
+      "amount": 488,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-04",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-04",
+      "merchant": "RAY ENGINEERING, INC.",
+      "category": "Retainer for capital reserve analysis professional engineering services",
+      "amount": 1675,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-03",
+      "merchant": "Fulton County Water and Sewer",
+      "category": "Entrance Water",
+      "amount": 57.45,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-03",
+      "merchant": "Fulton County Water and Sewer",
+      "category": "Pool Water",
+      "amount": 82.28,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-03",
+      "merchant": "Fulton County Finance Department",
+      "category": "Government Services",
+      "amount": 82.28,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-03",
+      "merchant": "Fulton County Finance Department",
+      "category": "Government Services",
+      "amount": 57.45,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-02",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 8,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-01",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 55,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-01",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 399.44,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-01",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 55.65,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-01",
+      "merchant": "STATE OF GEORGIA: Secretary of State Corporations Division",
+      "category": "Licenses & Fees",
+      "amount": 30,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-02-01",
+      "merchant": "Georgia Secretary of State",
+      "category": "Government Services",
+      "amount": 30,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-30",
+      "merchant": "Lingo",
+      "category": "Pool Internet / Phone",
+      "amount": 200.34,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-29",
+      "merchant": "ECOSYSTEMS SERVICES INC.",
+      "category": "Annual irrigation maintenance agreement including spring startup and winterization",
+      "amount": 450,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-26",
+      "merchant": "Digits",
+      "category": "Business Applications & Software",
+      "amount": 100,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-21",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Legal retainer fee for professional services",
+      "amount": 1750,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-20",
+      "merchant": "ECOSYSTEMS SERVICES INC.",
+      "category": "Sprinkler System Repairs & Maintenance",
+      "amount": 450,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-20",
+      "merchant": "RAY ENGINEERING, INC.",
+      "category": "Professional Fees",
+      "amount": 1675,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-17",
+      "merchant": "Office Depot",
+      "category": "Office Supplies",
+      "amount": 18.31,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-14",
+      "merchant": "Swim Atlanta Pool Management",
+      "category": "Pool Monthly Maintenance",
+      "amount": 880,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-09",
+      "merchant": "Active Pest Control",
+      "category": "Landscaping Pest Control",
+      "amount": 79.17,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-09",
+      "merchant": "Ehrlich Pest Control",
+      "category": "Other",
+      "amount": 79.17,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-08",
+      "merchant": "Lazega & Johanson LLC",
+      "category": "Retainer",
+      "amount": 1750,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-06",
+      "merchant": "Fulton County Finance Department",
+      "category": "Entrance Water",
+      "amount": 418.75,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-06",
+      "merchant": "State Farm",
+      "category": "Insurance",
+      "amount": 2764.54,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-05",
+      "merchant": "Bob Luxton",
+      "category": "Tree Removal",
+      "amount": 1883.75,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-04",
+      "merchant": "Georgia Power",
+      "category": "Tennis Power",
+      "amount": 55,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-04",
+      "merchant": "Georgia Power",
+      "category": "Pool Power",
+      "amount": 399.44,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-04",
+      "merchant": "Georgia Power",
+      "category": "Entrance Power",
+      "amount": 55.65,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-04",
+      "merchant": "Scenic Scapes & Des",
+      "category": "Landscaping Maintenance",
+      "amount": 550,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-04",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 550,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2026-01-01",
+      "merchant": "Amazon Web Services",
+      "category": "Business Applications & Software",
+      "amount": 8,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-31",
+      "merchant": "Business Adv Fundament",
+      "category": "Member Social Events",
+      "amount": 316.35,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-30",
+      "merchant": "Bob Kilmartin (bobkilmartin@comcast.net)",
+      "category": "Member Social Events",
+      "amount": 9.33,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-30",
+      "merchant": "Bob Kilmartin (bobkilmartin@comcast.net)",
+      "category": "Member Social Events",
+      "amount": 16.16,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-30",
+      "merchant": "Bob Kilmartin (bobkilmartin@comcast.net)",
+      "category": "Member Social Events",
+      "amount": 39.76,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-30",
+      "merchant": "Bob Kilmartin (bobkilmartin@comcast.net)",
+      "category": "Member Social Events",
+      "amount": 98.02,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-30",
+      "merchant": "Bob Kilmartin (bobkilmartin@comcast.net)",
+      "category": "Member Social Events",
+      "amount": 153.08,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-30",
+      "merchant": "Business Adv Fundament",
+      "category": "Facilities",
+      "amount": 516.4,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-30",
+      "merchant": "Justin Lelacheur (treasurer@westminsterhoa.com)",
+      "category": "Common Area Expenses",
+      "amount": 516.4,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-29",
+      "merchant": "Active Pest Control",
+      "category": "Landscaping Pest Control",
+      "amount": 79.17,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-29",
+      "merchant": "Scenic Scapes & Des",
+      "category": "Landscaping Maintenance",
+      "amount": 800,
+      "source": "Digits",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-29",
+      "merchant": "Ehrlich Pest Control",
+      "category": "Other",
+      "amount": 79.17,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    },
+    {
+      "date": "2025-12-29",
+      "merchant": "Scenic Scapes & Tree Service",
+      "category": "Office",
+      "amount": 800,
+      "source": "Ramp",
+      "approval_id": "not-required"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "not-required",
+      "date": "2026-12-29",
+      "approved_by": [
+        "Justin lelacheur"
+      ],
+      "role": "Treasurer",
+      "purpose": "Approved required public disclosure"
+    }
+  ]
+}
