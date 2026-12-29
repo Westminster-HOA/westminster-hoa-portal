@@ -21,7 +21,7 @@ export async function onRequestPost(context) {
     const dataRoomOrigin = env.ENVIRONMENT === "staging"
       ? "https://westminster-hoa-data-room-staging.westminster-hoa.workers.dev"
       : "https://data.westminsterhoa.com";
-    const terms = lastUserMessage.toLowerCase().split(/\W+/).filter(word => word.length > 2);
+    const terms = queryTerms(lastUserMessage);
     const [docsRes, repoRes, financialsRes] = await Promise.all([
       env.ASSETS.fetch(new Request(`${origin}/search.json`)),
       env.DATA_ROOM.fetch(new Request(`${dataRoomOrigin}/repo_index.json`)),
@@ -47,16 +47,10 @@ export async function onRequestPost(context) {
       financialsRes
     });
     const topMatches = candidates
-      .map(item => ({
-        ...item,
-        score: terms.reduce(
-          (score, term) => score + (`${item.title} ${item.text}`.toLowerCase().includes(term) ? 1 : 0),
-          0
-        )
-      }))
+      .map(item => ({ ...item, score: relevanceScore(item, terms) }))
       .filter(item => item.score > 0)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 5);
+      .slice(0, 6);
 
     if (!env.AI || env.AI_ENABLED !== "true") {
       return searchResponse(topMatches, channel);
@@ -67,11 +61,15 @@ export async function onRequestPost(context) {
     }
 
     const contextText = topMatches
-      .map(match => `[${match.source}] ${match.title} (${match.url})\n${match.text.slice(0, 1500)}`)
+      .map(match => `[${match.source}] ${match.title} (${match.url})\n${bestExcerpt(match.text, terms, 1800)}`)
       .join("\n\n---\n\n");
     const systemPrompt = `You are the public Westminster at Crabapple HOA assistant.
-Answer only from the public excerpts below. Include direct links for web answers.
-Never request private information, expose credentials, or infer details not present.
+Be warm, concise, and conversational. Answer the resident's actual question first, not with a list of search results.
+Use only facts present in the public excerpts below. When the excerpts support an answer, explain it naturally in 2-4 short paragraphs.
+For web answers, cite the most relevant source directly in the sentence that uses it.
+If the question is ambiguous, state the likely interpretation and ask one brief follow-up question.
+If the excerpts do not contain the answer, say that plainly and mention the closest public sources without guessing.
+Never request private information, expose credentials, invent policy, or infer details not present.
 ${channel === "alexa" ? "Respond for speech in no more than 50 words. Do not use Markdown, URLs, tables, or symbols." : ""}
 
 Context:
@@ -83,11 +81,10 @@ ${contextText || "No matching public HOA records were found."}`;
     });
 
     try {
-      const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
+      const result = await env.AI.run(env.AI_MODEL || "@cf/zai-org/glm-4.7-flash", {
         messages: [{ role: "system", content: systemPrompt }, ...conversation],
         max_tokens: channel === "alexa" ? 90 : 500,
-        temperature: channel === "alexa" ? 0.2 : 0.3,
-        chat_template_kwargs: { enable_thinking: false }
+        temperature: channel === "alexa" ? 0.2 : 0.3
       });
       const text = String(result?.response || "").trim();
       if (text) {
@@ -105,6 +102,40 @@ ${contextText || "No matching public HOA records were found."}`;
     console.error(JSON.stringify({ message: "Chat request failed", error: String(error) }));
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
+}
+
+const STOP_WORDS = new Set([
+  "about", "after", "also", "and", "are", "can", "could", "does", "for",
+  "from", "have", "how", "into", "its", "our", "please", "should", "some",
+  "that", "the", "their", "there", "these", "they", "this", "those", "want",
+  "was", "what", "when", "where", "which", "who", "will", "with", "would",
+  "you", "your"
+]);
+
+function queryTerms(query) {
+  return [...new Set(query.toLowerCase()
+    .split(/\W+/)
+    .filter(word => word.length > 2 && !STOP_WORDS.has(word)))];
+}
+
+function relevanceScore(item, terms) {
+  const title = item.title.toLowerCase();
+  const text = item.text.toLowerCase();
+  return terms.reduce((score, term) => {
+    const titleHits = title.split(term).length - 1;
+    const textHits = Math.min(text.split(term).length - 1, 3);
+    return score + (titleHits * 5) + (textHits * 2);
+  }, 0);
+}
+
+function bestExcerpt(text, terms, maxLength) {
+  if (text.length <= maxLength) return text;
+  const lower = text.toLowerCase();
+  const positions = terms
+    .map(term => lower.indexOf(term))
+    .filter(position => position >= 0);
+  const start = positions.length ? Math.max(0, Math.min(...positions) - 300) : 0;
+  return text.slice(start, start + maxLength);
 }
 
 async function buildCandidates({ origin, dataRoomOrigin, docsRes, repoRes, financialsRes }) {

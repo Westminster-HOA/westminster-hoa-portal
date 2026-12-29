@@ -32,6 +32,7 @@
   "vars": {
     "ENVIRONMENT": "staging",
     "AI_ENABLED": "true",
+    "AI_MODEL": "@cf/zai-org/glm-4.7-flash",
     "AI_DAILY_REQUEST_LIMIT": "50",
     "AI_CLIENT_REQUEST_LIMIT": "5"
   },

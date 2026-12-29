@@ -155,10 +155,11 @@ test("chat combines portal pages, documents, and public financial data with Work
       put: async () => {}
     },
     AI: { run: async (model, input) => {
-      assert.equal(model, "@cf/google/gemma-4-26b-a4b-it");
+      assert.equal(model, "@cf/zai-org/glm-4.7-flash");
       assert.match(input.messages[0].content, /https:\/\/portal.example\/acc\//);
       assert.match(input.messages[0].content, /https:\/\/data.westminsterhoa.com\/files\/ACC\/Notes.txt/);
       assert.match(input.messages[0].content, /Public Financial Snapshot/);
+      assert.match(input.messages[0].content, /Answer the resident's actual question first/);
       return { response: "Approval guidance" };
     } },
     ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
