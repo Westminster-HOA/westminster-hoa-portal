@@ -1146,15 +1146,15 @@ html.is-homepage .md-main__inner {
   gap: 16px;
   margin: 1.1rem 0 1.9rem;
   padding: 22px 24px;
-  border: 1px solid #c9d3dd;
+  border: 1px solid var(--wm-ui-border);
   border-radius: 10px;
-  background: linear-gradient(180deg, #f7f9fb 0%, #f2f5f8 100%);
-  color: #17283a;
+  background: var(--wm-ui-surface);
+  color: var(--wm-ui-text);
 }
 
 .directory-security-kicker {
   margin-bottom: 3px;
-  color: #52677b;
+  color: var(--wm-ui-muted);
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1162,16 +1162,16 @@ html.is-homepage .md-main__inner {
 }
 
 .directory-security-kicker--active {
-  color: #226347;
+  color: var(--wm-ui-muted);
 }
 
 .directory-panel {
   margin: 1.1rem 0 2rem;
   overflow: hidden;
   border: 1px solid var(--wm-ui-border);
-  border-radius: 16px;
+  border-radius: 10px;
   background: #ffffff;
-  box-shadow: 0 8px 28px rgba(23, 40, 58, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .directory-panel .directory-access-card {
@@ -1191,7 +1191,7 @@ html.is-homepage .md-main__inner {
 
 .directory-panel .directory-access-card--unlocked {
   padding-block: 14px;
-  background: linear-gradient(180deg, #f4f8f6 0%, #f7faf8 100%);
+  background: var(--wm-ui-surface);
 }
 
 .directory-access-card h3 {
@@ -1212,11 +1212,11 @@ html.is-homepage .md-main__inner {
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 1px solid #c5cfda;
-  border-radius: 10px;
+  border: 1px solid var(--wm-ui-border);
+  border-radius: 6px;
   background: #ffffff;
-  color: #27445f;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  color: var(--wm-ui-primary);
+  box-shadow: none;
 }
 
 .directory-access-icon svg,
@@ -1258,7 +1258,7 @@ html.is-homepage .md-main__inner {
 .directory-password-field input {
   height: 44px;
   padding: 0 14px;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .directory-password-field input:focus,
@@ -1273,8 +1273,8 @@ html.is-homepage .md-main__inner {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 44px;
-  border-radius: 10px;
+  min-height: 40px;
+  border-radius: 6px;
   font: inherit;
   font-size: 0.78rem;
   font-weight: 600;
@@ -1287,14 +1287,13 @@ html.is-homepage .md-main__inner {
   border: 1px solid var(--wm-ui-primary);
   background: var(--wm-ui-primary);
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(30, 58, 95, 0.2);
-  transition: background 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  box-shadow: none;
+  transition: background 0.12s ease;
 }
 
 .directory-primary-button:hover:not(:disabled) {
   background: var(--wm-ui-primary-strong);
-  box-shadow: 0 4px 10px rgba(30, 58, 95, 0.24);
-  transform: translateY(-1px);
+  box-shadow: none;
 }
 
 .directory-primary-button:disabled {
