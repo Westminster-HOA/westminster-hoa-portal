@@ -25,11 +25,17 @@ function createServer(env) {
     const cacheKey = `mcp-search:${await stableHash(query)}:${limit}`;
     const cached = await env.OAUTH_CODES.get(cacheKey);
     if (cached) return JSON.parse(cached);
-    const [portal, archive] = await Promise.all([
+    const [portal, archive, eventsResponse, weatherResponse] = await Promise.all([
       env.PORTAL.fetch(new Request(`${env.PORTAL_ORIGIN || PORTAL_ORIGIN}/search.json`)),
-      searchDataRoom(env, query)
+      searchDataRoom(env, query),
+      env.EVENTS.fetch(new Request(`${env.EVENTS_ORIGIN || EVENTS_ORIGIN}/api/events`)),
+      env.WEATHER.fetch(new Request(`${env.WEATHER_ORIGIN || WEATHER_ORIGIN}/api/weather`))
     ]);
-    const candidates = [...((await checkedJson(portal)).items || []), ...archive];
+    const candidates = [
+      ...((await checkedJson(portal)).items || []),
+      ...archive,
+      ...(await liveSearchCandidates(eventsResponse, weatherResponse))
+    ];
     const terms = query.toLowerCase().split(/\W+/).filter(term => term.length > 2);
     const results = candidates
       .map(item => ({
@@ -398,13 +404,44 @@ async function searchDataRoom(env, query) {
       if (Array.isArray(vector)) {
         const semantic = await env.VECTORIZE.query(vector, {
           topK: 20,
-          returnMetadata: "none"
+          returnMetadata: "all"
         });
-        const chunks = await Promise.all(
-          semantic.matches.map(match => getSearchChunk(env, match.id))
-        );
-        const present = chunks.filter(Boolean);
-        if (present.length) return present;
+        const results = semantic.matches
+          .filter(match => match.metadata?.url && match.metadata?.text)
+          .map(match => ({
+            title: match.metadata.title,
+            url: match.metadata.url,
+            text: match.metadata.text,
+            method: match.metadata.method || "vector",
+            source: "Public Document",
+            shardScore: match.score
+          }));
+        if (results.length) return results;
+      }
+
+      async function liveSearchCandidates(eventsResponse, weatherResponse) {
+        const candidates = [];
+        if (eventsResponse.ok) {
+          const events = await eventsResponse.json();
+          for (const event of events.events || []) {
+            candidates.push({
+              title: event.title || "Community event",
+              url: event.url || `${EVENTS_ORIGIN}/api/events`,
+              text: `${event.description || ""} ${event.location || ""} ${event.start || ""}`,
+              source: "Public Event"
+            });
+          }
+        }
+        if (weatherResponse.ok) {
+          const weather = await weatherResponse.json();
+          candidates.push({
+            title: "Current Westminster HOA Weather",
+            url: `${WEATHER_ORIGIN}/api/weather`,
+            text: JSON.stringify(weather),
+            source: "Tempest Weather"
+          });
+        }
+        return candidates;
       }
     } catch (error) {
       console.warn(JSON.stringify({
@@ -532,7 +569,8 @@ async function syncVectors(request, env) {
   }
   const chunks = payload;
   if (!Array.isArray(chunks) || !chunks.length || chunks.length > 4 ||
-      chunks.some(chunk => !chunk.id || !chunk.text || chunk.text.length > 6000)) {
+      chunks.some(chunk => !chunk.id || !chunk.text || chunk.text.length > 6000 ||
+        !chunk.title || !chunk.url)) {
     return new Response("Invalid vector batch.", { status: 400 });
   }
   const embedded = await env.AI.run("@cf/baai/bge-m3", {
@@ -543,7 +581,14 @@ async function syncVectors(request, env) {
   }
   await env.VECTORIZE.upsert(chunks.map((chunk, index) => ({
     id: chunk.id,
-    values: embedded.data[index]
+    values: embedded.data[index],
+    metadata: {
+      title: chunk.title.slice(0, 512),
+      url: chunk.url,
+      text: chunk.text.slice(0, 2000),
+      method: chunk.method || "vector",
+      sha256: chunk.sha256
+    }
   })));
   return Response.json({ synced: chunks.length });
 }
