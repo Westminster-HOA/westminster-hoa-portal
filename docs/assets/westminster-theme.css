@@ -453,6 +453,10 @@ img.wm-header-logo {
   min-width: 44px;
 }
 
+.wm-header-actions .md-search {
+  display: block;
+}
+
 .wm-header-actions .md-search__button {
   height: 44px;
   padding: 0;
