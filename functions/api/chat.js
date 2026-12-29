@@ -86,7 +86,7 @@ ${contextText || "No matching public HOA records were found."}`;
         max_tokens: channel === "alexa" ? 90 : 500,
         temperature: channel === "alexa" ? 0.2 : 0.3
       });
-      const text = String(result?.response || "").trim();
+      const text = aiResponseText(result);
       if (text) {
         return Response.json(
           { text: channel === "alexa" ? toAlexaSpeech(text) : text },
@@ -102,6 +102,14 @@ ${contextText || "No matching public HOA records were found."}`;
     console.error(JSON.stringify({ message: "Chat request failed", error: String(error) }));
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
+}
+
+function aiResponseText(result) {
+  const message = result?.choices?.[0]?.message?.content;
+  const content = Array.isArray(message)
+    ? message.map(part => part?.text || "").join("")
+    : message;
+  return String(result?.response || content || result?.choices?.[0]?.text || "").trim();
 }
 
 const STOP_WORDS = new Set([

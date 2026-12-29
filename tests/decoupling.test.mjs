@@ -160,7 +160,7 @@ test("chat combines portal pages, documents, and public financial data with Work
       assert.match(input.messages[0].content, /https:\/\/data.westminsterhoa.com\/files\/ACC\/Notes.txt/);
       assert.match(input.messages[0].content, /Public Financial Snapshot/);
       assert.match(input.messages[0].content, /Answer the resident's actual question first/);
-      return { response: "Approval guidance" };
+      return { choices: [{ message: { content: "Approval guidance" } }] };
     } },
     ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
       ? Response.json({ as_of_date: "2026-12-29", transactions: [{ merchant: "Georgia Power", amount: 125 }] })
