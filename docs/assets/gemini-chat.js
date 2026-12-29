@@ -2,12 +2,12 @@
 (function () {
   const toggleBtn = document.createElement("button");
   toggleBtn.id = "gemini-chat-toggle";
-  toggleBtn.setAttribute("aria-label", "Ask HOA Assistant");
+  toggleBtn.setAttribute("aria-label", "Ask WHOA");
   toggleBtn.innerHTML = `
     <svg width="28" height="16" viewBox="0 0 48 24" fill="currentColor" aria-hidden="true">
       <path d="M35 20H7a7 7 0 0 1-.6-14A11 11 0 0 1 27 5a8 8 0 0 1 10 8h2a5 5 0 0 1 0 10H23v-3h12Z"/>
     </svg>
-    <span>Ask HOA</span>
+    <span>Ask WHOA</span>
   `;
 
   const chatBox = document.createElement("div");
@@ -19,8 +19,7 @@
         <svg width="24" height="14" viewBox="0 0 48 24" fill="currentColor" aria-hidden="true">
           <path d="M35 20H7a7 7 0 0 1-.6-14A11 11 0 0 1 27 5a8 8 0 0 1 10 8h2a5 5 0 0 1 0 10H23v-3h12Z"/>
         </svg>
-        <span>HOA Assistant</span>
-        <span class="gemini-badge">Cloudflare</span>
+        <span>Ask WHOA</span>
       </div>
       <button id="gemini-chat-close" aria-label="Close chat">&times;</button>
     </div>
@@ -32,7 +31,7 @@
         </div>
       </div>
       <form id="gemini-chat-form">
-        <label class="gemini-visually-hidden" for="gemini-chat-input">Ask the HOA Assistant</label>
+        <label class="gemini-visually-hidden" for="gemini-chat-input">Ask WHOA</label>
         <textarea id="gemini-chat-input" rows="1" maxlength="4000"
           placeholder="Ask about our docs or shared files..."></textarea>
         <button type="submit" aria-label="Send message">
