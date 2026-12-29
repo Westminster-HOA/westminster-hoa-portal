@@ -10,10 +10,16 @@ if (!checks.length) throw new Error(`No Worker found for service "${selected}".`
 
 for (const worker of checks) {
   const base = environment === "staging" ? worker.stagingUrl : worker.productionUrl;
-  const response = await fetch(`${base}${worker.ready}`, {
-    headers: { "User-Agent": "Westminster-HOA release smoke test" }
-  });
-  const body = await response.json().catch(() => null);
+  let response;
+  let body;
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    response = await fetch(`${base}${worker.ready}`, {
+      headers: { "User-Agent": "Westminster-HOA release smoke test" }
+    });
+    body = await response.json().catch(() => null);
+    if (response.ok && body?.status === "ready" && (!expectedVersion || body.version === expectedVersion)) break;
+    if (attempt < 6) await new Promise(resolve => setTimeout(resolve, 5_000));
+  }
   if (!response.ok || body?.status !== "ready" || body?.environment !== environment) {
     throw new Error(`${worker.service} is not ready: ${response.status} ${JSON.stringify(body)}`);
   }
