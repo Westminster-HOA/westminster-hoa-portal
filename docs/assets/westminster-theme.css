@@ -85,7 +85,8 @@ html.is-document .md-content__inner h2 {
 }
 
 html.is-document .md-content__inner h3 {
-  font-size: 0.9rem;
+  font-size: 0.94rem;
+  letter-spacing: -0.01em;
 }
 
 html.is-document .md-content__inner h4 {
@@ -1132,13 +1133,26 @@ html.is-homepage .md-main__inner {
 .directory-access-card {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   margin: 1.1rem 0 1.9rem;
-  padding: 20px 22px;
-  border: 1px solid rgba(25, 83, 61, 0.15);
+  padding: 22px 24px;
+  border: 1px solid #c9d3dd;
   border-radius: 10px;
-  background: #f0f8f4;
-  color: #183a2d;
+  background: linear-gradient(180deg, #f7f9fb 0%, #f2f5f8 100%);
+  color: #17283a;
+}
+
+.directory-security-kicker {
+  margin-bottom: 3px;
+  color: #52677b;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.directory-security-kicker--active {
+  color: #226347;
 }
 
 .directory-panel {
@@ -1167,6 +1181,7 @@ html.is-homepage .md-main__inner {
 
 .directory-panel .directory-access-card--unlocked {
   padding-block: 14px;
+  background: linear-gradient(180deg, #f4f8f6 0%, #f7faf8 100%);
 }
 
 .directory-access-card h3 {
@@ -1177,20 +1192,21 @@ html.is-homepage .md-main__inner {
 
 .directory-access-card p {
   margin: 0;
-  color: #48635a;
+  color: #5d6c7a;
   font-size: 0.78rem;
 }
 
 .directory-access-icon {
   display: grid;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
   place-items: center;
-  border: 1px solid rgba(20, 92, 64, 0.18);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.78);
-  color: #276f51;
+  border: 1px solid #c5cfda;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #27445f;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
 .directory-access-icon svg,
@@ -1220,7 +1236,7 @@ html.is-homepage .md-main__inner {
 .directory-search input {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid #cbd5d0;
+  border: 1px solid #bfc9d4;
   background: #ffffff;
   color: #111827;
   font: inherit;
@@ -1256,8 +1272,8 @@ html.is-homepage .md-main__inner {
 
 .directory-primary-button {
   padding: 0 18px;
-  border: 1px solid #174f38;
-  background: #174f38;
+  border: 1px solid #203f5c;
+  background: #203f5c;
   color: #ffffff;
 }
 
@@ -1271,7 +1287,7 @@ html.is-homepage .md-main__inner {
   padding: 0 13px;
   border: 1px solid #cbd5d0;
   background: #ffffff;
-  color: #25332d;
+  color: #23394e;
 }
 
 .directory-lock-button svg {

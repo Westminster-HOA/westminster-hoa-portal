@@ -16,8 +16,9 @@ Contact information for Westminster HOA households, synced directly from our com
     <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
   </div>
   <div class="directory-access-copy">
-    <h3 id="dir-access-title">Directory Locked</h3>
-    <p>Enter the community password provided by the HOA Board to view resident contact information.</p>
+    <div class="directory-security-kicker">Protected resident information</div>
+    <h3 id="dir-access-title">Verify access to continue</h3>
+    <p>Enter the community password provided by the HOA Board.</p>
     <form id="dir-login-form" class="directory-login-form">
       <label class="directory-password-field">
         <span class="visually-hidden">Community directory password</span>
@@ -34,8 +35,9 @@ Contact information for Westminster HOA households, synced directly from our com
     <svg viewBox="0 0 24 24"><path d="M17 9H8V7a4 4 0 0 1 7.83-1.16l1.92-.56A6 6 0 0 0 6 7v2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-4 7.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
   </div>
   <div class="directory-access-copy">
-    <h3>Directory Unlocked</h3>
-    <p><span id="dir-count">0 households</span> &middot; Synced moments ago from the HOA roster</p>
+    <div class="directory-security-kicker directory-security-kicker--active">Authenticated session</div>
+    <h3>Resident directory access granted</h3>
+    <p><span id="dir-count">0 households</span> &middot; Connected to the current HOA roster</p>
   </div>
   <button type="button" id="dir-lock-btn" class="directory-lock-button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
