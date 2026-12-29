@@ -14,8 +14,8 @@ otherwise.
    at 100% after approval.
 6. Production smoke checks verify each Worker.
 
-The portal repository owns Portal, Directory, Events, Weather, Plat Map, and
-the public MCP server.
+The portal repository owns Portal, Directory, Events, Weather, Plat Map,
+Retrieval, and the public MCP server.
 The Data Room repository owns Data Room and its Drive synchronization.
 
 ## Required GitHub Environment configuration
@@ -92,7 +92,8 @@ into the summary.
 
 The configured nine API checks use approximately 900 runs/month:
 
-- Six Worker readiness checks every six hours.
+- Seven portal-owned Worker readiness checks every six hours, plus Data Room and
+  Retrieval coverage defined in the current as-code checks.
 - Events contract once daily.
 - Directory unauthorized-password contract once daily.
 - Public MCP readiness every six hours.
@@ -118,6 +119,10 @@ CHECKLY_API_KEY=... node ops/monitoring/set-checkly-state.mjs --activate
 ```
 
 Checkly Hobby hard-stops at its included allowance and does not auto-upgrade.
+
+For the complete topology and operator procedures, use
+[ops/architecture](architecture/README.md). It supersedes earlier counts or
+service inventories in this short operations overview.
 
 ## Maintenance
 
