@@ -63,7 +63,7 @@ function createServer(env) {
   });
 
   server.registerTool("get_public_financials", {
-    description: "Read the current board-approved public HOA financial snapshot, including published approval details when present.",
+    description: "Read the current authorized public HOA financial snapshot, including publication details when present.",
     inputSchema: z.object({})
   }, async () => {
     const response = await env.PORTAL.fetch(
@@ -107,7 +107,7 @@ function createServer(env) {
     inputSchema: z.object({})
   }, async () => textResult({
     readOnly: true,
-    sources: ["portal pages", "Data Room", "events", "weather", "approved financial snapshot"],
+    sources: ["portal pages", "Data Room", "events", "weather", "authorized financial snapshot"],
     excluded: ["credentials", "private MCP upstreams", "resident directory", "write operations"]
   }));
 

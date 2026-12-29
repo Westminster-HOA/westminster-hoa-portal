@@ -47,7 +47,8 @@ receive plain speech without Markdown or URLs.
 ## Public financial snapshots
 
 `Publish Financial Snapshot` is a manual workflow protected by the
-`financial-publication` GitHub Environment. It reads the Digits balance sheet
+`financial-publication` GitHub Environment. It supports both mandatory public
+disclosure and separately board-approved releases. It reads the Digits balance sheet
 and ledger entries plus Ramp banking balances, cleared and fully approved card
 transactions, and approved paid bills. It creates a pull request containing
 only the public snapshot; it never deploys directly.
@@ -66,7 +67,7 @@ environment variables:
 
 The Ramp application needs `transactions:read`, `treasury:read`,
 `approvals:read`, and `bills:read`; the Digits service account needs only
-`ledger:read`. A workflow run requires board approval metadata and creates
+`ledger:read`. A workflow run requires disclosure authority metadata and creates
 `docs/financials_live.json` for normal PR review and release promotion.
 Duplicate Ramp and Digits spending is removed before publication; all eligible
 transactions within the approved lookback window are retained.

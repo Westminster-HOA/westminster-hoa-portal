@@ -173,7 +173,7 @@ function formatSearchAnswer(matches, channel) {
     "I found these public HOA resources:",
     ...matches.map((match, index) => `${index + 1}. [${match.title}](${match.url})`),
     "",
-    "These results come directly from the public Westminster HOA site, Data Room, and approved financial snapshot."
+    "These results come directly from the public Westminster HOA site, Data Room, and authorized financial snapshot."
   ].join("\n");
 }
 

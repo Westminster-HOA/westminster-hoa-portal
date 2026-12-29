@@ -4,11 +4,19 @@ on:
   workflow_dispatch:
     inputs:
       as_of_date:
-        description: "Board-approved as-of date (YYYY-MM-DD)"
+        description: "Public snapshot as-of date (YYYY-MM-DD)"
         required: true
         type: string
+      publication_status:
+        description: "Authority for public disclosure"
+        required: true
+        default: "required-public-disclosure"
+        type: choice
+        options:
+          - required-public-disclosure
+          - board-approved-public
       approval_id:
-        description: "Approval or meeting record ID"
+        description: "Approval/meeting ID, or not-required for mandatory disclosure"
         required: true
         type: string
       approved_by:
@@ -24,7 +32,7 @@ on:
         required: true
         type: string
       lookback_days:
-        description: "Approved Ramp transaction lookback in days"
+        description: "Transaction lookback in days"
         required: true
         default: "90"
         type: string
@@ -47,7 +55,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
-      - name: Generate approved public snapshot
+      - name: Generate authorized public snapshot
         env:
           DIGITS_CLIENT_ID: ${{ secrets.DIGITS_CLIENT_ID }}
           DIGITS_CLIENT_SECRET: ${{ secrets.DIGITS_CLIENT_SECRET }}
@@ -60,6 +68,7 @@ jobs:
           FINANCIAL_APPROVED_BY: ${{ inputs.approved_by }}
           FINANCIAL_APPROVAL_ROLE: ${{ inputs.role }}
           FINANCIAL_APPROVAL_PURPOSE: ${{ inputs.purpose }}
+          FINANCIAL_PUBLICATION_STATUS: ${{ inputs.publication_status }}
           FINANCIAL_LOOKBACK_DAYS: ${{ inputs.lookback_days }}
         run: |
           node ops/scripts/generate-financial-snapshot.mjs docs/financials_live.json
@@ -74,13 +83,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/financials_live.json
-          git diff --cached --quiet || git commit -m "Publish approved financial snapshot ${AS_OF_DATE}"
+          git diff --cached --quiet || git commit -m "Publish authorized financial snapshot ${AS_OF_DATE}"
           git push --force-with-lease origin "HEAD:$branch"
           existing=$(gh pr list --base main --head "$branch" --state open --json number --jq '.[0].number')
           if [ -z "$existing" ]; then
             gh pr create \
               --base main \
               --head "$branch" \
-              --title "Publish board-approved financial snapshot ${AS_OF_DATE}" \
-              --body "Generated from Digits balances and ledger entries plus Ramp balances and approved transactions through the protected financial-publication environment. Review the generated public snapshot, approval metadata, balances, date window, and transaction deduplication before merge."
+              --title "Publish authorized financial snapshot ${AS_OF_DATE}" \
+              --body "Generated from Digits balances and ledger entries plus Ramp balances, approved transactions, and paid bills through the protected financial-publication environment. Review the disclosure authority, publication metadata, balances, date window, and transaction deduplication before merge."
           fi

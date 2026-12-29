@@ -347,6 +347,7 @@ export async function generateSnapshot({
   approvedBy = required("FINANCIAL_APPROVED_BY").split(",").map(value => value.trim()).filter(Boolean),
   role = required("FINANCIAL_APPROVAL_ROLE"),
   purpose = required("FINANCIAL_APPROVAL_PURPOSE"),
+  publicationStatus = process.env.FINANCIAL_PUBLICATION_STATUS || "board-approved-public",
   lookbackDays = Number(process.env.FINANCIAL_LOOKBACK_DAYS || 90),
   fetchImpl = fetch
 } = {}) {
@@ -354,6 +355,9 @@ export async function generateSnapshot({
     throw new Error("AS_OF_DATE must use YYYY-MM-DD.");
   }
   if (!approvedBy.length) throw new Error("At least one FINANCIAL_APPROVED_BY value is required.");
+  if (!["required-public-disclosure", "board-approved-public"].includes(publicationStatus)) {
+    throw new Error("FINANCIAL_PUBLICATION_STATUS is not recognized.");
+  }
   if (!Number.isInteger(lookbackDays) || lookbackDays < 1 || lookbackDays > 366) {
     throw new Error("FINANCIAL_LOOKBACK_DAYS must be between 1 and 366.");
   }
@@ -398,7 +402,7 @@ export async function generateSnapshot({
   balances.cash = { ...balances.cash, ...normalizeRampBalances(rampBalances) };
   return {
     as_of_date: asOfDate,
-    publication_status: "board-approved-public",
+    publication_status: publicationStatus,
     ...balances,
     transactions: mergeTransactions(
       normalizeDigitsTransactions(digitsEntries, approvalId),

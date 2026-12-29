@@ -24,7 +24,7 @@ credential-management tool.
 
 ## Data boundary
 
-Alexa+ receives only board-approved public records exposed by the HOA-owned MCP
+Alexa+ receives only authorized public records exposed by the HOA-owned MCP
 server. Private credentials for Digits, Ramp, Zoho, and Google remain in
 separate ingestion automations. Their approved read-only output is published as
 small snapshots consumed by the MCP server.

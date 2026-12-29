@@ -6,7 +6,9 @@ const snapshot = JSON.parse(fs.readFileSync(file, "utf8"));
 const fail = message => { throw new Error(message); };
 if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) fail("Snapshot must be an object.");
 if (!Number.isFinite(Date.parse(snapshot.as_of_date))) fail("Snapshot has an invalid as_of_date.");
-if (snapshot.publication_status !== "board-approved-public") fail("Snapshot is not approved for public publication.");
+if (!["required-public-disclosure", "board-approved-public"].includes(snapshot.publication_status)) {
+  fail("Snapshot has no recognized public publication authority.");
+}
 for (const key of ["cash", "operating", "reserve"]) {
   if (!snapshot[key] || typeof snapshot[key] !== "object" || Array.isArray(snapshot[key])) fail(`Snapshot ${key} must be an object.`);
   if (Object.values(snapshot[key]).some(value => !Number.isFinite(value))) fail(`Snapshot ${key} contains a non-numeric value.`);

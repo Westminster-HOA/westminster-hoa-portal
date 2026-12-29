@@ -19,7 +19,12 @@
         { "type": "string", "format": "date-time" }
       ]
     },
-    "publication_status": { "const": "board-approved-public" },
+    "publication_status": {
+      "enum": [
+        "required-public-disclosure",
+        "board-approved-public"
+      ]
+    },
     "cash": {
       "type": "object",
       "additionalProperties": { "type": "number" }
