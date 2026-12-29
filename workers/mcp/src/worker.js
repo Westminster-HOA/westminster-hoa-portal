@@ -42,6 +42,21 @@ function createServer(env) {
   }, async ({ url }) => {
     const allowedOrigin = new URL(env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN).origin;
     if (new URL(url).origin !== allowedOrigin) throw new Error("Document URL is outside the public HOA Data Room.");
+    const index = await checkedJson(await env.DATA_ROOM.fetch(
+      new Request(`${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/repo_index.json`)
+    ));
+    const indexed = (index.files || [])
+      .filter(file => file.url === url)
+      .sort((a, b) => (a.chunk || 0) - (b.chunk || 0));
+    if (indexed.some(file => file.text)) {
+      return textResult({
+        url,
+        title: indexed[0].title?.replace(/ \(part \d+\)$/, ""),
+        extractionMethod: indexed[0].method || "text-index",
+        chunks: indexed.length,
+        text: indexed.map(file => file.text).join("\n\n")
+      });
+    }
     const response = await env.DATA_ROOM.fetch(new Request(url));
     if (!response.ok) throw new Error(`Document request failed: ${response.status}`);
     const contentType = response.headers.get("Content-Type") || "";
