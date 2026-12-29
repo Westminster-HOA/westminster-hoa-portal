@@ -8,6 +8,8 @@ const EVENTS_ORIGIN = "https://events.westminsterhoa.com";
 const WEATHER_ORIGIN = "https://weather.westminsterhoa.com";
 let cachedDataRoomIndex;
 let cachedDataRoomIndexAt = 0;
+let cachedDataRoomDocuments;
+let cachedDataRoomDocumentsAt = 0;
 
 function createServer(env) {
   const server = new McpServer({
@@ -21,9 +23,9 @@ function createServer(env) {
   }, async ({ query, limit = 10 }) => {
     const [portal, archive] = await Promise.all([
       env.PORTAL.fetch(new Request(`${env.PORTAL_ORIGIN || PORTAL_ORIGIN}/search.json`)),
-      getDataRoomIndex(env)
+      searchDataRoom(env, query)
     ]);
-    const candidates = [...((await checkedJson(portal)).items || []), ...(archive.files || [])];
+    const candidates = [...((await checkedJson(portal)).items || []), ...archive];
     const terms = query.toLowerCase().split(/\W+/).filter(term => term.length > 2);
     const results = candidates
       .map(item => ({
@@ -44,18 +46,18 @@ function createServer(env) {
   }, async ({ url }) => {
     const allowedOrigin = new URL(env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN).origin;
     if (new URL(url).origin !== allowedOrigin) throw new Error("Document URL is outside the public HOA Data Room.");
-    const index = await getDataRoomIndex(env);
-    const indexed = (index.files || [])
-      .filter(file => file.url === url)
-      .sort((a, b) => (a.chunk || 0) - (b.chunk || 0));
-    if (indexed.some(file => file.text)) {
+    const document = (await getDataRoomDocuments(env)).documents.find(item => item.url === url);
+    if (document) {
+      const indexed = await Promise.all(document.chunks.map(id => getSearchChunk(env, id)));
+      if (indexed.every(Boolean) && indexed.some(file => file.text)) {
       return textResult({
         url,
-        title: indexed[0].title?.replace(/ \(part \d+\)$/, ""),
+        title: document.title,
         extractionMethod: indexed[0].method || "text-index",
         chunks: indexed.length,
         text: indexed.map(file => file.text).join("\n\n")
       });
+      }
     }
     const response = await env.DATA_ROOM.fetch(new Request(url));
     if (!response.ok) throw new Error(`Document request failed: ${response.status}`);
@@ -380,6 +382,68 @@ async function getDataRoomIndex(env) {
   cachedDataRoomIndex = await checkedJson(response);
   cachedDataRoomIndexAt = now;
   return cachedDataRoomIndex;
+}
+
+async function searchDataRoom(env, query) {
+  if (env.AI && env.VECTORIZE) {
+    try {
+      const embedded = await env.AI.run("@cf/baai/bge-m3", { text: [query] });
+      const vector = embedded?.data?.[0];
+      if (Array.isArray(vector)) {
+        const semantic = await env.VECTORIZE.query(vector, {
+          topK: 20,
+          returnMetadata: "none"
+        });
+        const chunks = await Promise.all(
+          semantic.matches.map(match => getSearchChunk(env, match.id))
+        );
+        const present = chunks.filter(Boolean);
+        if (present.length) return present;
+      }
+    } catch (error) {
+      console.warn(JSON.stringify({
+        message: "Semantic Data Room search failed; using keyword shards",
+        error: String(error)
+      }));
+    }
+  }
+  const base = env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN;
+  const terms = [...new Set(query.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").split(/\s+/)
+    .filter(term => term.length > 2))];
+  const postings = await Promise.all(terms.map(async term => {
+    const shard = /^[a-z0-9]/.test(term) ? term[0] : "_";
+    const response = await env.DATA_ROOM.fetch(new Request(`${base}/search-index/${shard}.json`));
+    if (!response.ok) throw new Error(`Search shard failed: ${response.status}`);
+    return (await response.json())[term] || [];
+  }));
+  const scores = new Map();
+  for (const posting of postings) {
+    for (const [id, frequency] of posting) scores.set(id, (scores.get(id) || 0) + frequency);
+  }
+  const ids = [...scores].sort((a, b) => b[1] - a[1]).slice(0, 20);
+  const chunks = await Promise.all(ids.map(([id]) => getSearchChunk(env, id)));
+  return chunks.filter(Boolean).map((chunk, index) => ({
+    ...chunk,
+    shardScore: ids[index][1]
+  }));
+}
+
+async function getSearchChunk(env, id) {
+  const response = await env.DATA_ROOM.fetch(
+    new Request(`${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/search-index/chunks/${id}.json`)
+  );
+  return response.ok ? response.json() : null;
+}
+
+async function getDataRoomDocuments(env) {
+  const now = Date.now();
+  if (cachedDataRoomDocuments && now - cachedDataRoomDocumentsAt < 60_000) return cachedDataRoomDocuments;
+  const response = await env.DATA_ROOM.fetch(
+    new Request(`${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/search-index/documents.json`)
+  );
+  cachedDataRoomDocuments = await checkedJson(response);
+  cachedDataRoomDocumentsAt = now;
+  return cachedDataRoomDocuments;
 }
 
 function textResult(value) {
