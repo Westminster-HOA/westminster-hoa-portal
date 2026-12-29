@@ -342,10 +342,28 @@ html.is-document .md-typeset :is(a, button, input, select, textarea):focus-visib
     color: rgba(25, 25, 25, 0.68);
   }
 
-  .md-sidebar--primary .md-nav__link--active {
+  :is(html.is-document, html.is-dataroom) .md-sidebar--primary .md-nav__link--active {
     background-color: rgba(0, 0, 0, 0.06);
     color: var(--wm-ui-text);
+    font-weight: 600;
+    border-radius: 6px;
   }
+}
+
+html.is-dataroom .md-sidebar .md-nav__link {
+  color: var(--wm-ui-muted);
+  font-weight: 400;
+  border-radius: 6px;
+}
+
+html.is-dataroom .md-sidebar--primary .md-nav__link:not(.md-nav__link--active) {
+  color: var(--wm-ui-muted);
+}
+
+html.is-dataroom .md-sidebar--primary .md-nav__link--active {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--wm-ui-text);
+  font-weight: 600;
 
   html.is-document .md-sidebar--secondary {
     bottom: 4.8rem;
