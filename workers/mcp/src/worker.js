@@ -160,6 +160,7 @@ export default {
     }
     if (path === "/oauth/authorize") return authorize(request, env, url.origin);
     if (path === "/oauth/token") return token(request, env, url.origin);
+    if (path === "/api/vectorize-sync") return syncVectors(request, env);
     if (path === "/mcp" && oauthEnabled(env) && !(await authorized(request, env))) {
       return new Response("Unauthorized", { status: 401 });
     }
@@ -443,6 +444,96 @@ async function getDataRoomDocuments(env) {
   cachedDataRoomDocuments = await checkedJson(response);
   cachedDataRoomDocumentsAt = now;
   return cachedDataRoomDocuments;
+}
+
+async function syncVectors(request, env) {
+  if (!env.VECTORIZE || !env.AI) return new Response("Vector search is not configured.", { status: 503 });
+  if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+  const token = /^Bearer\s+(.+)$/i.exec(request.headers.get("Authorization") || "")?.[1];
+  if (!token || !(await verifyGitHubActionsToken(token))) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return new Response("Invalid JSON.", { status: 400 });
+  }
+  if (payload?.deleteIds) {
+    if (!Array.isArray(payload.deleteIds) || payload.deleteIds.length > 1000 ||
+        payload.deleteIds.some(id => typeof id !== "string")) {
+      return new Response("Invalid vector deletion batch.", { status: 400 });
+    }
+    await env.VECTORIZE.deleteByIds(payload.deleteIds);
+    return Response.json({ deleted: payload.deleteIds.length });
+  }
+  const chunks = payload;
+  if (!Array.isArray(chunks) || !chunks.length || chunks.length > 4 ||
+      chunks.some(chunk => !chunk.id || !chunk.text || chunk.text.length > 6000)) {
+    return new Response("Invalid vector batch.", { status: 400 });
+  }
+  const embedded = await env.AI.run("@cf/baai/bge-m3", {
+    text: chunks.map(chunk => chunk.text)
+  });
+  if (!Array.isArray(embedded?.data) || embedded.data.length !== chunks.length) {
+    throw new Error("Workers AI returned an invalid embedding batch.");
+  }
+  await env.VECTORIZE.upsert(chunks.map((chunk, index) => ({
+    id: chunk.id,
+    values: embedded.data[index]
+  })));
+  return Response.json({ synced: chunks.length });
+}
+
+let githubJwks;
+let githubJwksAt = 0;
+async function verifyGitHubActionsToken(token) {
+  try {
+    const [encodedHeader, encodedPayload, encodedSignature] = token.split(".");
+    if (!encodedHeader || !encodedPayload || !encodedSignature) return false;
+    const header = JSON.parse(atobUrl(encodedHeader));
+    const payload = JSON.parse(atobUrl(encodedPayload));
+    if (payload.iss !== "https://token.actions.githubusercontent.com" ||
+        payload.aud !== "westminster-vectorize" ||
+        payload.repository !== "Westminster-HOA/westminster-hoa-data-room" ||
+        payload.ref !== "refs/heads/main" ||
+        payload.event_name !== "workflow_dispatch" ||
+        payload.workflow !== "Sync Data Room Vector Search" ||
+        !payload.exp || payload.exp * 1000 < Date.now()) return false;
+    const now = Date.now();
+    if (!githubJwks || now - githubJwksAt > 3600_000) {
+      const response = await fetch("https://token.actions.githubusercontent.com/.well-known/jwks");
+      if (!response.ok) return false;
+      githubJwks = await response.json();
+      githubJwksAt = now;
+    }
+    const jwk = githubJwks.keys.find(key => key.kid === header.kid);
+    if (!jwk || header.alg !== "RS256") return false;
+    const key = await crypto.subtle.importKey("jwk", jwk, {
+      name: "RSASSA-PKCS1-v1_5",
+      hash: "SHA-256"
+    }, false, ["verify"]);
+    return crypto.subtle.verify(
+      "RSASSA-PKCS1-v1_5",
+      key,
+      base64UrlBytes(encodedSignature),
+      new TextEncoder().encode(`${encodedHeader}.${encodedPayload}`)
+    );
+  } catch {
+    return false;
+  }
+}
+
+function atobUrl(value) {
+  const padded = value.replace(/-/g, "+").replace(/_/g, "/") +
+    "=".repeat((4 - value.length % 4) % 4);
+  return new TextDecoder().decode(Uint8Array.from(atob(padded), character => character.charCodeAt(0)));
+}
+
+function base64UrlBytes(value) {
+  const padded = value.replace(/-/g, "+").replace(/_/g, "/") +
+    "=".repeat((4 - value.length % 4) % 4);
+  return Uint8Array.from(atob(padded), character => character.charCodeAt(0));
 }
 
 function textResult(value) {
