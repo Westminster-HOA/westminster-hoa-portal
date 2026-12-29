@@ -22,15 +22,14 @@ function renderMermaid(markdown) {
   return markdown.replace(/```mermaid\n([\s\S]*?)```/g, (_match, source) => {
     diagram += 1;
     const input = path.join(work, `diagram-${diagram}.mmd`);
-    const output = path.join(work, `diagram-${diagram}.svg`);
+    const output = path.join(work, `diagram-${diagram}.png`);
     fs.writeFileSync(input, source);
     execFileSync("npx", [
       "-y", "@mermaid-js/mermaid-cli@11.12.0",
       "-i", input, "-o", output, "-b", "transparent"
     ], { stdio: "inherit" });
-    const svg = fs.readFileSync(output, "utf8")
-      .replace(/<svg /, '<svg role="img" aria-label="Architecture diagram" ');
-    return `<figure class="diagram">${svg}</figure>`;
+    const png = fs.readFileSync(output).toString("base64");
+    return `<figure class="diagram"><img alt="Architecture diagram" src="data:image/png;base64,${png}"></figure>`;
   });
 }
 
@@ -63,7 +62,7 @@ th, td { border: 1px solid #cbd5db; padding: 5px 6px; text-align: left; vertical
 th { background: #e8f0f4; }
 blockquote { border-left: 4px solid #4f89ad; margin: 10px 0; padding: 6px 12px; background: #f5f9fb; }
 .diagram { margin: 18px 0; break-inside: avoid; text-align: center; }
-.diagram svg { max-width: 100%; height: auto; }
+.diagram img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .page-break { break-before: page; }
 .document-section { break-before: auto; }
 a { color: #176b93; text-decoration: none; }
