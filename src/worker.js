@@ -1,6 +1,26 @@
 // src/worker.js
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
 
+function withCacheHeaders(request, response) {
+  const url = new URL(request.url);
+  const headers = new Headers(response.headers);
+  const extension = url.pathname.split(".").pop()?.toLowerCase();
+  const immutable = extension && [
+    "avif", "bmp", "css", "eot", "gif", "ico", "jpeg", "jpg", "js",
+    "json", "map", "otf", "png", "svg", "ttf", "webp", "woff", "woff2"
+  ].includes(extension);
+  const maxAge = immutable ? 31_536_000 : 0;
+  headers.set("Cache-Control", immutable
+    ? "public, max-age=31536000, immutable"
+    : "public, max-age=0, must-revalidate");
+  headers.set("Expires", new Date(Date.now() + maxAge * 1000).toUTCString());
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -29,6 +49,6 @@ export default {
       return Response.redirect(`https://data.westminsterhoa.com${url.pathname}${url.search}`, 307);
     }
 
-    return env.ASSETS.fetch(request);
+    return withCacheHeaders(request, await env.ASSETS.fetch(request));
   }
 };
