@@ -35,7 +35,7 @@ Where applicable, the original images were cropped, resized, and converted to We
 The homepage icons are from the Noun Project:
 
 - **ACC Request:** "Shovel" by Icon Designer, [Noun Project](https://thenounproject.com/icon/shovel-6486696/).
-- **Directory:** "two people" by Juicy Fish, [Noun Project](https://thenounproject.com/icon/two-people-6756250/).
+- **Directory:** "spreadsheet" by A M, [Noun Project](https://thenounproject.com/icon/spreadsheet-23444/), Public Domain.
 - **Governing Documents:** "balance scale" by Icon Designer, [Noun Project](https://thenounproject.com/icon/balance-scale-6127974/).
 - **Community Events:** "Calendar" by Icon Designer, [Noun Project](https://thenounproject.com/icon/calendar-8139111/).
 
