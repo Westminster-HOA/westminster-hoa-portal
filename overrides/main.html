@@ -136,39 +136,7 @@
 {% endblock %}
 
 {% block scripts %}
-  {% if page.meta is defined and page.meta.is_homepage %}
-    <script>
-      (() => {
-        let loading;
-        const loadFramework = () => {
-          if (window.__zensicalFrameworkLoaded) return Promise.resolve();
-          if (loading) return loading;
-          loading = new Promise((resolve, reject) => {
-            const script = document.createElement("script");
-            script.src = "{{ 'assets/javascripts/bundle.c04ba553.min.js' | url }}";
-            script.onload = () => {
-              window.__zensicalFrameworkLoaded = true;
-              resolve();
-            };
-            script.onerror = reject;
-            document.head.append(script);
-          });
-          return loading;
-        };
-        document.querySelectorAll('label[for="__search"], label[for="__drawer"]').forEach(control => {
-          control.addEventListener("pointerdown", loadFramework, { once: true, capture: true });
-          control.addEventListener("keydown", event => {
-            if (event.key === "Enter" || event.key === " ") loadFramework();
-          });
-        });
-      })();
-    </script>
-    {% for script in config.extra_javascript %}
-      {{ script | script_tag }}
-    {% endfor %}
-  {% else %}
-    {{ super() }}
-  {% endif %}
+  {{ super() }}
   <script>
       let documentTocHeadings = [];
       let documentTocLinks = [];
