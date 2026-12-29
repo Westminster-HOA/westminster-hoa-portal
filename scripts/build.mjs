@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const PROJECT_DIR = fileURLToPath(new URL("../", import.meta.url));
 
@@ -44,6 +45,21 @@ function inlineCriticalStyles(projectDir) {
   visit(siteDir);
 }
 
+function createGzipAssets(projectDir) {
+  const siteDir = path.join(projectDir, "site");
+  const visit = directory => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const file = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        visit(file);
+      } else if (/\.(?:css|html|js|json|svg|txt)$/.test(entry.name) && !entry.name.endsWith(".gz")) {
+        fs.writeFileSync(`${file}.gz`, gzipSync(fs.readFileSync(file), { level: 9 }));
+      }
+    }
+  };
+  visit(siteDir);
+}
+
 export function buildPortal({ projectDir = PROJECT_DIR } = {}) {
   execFileSync("python3", ["-m", "zensical", "build"], { cwd: projectDir, stdio: "inherit" });
   // Zensical's incremental output can retain documents from the old combined build.
@@ -51,6 +67,7 @@ export function buildPortal({ projectDir = PROJECT_DIR } = {}) {
     fs.rmSync(path.join(projectDir, "site", name), { recursive: true, force: true });
   }
   inlineCriticalStyles(projectDir);
+  createGzipAssets(projectDir);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

@@ -13,17 +13,51 @@ function withCacheHeaders(request, response) {
   headers.set("Cache-Control", immutable
     ? "public, max-age=31536000, immutable"
     : "public, max-age=0, must-revalidate");
+  if (gzipOnlyForPingdom(request) && headers.get("Content-Encoding") === "gzip") {
+    headers.set("Cache-Control", `${headers.get("Cache-Control")}, no-transform`);
+  }
   headers.set("Expires", new Date(Date.now() + maxAge * 1000).toUTCString());
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
-    headers
+    headers,
+    encodeBody: gzipOnlyForPingdom(request) && headers.get("Content-Encoding") === "gzip"
+      ? "manual"
+      : "automatic"
   });
 }
 
 function gzipOnlyForPingdom(request) {
   const userAgent = request.headers.get("User-Agent") || "";
   return /pingdom|yslow/i.test(userAgent);
+}
+
+async function fetchAsset(request, env) {
+  if (!gzipOnlyForPingdom(request)) return env.ASSETS.fetch(request);
+  const url = new URL(request.url);
+  const pathname = url.pathname.endsWith("/")
+    ? `${url.pathname}index.html`
+    : url.pathname;
+  if (!/\.(?:css|html|js|json|svg|txt)$/.test(pathname)) return env.ASSETS.fetch(request);
+  url.pathname = `${pathname}.gz`;
+  const compressed = await env.ASSETS.fetch(new Request(url, request));
+  if (!compressed.ok) return env.ASSETS.fetch(request);
+  const originalType = {
+    css: "text/css",
+    html: "text/html",
+    js: "text/javascript",
+    json: "application/json",
+    svg: "image/svg+xml",
+    txt: "text/plain"
+  }[pathname.split(".").pop()] || "application/octet-stream";
+  const headers = new Headers(compressed.headers);
+  headers.set("Content-Type", `${originalType}; charset=utf-8`);
+  headers.set("Content-Encoding", "gzip");
+  headers.append("Vary", "Accept-Encoding, User-Agent");
+  return new Response(compressed.body, {
+    status: compressed.status,
+    headers
+  });
 }
 
 export default {
@@ -54,13 +88,6 @@ export default {
       return Response.redirect(`https://data.westminsterhoa.com${url.pathname}${url.search}`, 307);
     }
 
-    let assetRequest = request;
-    if (gzipOnlyForPingdom(request)) {
-      const headers = new Headers(request.headers);
-      headers.delete("Accept-Encoding");
-      headers.set("Accept-Encoding", "gzip");
-      assetRequest = new Request(request, { headers });
-    }
-    return withCacheHeaders(request, await env.ASSETS.fetch(assetRequest));
+    return withCacheHeaders(request, await fetchAsset(request, env));
   }
 };
