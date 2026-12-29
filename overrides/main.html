@@ -27,9 +27,6 @@
 
       <div class="wm-header-actions">
         {% if "search" in config.plugins and (config.plugins["search"] | attr("config")).enabled %}
-          <button type="button" class="md-header__button md-icon" aria-label="Search" aria-controls="__search" aria-expanded="false">
-            {% include ".icons/material/magnify.svg" %}
-          </button>
           {% include "partials/search.html" %}
         {% endif %}
         {% if page.meta is defined and page.meta.is_homepage %}
@@ -227,7 +224,7 @@
       };
       const normalizeAccessibility = () => {
         document.querySelector(".md-overlay")?.removeAttribute("aria-label");
-        document.querySelectorAll('label[for="__drawer"].md-header__button, label[for="__search"].md-header__button').forEach((label) => {
+        document.querySelectorAll('label[for="__drawer"].md-header__button').forEach((label) => {
           const targetId = label.htmlFor;
           const button = document.createElement("button");
           button.type = "button";
