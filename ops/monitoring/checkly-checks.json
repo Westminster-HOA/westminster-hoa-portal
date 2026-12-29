@@ -3,7 +3,7 @@
   "checks": [
     {
       "name": "WHOA Production - Portal ready",
-      "url": "https://www.westminsterhoa.com/ready",
+      "url": "https://westminster-hoa-portal.westminster-hoa.workers.dev/ready",
       "frequency": 360,
       "tags": ["whoa", "production", "portal"]
     },

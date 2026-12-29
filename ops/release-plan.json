@@ -10,7 +10,7 @@
       "staging": "westminster-hoa-portal-staging",
       "config": "wrangler.jsonc",
       "stagingConfig": "wrangler.staging.jsonc",
-      "productionUrl": "https://www.westminsterhoa.com",
+      "productionUrl": "https://westminster-hoa-portal.westminster-hoa.workers.dev",
       "stagingUrl": "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev",
       "health": "/health",
       "ready": "/ready"

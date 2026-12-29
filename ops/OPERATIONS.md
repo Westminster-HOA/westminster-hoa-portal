@@ -39,6 +39,11 @@ Use test/read-only Zoho credentials. Do not copy production credentials into
 staging unless their upstream permissions are read-only and doing so is
 explicitly approved.
 
+`GEMINI_API_KEY` is intentionally a production-readiness gate. Until Ask HOA is
+implemented and provisioned, the portal health endpoint reports `not-ready`;
+that is expected and Checkly remains paused rather than alerting on an
+unimplemented integration.
+
 ## Isolation
 
 - Events staging uses KV namespace `0c795ce6f4ab4e448a548d6981bc6a00`.
