@@ -6,7 +6,7 @@
     chatLoaded = true;
     const script = document.createElement("script");
     script.type = "module";
-    script.src = "/assets/vendor/deepChat-2.1.1.bundle.js";
+    script.src = "/assets/vendor/deepChat-2.5.1.bundle.js";
     document.head.appendChild(script);
   };
 
@@ -38,7 +38,7 @@
       id="zensical-deep-chat"
       connect='{"url": "/api/chat", "method": "POST"}'
       style="border: none; width: 100%; height: 420px; font-family: inherit;"
-      textInput='{"placeholder": {"text": "Ask about our docs or shared files..."}}'
+      textInput='{"placeholder": {"text": "Ask about our docs or shared files..."}, "styles": {"text": {"whiteSpace": "pre-wrap", "overflowWrap": "anywhere"}}}'
       introPanel='{
         "html": "<div style=\"text-align:center; padding: 16px; color: #555;\"><div style=\"font-weight:600; margin-bottom:4px;\">Ask anything about our public HOA records</div><div style=\"font-size:12px; opacity:0.8;\">Cloudflare</div></div>"
       }'

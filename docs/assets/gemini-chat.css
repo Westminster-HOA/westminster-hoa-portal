@@ -31,8 +31,8 @@
   height: 28px;
   padding: 6px;
   border-radius: 50%;
-  color: #ffffff;
-  background: linear-gradient(135deg, #708bff, #a55eea 46%, #eb82aa 74%, #efb04d);
+  color: #f48120;
+  background: #fff4e8;
 }
 #gemini-chat-window {
   position: fixed;
@@ -67,6 +67,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
+}
+.gemini-title > svg {
+  color: #f48120;
 }
 .gemini-badge {
   font-size: 11px;
