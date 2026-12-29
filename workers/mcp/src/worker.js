@@ -6,6 +6,8 @@ const PORTAL_ORIGIN = "https://westminster-hoa-portal.westminster-hoa.workers.de
 const DATA_ROOM_ORIGIN = "https://data.westminsterhoa.com";
 const EVENTS_ORIGIN = "https://events.westminsterhoa.com";
 const WEATHER_ORIGIN = "https://weather.westminsterhoa.com";
+let cachedDataRoomIndex;
+let cachedDataRoomIndexAt = 0;
 
 function createServer(env) {
   const server = new McpServer({
@@ -19,9 +21,9 @@ function createServer(env) {
   }, async ({ query, limit = 10 }) => {
     const [portal, archive] = await Promise.all([
       env.PORTAL.fetch(new Request(`${env.PORTAL_ORIGIN || PORTAL_ORIGIN}/search.json`)),
-      env.DATA_ROOM.fetch(new Request(`${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/repo_index.json`))
+      getDataRoomIndex(env)
     ]);
-    const candidates = [...((await checkedJson(portal)).items || []), ...((await checkedJson(archive)).files || [])];
+    const candidates = [...((await checkedJson(portal)).items || []), ...(archive.files || [])];
     const terms = query.toLowerCase().split(/\W+/).filter(term => term.length > 2);
     const results = candidates
       .map(item => ({
@@ -42,9 +44,7 @@ function createServer(env) {
   }, async ({ url }) => {
     const allowedOrigin = new URL(env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN).origin;
     if (new URL(url).origin !== allowedOrigin) throw new Error("Document URL is outside the public HOA Data Room.");
-    const index = await checkedJson(await env.DATA_ROOM.fetch(
-      new Request(`${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/repo_index.json`)
-    ));
+    const index = await getDataRoomIndex(env);
     const indexed = (index.files || [])
       .filter(file => file.url === url)
       .sort((a, b) => (a.chunk || 0) - (b.chunk || 0));
@@ -130,8 +130,9 @@ function createServer(env) {
 }
 
 export default {
-  fetch(request, env, ctx) {
-    const path = new URL(request.url).pathname;
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const path = url.pathname;
     if (path === "/health" || path === "/ready") {
       const checks = {
         portal: Boolean(env.PORTAL),
@@ -149,13 +150,236 @@ export default {
         checks: path === "/ready" ? checks : undefined
       }, { status: path === "/ready" && !ready ? 503 : 200, headers: { "Cache-Control": "no-store" } });
     }
+    if (path === "/.well-known/oauth-protected-resource" ||
+        path === "/.well-known/oauth-protected-resource/mcp") {
+      return Response.json(protectedResourceMetadata(url.origin));
+    }
+    if (path === "/.well-known/oauth-authorization-server") {
+      return Response.json(authorizationServerMetadata(url.origin));
+    }
+    if (path === "/oauth/authorize") return authorize(request, env, url.origin);
+    if (path === "/oauth/token") return token(request, env, url.origin);
+    if (path === "/mcp" && oauthEnabled(env) && !(await authorized(request, env))) {
+      return new Response("Unauthorized", { status: 401 });
+    }
     return createMcpHandler(() => createServer(env))(request, env, ctx);
   }
 };
 
+const MCP_RESOURCE = "https://mcp.westminsterhoa.com/mcp";
+
+function protectedResourceMetadata(origin) {
+  return {
+    resource: origin === "https://mcp.westminsterhoa.com"
+      ? MCP_RESOURCE
+      : `${origin}/mcp`,
+    authorization_servers: [origin],
+    scopes_supported: ["mcp:service"],
+    bearer_methods_supported: ["header"]
+  };
+}
+
+function authorizationServerMetadata(origin) {
+  return {
+    issuer: origin,
+    authorization_endpoint: `${origin}/oauth/authorize`,
+    token_endpoint: `${origin}/oauth/token`,
+    scopes_supported: ["mcp:service"],
+    response_types_supported: ["code"],
+    grant_types_supported: ["authorization_code", "client_credentials"],
+    token_endpoint_auth_methods_supported: ["client_secret_basic", "client_secret_post"],
+    code_challenge_methods_supported: ["S256"]
+  };
+}
+
+function oauthEnabled(env) {
+  return Boolean(env.OAUTH_CODES && env.ALEXA_OAUTH_CLIENT_ID &&
+    env.ALEXA_OAUTH_CLIENT_SECRET && env.ALEXA_OAUTH_REDIRECT_URIS);
+}
+
+async function authorize(request, env, origin) {
+  if (!oauthEnabled(env)) return new Response("Alexa OAuth is not configured.", { status: 503 });
+  const url = new URL(request.url);
+  const clientId = url.searchParams.get("client_id");
+  const redirectUri = url.searchParams.get("redirect_uri");
+  const responseType = url.searchParams.get("response_type");
+  const state = url.searchParams.get("state");
+  const challenge = url.searchParams.get("code_challenge");
+  const challengeMethod = url.searchParams.get("code_challenge_method");
+  const resource = url.searchParams.get("resource") || protectedResourceMetadata(origin).resource;
+  const scope = url.searchParams.get("scope") || "mcp:service";
+  const allowedRedirects = new Set(env.ALEXA_OAUTH_REDIRECT_URIS.split(",").map(value => value.trim()));
+  if (request.method === "GET") {
+    const error = validateAuthorizationRequest({
+      clientId, redirectUri, responseType, state, challenge, challengeMethod, resource, scope, allowedRedirects, env, origin
+    });
+    if (error) return new Response(error, { status: 400 });
+    return new Response(consentPage({
+      action: `${origin}/oauth/authorize`,
+      clientId, redirectUri, state, challenge, resource, scope
+    }), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+  if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+  const body = new URLSearchParams(await request.text());
+  const values = Object.fromEntries(body);
+  const error = validateAuthorizationRequest({
+    clientId: values.client_id,
+    redirectUri: values.redirect_uri,
+    responseType: "code",
+    state: values.state,
+    challenge: values.code_challenge,
+    challengeMethod: "S256",
+    resource: values.resource,
+    scope: values.scope,
+    allowedRedirects,
+    env,
+    origin
+  });
+  if (error) return new Response(error, { status: 400 });
+  if (values.decision !== "allow") return redirect(values.redirect_uri, { error: "access_denied", state: values.state });
+  const code = randomToken(32);
+  await env.OAUTH_CODES.put(`code:${code}`, JSON.stringify({
+    clientId: values.client_id,
+    redirectUri: values.redirect_uri,
+    challenge: values.code_challenge,
+    resource: values.resource,
+    scope: values.scope
+  }), { expirationTtl: 300 });
+  return redirect(values.redirect_uri, { code, state: values.state });
+}
+
+function validateAuthorizationRequest(input) {
+  if (input.clientId !== input.env.ALEXA_OAUTH_CLIENT_ID) return "Unknown OAuth client.";
+  if (!input.redirectUri || !input.allowedRedirects.has(input.redirectUri)) return "Invalid redirect URI.";
+  if (input.responseType !== "code") return "Unsupported response type.";
+  if (!input.state || !input.challenge || input.challengeMethod !== "S256") {
+    return "State and PKCE S256 are required.";
+  }
+  if (input.resource !== protectedResourceMetadata(input.origin).resource) return "Invalid resource.";
+  if (input.scope !== "mcp:service") return "Invalid scope.";
+  return null;
+}
+
+function consentPage(values) {
+  const hidden = [
+    ["client_id", values.clientId],
+    ["redirect_uri", values.redirectUri],
+    ["state", values.state],
+    ["code_challenge", values.challenge],
+    ["resource", values.resource],
+    ["scope", values.scope]
+  ].map(([name, value]) => `<input type="hidden" name="${name}" value="${escapeHtml(value)}">`).join("");
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Authorize Alexa</title></head><body><main style="max-width:36rem;margin:10vh auto;font:16px system-ui">
+<h1>Authorize Alexa+</h1><p>Allow Alexa+ to read public Westminster at Crabapple HOA documents, financial disclosures, events, and weather through the public MCP server?</p>
+<form method="post" action="${escapeHtml(values.action)}">${hidden}
+<button name="decision" value="allow">Authorize public data</button>
+<button name="decision" value="deny">Deny</button></form></main></body></html>`;
+}
+
+async function token(request, env, origin) {
+  if (!oauthEnabled(env)) return Response.json({ error: "temporarily_unavailable" }, { status: 503 });
+  if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+  const body = new URLSearchParams(await request.text());
+  const basic = parseBasicClient(request.headers.get("Authorization"));
+  const clientId = basic?.clientId || body.get("client_id");
+  const clientSecret = basic?.clientSecret || body.get("client_secret");
+  if (clientId !== env.ALEXA_OAUTH_CLIENT_ID || clientSecret !== env.ALEXA_OAUTH_CLIENT_SECRET) {
+    return oauthError("invalid_client", 401);
+  }
+  const grantType = body.get("grant_type");
+  const resource = body.get("resource");
+  if (resource !== protectedResourceMetadata(origin).resource) return oauthError("invalid_target");
+  if (grantType === "client_credentials") {
+    if (body.get("scope") && body.get("scope") !== "mcp:service") return oauthError("invalid_scope");
+    return issueToken(env, "mcp:service", resource);
+  }
+  if (grantType !== "authorization_code") return oauthError("unsupported_grant_type");
+  const code = body.get("code");
+  const verifier = body.get("code_verifier");
+  const stored = code ? JSON.parse(await env.OAUTH_CODES.get(`code:${code}`) || "null") : null;
+  if (!stored || stored.clientId !== clientId || stored.resource !== resource ||
+      stored.redirectUri !== body.get("redirect_uri") ||
+      !verifier || await pkceChallenge(verifier) !== stored.challenge) {
+    return oauthError("invalid_grant");
+  }
+  await env.OAUTH_CODES.delete(`code:${code}`);
+  return issueToken(env, stored.scope, resource);
+}
+
+async function issueToken(env, scope, resource) {
+  const accessToken = randomToken(32);
+  await env.OAUTH_CODES.put(`token:${accessToken}`, JSON.stringify({
+    scope, resource
+  }), { expirationTtl: 3600 });
+  return Response.json({
+    access_token: accessToken,
+    token_type: "Bearer",
+    expires_in: 3600,
+    scope
+  }, { headers: { "Cache-Control": "no-store" } });
+}
+
+async function authorized(request, env) {
+  const bearer = /^Bearer\s+(.+)$/i.exec(request.headers.get("Authorization") || "");
+  if (!bearer) return false;
+  const token = await env.OAUTH_CODES.get(`token:${bearer[1]}`, "json");
+  return Boolean(token && token.scope === "mcp:service" &&
+    token.resource === protectedResourceMetadata(new URL(request.url).origin).resource);
+}
+
+function parseBasicClient(header) {
+  const match = /^Basic\s+(.+)$/i.exec(header || "");
+  if (!match) return null;
+  try {
+    const [clientId, clientSecret] = atob(match[1]).split(":");
+    return clientId && clientSecret ? { clientId, clientSecret } : null;
+  } catch {
+    return null;
+  }
+}
+
+function oauthError(error, status = 400) {
+  return Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+function redirect(uri, params) {
+  const target = new URL(uri);
+  for (const [key, value] of Object.entries(params)) target.searchParams.set(key, value);
+  return Response.redirect(target, 302);
+}
+
+function randomToken(bytes) {
+  return [...crypto.getRandomValues(new Uint8Array(bytes))]
+    .map(value => value.toString(16).padStart(2, "0")).join("");
+}
+
+async function pkceChallenge(verifier) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+  return btoa(String.fromCharCode(...new Uint8Array(digest)))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  })[character]);
+}
+
 async function checkedJson(response) {
   if (!response.ok) throw new Error(`Upstream request failed: ${response.status}`);
   return response.json();
+}
+
+async function getDataRoomIndex(env) {
+  const now = Date.now();
+  if (cachedDataRoomIndex && now - cachedDataRoomIndexAt < 60_000) return cachedDataRoomIndex;
+  const response = await env.DATA_ROOM.fetch(
+    new Request(`${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/repo_index.json`)
+  );
+  cachedDataRoomIndex = await checkedJson(response);
+  cachedDataRoomIndexAt = now;
+  return cachedDataRoomIndex;
 }
 
 function textResult(value) {

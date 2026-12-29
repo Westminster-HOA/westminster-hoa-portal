@@ -3,6 +3,12 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-29",
   "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_CODES",
+      "id": "33b454148b8d4855b55e9477d064d0a7"
+    }
+  ],
   "services": [
     { "binding": "PORTAL", "service": "westminster-hoa-portal-staging" },
     { "binding": "DATA_ROOM", "service": "westminster-hoa-data-room-staging" },

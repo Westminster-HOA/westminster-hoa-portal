@@ -1,6 +1,6 @@
 const base = process.argv.find(arg => arg.startsWith("--base="))?.slice(7) ||
   "https://mcp.westminsterhoa.com";
-const protocolVersion = "2025-06-18";
+const protocolVersion = "2025-11-25";
 
 async function request(method, params = {}) {
   const response = await fetch(`${base}/mcp`, {
