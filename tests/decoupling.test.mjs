@@ -128,6 +128,21 @@ test("redirects legacy archive URLs while portal pages do not call the archive",
   assert.equal(await (await worker.fetch(new Request("https://portal.example/community/"), env)).text(), "Portal");
 });
 
+test("portal caches static assets without caching HTML", async () => {
+  const env = {
+    ASSETS: {
+      fetch: async request => new Response(new URL(request.url).pathname, {
+        headers: { "Content-Type": "text/plain" }
+      })
+    }
+  };
+  const asset = await worker.fetch(new Request("https://portal.example/assets/site.css"), env);
+  assert.equal(asset.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
+  assert.ok(asset.headers.get("Expires"));
+  const document = await worker.fetch(new Request("https://portal.example/community/"), env);
+  assert.equal(document.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+});
+
 test("chat combines portal pages and independent archive links without prefixing absolute URLs", async t => {
   t.mock.method(globalThis, "fetch", async (url, options) => {
     assert.equal(new URL(url).hostname, "generativelanguage.googleapis.com");
