@@ -23,7 +23,7 @@ is_homepage: true
       </a>
       <a href="directory/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-spreadsheet.webp" class="wm-card-icon" width="30" height="30" alt="">
+          <img src="assets/images/noun-directory.webp" class="wm-card-icon" width="30" height="30" alt="">
           <div class="wm-card-label">Community</div>
           <div class="wm-card-title">Directory</div>
         </div>
