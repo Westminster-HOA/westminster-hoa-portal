@@ -1,0 +1,143 @@
+name: Release Workers
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 -m pip install -r requirements.txt
+      - run: node scripts/build.mjs
+      - run: node --test tests/*.test.mjs
+      - run: npx wrangler@4.177.0 deploy --dry-run --config wrangler.jsonc
+      - run: npx wrangler@4.177.0 deploy --dry-run --config wrangler.staging.jsonc
+      - run: npx wrangler@4.177.0 deploy --dry-run --config workers/directory/wrangler.jsonc
+      - run: npx wrangler@4.177.0 deploy --dry-run --config workers/directory/wrangler.staging.jsonc
+      - run: npx wrangler@4.177.0 deploy --dry-run --config workers/events/wrangler.jsonc
+      - run: npx wrangler@4.177.0 deploy --dry-run --config workers/events/wrangler.staging.jsonc
+      - run: npx wrangler@4.177.0 deploy --dry-run --config workers/weather/wrangler.jsonc --keep-vars
+      - run: npx wrangler@4.177.0 deploy --dry-run --config workers/weather/wrangler.staging.jsonc
+      - run: npx wrangler@4.177.0 deploy --dry-run --config workers/plat-map/wrangler.jsonc
+      - run: npx wrangler@4.177.0 deploy --dry-run --config workers/plat-map/wrangler.staging.jsonc
+
+  stage:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 -m pip install -r requirements.txt
+      - name: Configure staging secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DIRECTORY_PASSWORD_STAGING: ${{ secrets.DIRECTORY_PASSWORD_STAGING }}
+          ZOHO_CLIENT_ID_STAGING: ${{ secrets.ZOHO_CLIENT_ID_STAGING }}
+          ZOHO_CLIENT_SECRET_STAGING: ${{ secrets.ZOHO_CLIENT_SECRET_STAGING }}
+          ZOHO_REFRESH_TOKEN_STAGING: ${{ secrets.ZOHO_REFRESH_TOKEN_STAGING }}
+          ZOHO_SHEET_WORKBOOK_ID_STAGING: ${{ secrets.ZOHO_SHEET_WORKBOOK_ID_STAGING }}
+          TEMPEST_TOKEN_STAGING: ${{ secrets.TEMPEST_TOKEN_STAGING }}
+          GEMINI_API_KEY_STAGING: ${{ secrets.GEMINI_API_KEY_STAGING }}
+          MAPBOX_PUBLIC_TOKEN_STAGING: ${{ secrets.MAPBOX_PUBLIC_TOKEN_STAGING }}
+        run: |
+          required=(
+            DIRECTORY_PASSWORD_STAGING
+            ZOHO_CLIENT_ID_STAGING
+            ZOHO_CLIENT_SECRET_STAGING
+            ZOHO_REFRESH_TOKEN_STAGING
+            ZOHO_SHEET_WORKBOOK_ID_STAGING
+            TEMPEST_TOKEN_STAGING
+            GEMINI_API_KEY_STAGING
+            MAPBOX_PUBLIC_TOKEN_STAGING
+          )
+          for name in "${required[@]}"; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Configure ${name} in the GitHub staging environment."
+              exit 1
+            fi
+          done
+          printf '%s' "$DIRECTORY_PASSWORD_STAGING" | npx wrangler@4.177.0 secret put DIRECTORY_PASSWORD --config workers/directory/wrangler.staging.jsonc
+          printf '%s' "$ZOHO_CLIENT_ID_STAGING" | npx wrangler@4.177.0 secret put ZOHO_CLIENT_ID --config workers/directory/wrangler.staging.jsonc
+          printf '%s' "$ZOHO_CLIENT_SECRET_STAGING" | npx wrangler@4.177.0 secret put ZOHO_CLIENT_SECRET --config workers/directory/wrangler.staging.jsonc
+          printf '%s' "$ZOHO_REFRESH_TOKEN_STAGING" | npx wrangler@4.177.0 secret put ZOHO_REFRESH_TOKEN --config workers/directory/wrangler.staging.jsonc
+          printf '%s' "$ZOHO_SHEET_WORKBOOK_ID_STAGING" | npx wrangler@4.177.0 secret put ZOHO_SHEET_WORKBOOK_ID --config workers/directory/wrangler.staging.jsonc
+          printf '%s' "$TEMPEST_TOKEN_STAGING" | npx wrangler@4.177.0 secret put TEMPEST_TOKEN --config workers/weather/wrangler.staging.jsonc
+          printf '%s' "$MAPBOX_PUBLIC_TOKEN_STAGING" | npx wrangler@4.177.0 secret put MAPBOX_PUBLIC_TOKEN --config workers/plat-map/wrangler.staging.jsonc
+          printf '%s' "$GEMINI_API_KEY_STAGING" | npx wrangler@4.177.0 secret put GEMINI_API_KEY --config wrangler.staging.jsonc
+      - name: Deploy staging Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx wrangler@4.177.0 deploy --config workers/directory/wrangler.staging.jsonc --var RELEASE_VERSION:${GITHUB_SHA}
+          npx wrangler@4.177.0 deploy --config workers/events/wrangler.staging.jsonc --var RELEASE_VERSION:${GITHUB_SHA}
+          npx wrangler@4.177.0 deploy --config workers/weather/wrangler.staging.jsonc --var RELEASE_VERSION:${GITHUB_SHA}
+          npx wrangler@4.177.0 deploy --config workers/plat-map/wrangler.staging.jsonc --var RELEASE_VERSION:${GITHUB_SHA}
+          npx wrangler@4.177.0 deploy --config wrangler.staging.jsonc --var RELEASE_VERSION:${GITHUB_SHA}
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=directory
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=events
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=weather
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=plat-map
+      - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=portal
+
+  promote:
+    if: github.event_name == 'workflow_dispatch'
+    needs: stage
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 -m pip install -r requirements.txt
+      - name: Deploy reviewed production Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          for config in \
+            workers/directory/wrangler.jsonc \
+            workers/events/wrangler.jsonc \
+            workers/weather/wrangler.jsonc \
+            workers/plat-map/wrangler.jsonc \
+            wrangler.jsonc; do
+            npx wrangler@4.177.0 versions upload --config "$config" \
+              --tag "${GITHUB_SHA}-${GITHUB_RUN_ID}" \
+              --message "GitHub release ${GITHUB_SHA}" \
+              --var RELEASE_VERSION:${GITHUB_SHA} \
+              --keep-vars
+            npx wrangler@4.177.0 versions deploy --config "$config" \
+              --version-tag "${GITHUB_SHA}-${GITHUB_RUN_ID}" \
+              --percentage 100 \
+              --message "Promote reviewed release ${GITHUB_SHA}" \
+              --yes
+          done
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=directory
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=events
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=weather
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=plat-map
+      - run: node ops/scripts/smoke-workers.mjs --environment=production --service=portal

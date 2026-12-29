@@ -31,7 +31,7 @@
         {% endif %}
         {% if page.meta is defined and page.meta.is_homepage %}
           <span class="wm-weather-frame-wrap">
-            <iframe src="https://weather.westminsterhoa.com/" title="Westminster neighborhood weather" class="wm-weather-frame" scrolling="no" allowtransparency="true"></iframe>
+            <iframe src="https://weather.westminsterhoa.com/" data-staging-src="https://westminster-hoa-weather-staging.westminster-hoa.workers.dev/" title="Westminster neighborhood weather" class="wm-weather-frame" scrolling="no" allowtransparency="true"></iframe>
           </span>
         {% endif %}
       </div>
@@ -135,6 +135,11 @@
 {% block scripts %}
   {{ super() }}
   <script>
+      if (window.location.hostname.includes("-staging")) {
+        document.querySelectorAll("[data-staging-src]").forEach((element) => {
+          element.src = element.dataset.stagingSrc;
+        });
+      }
       let documentTocHeadings = [];
       let documentTocLinks = [];
       const buildDocumentToc = () => {

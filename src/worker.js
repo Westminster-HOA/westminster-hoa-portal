@@ -1,5 +1,6 @@
 // src/worker.js
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
+import { handleHealthRequest } from "./worker-health.js";
 
 function withCacheHeaders(request, response) {
   const url = new URL(request.url);
@@ -65,6 +66,14 @@ async function fetchAsset(request, env) {
 
 export default {
   async fetch(request, env, ctx) {
+    const health = handleHealthRequest(request, "portal", env, {
+      assets: Boolean(env.ASSETS),
+      dataRoom: Boolean(env.DATA_ROOM),
+      directory: Boolean(env.DIRECTORY),
+      gemini: Boolean(env.GEMINI_API_KEY)
+    });
+    if (health) return health;
+
     const url = new URL(request.url);
 
     // 1. Route API endpoints

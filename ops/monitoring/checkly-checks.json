@@ -1,0 +1,58 @@
+{
+  "accountId": "b6b99ff2-5654-4c22-a526-7e0ee9eaf783",
+  "checks": [
+    {
+      "name": "WHOA Production - Portal ready",
+      "url": "https://www.westminsterhoa.com/ready",
+      "frequency": 360,
+      "tags": ["whoa", "production", "portal"]
+    },
+    {
+      "name": "WHOA Production - Data Room ready",
+      "url": "https://data.westminsterhoa.com/ready",
+      "frequency": 360,
+      "tags": ["whoa", "production", "data-room"]
+    },
+    {
+      "name": "WHOA Production - Directory ready",
+      "url": "https://directory.westminsterhoa.com/ready",
+      "frequency": 360,
+      "tags": ["whoa", "production", "directory"]
+    },
+    {
+      "name": "WHOA Production - Events ready",
+      "url": "https://events.westminsterhoa.com/ready",
+      "frequency": 360,
+      "tags": ["whoa", "production", "events"]
+    },
+    {
+      "name": "WHOA Production - Weather ready",
+      "url": "https://weather.westminsterhoa.com/ready",
+      "frequency": 360,
+      "tags": ["whoa", "production", "weather"]
+    },
+    {
+      "name": "WHOA Production - Plat Map ready",
+      "url": "https://plats.westminsterhoa.com/ready",
+      "frequency": 360,
+      "tags": ["whoa", "production", "plat-map"]
+    },
+    {
+      "name": "WHOA Production - Events contract",
+      "url": "https://events.westminsterhoa.com/api/events?channel=checkly",
+      "frequency": 1440,
+      "tags": ["whoa", "production", "events", "contract"]
+    },
+    {
+      "name": "WHOA Production - Directory rejects invalid password",
+      "url": "https://directory.westminsterhoa.com/api/directory",
+      "frequency": 1440,
+      "method": "POST",
+      "body": "{\"password\":\"__invalid_checkly_canary__\"}",
+      "expectedStatus": 401,
+      "tags": ["whoa", "production", "directory", "contract"]
+    }
+  ],
+  "monthlyApiRunBudget": 780,
+  "hobbyLimit": 10000
+}

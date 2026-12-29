@@ -1,0 +1,16 @@
+{
+  "name": "westminster-plat-map-staging",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-24",
+  "vars": {
+    "ENVIRONMENT": "staging"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}

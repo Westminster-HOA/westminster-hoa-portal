@@ -1,0 +1,26 @@
+{
+  "name": "westminster-hoa-events-staging",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "browser": {
+    "binding": "MYBROWSER"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "EVENTS_CACHE",
+      "id": "0c795ce6f4ab4e448a548d6981bc6a00"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "staging"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}

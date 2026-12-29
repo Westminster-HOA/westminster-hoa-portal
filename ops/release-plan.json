@@ -1,0 +1,87 @@
+{
+  "organization": "Westminster-HOA",
+  "productionEnvironment": "production",
+  "stagingSuffix": "-staging",
+  "workers": [
+    {
+      "service": "portal",
+      "repository": "westminster-hoa-portal",
+      "production": "westminster-hoa-portal",
+      "staging": "westminster-hoa-portal-staging",
+      "config": "wrangler.jsonc",
+      "stagingConfig": "wrangler.staging.jsonc",
+      "productionUrl": "https://www.westminsterhoa.com",
+      "stagingUrl": "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev",
+      "health": "/health",
+      "ready": "/ready"
+    },
+    {
+      "service": "data-room",
+      "repository": "westminster-hoa-data-room",
+      "production": "westminster-hoa-data-room",
+      "staging": "westminster-hoa-data-room-staging",
+      "config": "wrangler.jsonc",
+      "stagingConfig": "wrangler.staging.jsonc",
+      "productionUrl": "https://data.westminsterhoa.com",
+      "stagingUrl": "https://westminster-hoa-data-room-staging.westminster-hoa.workers.dev",
+      "health": "/health",
+      "ready": "/ready"
+    },
+    {
+      "service": "directory",
+      "repository": "westminster-hoa-portal",
+      "production": "westminster-hoa-directory",
+      "staging": "westminster-hoa-directory-staging",
+      "config": "workers/directory/wrangler.jsonc",
+      "stagingConfig": "workers/directory/wrangler.staging.jsonc",
+      "productionUrl": "https://directory.westminsterhoa.com",
+      "stagingUrl": "https://westminster-hoa-directory-staging.westminster-hoa.workers.dev",
+      "health": "/health",
+      "ready": "/ready"
+    },
+    {
+      "service": "events",
+      "repository": "westminster-hoa-portal",
+      "production": "westminster-hoa-events",
+      "staging": "westminster-hoa-events-staging",
+      "config": "workers/events/wrangler.jsonc",
+      "stagingConfig": "workers/events/wrangler.staging.jsonc",
+      "productionUrl": "https://events.westminsterhoa.com",
+      "stagingUrl": "https://westminster-hoa-events-staging.westminster-hoa.workers.dev",
+      "health": "/health",
+      "ready": "/ready"
+    },
+    {
+      "service": "weather",
+      "repository": "westminster-hoa-portal",
+      "production": "westminster-hoa-weather",
+      "staging": "westminster-hoa-weather-staging",
+      "config": "workers/weather/wrangler.jsonc",
+      "stagingConfig": "workers/weather/wrangler.staging.jsonc",
+      "productionUrl": "https://weather.westminsterhoa.com",
+      "stagingUrl": "https://westminster-hoa-weather-staging.westminster-hoa.workers.dev",
+      "health": "/health",
+      "ready": "/ready"
+    },
+    {
+      "service": "plat-map",
+      "repository": "westminster-hoa-portal",
+      "production": "westminster-plat-map",
+      "staging": "westminster-plat-map-staging",
+      "config": "workers/plat-map/wrangler.jsonc",
+      "stagingConfig": "workers/plat-map/wrangler.staging.jsonc",
+      "productionUrl": "https://plats.westminsterhoa.com",
+      "stagingUrl": "https://westminster-plat-map-staging.westminster-hoa.workers.dev",
+      "health": "/health",
+      "ready": "/ready"
+    }
+  ],
+  "releaseRules": {
+    "buildOnce": true,
+    "stagingBeforeProduction": true,
+    "productionApprovalRequired": true,
+    "productionSmokeTestsRequired": true,
+    "stagingSchedulesEnabled": false,
+    "stagingCustomDomainsEnabled": false
+  }
+}

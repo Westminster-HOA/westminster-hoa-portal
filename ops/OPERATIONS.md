@@ -1,0 +1,96 @@
+# HOA Worker operations
+
+Production Worker names remain canonical. Staging uses a `-staging` suffix and
+is reached only through `workers.dev` until an explicit review requires
+otherwise.
+
+## Release model
+
+1. A pull request runs builds, tests, and Wrangler dry runs.
+2. A manual release workflow deploys the same source release to staging.
+3. Staging must pass `/ready` checks.
+4. The `production` GitHub Environment waits for reviewer approval.
+5. Cloudflare receives an immutable, tagged production version and deploys it
+   at 100% after approval.
+6. Production smoke checks verify each Worker.
+
+The portal repository owns Portal, Directory, Events, Weather, and Plat Map.
+The Data Room repository owns Data Room and its Drive synchronization.
+
+## Required GitHub Environment configuration
+
+Create a `CLOUDFLARE_API_TOKEN` secret in the `staging` and `production`
+environments of both repositories. Use an account-owned token with only the
+Workers permissions required to upload/deploy these six Workers and access the
+three staging resources. Never store the token in source or chat.
+
+The portal `staging` environment also requires:
+
+- `DIRECTORY_PASSWORD_STAGING`
+- `ZOHO_CLIENT_ID_STAGING`
+- `ZOHO_CLIENT_SECRET_STAGING`
+- `ZOHO_REFRESH_TOKEN_STAGING`
+- `ZOHO_SHEET_WORKBOOK_ID_STAGING`
+- `TEMPEST_TOKEN_STAGING`
+- `GEMINI_API_KEY_STAGING`
+- `MAPBOX_PUBLIC_TOKEN_STAGING`
+
+Use test/read-only Zoho credentials. Do not copy production credentials into
+staging unless their upstream permissions are read-only and doing so is
+explicitly approved.
+
+## Isolation
+
+- Events staging uses KV namespace `0c795ce6f4ab4e448a548d6981bc6a00`.
+- Data Room staging uses R2 bucket `westminster-hoa-data-staging`.
+- Events staging has no cron trigger.
+- Data Room staging has no custom domain or Drive synchronization.
+- No staging Worker has a custom domain.
+- Portal staging switches its Data Room, Events, Weather, and Plat Map frontend
+  URLs to staging Workers automatically.
+
+## Checkly
+
+The configured eight API checks use approximately 780 runs/month:
+
+- Six Worker readiness checks every six hours.
+- Events contract once daily.
+- Directory unauthorized-password contract once daily.
+
+This leaves 92% of the Checkly Hobby 10,000-run allowance available for retries,
+manual validation, and future automation heartbeats. Scheduled browser checks
+are intentionally not used.
+
+Generate a Checkly API key after the account settles on Hobby. Set it only in
+the current shell:
+
+```sh
+export CHECKLY_API_KEY=...
+node ops/monitoring/import-checkly.mjs
+```
+
+The importer skips checks whose names already exist and creates new checks in a
+paused state. After all six production `/ready` endpoints are deployed and pass
+the production smoke test, activate them:
+
+```sh
+CHECKLY_API_KEY=... node ops/monitoring/set-checkly-state.mjs --activate
+```
+
+Checkly Hobby hard-stops at its included allowance and does not auto-upgrade.
+
+## Maintenance
+
+- Routine dependency and Zensical review: quarterly.
+- Critical security issue: as soon as an affected dependency is identified.
+- Major framework upgrade: dedicated staging review.
+- Production-only deploys from `main`: disabled in favor of the reviewed release
+  workflow.
+- Drive sync: deploys only after it changes or when manually requested.
+
+## Rollback
+
+Use Cloudflare's prior Worker deployment or `wrangler rollback` for the
+affected Worker. Re-run production smoke checks immediately. Do not roll back
+Directory, Events, or Data Room storage data; rollback affects Worker code and
+configuration only.

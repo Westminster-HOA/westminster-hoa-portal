@@ -1,11 +1,18 @@
 import puppeteer from "@cloudflare/puppeteer";
 import { extractSource, normalizeEvents, sortEvents, SOURCES, summarizeUnnormalized } from "./sources.js";
+import { handleHealthRequest } from "../../../src/worker-health.js";
 
 const CACHE_KEY = "latest";
 const TTL_SECONDS = 36 * 60 * 60;
 
 export default {
   async fetch(request, env, ctx) {
+    const health = handleHealthRequest(request, "events", env, {
+      cache: Boolean(env.EVENTS_CACHE),
+      browser: Boolean(env.MYBROWSER)
+    });
+    if (health) return health;
+
     const url = new URL(request.url);
     if (url.pathname !== "/api/events" || request.method !== "GET") return new Response("Not Found", { status: 404 });
     const payload = await env.EVENTS_CACHE.get(CACHE_KEY, "json");
@@ -15,9 +22,9 @@ export default {
         await env.EVENTS_CACHE.put("refreshing", "1", { expirationTtl: 300 });
         ctx.waitUntil(refreshEvents(env));
       }
-      return Response.json({ events: [], refreshedAt: null, sources: {}, message: "Events are being collected." }, { status: 202, headers: corsHeaders() });
+      return Response.json({ events: [], refreshedAt: null, sources: {}, message: "Events are being collected." }, { status: 202, headers: corsHeaders(env) });
     }
-    return Response.json(payload, { headers: corsHeaders() });
+    return Response.json(payload, { headers: corsHeaders(env) });
   },
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(refreshEvents(env));
@@ -101,9 +108,12 @@ function normalizeText(value) {
     .trim();
 }
 
-function corsHeaders() {
+function corsHeaders(env) {
+  const origin = env.ENVIRONMENT === "staging"
+    ? "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev"
+    : "https://westminster-hoa-portal.westminster-hoa.workers.dev";
   return {
-    "Access-Control-Allow-Origin": "https://westminster-hoa-portal.westminster-hoa.workers.dev",
+    "Access-Control-Allow-Origin": origin,
     "Cache-Control": "public, max-age=60"
   };
 }

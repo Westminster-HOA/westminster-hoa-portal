@@ -3,7 +3,9 @@
   if (window.CloudflareFileWidget?._ready) return;
 
   const DEFAULT_REPO = "https://github.com/Westminster-HOA/westminster-hoa-data-room";
-  const DATA_ROOM_ORIGIN = "https://data.westminsterhoa.com";
+  const DATA_ROOM_ORIGIN = globalThis.location?.hostname?.includes("-staging")
+    ? "https://westminster-hoa-data-room-staging.westminster-hoa.workers.dev"
+    : "https://data.westminsterhoa.com";
   const pending = [...(window.CloudflareFileWidget?._queue || [])];
   const mounted = new WeakSet();
   const imageTypes = new Set(["png", "jpg", "jpeg", "gif", "webp", "avif", "bmp", "svg"]);

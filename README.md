@@ -138,6 +138,11 @@ Map content and controls remain managed by the independent Worker.
 
 ## Independent portal, Directory, and Data Room deployment
 
+See [ops/OPERATIONS.md](ops/OPERATIONS.md) for the centralized six-Worker
+staging, approval, monitoring, and rollback workflow. Production names remain
+canonical; staging Workers use a `-staging` suffix and isolated stateful
+resources.
+
 This repository builds the portal and keeps the independent Directory Worker
 source under `workers/directory/`. The separate public
 `Westminster-HOA/westminster-hoa-data-room` repository owns the daily read-only

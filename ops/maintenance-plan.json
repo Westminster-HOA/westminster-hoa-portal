@@ -1,0 +1,30 @@
+{
+  "strategy": "low-change, controlled maintenance",
+  "dependencyUpdates": {
+    "security": "Review immediately when GitHub or upstream reports a critical vulnerability affecting the deployed surface",
+    "routine": "Quarterly dependency-review window; patch/minor versions only unless an upgrade is required",
+    "major": "Manual, isolated staging upgrade with regression review; no automatic major-version merging",
+    "zensical": "Pinned in requirements.txt and changed only through a reviewed dependency pull request"
+  },
+  "deploymentPolicy": {
+    "contentChanges": "Deploy after merge only when content or documents actually change",
+    "softwareChanges": "Validate, deploy to staging, run smoke tests, approve, and promote",
+    "automaticDailyDeployments": false,
+    "DriveSyncDeployments": "Only when the Drive sync commit changes published archive content"
+  },
+  "monitoringPolicy": {
+    "workerReadiness": "Every six hours",
+    "eventsContract": "Daily",
+    "directoryContract": "Daily",
+    "automationHeartbeats": "Job-specific and passive; scheduled jobs ping only after success",
+    "deploymentSmokeTests": "Every staging and production release",
+    "monthlyApiRunBudget": 780,
+    "hobbyLimit": 10000
+  },
+  "reviewCadence": {
+    "operationalDashboard": "Monthly",
+    "dependencySecurityReview": "Quarterly",
+    "accessAndSecretsReview": "Semiannual",
+    "backupRestoreExercise": "Annual"
+  }
+}

@@ -1,5 +1,7 @@
 (function () {
-  const API_URL = "https://events.westminsterhoa.com/api/events?channel=portal";
+  const API_URL = globalThis.location?.hostname?.includes("-staging")
+    ? "https://westminster-hoa-events-staging.westminster-hoa.workers.dev/api/events?channel=portal"
+    : "https://events.westminsterhoa.com/api/events?channel=portal";
   let loadPromise;
 
   function escapeHtml(value) {
