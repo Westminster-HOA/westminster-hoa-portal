@@ -18,7 +18,7 @@
     "directoryContract": "Daily",
     "automationHeartbeats": "Job-specific and passive; scheduled jobs ping only after success",
     "deploymentSmokeTests": "Every staging and production release",
-    "monthlyApiRunBudget": 780,
+    "monthlyApiRunBudget": 900,
     "hobbyLimit": 10000
   },
   "reviewCadence": {

@@ -10,6 +10,20 @@ export async function handleDirectoryRequest(request, env) {
     if (!env.DIRECTORY_PASSWORD || submittedPassword !== env.DIRECTORY_PASSWORD) {
       return Response.json({ error: "Invalid resident directory password." }, { status: 401 });
     }
+    if (env.DIRECTORY_MOCK_DATA === "true") {
+      return Response.json({
+        residents: [{
+          name: "Staging Fixture Household",
+          address: "1000 Example Lane",
+          lot: "TEST",
+          email: "",
+          email2: "",
+          phone: "",
+          phone2: ""
+        }],
+        count: 1
+      }, { headers: { "Cache-Control": "no-store", "X-Staging-Fixture": "true" } });
+    }
 
     const tokenParams = new URLSearchParams({
       refresh_token: env.ZOHO_REFRESH_TOKEN,

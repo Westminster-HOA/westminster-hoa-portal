@@ -1,0 +1,19 @@
+{
+  "name": "westminster-hoa-mcp",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "services": [
+    { "binding": "PORTAL", "service": "westminster-hoa-portal" },
+    { "binding": "DATA_ROOM", "service": "westminster-hoa-data-room" },
+    { "binding": "EVENTS", "service": "westminster-hoa-events" },
+    { "binding": "WEATHER", "service": "westminster-hoa-weather" }
+  ],
+  "routes": [
+    { "pattern": "mcp.westminsterhoa.com", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}

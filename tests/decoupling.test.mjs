@@ -145,6 +145,13 @@ test("portal caches static assets without caching HTML", async () => {
 
 test("chat combines portal pages, documents, and public financial data with Workers AI", async () => {
   const env = {
+    AI_ENABLED: "true",
+    AI_DAILY_REQUEST_LIMIT: "500",
+    AI_CLIENT_REQUEST_LIMIT: "10",
+    ASSISTANT_USAGE: {
+      get: async () => "0",
+      put: async () => {}
+    },
     AI: { run: async (model, input) => {
       assert.equal(model, "@cf/google/gemma-4-26b-a4b-it");
       assert.match(input.messages[0].content, /https:\/\/portal.example\/acc\//);
@@ -171,6 +178,13 @@ test("chat combines portal pages, documents, and public financial data with Work
 test("chat uses staging archive and returns Alexa-safe speech", async () => {
   const env = {
     ENVIRONMENT: "staging",
+    AI_ENABLED: "true",
+    AI_DAILY_REQUEST_LIMIT: "50",
+    AI_CLIENT_REQUEST_LIMIT: "5",
+    ASSISTANT_USAGE: {
+      get: async () => "0",
+      put: async () => {}
+    },
     AI: { run: async () => ({ response: "See [ACC](https://example.test/acc). **Board approved** it." }) },
     ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
       ? new Response("Not Found", { status: 404 })
@@ -186,6 +200,31 @@ test("chat uses staging archive and returns Alexa-safe speech", async () => {
       body: JSON.stringify({ channel: "alexa", messages: [{ text: "ACC request" }] })
     }),
     env
+  });
+
+  test("chat falls back to search when AI is disabled or its daily budget is exhausted", async () => {
+    const baseEnv = {
+      AI: { run: async () => assert.fail("AI must remain disabled") },
+      ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
+        ? new Response("Not Found", { status: 404 })
+        : Response.json({ items: [{ title: "Dues", location: "community/dues/", text: "Annual dues" }] }) },
+      DATA_ROOM: { fetch: async () => Response.json({ files: [] }) },
+      ASSISTANT_USAGE: {
+        get: async () => "500",
+        put: async () => {}
+      },
+      AI_DAILY_REQUEST_LIMIT: "500",
+      AI_CLIENT_REQUEST_LIMIT: "10"
+    };
+    const request = new Request("https://portal.example/api/chat", {
+      method: "POST",
+      headers: { "CF-Connecting-IP": "192.0.2.1" },
+      body: JSON.stringify({ messages: [{ text: "dues" }] })
+    });
+    const disabled = await onRequestPost({ request: request.clone(), env: { ...baseEnv, AI_ENABLED: "false" } });
+    assert.equal(disabled.headers.get("X-Assistant-Mode"), "search");
+    const exhausted = await onRequestPost({ request: request.clone(), env: { ...baseEnv, AI_ENABLED: "true" } });
+    assert.equal(exhausted.headers.get("X-Assistant-Fallback"), "budget");
   });
   assert.equal(response.status, 200);
   assert.equal((await response.json()).text, "See ACC. Board approved it.");

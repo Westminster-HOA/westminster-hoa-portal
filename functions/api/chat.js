@@ -58,8 +58,12 @@ export async function onRequestPost(context) {
       .sort((a, b) => b.score - a.score)
       .slice(0, 5);
 
-    if (!env.AI) {
+    if (!env.AI || env.AI_ENABLED !== "true") {
       return searchResponse(topMatches, channel);
+    }
+    const usageAllowed = await reserveAiUsage(request, env);
+    if (!usageAllowed) {
+      return searchResponse(topMatches, channel, "budget");
     }
 
     const contextText = topMatches
@@ -139,10 +143,16 @@ async function buildCandidates({ origin, dataRoomOrigin, docsRes, repoRes, finan
   return candidates;
 }
 
-function searchResponse(matches, channel) {
+function searchResponse(matches, channel, reason = "unavailable") {
   return Response.json(
     { text: formatSearchAnswer(matches, channel) },
-    { headers: { "Cache-Control": "no-store", "X-Assistant-Mode": "search" } }
+    {
+      headers: {
+        "Cache-Control": "no-store",
+        "X-Assistant-Mode": "search",
+        "X-Assistant-Fallback": reason
+      }
+    }
   );
 }
 
@@ -169,4 +179,56 @@ function toAlexaSpeech(value) {
     .replace(/[*_`#>|~]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+async function reserveAiUsage(request, env) {
+  if (!env.ASSISTANT_USAGE) {
+    console.error(JSON.stringify({ message: "AI usage guard unavailable" }));
+    return false;
+  }
+  const now = new Date();
+  const day = now.toISOString().slice(0, 10);
+  const minute = now.toISOString().slice(0, 16);
+  const dailyLimit = positiveInt(env.AI_DAILY_REQUEST_LIMIT, 500);
+  const clientLimit = positiveInt(env.AI_CLIENT_REQUEST_LIMIT, 10);
+  const dailyKey = `ai:daily:${day}`;
+  const client = request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "unknown";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(client.split(",")[0].trim()));
+  const clientHash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 24);
+  const clientKey = `ai:client:${minute}:${clientHash}`;
+  const [dailyValue, clientValue] = await Promise.all([
+    env.ASSISTANT_USAGE.get(dailyKey),
+    env.ASSISTANT_USAGE.get(clientKey)
+  ]);
+  const dailyCount = Number(dailyValue || 0);
+  const clientCount = Number(clientValue || 0);
+  if (dailyCount >= dailyLimit || clientCount >= clientLimit) {
+    console.warn(JSON.stringify({
+      message: "AI usage cap reached",
+      dailyCount,
+      dailyLimit,
+      clientCount,
+      clientLimit
+    }));
+    return false;
+  }
+  await Promise.all([
+    env.ASSISTANT_USAGE.put(dailyKey, String(dailyCount + 1), { expirationTtl: 172_800 }),
+    env.ASSISTANT_USAGE.put(clientKey, String(clientCount + 1), { expirationTtl: 120 })
+  ]);
+  const ratio = (dailyCount + 1) / dailyLimit;
+  if ([0.7, 0.85, 1].some(threshold => ratio >= threshold && dailyCount / dailyLimit < threshold)) {
+    console.warn(JSON.stringify({
+      message: "AI daily usage threshold crossed",
+      threshold: ratio >= 1 ? 1 : ratio >= 0.85 ? 0.85 : 0.7,
+      dailyCount: dailyCount + 1,
+      dailyLimit
+    }));
+  }
+  return true;
+}
+
+function positiveInt(value, fallback) {
+  const number = Number(value);
+  return Number.isSafeInteger(number) && number > 0 ? number : fallback;
 }

@@ -1,0 +1,24 @@
+{
+  "name": "westminster-hoa-mcp-staging",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "services": [
+    { "binding": "PORTAL", "service": "westminster-hoa-portal-staging" },
+    { "binding": "DATA_ROOM", "service": "westminster-hoa-data-room-staging" },
+    { "binding": "EVENTS", "service": "westminster-hoa-events-staging" },
+    { "binding": "WEATHER", "service": "westminster-hoa-weather-staging" }
+  ],
+  "vars": {
+    "ENVIRONMENT": "staging",
+    "PORTAL_ORIGIN": "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev",
+    "DATA_ROOM_ORIGIN": "https://westminster-hoa-data-room-staging.westminster-hoa.workers.dev",
+    "EVENTS_ORIGIN": "https://westminster-hoa-events-staging.westminster-hoa.workers.dev",
+    "WEATHER_ORIGIN": "https://westminster-hoa-weather-staging.westminster-hoa.workers.dev"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  }
+}

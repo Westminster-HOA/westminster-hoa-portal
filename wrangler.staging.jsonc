@@ -23,8 +23,17 @@
   "ai": {
     "binding": "AI"
   },
+  "kv_namespaces": [
+    {
+      "binding": "ASSISTANT_USAGE",
+      "id": "0177aaf2621040318d52adee201d2596"
+    }
+  ],
   "vars": {
-    "ENVIRONMENT": "staging"
+    "ENVIRONMENT": "staging",
+    "AI_ENABLED": "true",
+    "AI_DAILY_REQUEST_LIMIT": "50",
+    "AI_CLIENT_REQUEST_LIMIT": "5"
   },
   "observability": {
     "enabled": true,

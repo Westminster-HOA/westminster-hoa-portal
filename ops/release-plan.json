@@ -74,6 +74,18 @@
       "stagingUrl": "https://westminster-plat-map-staging.westminster-hoa.workers.dev",
       "health": "/health",
       "ready": "/ready"
+    },
+    {
+      "service": "mcp",
+      "repository": "westminster-hoa-portal",
+      "production": "westminster-hoa-mcp",
+      "staging": "westminster-hoa-mcp-staging",
+      "config": "workers/mcp/wrangler.jsonc",
+      "stagingConfig": "workers/mcp/wrangler.staging.jsonc",
+      "productionUrl": "https://mcp.westminsterhoa.com",
+      "stagingUrl": "https://westminster-hoa-mcp-staging.westminster-hoa.workers.dev",
+      "health": "/health",
+      "ready": "/ready"
     }
   ],
   "releaseRules": {

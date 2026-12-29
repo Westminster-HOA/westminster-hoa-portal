@@ -4,6 +4,8 @@
   "compatibility_date": "2026-12-01",
   "vars": {
     "ENVIRONMENT": "staging",
+    "DIRECTORY_MOCK_DATA": "true",
+    "DIRECTORY_PASSWORD": "staging-only",
     "ZOHO_SHEET_WORKSHEET_NAME": "Member Directory (Update May26)"
   },
   "observability": {

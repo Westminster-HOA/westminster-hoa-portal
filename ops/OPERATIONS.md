@@ -55,11 +55,12 @@ receive plain speech without Markdown or URLs.
 
 ## Checkly
 
-The configured eight API checks use approximately 780 runs/month:
+The configured nine API checks use approximately 900 runs/month:
 
 - Six Worker readiness checks every six hours.
 - Events contract once daily.
 - Directory unauthorized-password contract once daily.
+- Public MCP readiness every six hours.
 
 This leaves 92% of the Checkly Hobby 10,000-run allowance available for retries,
 manual validation, and future automation heartbeats. Scheduled browser checks

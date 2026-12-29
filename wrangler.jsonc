@@ -23,6 +23,17 @@
   "ai": {
     "binding": "AI"
   },
+  "kv_namespaces": [
+    {
+      "binding": "ASSISTANT_USAGE",
+      "id": "459eba147d0a4c16925989d507769fbf"
+    }
+  ],
+  "vars": {
+    "AI_ENABLED": "true",
+    "AI_DAILY_REQUEST_LIMIT": "500",
+    "AI_CLIENT_REQUEST_LIMIT": "10"
+  },
   "observability": {
     "enabled": true,
     "traces": {

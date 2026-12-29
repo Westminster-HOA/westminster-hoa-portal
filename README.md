@@ -142,6 +142,9 @@ See [ops/OPERATIONS.md](ops/OPERATIONS.md) for the centralized six-Worker
 staging, approval, monitoring, and rollback workflow. Production names remain
 canonical; staging Workers use a `-staging` suffix and isolated stateful
 resources.
+The public read-only [workers/mcp/](workers/mcp/) server is the Alexa+ and other
+client MCP boundary. It exposes approved searches, documents, financial
+snapshots, events, and weather without write tools or upstream credentials.
 
 This repository builds the portal and keeps the independent Directory Worker
 source under `workers/directory/`. The separate public

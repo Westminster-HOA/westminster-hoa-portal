@@ -5,9 +5,9 @@ export default {
   fetch(request, env) {
     const health = handleHealthRequest(request, "directory", env, {
       directoryPassword: Boolean(env.DIRECTORY_PASSWORD),
-      zohoClient: Boolean(env.ZOHO_CLIENT_ID && env.ZOHO_CLIENT_SECRET),
-      zohoToken: Boolean(env.ZOHO_REFRESH_TOKEN),
-      workbook: Boolean(env.ZOHO_SHEET_WORKBOOK_ID)
+      zohoClient: env.DIRECTORY_MOCK_DATA === "true" || Boolean(env.ZOHO_CLIENT_ID && env.ZOHO_CLIENT_SECRET),
+      zohoToken: env.DIRECTORY_MOCK_DATA === "true" || Boolean(env.ZOHO_REFRESH_TOKEN),
+      workbook: env.DIRECTORY_MOCK_DATA === "true" || Boolean(env.ZOHO_SHEET_WORKBOOK_ID)
     });
     if (health) return health;
 

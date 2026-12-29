@@ -51,8 +51,14 @@
       "body": "{\"password\":\"__invalid_checkly_canary__\"}",
       "expectedStatus": 401,
       "tags": ["whoa", "production", "directory", "contract"]
+    },
+    {
+      "name": "WHOA Production - Public MCP ready",
+      "url": "https://mcp.westminsterhoa.com/ready",
+      "frequency": 360,
+      "tags": ["whoa", "production", "mcp"]
     }
   ],
-  "monthlyApiRunBudget": 780,
+  "monthlyApiRunBudget": 900,
   "hobbyLimit": 10000
 }
