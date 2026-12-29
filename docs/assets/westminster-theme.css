@@ -433,8 +433,7 @@ img.wm-header-logo {
     display: block;
   }
 
-  html.is-homepage .wm-header-row [for="__drawer"],
-  html.is-dataroom .wm-header-row [for="__drawer"] {
+  .wm-header-row .wm-drawer-button {
     display: none;
   }
 }
@@ -1194,7 +1193,7 @@ html.is-homepage .md-main__inner {
     align-self: center;
   }
 
-  html.is-homepage .wm-header-row [for="__drawer"] {
+  html.is-homepage .wm-header-row .wm-drawer-button {
     grid-area: 2 / 1;
     justify-self: start;
   }
