@@ -31,8 +31,3 @@ jobs:
             cat financial-sources.json
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@26f96dfa697d77e81fd5907df203aa23a7ce6d93
-        with:
-          name: financial-source-identifiers
-          path: financial-sources.json
-          retention-days: 7

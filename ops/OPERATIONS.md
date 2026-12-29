@@ -73,9 +73,9 @@ transactions within the approved lookback window are retained.
 
 Run `Discover Financial Sources` once after credentials are configured. The
 protected workflow records only Digits entity/category IDs and Ramp banking
-account identifiers in the job summary and a seven-day artifact. Use those
-non-secret identifiers to set `DIGITS_ENTITY_ID` and
-`DIGITS_PUBLIC_CATEGORY_MAP`; never copy credentials into the artifact.
+account identifiers in the job summary. Use those non-secret identifiers to
+set `DIGITS_ENTITY_ID` and `DIGITS_PUBLIC_CATEGORY_MAP`; never copy credentials
+into the summary.
 
 ## Isolation
 
