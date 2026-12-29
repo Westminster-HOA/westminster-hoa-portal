@@ -307,8 +307,8 @@ img.wm-header-logo {
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem;
-  height: 112px;
-  min-height: 112px;
+  height: 96px;
+  min-height: 96px;
   padding-top: 0;
   padding-bottom: 0;
   padding-inline: 16px;
@@ -920,8 +920,8 @@ html.is-homepage .md-main__inner {
   }
 
   .wm-header-row {
-    height: 96px;
-    min-height: 96px;
+    height: 84px;
+    min-height: 84px;
   }
 
   .wm-header-row,
@@ -1078,7 +1078,7 @@ html.is-homepage .md-main__inner {
   html.is-homepage .wm-header-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 92px 44px;
+    grid-template-rows: 84px 44px;
     gap: 4px 16px;
     height: auto;
     padding-block: 4px 8px;

@@ -10,7 +10,8 @@ Both are 384px lossless WebP exports from the original high-resolution artwork,
 with excess transparent padding trimmed and transparency preserved.
 Keep these high-density exports rather than enlarging the old 250px black logo.
 The header logo renders at 69.12px high, or 57.6px on screens up to 768px wide,
-with its original aspect ratio and proportional vertical breathing room.
+with its original aspect ratio and centered vertical breathing room. The header
+row is 96px high on desktop and 84px on compact screens.
 
 The favicon is derived from the black logo, with its padding trimmed and the
 mark centered on a transparent square canvas. Every portal page uses one
