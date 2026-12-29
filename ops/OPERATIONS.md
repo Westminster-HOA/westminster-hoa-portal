@@ -24,18 +24,17 @@ environments of both repositories. Use an account-owned token with only the
 Workers permissions required to upload/deploy these six Workers and access the
 three staging resources. Never store the token in source or chat.
 
-The portal `staging` environment also requires:
+The portal staging Workers also require one-time Cloudflare secrets:
 
-- `DIRECTORY_PASSWORD_STAGING`
-- `ZOHO_CLIENT_ID_STAGING`
-- `ZOHO_CLIENT_SECRET_STAGING`
-- `ZOHO_REFRESH_TOKEN_STAGING`
-- `ZOHO_SHEET_WORKBOOK_ID_STAGING`
-- `TEMPEST_TOKEN_STAGING`
-- `GEMINI_API_KEY_STAGING`
-- `MAPBOX_PUBLIC_TOKEN_STAGING`
+- Directory Worker: `DIRECTORY_PASSWORD`, `ZOHO_CLIENT_ID`,
+  `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`, `ZOHO_SHEET_WORKBOOK_ID`
+- Weather Worker: `TEMPEST_TOKEN`
+- Portal Worker: `GEMINI_API_KEY`
+- Plat Map Worker: `MAPBOX_PUBLIC_TOKEN`
 
-Use test/read-only Zoho credentials. Do not copy production credentials into
+Set these directly on the corresponding staging Workers with Wrangler secret
+put; do not add them to GitHub or redeploy them on every release. Use
+test/read-only Zoho credentials. Do not copy production credentials into
 staging unless their upstream permissions are read-only and doing so is
 explicitly approved.
 
