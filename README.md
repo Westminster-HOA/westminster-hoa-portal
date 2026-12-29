@@ -107,7 +107,7 @@ replacing their WebP assets.
 
 ## Homepage weather
 
-The homepage embeds the existing `tempest-widget` Cloudflare Worker at
+The homepage embeds the existing `westminster-hoa-weather` Cloudflare Worker at
 `https://weather.westminsterhoa.com/`. That hostname is configured as a Worker
 Custom Domain, not a portal route. Weather Worker updates do not require a
 portal rebuild; the iframe loads independently in the browser.
@@ -140,7 +140,7 @@ Map content and controls remain managed by the independent Worker.
 
 This repository builds the portal and keeps the independent Directory Worker
 source under `workers/directory/`. The separate public
-`justin-lelacheur/westminster-hoa-data-room` repository owns the daily read-only
+`Westminster-HOA/westminster-hoa-data-room` repository owns the daily read-only
 Drive sync, document assets, manifests, oversized R2 uploads, and its own Worker.
 Neither pipeline clones or rebuilds the other repository.
 
@@ -256,7 +256,7 @@ The JavaScript API is also available:
 CloudflareFileWidget.mount({
   target: "#page-files",
   folder: "Corporate Records",
-  repoUrl: "https://github.com/justin-lelacheur/westminster-hoa-data-room"
+  repoUrl: "https://github.com/Westminster-HOA/westminster-hoa-data-room"
 });
 ```
 
