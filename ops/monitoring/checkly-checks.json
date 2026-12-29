@@ -57,8 +57,14 @@
       "url": "https://mcp.westminsterhoa.com/ready",
       "frequency": 360,
       "tags": ["whoa", "production", "mcp"]
+    },
+    {
+      "name": "WHOA Production - Retrieval ready",
+      "url": "https://westminster-hoa-retrieval.westminster-hoa.workers.dev/ready",
+      "frequency": 360,
+      "tags": ["whoa", "production", "retrieval"]
     }
   ],
-  "monthlyApiRunBudget": 900,
+  "monthlyApiRunBudget": 1020,
   "hobbyLimit": 10000
 }

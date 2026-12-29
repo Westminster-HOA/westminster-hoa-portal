@@ -9,13 +9,8 @@
       "id": "a0c6a86d2a254853a940ff5150225979"
     }
   ],
-  "vectorize": [
-    { "binding": "VECTORIZE", "index_name": "westminster-hoa-search" }
-  ],
-  "ai": {
-    "binding": "AI"
-  },
   "services": [
+    { "binding": "RETRIEVAL", "service": "westminster-hoa-retrieval" },
     { "binding": "PORTAL", "service": "westminster-hoa-portal" },
     { "binding": "DATA_ROOM", "service": "westminster-hoa-data-room" },
     { "binding": "EVENTS", "service": "westminster-hoa-events" },

@@ -99,7 +99,7 @@ export default {
       assets: Boolean(env.ASSETS),
       dataRoom: Boolean(env.DATA_ROOM),
       directory: Boolean(env.DIRECTORY),
-      chat: Boolean(env.ASSETS && env.DATA_ROOM)
+      chat: Boolean(env.ASSETS && env.DATA_ROOM && env.RETRIEVAL)
     });
     if (health) return health;
 

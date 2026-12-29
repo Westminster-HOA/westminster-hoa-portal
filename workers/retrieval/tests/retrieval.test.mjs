@@ -1,0 +1,170 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import worker from "../src/worker.js";
+
+const bindings = () => ({
+  AI: { run: async () => ({ data: [[0.1, 0.2]] }) },
+  VECTORIZE: {
+    query: async () => ({ matches: [] }),
+    upsert: async () => {},
+    deleteByIds: async () => {}
+  },
+  PORTAL: { fetch: async () => Response.json({ items: [] }) },
+  DATA_ROOM: { fetch: async () => Response.json({ candidates: [] }) },
+  EVENTS: { fetch: async () => Response.json({ events: [] }) },
+  WEATHER: { fetch: async () => Response.json({ temperature: 70 }) }
+});
+
+test("retrieval health reports all required service dependencies", async () => {
+  const healthy = await worker.fetch(new Request("https://retrieval.example/ready"), bindings());
+  assert.equal(healthy.status, 200);
+  assert.deepEqual(await healthy.json(), {
+    service: "retrieval",
+    environment: "production",
+    version: "unknown",
+    status: "ready",
+    checks: {
+      ai: true,
+      vectorize: true,
+      portal: true,
+      dataRoom: true,
+      events: true,
+      weather: true
+    }
+  });
+  assert.equal((await worker.fetch(
+    new Request("https://retrieval.example/health"), {}
+  )).status, 200);
+  assert.equal((await worker.fetch(
+    new Request("https://retrieval.example/ready"), {}
+  )).status, 503);
+});
+
+test("search only accepts bounded JSON POST requests", async () => {
+  const env = bindings();
+  assert.equal((await worker.fetch(new Request("https://retrieval.example/search"), env)).status, 405);
+  assert.equal((await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: "{"
+  }), env)).status, 400);
+  assert.equal((await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: JSON.stringify({ query: "dues", limit: 21 })
+  }), env)).status, 400);
+});
+
+test("MCP profile federates semantic documents, portal, events, and weather", async () => {
+  const requests = [];
+  const env = bindings();
+  env.PORTAL.fetch = async request => {
+    requests.push(request.url);
+    return Response.json({ items: [
+      { title: "Pool dues", location: "community/dues/", text: "Annual dues information" }
+    ] });
+  };
+  env.VECTORIZE.query = async (vector, options) => {
+    assert.deepEqual(vector, [0.1, 0.2]);
+    assert.deepEqual(options, { topK: 20, returnMetadata: "all" });
+    return { matches: [{
+      score: 0.93,
+      metadata: {
+        title: "Dues policy",
+        url: "https://data.westminsterhoa.com/files/dues.txt",
+        text: "Dues are approved annually."
+      }
+    }] };
+  };
+  env.EVENTS.fetch = async request => {
+    requests.push(request.url);
+    return Response.json({ events: [{
+      title: "Pool party",
+      url: "https://events.westminsterhoa.com/pool",
+      description: "Dues-paying members are welcome",
+      start: "2027-06-01"
+    }] });
+  };
+  env.WEATHER.fetch = async request => {
+    requests.push(request.url);
+    return Response.json({ forecast: "pool weather" });
+  };
+
+  const response = await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: JSON.stringify({ query: "dues", limit: 2, profile: "mcp" })
+  }), env);
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  assert.equal(payload.query, "dues");
+  assert.deepEqual(payload.results.map(result => result.title), ["Dues policy", "Pool dues"]);
+  assert.ok(requests.includes("https://westminster-hoa-portal.westminster-hoa.workers.dev/search.json"));
+});
+
+test("MCP profile falls back from Workers AI through compact and shard indexes", async () => {
+  const env = bindings();
+  env.AI.run = async () => { throw new Error("inference unavailable"); };
+  env.DATA_ROOM.fetch = async request => {
+    const path = new URL(request.url).pathname;
+    if (path.endsWith("/candidates.json")) return new Response("Unavailable", { status: 503 });
+    if (path.endsWith("/search-index/d.json")) return Response.json({ dues: [["dues-1", 3]] });
+    if (path.endsWith("/chunks/dues-1.json")) {
+      return Response.json({
+        title: "Archived dues",
+        url: "https://data.westminsterhoa.com/files/dues.txt",
+        text: "Archived dues schedule"
+      });
+    }
+    return new Response("Not Found", { status: 404 });
+  };
+  const response = await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: JSON.stringify({ query: "dues", limit: 10 })
+  }), env);
+  const payload = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(payload.results[0].title, "Archived dues");
+  assert.equal(payload.results[0].score, 301);
+});
+
+test("chat profile preserves weighted ranking, financials, and caller origin", async () => {
+  const env = bindings();
+  env.PORTAL.fetch = async request => request.url.endsWith("/financials_live.json")
+    ? Response.json({ as_of_date: "2026-12-29", note: "Power expense", amount: 125 })
+    : Response.json({ items: [{
+      title: "ACC approval",
+      location: "acc/",
+      text: "Approval guidance"
+    }] });
+  env.DATA_ROOM.fetch = async request => {
+    assert.equal(request.url, "https://data.westminsterhoa.com/search-index/candidates.json");
+    return Response.json({ candidates: [{
+      title: "Power approval notes",
+      url: "/files/power.txt",
+      text: "Power meter approval"
+    }] });
+  };
+  const response = await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: JSON.stringify({
+      query: "approval power",
+      limit: 6,
+      profile: "chat",
+      portalOrigin: "https://westminster-hoa-portal.westminster-hoa.workers.dev"
+    })
+  }), env);
+  assert.equal(response.status, 200);
+  const payload = await response.json();
+  const results = payload.results;
+  assert.deepEqual(payload.terms, ["approval", "power"]);
+  assert.equal(results.length, 3);
+  assert.equal(results[0].title, "Power approval notes");
+  assert.equal(results[1].title, "ACC approval");
+  assert.equal(results[2].url, "https://westminster-hoa-portal.westminster-hoa.workers.dev/financials_live.json");
+});
+
+test("vector sync remains authenticated", async () => {
+  const response = await worker.fetch(new Request("https://retrieval.example/sync", {
+    method: "POST",
+    body: "[]"
+  }), bindings());
+  assert.equal(response.status, 401);
+});

@@ -3,7 +3,7 @@ import test from "node:test";
 import worker from "../src/worker.js";
 
 test("MCP health is public and read-only", async () => {
-  const env = { PORTAL: {}, DATA_ROOM: {}, EVENTS: {}, WEATHER: {} };
+  const env = { RETRIEVAL: {}, PORTAL: {}, DATA_ROOM: {}, EVENTS: {}, WEATHER: {} };
   const response = await worker.fetch(new Request("https://mcp.example/ready"), env, {});
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
@@ -12,7 +12,7 @@ test("MCP health is public and read-only", async () => {
     version: "unknown",
     status: "ready",
     readOnly: true,
-    checks: { portal: true, dataRoom: true, events: true, weather: true }
+    checks: { retrieval: true, portal: true, dataRoom: true, events: true, weather: true }
   });
 });
 
@@ -33,6 +33,7 @@ test("publishes Alexa OAuth discovery metadata", async () => {
 
 test("requires a bearer token only after Alexa OAuth is configured", async () => {
   const baseEnv = { PORTAL: {}, DATA_ROOM: {}, EVENTS: {}, WEATHER: {} };
+  baseEnv.RETRIEVAL = {};
   const unauthenticated = await worker.fetch(new Request(
     "https://mcp.example/mcp"
   ), baseEnv, {});
@@ -50,4 +51,25 @@ test("requires a bearer token only after Alexa OAuth is configured", async () =>
   ), configured, {});
   assert.equal(blocked.status, 401);
   assert.equal(blocked.headers.get("WWW-Authenticate"), null);
+});
+
+test("MCP proxies the existing vector sync contract to retrieval", async () => {
+  const request = new Request("https://mcp.example/api/vectorize-sync", {
+    method: "POST",
+    headers: { Authorization: "Bearer github-token" },
+    body: JSON.stringify({ deleteIds: ["one"] })
+  });
+  const expected = Response.json({ deleted: 1 });
+  const response = await worker.fetch(request, {
+    RETRIEVAL: {
+      fetch: async forwarded => {
+        assert.equal(forwarded.url, "https://retrieval.internal/sync");
+        assert.equal(forwarded.method, "POST");
+        assert.equal(forwarded.headers.get("Authorization"), "Bearer github-token");
+        assert.deepEqual(await forwarded.json(), { deleteIds: ["one"] });
+        return expected;
+      }
+    }
+  }, {});
+  assert.equal(response, expected);
 });

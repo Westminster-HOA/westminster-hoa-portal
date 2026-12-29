@@ -163,12 +163,20 @@ test("chat combines portal pages, documents, and public financial data with Work
       assert.equal(input.chat_template_kwargs.enable_thinking, false);
       return { choices: [{ message: { content: "Approval guidance" } }] };
     } },
-    ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
-      ? Response.json({ as_of_date: "2026-12-29", transactions: [{ merchant: "Georgia Power", amount: 125 }] })
-      : Response.json({ items: [{ title: "ACC", location: "acc/", text: "Approval guidance" }] }) },
-    DATA_ROOM: { fetch: async request => {
-      assert.equal(request.url, "https://data.westminsterhoa.com/repo_index.json");
-      return Response.json({ files: [{ title: "ACC Notes", url: "https://data.westminsterhoa.com/files/ACC/Notes.txt", text: "Approval guidance" }] });
+    RETRIEVAL: { fetch: async request => {
+      const body = await request.json();
+      assert.equal(request.url, "https://retrieval.internal/search");
+      assert.deepEqual(body, {
+        query: "Approval guidance Georgia Power",
+        limit: 6,
+        profile: "chat",
+        portalOrigin: "https://portal.example"
+      });
+      return Response.json({ query: body.query, terms: ["approval", "guidance", "georgia", "power"], results: [
+        { source: "Public Page", title: "ACC", url: "https://portal.example/acc/", text: "Approval guidance", score: 2 },
+        { source: "Public Document", title: "ACC Notes", url: "https://data.westminsterhoa.com/files/ACC/Notes.txt", text: "Approval guidance", score: 2 },
+        { source: "Public Financial Snapshot", title: "Public HOA Financial Snapshot 2026-12-29", url: "https://portal.example/financials_live.json", text: '{"merchant":"Georgia Power","amount":125}', score: 2 }
+      ] });
     } }
   };
   const response = await onRequestPost({
@@ -190,12 +198,11 @@ test("chat uses staging archive and returns Alexa-safe speech", async () => {
       put: async () => {}
     },
     AI: { run: async () => ({ response: "See [ACC](https://example.test/acc). **Board approved** it." }) },
-    ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
-      ? new Response("Not Found", { status: 404 })
-      : Response.json({ items: [{ title: "ACC", location: "acc/", text: "Request" }] }) },
-    DATA_ROOM: { fetch: async request => {
-      assert.equal(request.url, "https://westminster-hoa-data-room-staging.westminster-hoa.workers.dev/repo_index.json");
-      return Response.json({ files: [] });
+    RETRIEVAL: { fetch: async request => {
+      assert.equal((await request.json()).portalOrigin, "https://portal-staging.example");
+      return Response.json({ terms: ["acc", "request"], results: [
+        { source: "Public Page", title: "ACC", url: "https://portal-staging.example/acc/", text: "Request", score: 2 }
+      ] });
     } }
   };
   const response = await onRequestPost({
@@ -213,10 +220,9 @@ test("chat uses staging archive and returns Alexa-safe speech", async () => {
 test("chat falls back to search when AI is disabled or its daily budget is exhausted", async () => {
   const baseEnv = {
     AI: { run: async () => assert.fail("AI must remain disabled") },
-    ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
-      ? new Response("Not Found", { status: 404 })
-      : Response.json({ items: [{ title: "Dues", location: "community/dues/", text: "Annual dues" }] }) },
-    DATA_ROOM: { fetch: async () => Response.json({ files: [] }) },
+    RETRIEVAL: { fetch: async () => Response.json({ terms: ["dues"], results: [
+      { source: "Public Page", title: "Dues", url: "https://portal.example/community/dues/", text: "Annual dues", score: 7 }
+    ] }) },
     ASSISTANT_USAGE: { get: async () => "500", put: async () => {} },
     AI_DAILY_REQUEST_LIMIT: "500",
     AI_CLIENT_REQUEST_LIMIT: "10"
@@ -240,10 +246,9 @@ test("chat uses deterministic search without Workers AI and rejects oversized co
   const searchOnly = await onRequestPost({
     request: request.clone(),
     env: {
-      ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
-        ? new Response("Not Found", { status: 404 })
-        : Response.json({ items: [{ title: "Hello", location: "hello/", text: "hello" }] }) },
-      DATA_ROOM: { fetch: async () => Response.json({ files: [] }) }
+      RETRIEVAL: { fetch: async () => Response.json({ terms: ["hello"], results: [
+        { source: "Public Page", title: "Hello", url: "https://portal.example/hello/", text: "hello", score: 7 }
+      ] }) }
     }
   });
   assert.equal(searchOnly.status, 200);
@@ -265,10 +270,7 @@ test("chat reports unavailable archive indexes instead of silently omitting docu
     request: new Request("https://portal.example/api/chat", { method: "POST", body: JSON.stringify({ messages: [{ text: "Approval" }] }) }),
     env: {
       AI: { run: async () => ({ response: "Should not run" }) },
-      ASSETS: { fetch: async request => new URL(request.url).pathname === "/financials_live.json"
-        ? new Response("Not Found", { status: 404 })
-        : Response.json({ items: [] }) },
-      DATA_ROOM: { fetch: async () => new Response("Unavailable", { status: 503 }) }
+      RETRIEVAL: { fetch: async () => new Response("Unavailable", { status: 503 }) }
     }
   });
 

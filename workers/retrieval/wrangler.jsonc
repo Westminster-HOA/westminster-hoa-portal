@@ -1,0 +1,25 @@
+{
+  "name": "westminster-hoa-retrieval",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "vectorize": [
+    { "binding": "VECTORIZE", "index_name": "westminster-hoa-search" }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "services": [
+    { "binding": "PORTAL", "service": "westminster-hoa-portal" },
+    { "binding": "DATA_ROOM", "service": "westminster-hoa-data-room" },
+    { "binding": "EVENTS", "service": "westminster-hoa-events" },
+    { "binding": "WEATHER", "service": "westminster-hoa-weather" }
+  ],
+  "routes": [
+    { "pattern": "rag.westminsterhoa.com", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}

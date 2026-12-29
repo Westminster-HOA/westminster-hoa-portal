@@ -12,6 +12,10 @@
   },
   "services": [
     {
+      "binding": "RETRIEVAL",
+      "service": "westminster-hoa-retrieval"
+    },
+    {
       "binding": "DATA_ROOM",
       "service": "westminster-hoa-data-room"
     },

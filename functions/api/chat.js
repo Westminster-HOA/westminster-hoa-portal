@@ -17,40 +17,35 @@ export async function onRequestPost(context) {
       return Response.json({ error: "Message is too long." }, { status: 413 });
     }
 
-    const origin = new URL(request.url).origin;
-    const dataRoomOrigin = env.ENVIRONMENT === "staging"
-      ? "https://westminster-hoa-data-room-staging.westminster-hoa.workers.dev"
-      : "https://data.westminsterhoa.com";
-    const terms = queryTerms(lastUserMessage);
-    const [docsRes, repoRes, financialsRes] = await Promise.all([
-      env.ASSETS.fetch(new Request(`${origin}/search.json`)),
-      env.DATA_ROOM.fetch(new Request(`${dataRoomOrigin}/repo_index.json`)),
-      env.ASSETS.fetch(new Request(`${origin}/financials_live.json`))
-    ]);
-    if (!docsRes.ok || !repoRes.ok) {
+    const searchRes = await env.RETRIEVAL.fetch(new Request(
+      "https://retrieval.internal/search",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          query: lastUserMessage,
+          limit: 6,
+          profile: "chat",
+          portalOrigin: new URL(request.url).origin
+        })
+      }
+    ));
+    if (!searchRes.ok) {
       console.error(JSON.stringify({
         message: "Search index request failed",
-        portal: docsRes.status,
-        archive: repoRes.status
+        retrieval: searchRes.status
       }));
       return Response.json(
         { error: "The public HOA search indexes are temporarily unavailable." },
         { status: 503 }
       );
     }
-
-    const candidates = await buildCandidates({
-      origin,
-      dataRoomOrigin,
-      docsRes,
-      repoRes,
-      financialsRes
-    });
-    const topMatches = candidates
-      .map(item => ({ ...item, score: relevanceScore(item, terms) }))
-      .filter(item => item.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 6);
+    const searchPayload = await searchRes.json();
+    if (!Array.isArray(searchPayload.results) || !Array.isArray(searchPayload.terms)) {
+      throw new Error("Invalid retrieval response.");
+    }
+    const topMatches = searchPayload.results;
+    const terms = searchPayload.terms;
 
     if (!env.AI || env.AI_ENABLED !== "true") {
       return searchResponse(topMatches, channel);
@@ -113,30 +108,6 @@ function aiResponseText(result) {
   return String(result?.response || content || result?.choices?.[0]?.text || "").trim();
 }
 
-const STOP_WORDS = new Set([
-  "about", "after", "also", "and", "are", "can", "could", "does", "for",
-  "from", "have", "how", "into", "its", "our", "please", "should", "some",
-  "that", "the", "their", "there", "these", "they", "this", "those", "want",
-  "was", "what", "when", "where", "which", "who", "will", "with", "would",
-  "you", "your"
-]);
-
-function queryTerms(query) {
-  return [...new Set(query.toLowerCase()
-    .split(/\W+/)
-    .filter(word => word.length > 2 && !STOP_WORDS.has(word)))];
-}
-
-function relevanceScore(item, terms) {
-  const title = item.title.toLowerCase();
-  const text = item.text.toLowerCase();
-  return terms.reduce((score, term) => {
-    const titleHits = title.split(term).length - 1;
-    const textHits = Math.min(text.split(term).length - 1, 3);
-    return score + (titleHits * 5) + (textHits * 2);
-  }, 0);
-}
-
 function bestExcerpt(text, terms, maxLength) {
   if (text.length <= maxLength) return text;
   const lower = text.toLowerCase();
@@ -145,47 +116,6 @@ function bestExcerpt(text, terms, maxLength) {
     .filter(position => position >= 0);
   const start = positions.length ? Math.max(0, Math.min(...positions) - 300) : 0;
   return text.slice(start, start + maxLength);
-}
-
-async function buildCandidates({ origin, dataRoomOrigin, docsRes, repoRes, financialsRes }) {
-  const candidates = [];
-  const docsData = await docsRes.json();
-  if (!Array.isArray(docsData.items)) throw new Error("Invalid portal search index.");
-  for (const doc of docsData.items) {
-    candidates.push({
-      source: "Public Page",
-      title: doc.title,
-      url: `${origin}/${doc.location}`,
-      text: doc.text || ""
-    });
-  }
-
-  const repoData = await repoRes.json();
-  if (!Array.isArray(repoData.files)) throw new Error("Invalid Data Room search index.");
-  for (const file of repoData.files) {
-    candidates.push({
-      source: "Public Document",
-      title: file.title,
-      url: new URL(file.url, dataRoomOrigin).href,
-      text: file.text || ""
-    });
-  }
-
-  if (financialsRes.ok) {
-    const financials = await financialsRes.json().catch(error => {
-      console.error(JSON.stringify({ message: "Invalid public financial snapshot", error: String(error) }));
-      return null;
-    });
-    if (financials) {
-      candidates.push({
-        source: "Public Financial Snapshot",
-        title: `Public HOA Financial Snapshot ${financials.as_of_date || ""}`.trim(),
-        url: `${origin}/financials_live.json`,
-        text: JSON.stringify(financials)
-      });
-    }
-  }
-  return candidates;
 }
 
 function searchResponse(matches, channel, reason = "unavailable") {
