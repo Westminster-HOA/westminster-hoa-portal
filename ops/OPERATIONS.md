@@ -44,6 +44,32 @@ to deterministic, $0 public-site search when inference is unavailable or its
 free daily allowance is exhausted. Alexa requests use `channel: "alexa"` and
 receive plain speech without Markdown or URLs.
 
+## Public financial snapshots
+
+`Publish Financial Snapshot` is a manual workflow protected by the
+`financial-publication` GitHub Environment. It reads the Digits balance sheet
+and ledger entries plus Ramp banking balances and cleared, fully approved card
+transactions. It creates a pull request containing only the public snapshot;
+it never deploys directly.
+
+Configure read-only credentials as environment secrets:
+
+- `DIGITS_CLIENT_ID`, `DIGITS_CLIENT_SECRET`
+- `RAMP_CLIENT_ID`, `RAMP_CLIENT_SECRET`
+
+Configure the selected Digits entity and public category allowlist as
+environment variables:
+
+- `DIGITS_ENTITY_ID`
+- `DIGITS_PUBLIC_CATEGORY_MAP`, a JSON object containing non-empty `cash`,
+  `operating`, and `reserve` arrays of Digits category IDs
+
+The Ramp application needs only `transactions:read` and `treasury:read`; the
+Digits service account needs only `ledger:read`. A workflow run requires board
+approval metadata and creates `docs/financials_live.json` for normal PR review
+and release promotion. Duplicate Ramp and Digits spending is removed before
+the public 100-transaction cap is applied.
+
 ## Isolation
 
 - Events staging uses KV namespace `0c795ce6f4ab4e448a548d6981bc6a00`.

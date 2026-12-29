@@ -1,0 +1,86 @@
+name: Publish Financial Snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      as_of_date:
+        description: "Board-approved as-of date (YYYY-MM-DD)"
+        required: true
+        type: string
+      approval_id:
+        description: "Approval or meeting record ID"
+        required: true
+        type: string
+      approved_by:
+        description: "Comma-separated board approver names"
+        required: true
+        type: string
+      role:
+        description: "Approver role"
+        required: true
+        type: string
+      purpose:
+        description: "Public disclosure approval purpose"
+        required: true
+        type: string
+      lookback_days:
+        description: "Approved Ramp transaction lookback in days"
+        required: true
+        default: "90"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: financial-snapshot
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: financial-publication
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+      - name: Generate approved public snapshot
+        env:
+          DIGITS_CLIENT_ID: ${{ secrets.DIGITS_CLIENT_ID }}
+          DIGITS_CLIENT_SECRET: ${{ secrets.DIGITS_CLIENT_SECRET }}
+          DIGITS_ENTITY_ID: ${{ vars.DIGITS_ENTITY_ID }}
+          DIGITS_PUBLIC_CATEGORY_MAP: ${{ vars.DIGITS_PUBLIC_CATEGORY_MAP }}
+          RAMP_CLIENT_ID: ${{ secrets.RAMP_CLIENT_ID }}
+          RAMP_CLIENT_SECRET: ${{ secrets.RAMP_CLIENT_SECRET }}
+          AS_OF_DATE: ${{ inputs.as_of_date }}
+          FINANCIAL_APPROVAL_ID: ${{ inputs.approval_id }}
+          FINANCIAL_APPROVED_BY: ${{ inputs.approved_by }}
+          FINANCIAL_APPROVAL_ROLE: ${{ inputs.role }}
+          FINANCIAL_APPROVAL_PURPOSE: ${{ inputs.purpose }}
+          FINANCIAL_LOOKBACK_DAYS: ${{ inputs.lookback_days }}
+        run: |
+          node ops/scripts/generate-financial-snapshot.mjs docs/financials_live.json
+          node ops/scripts/validate-financial-snapshot.mjs docs/financials_live.json
+      - name: Open reviewed publication pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AS_OF_DATE: ${{ inputs.as_of_date }}
+        run: |
+          branch="automation/financial-snapshot-${AS_OF_DATE}"
+          git checkout -b "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/financials_live.json
+          git diff --cached --quiet || git commit -m "Publish approved financial snapshot ${AS_OF_DATE}"
+          git push --force-with-lease origin "HEAD:$branch"
+          existing=$(gh pr list --base main --head "$branch" --state open --json number --jq '.[0].number')
+          if [ -z "$existing" ]; then
+            gh pr create \
+              --base main \
+              --head "$branch" \
+              --title "Publish board-approved financial snapshot ${AS_OF_DATE}" \
+              --body "Generated from Digits balances and ledger entries plus Ramp balances and approved transactions through the protected financial-publication environment. Review the generated public snapshot, approval metadata, balances, and transaction deduplication before merge."
+          fi
