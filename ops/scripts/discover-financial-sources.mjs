@@ -7,7 +7,9 @@ function required(name) {
 async function requestJson(url, options, label) {
   const response = await fetch(url, options);
   if (!response.ok) {
-    throw new Error(`${label} failed with HTTP ${response.status}.`);
+    const error = new Error(`${label} failed with HTTP ${response.status}.`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
@@ -80,11 +82,19 @@ for (const entity of entities) {
     "categories"
   );
 }
-const rampAccounts = await allPages(
-  "https://api.ramp.com/developer/v1/banking/accounts?page_size=100",
-  ramp.access_token,
-  "Ramp banking accounts"
-);
+let rampAccounts = [];
+let rampBankingWarning;
+try {
+  rampAccounts = await allPages(
+    "https://api.ramp.com/developer/v1/banking/accounts?page_size=100",
+    ramp.access_token,
+    "Ramp banking accounts"
+  );
+} catch (error) {
+  if (error.status !== 403) throw error;
+  rampBankingWarning = "Ramp Treasury banking data is unavailable for this account (HTTP 403).";
+  console.error(rampBankingWarning);
+}
 
 const output = {
   digits: entities.map(entity => ({
@@ -102,7 +112,8 @@ const output = {
       id: account.id,
       name: account.name,
       type: account.account_type
-    }))
+    })),
+    warnings: rampBankingWarning ? [rampBankingWarning] : []
   }
 };
 

@@ -14,7 +14,9 @@ async function requestJson(fetchImpl, url, options, label) {
   const response = await fetchImpl(url, options);
   if (!response.ok) {
     const body = await response.text();
-    throw new Error(`${label} failed with ${response.status}: ${body.slice(0, 500)}`);
+    const error = new Error(`${label} failed with ${response.status}: ${body.slice(0, 500)}`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
@@ -139,12 +141,19 @@ async function fetchAllRampPages(fetchImpl, accessToken, startUrl, label) {
 export async function fetchRampBalances({ accessToken, asOfDate, fetchImpl = fetch }) {
   const accountsUrl = new URL("https://api.ramp.com/developer/v1/banking/accounts");
   accountsUrl.searchParams.set("page_size", "100");
-  const accounts = await fetchAllRampPages(
-    fetchImpl,
-    accessToken,
-    accountsUrl,
-    "Ramp banking accounts request"
-  );
+  let accounts;
+  try {
+    accounts = await fetchAllRampPages(
+      fetchImpl,
+      accessToken,
+      accountsUrl,
+      "Ramp banking accounts request"
+    );
+  } catch (error) {
+    if (error.status !== 403) throw error;
+    console.error("Ramp Treasury banking data is unavailable for this account (HTTP 403); continuing without Ramp balances.");
+    return [];
+  }
   return Promise.all(accounts.map(async account => {
     const balancesUrl = new URL(
       `https://api.ramp.com/developer/v1/banking/accounts/${encodeURIComponent(account.id)}/balance-history`
