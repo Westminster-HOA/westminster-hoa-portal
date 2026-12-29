@@ -5,6 +5,9 @@ function withCacheHeaders(request, response) {
   const url = new URL(request.url);
   const headers = new Headers(response.headers);
   const extension = url.pathname.split(".").pop()?.toLowerCase();
+  if (extension === "woff2" && url.pathname.startsWith("/images/fonts/")) {
+    headers.set("Access-Control-Allow-Origin", "*");
+  }
   const immutable = extension && [
     "avif", "bmp", "css", "eot", "gif", "ico", "jpeg", "jpg", "js",
     "json", "map", "otf", "png", "svg", "ttf", "webp", "woff", "woff2"
