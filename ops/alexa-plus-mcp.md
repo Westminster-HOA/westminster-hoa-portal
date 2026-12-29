@@ -45,3 +45,28 @@ United States and selected partner onboarding. Public unauthenticated data does
 not require user account linking; if Amazon requires add-on authentication,
 implement OAuth 2.1 with PKCE at the MCP gateway without exposing upstream
 credentials.
+
+## Pre-approval checklist
+
+- Production endpoint: `https://mcp.westminsterhoa.com/mcp`
+- Protocol: Streamable HTTP, MCP `2025-06-18`
+- Readiness: `https://mcp.westminsterhoa.com/ready`
+- Authentication: public read-only data; no user account linking currently
+  required
+- Invocation name: `Westminster at Crabapple HOA`
+- Short description: public HOA documents, financial disclosures, events, and
+  weather
+- Privacy boundary: no write tools, resident directory, credentials, payments,
+  or approval actions
+- Canonical data source links: retain URLs in every web result; strip them only
+  for Alexa speech rendering
+- Test prompts:
+  - “Ask Westminster HOA how I can submit an ACC request.”
+  - “Ask Westminster HOA for the current public financial snapshot.”
+  - “Ask Westminster HOA what community events are coming up.”
+  - “Ask Westminster HOA where to find pool rules.”
+
+Before AWS onboarding, verify `tools/list`, each read-only tool, CORS preflight,
+production readiness, and a no-source fallback response. If Amazon requires
+authentication during enrollment, do not reuse a vendor credential; pause and
+add gateway-level OAuth 2.1/PKCE with a separate client registration.
