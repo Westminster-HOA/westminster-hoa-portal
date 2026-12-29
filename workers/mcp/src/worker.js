@@ -419,30 +419,6 @@ async function searchDataRoom(env, query) {
         if (results.length) return results;
       }
 
-      async function liveSearchCandidates(eventsResponse, weatherResponse) {
-        const candidates = [];
-        if (eventsResponse.ok) {
-          const events = await eventsResponse.json();
-          for (const event of events.events || []) {
-            candidates.push({
-              title: event.title || "Community event",
-              url: event.url || `${EVENTS_ORIGIN}/api/events`,
-              text: `${event.description || ""} ${event.location || ""} ${event.start || ""}`,
-              source: "Public Event"
-            });
-          }
-        }
-        if (weatherResponse.ok) {
-          const weather = await weatherResponse.json();
-          candidates.push({
-            title: "Current Westminster HOA Weather",
-            url: `${WEATHER_ORIGIN}/api/weather`,
-            text: JSON.stringify(weather),
-            source: "Tempest Weather"
-          });
-        }
-        return candidates;
-      }
     } catch (error) {
       console.warn(JSON.stringify({
         message: "Semantic Data Room search failed; using keyword shards",
@@ -510,6 +486,31 @@ async function searchDataRoom(env, query) {
     ...chunk,
     shardScore: ids[index][1]
   }));
+}
+
+async function liveSearchCandidates(eventsResponse, weatherResponse) {
+  const candidates = [];
+  if (eventsResponse.ok) {
+    const events = await eventsResponse.json();
+    for (const event of events.events || []) {
+      candidates.push({
+        title: event.title || "Community event",
+        url: event.url || `${EVENTS_ORIGIN}/api/events`,
+        text: `${event.description || ""} ${event.location || ""} ${event.start || ""}`,
+        source: "Public Event"
+      });
+    }
+  }
+  if (weatherResponse.ok) {
+    const weather = await weatherResponse.json();
+    candidates.push({
+      title: "Current Westminster HOA Weather",
+      url: `${WEATHER_ORIGIN}/api/weather`,
+      text: JSON.stringify(weather),
+      source: "Tempest Weather"
+    });
+  }
+  return candidates;
 }
 
 async function getSearchChunk(env, id) {
