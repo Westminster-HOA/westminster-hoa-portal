@@ -95,7 +95,7 @@ async function mcpSearch(env, query, limit) {
   const candidates = [
     ...((await checkedJson(portal)).items || []),
     ...archive,
-    ...await financialSearchCandidates(financialsResponse, portalOrigin),
+    ...await financialSearchCandidates(financialsResponse, portalOrigin, query),
     ...(await liveSearchCandidates(eventsResponse, weatherResponse))
   ];
   const terms = queryTerms(query);
@@ -136,17 +136,7 @@ async function chatSearch(env, query, limit, requestedPortalOrigin, terms) {
     });
   }
   candidates.push(...archive);
-  if (financialsRes.ok) {
-    const financials = await financialsRes.json().catch(() => null);
-    if (financials) {
-      candidates.push({
-        source: "Public Financial Snapshot",
-        title: `Public HOA Financial Snapshot ${financials.as_of_date || ""}`.trim(),
-        url: `${portalOrigin}/financials_live.json`,
-        text: JSON.stringify(financials)
-      });
-    }
-  }
+  candidates.push(...await financialSearchCandidates(financialsRes, portalOrigin, query));
   candidates.push(...await liveSearchCandidates(eventsRes, weatherRes));
   return candidates
     .map(item => ({ ...item, score: relevanceScore(item, terms) }))
@@ -156,6 +146,28 @@ async function chatSearch(env, query, limit, requestedPortalOrigin, terms) {
 }
 
 async function searchDataRoom(env, query) {
+  const requestedTerms = queryTermsLocal(query);
+  let lexical = cachedSearchCandidates && Date.now() - cachedSearchCandidatesAt < 60_000
+    ? scoreSearchCandidates(cachedSearchCandidates, query)
+    : [];
+  if (!lexical.length) {
+    try {
+      const response = await env.DATA_ROOM.fetch(new Request(
+        `${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/search-index/candidates.json`
+      ));
+      if (response.ok) {
+        cachedSearchCandidates = (await response.json()).candidates || [];
+        cachedSearchCandidatesAt = Date.now();
+        lexical = scoreSearchCandidates(cachedSearchCandidates, query);
+      }
+    } catch (error) {
+      console.warn(JSON.stringify({
+        message: "Compact Data Room search failed; continuing to semantic search",
+        error: String(error)
+      }));
+    }
+  }
+  if (lexical.length && lexical[0].shardScore >= requestedTerms.length * 5) return lexical;
   if (env.AI && env.VECTORIZE) {
     try {
       const embedded = await env.AI.run("@cf/baai/bge-m3", { text: [query] });
@@ -184,26 +196,8 @@ async function searchDataRoom(env, query) {
       }));
     }
   }
-  const lexical = cachedSearchCandidates && Date.now() - cachedSearchCandidatesAt < 60_000
-    ? scoreSearchCandidates(cachedSearchCandidates, query)
-    : [];
-  const requestedTerms = queryTermsLocal(query);
   if (lexical.length && lexical[0].shardScore >= requestedTerms.length * 5) return lexical;
-  try {
-    const response = await env.DATA_ROOM.fetch(new Request(
-      `${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/search-index/candidates.json`
-    ));
-    if (response.ok) {
-      cachedSearchCandidates = (await response.json()).candidates || [];
-      cachedSearchCandidatesAt = Date.now();
-      return scoreSearchCandidates(cachedSearchCandidates, query);
-    }
-  } catch (error) {
-    console.warn(JSON.stringify({
-      message: "Compact Data Room search failed; using keyword shards",
-      error: String(error)
-    }));
-  }
+  if (lexical.length) return lexical;
   const base = env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN;
   const terms = [...new Set(query.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").split(/\s+/)
     .filter(term => term.length > 2))];
@@ -264,15 +258,56 @@ async function liveSearchCandidates(eventsResponse, weatherResponse) {
   return candidates;
 }
 
-async function financialSearchCandidates(response, portalOrigin) {
+async function financialSearchCandidates(response, portalOrigin, query) {
   if (!response.ok) return [];
   const financials = await response.json().catch(() => null);
-  return financials ? [{
+  if (!financials) return [];
+  const candidates = [{
     title: `Public HOA Financial Snapshot ${financials.as_of_date || ""}`.trim(),
     url: `${portalOrigin}/financials_live.json`,
     text: JSON.stringify(financials),
     source: "Public Financial Snapshot"
-  }] : [];
+  }];
+  const aggregation = financialAggregation(financials, query, portalOrigin);
+  if (aggregation) candidates.unshift(aggregation);
+  return candidates;
+}
+
+function financialAggregation(financials, query, portalOrigin) {
+  const normalized = String(query || "").toLowerCase();
+  if (!/(spend|spent|cost|total|how much)/.test(normalized) ||
+      !/(electricity|electric|power)/.test(normalized)) return null;
+  const explicitYear = normalized.match(/\b(20\d{2})\b/)?.[1];
+  const year = explicitYear || financials.as_of_date?.slice(0, 4);
+  if (!year) return null;
+  const transactions = (financials.transactions || []).filter(transaction =>
+    transaction.date?.startsWith(year) &&
+    (/georgia power/i.test(transaction.merchant || "") ||
+      /(electric|power)/i.test(transaction.category || ""))
+  );
+  if (!transactions.length) return null;
+  const total = transactions.reduce((sum, transaction) => sum + Number(transaction.amount || 0), 0);
+  const byCategory = {};
+  for (const transaction of transactions) {
+    const category = transaction.category || "Uncategorized";
+    byCategory[category] = (byCategory[category] || 0) + Number(transaction.amount || 0);
+  }
+  const breakdown = Object.entries(byCategory)
+    .sort((a, b) => b[1] - a[1])
+    .map(([category, amount]) =>
+      `${category}: $${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+    ).join("; ");
+  const formatted = total.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return {
+    title: `Electricity spending in ${year}`,
+    url: `${portalOrigin}/financials_live.json`,
+    text: `The public financial snapshot records $${formatted} in electricity spending for ${year} across ${transactions.length} transactions. ${breakdown}.`,
+    source: "Public Financial Aggregation",
+    shardScore: 100
+  };
 }
 
 async function getSearchChunk(env, id) {

@@ -103,6 +103,32 @@ test("MCP profile federates semantic documents, portal, events, and weather", as
   assert.ok(requests.includes("https://westminster-hoa-portal.westminster-hoa.workers.dev/search.json"));
 });
 
+test("exact lexical matches avoid query embedding work", async () => {
+  const env = bindings();
+  let embeddings = 0;
+  env.AI.run = async () => {
+    embeddings += 1;
+    return { data: [[0.1, 0.2]] };
+  };
+  env.DATA_ROOM.fetch = async request => {
+    if (request.url.endsWith("/candidates.json")) {
+      return Response.json({ candidates: [{
+        title: "ACC Application",
+        url: "https://data.westminsterhoa.com/files/ACC.pdf",
+        text: "Submit the ACC application",
+        source: "Public Document"
+      }] });
+    }
+    return Response.json({ items: [] });
+  };
+  const response = await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: JSON.stringify({ query: "ACC application", profile: "mcp" })
+  }), env);
+  assert.equal(response.status, 200);
+  assert.equal(embeddings, 0);
+});
+
 test("MCP profile falls back from Workers AI through compact and shard indexes", async () => {
   const env = bindings();
   env.AI.run = async () => { throw new Error("inference unavailable"); };
@@ -163,6 +189,35 @@ test("chat profile preserves weighted ranking, financials, and caller origin", a
   assert.equal(results[0].title, "Power approval notes");
   assert.equal(results[1].title, "ACC approval");
   assert.equal(results[2].url, "https://westminster-hoa-portal.westminster-hoa.workers.dev/financials_live.json");
+});
+
+test("aggregates annual electricity spend from public financial transactions", async () => {
+  const env = bindings();
+  env.AI.run = async () => ({ data: [[0.1, 0.2]] });
+  env.VECTORIZE.query = async () => ({ matches: [] });
+  env.PORTAL.fetch = async request => request.url.endsWith("/financials_live.json")
+    ? Response.json({
+      as_of_date: "2026-12-29",
+      transactions: [
+        { date: "2026-01-01", merchant: "Georgia Power", category: "Pool Power", amount: 125 },
+        { date: "2026-02-01", merchant: "Georgia Power", category: "Tennis Power", amount: 75 },
+        { date: "2025-02-01", merchant: "Georgia Power", category: "Pool Power", amount: 999 },
+        { date: "2026-02-01", merchant: "Republic Services", category: "Utilities", amount: 60 }
+      ]
+    })
+    : Response.json({ items: [] });
+  const response = await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: JSON.stringify({
+      query: "How much did we spend on electricity this year?",
+      profile: "chat"
+    })
+  }), env);
+  const payload = await response.json();
+  assert.equal(payload.results[0].title, "Electricity spending in 2026");
+  assert.match(payload.results[0].text, /\$200\.00/);
+  assert.match(payload.results[0].text, /Pool Power: \$125\.00/);
+  assert.doesNotMatch(payload.results[0].text, /999|Republic/);
 });
 
 test("vector sync remains authenticated", async () => {
