@@ -1229,7 +1229,8 @@ html.is-homepage .md-main__inner {
 }
 
 .directory-password-field {
-  flex: 1;
+  flex: 0 1 24rem;
+  max-width: 24rem;
 }
 
 .directory-password-field input,
@@ -1271,6 +1272,7 @@ html.is-homepage .md-main__inner {
 }
 
 .directory-primary-button {
+  min-width: 11rem;
   padding: 0 18px;
   border: 1px solid #203f5c;
   background: #203f5c;
