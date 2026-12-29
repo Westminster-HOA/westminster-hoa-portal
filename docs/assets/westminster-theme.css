@@ -1,7 +1,7 @@
 :root {
-  --md-primary-fg-color: #1e3a5f;
-  --md-primary-fg-color--light: #2c5282;
-  --md-primary-fg-color--dark: #142842;
+  --md-primary-fg-color: #202124;
+  --md-primary-fg-color--light: #202124;
+  --md-primary-fg-color--dark: #111111;
   --md-accent-fg-color: #202124;
   --md-typeset-a-color: #202124;
   --wm-header-logo-height: 69.12px;
@@ -9,7 +9,7 @@
   --wm-ui-font: "IBM Plex Sans", sans-serif;
   --wm-ui-primary: #202124;
   --wm-ui-primary-strong: #111111;
-  --wm-ui-accent: #2f6750;
+  --wm-ui-accent: #202124;
   --wm-ui-text: rgba(0, 0, 0, 0.87);
   --wm-ui-muted: rgba(0, 0, 0, 0.6);
   --wm-ui-border: #d8e0e8;
@@ -343,8 +343,8 @@ html.is-document .md-typeset :is(a, button, input, select, textarea):focus-visib
   }
 
   .md-sidebar--primary .md-nav__link--active {
-    background-color: rgba(43, 103, 172, 0.12);
-    color: #202124;
+    background-color: rgba(0, 0, 0, 0.06);
+    color: var(--wm-ui-text);
   }
 
   html.is-document .md-sidebar--secondary {
@@ -1264,7 +1264,7 @@ html.is-homepage .md-main__inner {
 
 .directory-access-card p {
   margin: 0;
-  color: #5d6c7a;
+  color: var(--wm-ui-muted);
   font-size: 0.78rem;
 }
 
@@ -1309,7 +1309,7 @@ html.is-homepage .md-main__inner {
 .directory-search input {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid #bfc9d4;
+  border: 1px solid rgba(0, 0, 0, 0.05);
   background: #ffffff;
   color: #111827;
   font: inherit;

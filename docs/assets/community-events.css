@@ -14,7 +14,7 @@
 
 .community-events-meta {
   flex: 0 0 auto;
-  color: var(--wm-ui-muted, #5d6c7a);
+  color: var(--wm-ui-muted, rgba(0, 0, 0, 0.6));
   font-size: 0.68rem;
 }
 
@@ -33,7 +33,7 @@
   border: 1px solid var(--wm-ui-border, #d8e0e8);
   border-radius: 18px;
   background: var(--wm-ui-surface, #f6f8fa);
-  color: var(--wm-ui-muted, #5d6c7a);
+  color: var(--wm-ui-muted, rgba(0, 0, 0, 0.6));
   font-size: 0.78rem;
 }
 
@@ -52,7 +52,7 @@
 }
 
 .events-empty strong {
-  color: var(--wm-ui-primary-strong, #17283a);
+  color: var(--wm-ui-text, rgba(0, 0, 0, 0.87));
   font-size: 0.9rem;
 }
 
@@ -96,11 +96,11 @@
   flex-direction: column;
   align-items: center;
   padding: 1rem 0;
-  color: var(--wm-ui-primary-strong, #17283a);
+  color: var(--wm-ui-text, rgba(0, 0, 0, 0.87));
 }
 
 .events-date__month {
-  color: var(--wm-ui-muted, #5d6c7a);
+  color: var(--wm-ui-muted, rgba(0, 0, 0, 0.6));
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -217,7 +217,7 @@
 }
 
 .event-card time {
-  color: var(--wm-ui-accent, #2f6750);
+  color: var(--wm-ui-text, rgba(0, 0, 0, 0.87));
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -262,7 +262,7 @@
   align-items: center;
   gap: 0.35rem;
   margin: 0;
-  color: var(--wm-ui-muted, #5d6c7a);
+  color: var(--wm-ui-muted, rgba(0, 0, 0, 0.6));
   font-size: 0.64rem;
 }
 
