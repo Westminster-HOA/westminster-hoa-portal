@@ -1,9 +1,14 @@
 // docs/assets/gemini-chat.js
 (function () {
-  const script = document.createElement("script");
-  script.type = "module";
-  script.src = ["https:/", "cdn.jsdelivr.net", "npm", "deep-chat@2.1.1", "dist", "deepChat.bundle.js"].join("/");
-  document.head.appendChild(script);
+  let chatLoaded = false;
+  const loadChat = () => {
+    if (chatLoaded) return;
+    chatLoaded = true;
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = ["https:/", "cdn.jsdelivr.net", "npm", "deep-chat@2.1.1", "dist", "deepChat.bundle.js"].join("/");
+    document.head.appendChild(script);
+  };
 
   const toggleBtn = document.createElement("button");
   toggleBtn.id = "gemini-chat-toggle";
@@ -43,7 +48,10 @@
   document.body.appendChild(toggleBtn);
   document.body.appendChild(chatBox);
 
-  toggleBtn.addEventListener("click", () => chatBox.classList.toggle("hidden"));
+  toggleBtn.addEventListener("click", () => {
+    loadChat();
+    chatBox.classList.toggle("hidden");
+  });
   document.getElementById("gemini-chat-close").addEventListener("click", () => {
     chatBox.classList.add("hidden");
   });

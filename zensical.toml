@@ -6,9 +6,7 @@ extra_css = [
 "assets/westminster-theme.css?v=20261228-header-breathing-room"
 ]
 extra_javascript = [
-"assets/file-explorer.js",
-"assets/gemini-chat.js",
-"assets/community-events.js"
+"assets/gemini-chat.js"
 ]
 nav = [
 { "Home" = "index.md" },

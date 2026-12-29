@@ -1,6 +1,7 @@
 ---
 title: Home
 is_homepage: true
+description: Westminster at Crabapple homeowner portal for architectural requests, resident directory, governing documents, and community events.
 ---
 
 <div class="wm-full-hero">
@@ -14,7 +15,7 @@ is_homepage: true
     <div class="wm-grid">
       <a href="acc/submit-request/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-shovel.webp" class="wm-card-icon" width="30" height="30" alt="">
+          <img src="assets/images/noun-shovel-64.webp" srcset="assets/images/noun-shovel-32.webp 32w, assets/images/noun-shovel-64.webp 64w" sizes="30px" class="wm-card-icon" width="30" height="30" alt="">
           <div class="wm-card-label">Maintenance</div>
           <div class="wm-card-title">ACC Request</div>
         </div>
@@ -23,7 +24,7 @@ is_homepage: true
       </a>
       <a href="directory/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-spreadsheet.webp" class="wm-card-icon" width="30" height="30" alt="">
+          <img src="assets/images/noun-spreadsheet-64.webp" srcset="assets/images/noun-spreadsheet-32.webp 32w, assets/images/noun-spreadsheet-64.webp 64w" sizes="30px" class="wm-card-icon" width="30" height="30" alt="">
           <div class="wm-card-label">Community</div>
           <div class="wm-card-title">Directory</div>
         </div>
@@ -32,7 +33,7 @@ is_homepage: true
       </a>
       <a href="governance/documents/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-data-room.webp" class="wm-card-icon" width="28" height="28" alt="">
+          <img src="assets/images/noun-data-room-64.webp" srcset="assets/images/noun-data-room-32.webp 32w, assets/images/noun-data-room-64.webp 64w" sizes="28px" class="wm-card-icon" width="28" height="28" alt="">
           <div class="wm-card-label">Documents</div>
           <div class="wm-card-title">Governing Documents</div>
         </div>
@@ -41,7 +42,7 @@ is_homepage: true
       </a>
       <a href="community/news/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-calendar.webp" class="wm-card-icon" width="30" height="30" alt="">
+          <img src="assets/images/noun-calendar-64.webp" srcset="assets/images/noun-calendar-32.webp 32w, assets/images/noun-calendar-64.webp 64w" sizes="30px" class="wm-card-icon" width="30" height="30" alt="">
           <div class="wm-card-label">Events</div>
           <div class="wm-card-title">Community Events</div>
         </div>

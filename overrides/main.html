@@ -12,7 +12,7 @@
         <a href="/" title="Westminster at Crabapple" style="display:inline-flex; align-items:center; text-decoration:none;">
           <img
             src="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %}"
-            srcset="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White-140.webp{% else %}Westminster-Logo-Black-140.webp{% endif %} 140w, /assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White-160.webp{% else %}Westminster-Logo-Black-160.webp{% endif %} 160w, /assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %} 384w"
+            srcset="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White-72.webp{% else %}Westminster-Logo-Black-72.webp{% endif %} 72w, /assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White-140.webp{% else %}Westminster-Logo-Black-140.webp{% endif %} 140w, /assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White-160.webp{% else %}Westminster-Logo-Black-160.webp{% endif %} 160w, /assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %} 384w"
             sizes="(max-width: 768px) 57.6px, 69.12px"
             alt="Westminster at Crabapple"
             class="wm-header-logo"
@@ -64,6 +64,10 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if page.meta is defined and page.meta.is_homepage %}
+    <link rel="preload" href="/assets/images/Landing-cinematic.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="/assets/images/hero-clouds.webp" as="image">
+  {% endif %}
   <link rel="preload" href="/images/fonts/ibm-plex-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/file-explorer.css?v=20261228-deferred" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261228-deferred" media="print" onload="this.media='all'">
@@ -73,6 +77,12 @@
     <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261228-deferred">
     <link rel="stylesheet" href="/assets/community-events.css?v=20261228-two-column-events">
   </noscript>
+  {% if page.meta is defined and page.meta.is_dataroom or "data-relevant-folder" in page.content %}
+    <script defer src="/assets/file-explorer.js?v=20261228-page-specific"></script>
+  {% endif %}
+  {% if page.url == "community/news/" %}
+    <script defer src="/assets/community-events.js?v=20261228-page-specific"></script>
+  {% endif %}
   <script>
     document.documentElement.classList.add("{% if page.meta is defined and page.meta.is_homepage %}is-homepage{% elif page.meta is defined and page.meta.is_dataroom %}is-dataroom{% else %}is-document{% endif %}");
     {% if page.meta is defined and page.meta.hide is defined and "toc" in page.meta.hide %}
@@ -255,6 +265,13 @@
         });
         normalizeComboboxes(document);
         walkSearchShadows(document, normalizeComboboxes);
+        walkSearchShadows(document, (root) => {
+          const buttons = [...root.querySelectorAll("button")].filter(button => !button.textContent.trim() && !button.getAttribute("aria-label"));
+          buttons.forEach(button => {
+            const isFilter = button.querySelector(".lucide-list-filter");
+            button.setAttribute("aria-label", isFilter ? "Search filters" : "Search");
+          });
+        });
         document.querySelectorAll(".md-search button, [data-md-component=\"search\"] button").forEach((button) => {
           if (!button.textContent.trim() && !button.getAttribute("aria-label")) {
             button.setAttribute("aria-label", "Search");
