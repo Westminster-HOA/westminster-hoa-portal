@@ -22,6 +22,9 @@ function createServer(env) {
     description: "Search approved public HOA pages and Data Room documents.",
     inputSchema: z.object({ query: z.string().min(2).max(300), limit: z.number().int().min(1).max(20).optional() })
   }, async ({ query, limit = 10 }) => {
+    const cacheKey = `mcp-search:${await stableHash(query)}:${limit}`;
+    const cached = await env.OAUTH_CODES.get(cacheKey);
+    if (cached) return JSON.parse(cached);
     const [portal, archive] = await Promise.all([
       env.PORTAL.fetch(new Request(`${env.PORTAL_ORIGIN || PORTAL_ORIGIN}/search.json`)),
       searchDataRoom(env, query)
@@ -38,7 +41,9 @@ function createServer(env) {
       .filter(item => item.score)
       .sort((a, b) => b.score - a.score)
       .slice(0, limit);
-    return textResult({ query, results });
+    const response = textResult({ query, results });
+    await env.OAUTH_CODES.put(cacheKey, JSON.stringify(response), { expirationTtl: 300 });
+    return response;
   });
 
   server.registerTool("get_public_document", {
@@ -408,8 +413,12 @@ async function searchDataRoom(env, query) {
       }));
     }
   }
-  if (cachedSearchCandidates && Date.now() - cachedSearchCandidatesAt < 60_000) {
-    return scoreSearchCandidates(cachedSearchCandidates, query);
+  const lexical = cachedSearchCandidates && Date.now() - cachedSearchCandidatesAt < 60_000
+    ? scoreSearchCandidates(cachedSearchCandidates, query)
+    : [];
+  const requestedTerms = queryTermsLocal(query);
+  if (lexical.length && lexical[0].shardScore >= requestedTerms.length * 5) {
+    return lexical;
   }
   try {
     const response = await env.DATA_ROOM.fetch(new Request(
@@ -488,6 +497,16 @@ async function getDataRoomDocuments(env) {
   cachedDataRoomDocuments = await checkedJson(response);
   cachedDataRoomDocumentsAt = now;
   return cachedDataRoomDocuments;
+}
+
+async function stableHash(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value.toLowerCase().trim()));
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+
+function queryTermsLocal(query) {
+  return [...new Set(query.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")
+    .split(/\s+/).filter(term => term.length > 2))];
 }
 
 async function syncVectors(request, env) {
