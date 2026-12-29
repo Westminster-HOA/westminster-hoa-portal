@@ -2,7 +2,7 @@
   "use strict";
   if (window.CloudflareFileWidget?._ready) return;
 
-  const DEFAULT_REPO = "https://github.com/justin-lelacheur/westminster-hoa-data-room";
+  const DEFAULT_REPO = "https://github.com/Westminster-HOA/westminster-hoa-data-room";
   const DATA_ROOM_ORIGIN = "https://data.westminsterhoa.com";
   const pending = [...(window.CloudflareFileWidget?._queue || [])];
   const mounted = new WeakSet();
