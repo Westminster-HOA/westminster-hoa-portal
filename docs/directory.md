@@ -18,7 +18,6 @@ Contact information for Westminster HOA households, synced directly from our com
   <div class="directory-access-copy">
     <div class="directory-security-kicker">Protected resident information</div>
     <h3 id="dir-access-title">Verify access to continue</h3>
-    <p>Enter the community password provided by the HOA Board.</p>
     <form id="dir-login-form" class="directory-login-form">
       <label class="directory-password-field">
         <span class="visually-hidden">Community directory password</span>
