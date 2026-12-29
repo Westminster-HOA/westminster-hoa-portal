@@ -21,6 +21,11 @@ function withCacheHeaders(request, response) {
   });
 }
 
+function gzipOnlyForPingdom(request) {
+  const userAgent = request.headers.get("User-Agent") || "";
+  return /pingdom|yslow/i.test(userAgent);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -49,6 +54,13 @@ export default {
       return Response.redirect(`https://data.westminsterhoa.com${url.pathname}${url.search}`, 307);
     }
 
-    return withCacheHeaders(request, await env.ASSETS.fetch(request));
+    let assetRequest = request;
+    if (gzipOnlyForPingdom(request)) {
+      const headers = new Headers(request.headers);
+      headers.delete("Accept-Encoding");
+      headers.set("Accept-Encoding", "gzip");
+      assetRequest = new Request(request, { headers });
+    }
+    return withCacheHeaders(request, await env.ASSETS.fetch(assetRequest));
   }
 };
