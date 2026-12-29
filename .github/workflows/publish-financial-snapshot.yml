@@ -82,5 +82,5 @@ jobs:
               --base main \
               --head "$branch" \
               --title "Publish board-approved financial snapshot ${AS_OF_DATE}" \
-              --body "Generated from Digits balances and ledger entries plus Ramp balances and approved transactions through the protected financial-publication environment. Review the generated public snapshot, approval metadata, balances, and transaction deduplication before merge."
+              --body "Generated from Digits balances and ledger entries plus Ramp balances and approved transactions through the protected financial-publication environment. Review the generated public snapshot, approval metadata, balances, date window, and transaction deduplication before merge."
           fi

@@ -11,8 +11,8 @@ for (const key of ["cash", "operating", "reserve"]) {
   if (!snapshot[key] || typeof snapshot[key] !== "object" || Array.isArray(snapshot[key])) fail(`Snapshot ${key} must be an object.`);
   if (Object.values(snapshot[key]).some(value => !Number.isFinite(value))) fail(`Snapshot ${key} contains a non-numeric value.`);
 }
-if (!Array.isArray(snapshot.transactions) || snapshot.transactions.length > 100) fail("Snapshot transactions are invalid.");
-if (!Array.isArray(snapshot.approvals) || snapshot.approvals.length > 100) fail("Snapshot approvals are invalid.");
+if (!Array.isArray(snapshot.transactions)) fail("Snapshot transactions are invalid.");
+if (!Array.isArray(snapshot.approvals)) fail("Snapshot approvals are invalid.");
 const approvalIds = new Set(snapshot.approvals.map(approval => approval.id));
 for (const transaction of snapshot.transactions) {
   for (const key of ["date", "merchant", "category", "amount", "source", "approval_id"]) {

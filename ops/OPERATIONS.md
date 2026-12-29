@@ -68,7 +68,8 @@ The Ramp application needs only `transactions:read` and `treasury:read`; the
 Digits service account needs only `ledger:read`. A workflow run requires board
 approval metadata and creates `docs/financials_live.json` for normal PR review
 and release promotion. Duplicate Ramp and Digits spending is removed before
-the public 100-transaction cap is applied.
+publication; all eligible transactions within the approved lookback window are
+retained.
 
 ## Isolation
 

@@ -34,7 +34,6 @@
     },
     "transactions": {
       "type": "array",
-      "maxItems": 100,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -56,7 +55,6 @@
     },
     "approvals": {
       "type": "array",
-      "maxItems": 100,
       "items": {
         "type": "object",
         "additionalProperties": false,

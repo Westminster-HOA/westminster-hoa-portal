@@ -3,7 +3,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const MAX_TRANSACTIONS = 100;
 
 function required(name) {
   const value = process.env[name];
@@ -81,14 +80,14 @@ export async function fetchRampTransactions({
   url.searchParams.set("from_date", `${fromDate}T00:00:00Z`);
   url.searchParams.set("to_date", `${toDate}T23:59:59Z`);
   url.searchParams.set("order_by_date_desc", "true");
-  url.searchParams.set("page_size", String(MAX_TRANSACTIONS));
+  url.searchParams.set("page_size", "100");
 
-  while (url && transactions.length < MAX_TRANSACTIONS) {
+  while (url) {
     const body = await requestJson(fetchImpl, url, {
       headers: { authorization: `Bearer ${accessToken}` }
     }, "Ramp transactions request");
     if (!Array.isArray(body.data)) throw new Error("Ramp transaction response is missing data.");
-    transactions.push(...body.data.slice(0, MAX_TRANSACTIONS - transactions.length));
+    transactions.push(...body.data);
     url = body.page?.next ? new URL(body.page.next) : null;
   }
   return transactions;
@@ -292,7 +291,7 @@ export function mergeTransactions(digits, ramp) {
     seen.add(key);
     merged.push(transaction);
   }
-  return merged.slice(0, MAX_TRANSACTIONS);
+  return merged;
 }
 
 export async function generateSnapshot({
