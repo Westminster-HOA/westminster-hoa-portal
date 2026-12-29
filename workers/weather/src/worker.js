@@ -18,6 +18,9 @@ var worker_default = {
     const STATION_ID = "148307";
     const token = env.TEMPEST_TOKEN;
     const url = new URL(request.url);
+    if (path === "/api/weather") {
+      return weatherJson({ token, stationId: STATION_ID });
+    }
     const theme = url.searchParams.get("theme") === "light" ? "light" : "dark";
     const fgColor = theme === "dark" ? "#ffffff" : "#111111";
     let tempText = "--\xB0F";
@@ -177,4 +180,55 @@ html, body {
 export {
   worker_default as default
 };
+async function weatherJson({ token, stationId }) {
+  if (!token) return Response.json({ available: false, message: "Weather station is not configured." }, { status: 503 });
+  try {
+    const response = await fetch(
+      `https://swd.weatherflow.com/swd/rest/better_forecast?station_id=${stationId}&units_temp=f&units_wind=mph&token=${encodeURIComponent(token)}`,
+      { cf: { cacheTtl: 120 } }
+    );
+    if (!response.ok) {
+      return Response.json({ available: false, message: "Weather station is temporarily unavailable." }, { status: 503 });
+    }
+    const data = await response.json();
+    const current = data.current_conditions || {};
+    return Response.json({
+      available: true,
+      station: {
+        name: "Westminster at Crabapple",
+        source: "Tempest Weather Station"
+      },
+      observedAt: current.time
+        ? new Date(current.time * 1000).toISOString()
+        : null,
+      conditions: current.conditions || null,
+      temperatureF: current.air_temperature ?? null,
+      feelsLikeF: current.feels_like ?? null,
+      relativeHumidity: current.relative_humidity ?? null,
+      windMph: current.wind_avg ?? null,
+      windGustMph: current.wind_gust ?? null,
+      windDirection: current.wind_direction ?? null,
+      windDirectionCardinal: current.wind_direction_cardinal ?? null,
+      pressureMbar: current.station_pressure ?? current.sea_level_pressure ?? null,
+      precipitationMm: current.precip_accum_local_day ?? null,
+      precipitationIn: current.precip_accum_local_day == null
+        ? null
+        : current.precip_accum_local_day / 25.4,
+      solarRadiation: current.solar_radiation ?? null,
+      uv: current.uv ?? null,
+      icon: current.icon || null,
+      forecastDaily: (data.forecast?.daily || []).slice(0, 7).map(day => ({
+        date: day.day_start_local,
+        conditions: day.conditions,
+        highF: day.air_temp_high,
+        lowF: day.air_temp_low,
+        precipitationProbability: day.precip_probability,
+        icon: day.icon
+      }))
+    }, { headers: { "Cache-Control": "public, max-age=120" } });
+  } catch (error) {
+    console.error(JSON.stringify({ message: "Structured weather request failed", error: String(error) }));
+    return Response.json({ available: false, message: "Weather station is temporarily unavailable." }, { status: 503 });
+  }
+}
 //# sourceMappingURL=worker.js.map

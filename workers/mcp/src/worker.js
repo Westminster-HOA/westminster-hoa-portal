@@ -105,18 +105,17 @@ function createServer(env) {
   });
 
   server.registerTool("get_weather", {
-    description: "Return the public weather widget URL and current rendered status.",
+    description: "Return current public observations and a seven-day forecast from the HOA Tempest weather station.",
     inputSchema: z.object({})
   }, async () => {
-    const response = await env.WEATHER.fetch(new Request(env.WEATHER_ORIGIN || WEATHER_ORIGIN));
-    const html = await response.text();
-    const text = html.replace(/<script[\s\S]*?<\/script>/gi, " ")
-      .replace(/<style[\s\S]*?<\/style>/gi, " ")
-      .replace(/<[^>]+>/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 500);
-    return textResult({ url: env.WEATHER_ORIGIN || WEATHER_ORIGIN, status: response.status, text });
+    const url = `${env.WEATHER_ORIGIN || WEATHER_ORIGIN}/api/weather`;
+    const response = await env.WEATHER.fetch(new Request(url));
+    return textResult({
+      sourceUrl: url,
+      widgetUrl: env.WEATHER_ORIGIN || WEATHER_ORIGIN,
+      status: response.status,
+      ...(await checkedJson(response))
+    });
   });
 
   server.registerTool("list_public_capabilities", {
