@@ -10,6 +10,7 @@ let cachedDataRoomIndex;
 let cachedDataRoomIndexAt = 0;
 let cachedDataRoomDocuments;
 let cachedDataRoomDocumentsAt = 0;
+const chunkCache = new Map();
 
 function createServer(env) {
   const server = new McpServer({
@@ -407,6 +408,24 @@ async function searchDataRoom(env, query) {
       }));
     }
   }
+  if (cachedSearchCandidates && Date.now() - cachedSearchCandidatesAt < 60_000) {
+    return scoreSearchCandidates(cachedSearchCandidates, query);
+  }
+  try {
+    const response = await env.DATA_ROOM.fetch(new Request(
+      `${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/search-index/candidates.json`
+    ));
+    if (response.ok) {
+      cachedSearchCandidates = (await response.json()).candidates || [];
+      cachedSearchCandidatesAt = Date.now();
+      return scoreSearchCandidates(cachedSearchCandidates, query);
+    }
+  } catch (error) {
+    console.warn(JSON.stringify({
+      message: "Compact Data Room search failed; using keyword shards",
+      error: String(error)
+    }));
+  }
   const base = env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN;
   const terms = [...new Set(query.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").split(/\s+/)
     .filter(term => term.length > 2))];
@@ -420,6 +439,25 @@ async function searchDataRoom(env, query) {
   for (const posting of postings) {
     for (const [id, frequency] of posting) scores.set(id, (scores.get(id) || 0) + frequency);
   }
+
+  let cachedSearchCandidates;
+  let cachedSearchCandidatesAt = 0;
+
+  function scoreSearchCandidates(candidates, query) {
+    const terms = [...new Set(query.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ")
+      .split(/\s+/).filter(term => term.length > 2))];
+    return candidates.map(candidate => {
+      const title = candidate.title.toLowerCase();
+      const text = candidate.text.toLowerCase();
+      return {
+        ...candidate,
+        shardScore: terms.reduce((score, term) =>
+          score + (title.includes(term) ? 5 : 0) + (text.includes(term) ? 2 : 0), 0)
+      };
+    }).filter(candidate => candidate.shardScore > 0)
+      .sort((a, b) => b.shardScore - a.shardScore)
+      .slice(0, 20);
+  }
   const ids = [...scores].sort((a, b) => b[1] - a[1]).slice(0, 20);
   const chunks = await Promise.all(ids.map(([id]) => getSearchChunk(env, id)));
   return chunks.filter(Boolean).map((chunk, index) => ({
@@ -429,10 +467,16 @@ async function searchDataRoom(env, query) {
 }
 
 async function getSearchChunk(env, id) {
+  const now = Date.now();
+  const cached = chunkCache.get(id);
+  if (cached && now - cached.at < 60_000) return cached.value;
   const response = await env.DATA_ROOM.fetch(
     new Request(`${env.DATA_ROOM_ORIGIN || DATA_ROOM_ORIGIN}/search-index/chunks/${id}.json`)
   );
-  return response.ok ? response.json() : null;
+  const value = response.ok ? await response.json() : null;
+  chunkCache.set(id, { value, at: now });
+  if (chunkCache.size > 200) chunkCache.delete(chunkCache.keys().next().value);
+  return value;
 }
 
 async function getDataRoomDocuments(env) {
