@@ -84,7 +84,8 @@ ${contextText || "No matching public HOA records were found."}`;
       const result = await env.AI.run(env.AI_MODEL || "@cf/zai-org/glm-4.7-flash", {
         messages: [{ role: "system", content: systemPrompt }, ...conversation],
         max_tokens: channel === "alexa" ? 90 : 500,
-        temperature: channel === "alexa" ? 0.2 : 0.3
+        temperature: channel === "alexa" ? 0.2 : 0.3,
+        chat_template_kwargs: { enable_thinking: false }
       });
       const text = aiResponseText(result);
       if (text) {
