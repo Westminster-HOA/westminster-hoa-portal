@@ -7,7 +7,7 @@ hide_relevant_documents: true
 
 # Board of Directors
 
-The Westminster at Crabapple Board of Directors is a team of unpaid resident volunteers elected to lead our self-managed nonprofit corporation. Every homeowner is automatically an association member. Together, the Board and membership work under state law and our recorded documents to protect property values, care for shared spaces, and keep our neighborhood running smoothly.
+The Westminster at Crabapple Board of Directors is a team of unpaid resident volunteers elected to lead our self-managed nonprofit corporation. Membership is attached to ownership of every lot subject to our recorded declaration: it is mandatory, not optional, and continues for as long as the owner holds title. Together, the Board and membership work under state law and our recorded documents to protect property values, care for shared spaces, and keep our neighborhood running smoothly.
 
 ---
 
