@@ -1,10 +1,10 @@
 ---
-title: Terms of Use
+title: Website Terms of Use
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / <a href="/legal/">Legal</a></div>
 
-# Terms of Use
+# Website Terms of Use
 
 **Last updated September 03, 2025**
 

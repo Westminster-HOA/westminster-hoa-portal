@@ -1,10 +1,10 @@
 ---
-title: HOA Wireless Internet Terms of Use
+title: Wi-Fi Terms of Use
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / <a href="/legal/">Legal</a></div>
 
-# HOA Wireless Internet Terms of Use
+# Wi-Fi Terms of Use
 
 
 **Last updated April 27, 2026**

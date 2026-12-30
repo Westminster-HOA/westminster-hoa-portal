@@ -44,8 +44,8 @@ nav = [
 { "Legal Notices & Disclosures" = "legal/index.md" },
 { "Privacy Policy" = "legal/privacy.md" },
 { "Cookie Policy" = "legal/cookies.md" },
-{ "HOA Wireless Internet" = "legal/wireless-internet.md" },
-{ "Terms of Use" = "legal/terms.md" }
+{ "Wi-Fi Terms of Use" = "legal/wireless-internet.md" },
+{ "Website Terms of Use" = "legal/terms.md" }
 ]},
 { "Data Room" = "data-room.md" }
 ]
