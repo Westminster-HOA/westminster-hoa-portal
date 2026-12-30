@@ -8,7 +8,7 @@ title: Privacy Policy
 
 **Last updated September 03, 2025**
 
-This Privacy Notice for Westminster at Crabapple Homeowners Association, Inc. (“we,” “us,” or “our”), describes how and why we might access, collect, store, use, and/or share (“ process**“) your personal information when you use our services (“Services”), including when you:
+This Privacy Notice for Westminster at Crabapple Homeowners Association, Inc. (“we,” “us,” or “our”), describes how and why we might access, collect, store, use, and/or share (“process”) your personal information when you use our services (“Services”), including when you:
 
 - Visit our website at [https://www.westminsterhoa.com](https://www.westminsterhoa.com) or any website of ours that links to this Privacy Notice
 
