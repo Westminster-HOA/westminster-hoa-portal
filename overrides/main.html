@@ -149,7 +149,8 @@
       const buildDocumentToc = () => {
         if (!document.documentElement.classList.contains("is-document")) return;
         const toc = document.querySelector(".md-sidebar--secondary .md-nav--secondary");
-        const headings = Array.from(document.querySelectorAll(".md-content h2, .md-content h3"));
+        const headings = Array.from(document.querySelectorAll(".md-content h2, .md-content h3"))
+          .filter((heading) => !heading.hasAttribute("data-toc-ignore"));
         if (!toc || !headings.length) return;
         const titles = headings.map((heading) => {
           const copy = heading.cloneNode(true);
