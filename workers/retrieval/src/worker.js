@@ -279,7 +279,7 @@ function financialAggregation(financials, query, portalOrigin) {
   const explicitYear = normalized.match(/\b(20\d{2})\b/)?.[1];
   const year = explicitYear || financials.as_of_date?.slice(0, 4);
   if (!year) return null;
-  const intent = financialIntent(normalized);
+  const intent = financialIntent(normalized, financials.transactions || []);
   if (!intent) return null;
   const matching = (financials.transactions || []).filter(transaction =>
     transaction.date?.startsWith(year) && intent.matches(transaction)
@@ -316,54 +316,82 @@ function financialAggregation(financials, query, portalOrigin) {
   };
 }
 
-function financialIntent(query) {
-  const namedInternetMerchant = [
-    [/\bat\s*&\s*t\b/, "AT&T"],
-    [/\batt\b/, "AT&T"],
-    [/\bvoip\.?\s*ms\b/, "Voip.Ms"],
-    [/\blingo\b/, "Lingo"]
+function financialIntent(query, transactions) {
+  const merchants = [...new Set(transactions.map(transaction => transaction.merchant).filter(Boolean))];
+  const directMerchant = merchants
+    .filter(merchant => matchesMerchantQuery(query, merchant))
+    .sort((a, b) => normalizeMerchant(b).length - normalizeMerchant(a).length)[0];
+  if (directMerchant) {
+    return {
+      label: directMerchant,
+      matches: transaction => normalizeMerchant(transaction.merchant) === normalizeMerchant(directMerchant)
+    };
+  }
+
+  const aliases = [
+    [/\b(electricity|electric)\b/, "Electricity", /\b(electric|power)\b/i],
+    [/\b(broadband|internet)\b/, "Internet", transaction =>
+      /\b(internet|phone)\b/i.test(transaction.category || "") ||
+      ["att", "voipms", "lingo"].includes(normalizeMerchant(transaction.merchant))],
+    [/\b(lawn|grounds)\b/, "Landscaping", /\blandscaping\b/i],
+    [/\bswim(?:ming)?\b/, "Pool", /\bpool\b/i],
+    [/\b(attorney|law)\b/, "Legal", /\blegal\b/i],
+    [/\b(camera|surveillance)\b/, "Security", /\bsecurity\b/i]
   ].find(([pattern]) => pattern.test(query));
-  if (namedInternetMerchant) {
-    const [, label] = namedInternetMerchant;
+  if (aliases) {
+    const [, label, match] = aliases;
     return {
       label,
-      matches: transaction => normalizeMerchant(transaction.merchant) === normalizeMerchant(label)
+      matches: transaction => typeof match === "function"
+        ? match(transaction)
+        : match.test(`${transaction.merchant} ${transaction.category}`)
     };
   }
-  if (/(internet|broadband|spectrum)/.test(query)) {
+
+  const ignoredWords = new Set([
+    "a", "all", "and", "at", "did", "do", "does", "expenses", "expense", "for", "from", "hoa",
+    "how", "in", "much", "of", "on", "our", "spend", "spent", "spending", "the", "this",
+    "total", "we", "with", "year"
+  ]);
+  const queryWords = new Set(query.match(/[a-z]{3,}/g)?.filter(word => !ignoredWords.has(word)) || []);
+  const categories = [...new Set(transactions.map(transaction => transaction.category).filter(Boolean))];
+  const matchedCategories = categories.filter(category =>
+    category.toLowerCase().match(/[a-z]{3,}/g)?.some(word => queryWords.has(word))
+  );
+  if (matchedCategories.length) {
+    const categorySet = new Set(matchedCategories);
+    const matchedWords = [...queryWords].filter(word =>
+      matchedCategories.some(category => category.toLowerCase().includes(word))
+    );
     return {
-      label: "Internet",
-      matches: transaction =>
-        /^(att|voipms|lingo)$/i.test(normalizeMerchant(transaction.merchant)) ||
-        /pool internet\s*\/\s*phone/i.test(transaction.category || "")
+      label: titleCase(matchedWords.join(" ") || "Matching"),
+      matches: transaction => categorySet.has(transaction.category)
     };
   }
-  if (/(electricity|electric|power)/.test(query)) {
-    return { label: "Electricity", matches: transaction =>
-      /georgia power/i.test(transaction.merchant || "") ||
-      /(electric|power)/i.test(transaction.category || "") };
-  }
-  if (/(landscap|lawn|grounds|scenic)/.test(query)) {
-    return { label: "Landscaping", matches: transaction =>
-      /(landscap|lawn|grounds|scenic)/i.test(`${transaction.merchant} ${transaction.category}`) };
-  }
-  if (/(pool|swim)/.test(query)) {
-    return { label: "Pool", matches: transaction =>
-      /(pool|swim)/i.test(`${transaction.merchant} ${transaction.category}`) };
-  }
-  if (/insurance/.test(query)) {
-    return { label: "Insurance", matches: transaction => /insurance/i.test(`${transaction.merchant} ${transaction.category}`) };
-  }
-  if (/(legal|attorney|law)/.test(query)) {
-    return { label: "Legal", matches: transaction => /(legal|attorney|\blaw\b)/i.test(`${transaction.merchant} ${transaction.category}`) };
-  }
-  if (/(security|camera|surveillance)/.test(query)) {
-    return { label: "Security", matches: transaction => /(security|camera|surveillance)/i.test(`${transaction.merchant} ${transaction.category}`) };
-  }
-  if (/(tennis)/.test(query)) {
-    return { label: "Tennis", matches: transaction => /tennis/i.test(`${transaction.merchant} ${transaction.category}`) };
+
+  if (/(total|overall|all).*(expenses?|spending)|expenses?/.test(query)) {
+    return { label: "Total", matches: () => true };
   }
   return null;
+}
+
+function matchesMerchantQuery(query, merchant) {
+  const normalized = normalizeMerchant(merchant);
+  if (!normalized) return false;
+  const tokens = new Set(query.match(/[a-z0-9]{2,}/g) || []);
+  if (normalized.length === 3 && tokens.has(normalized)) return true;
+  if (normalizeMerchant(query).includes(normalized) && normalized.length >= 4) return true;
+  const merchantWords = merchant.toLowerCase().match(/[a-z0-9]+/g) || [];
+  return merchantWords.length > 1 &&
+    new RegExp(`\\b${merchantWords.map(escapeRegExp).join("\\s*[&./-]?\\s*")}\\b`, "i").test(query);
+}
+
+function titleCase(value) {
+  return value.replace(/\b\w/g, character => character.toUpperCase());
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function normalizeMerchant(value) {

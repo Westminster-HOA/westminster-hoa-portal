@@ -111,7 +111,7 @@ function aiResponseText(result) {
 
 function normalizeAiResponse(value) {
   return value.replace(
-    /^(?:Based on|According to) (?:the )?public (?:information|records|financial records|data)[,:]?\s*/i,
+    /^(?:Based on|According to) (?:the )?public(?:ly available)? (?:information|records|financial records|data|excerpts|sources)[,:]?\s*/i,
     ""
   );
 }
