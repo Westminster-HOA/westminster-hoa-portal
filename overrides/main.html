@@ -69,11 +69,11 @@
   {% endif %}
   <link rel="preload" href="/images/fonts/ibm-plex-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/file-explorer.css?v=20261229-identical-ui-2" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261229-ask-whoa-gradient" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261230-ask-whoa-multicolor" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/assets/community-events.css?v=20261229-identical-ui-2" media="print" onload="this.media='all'">
   <noscript>
     <link rel="stylesheet" href="/assets/file-explorer.css?v=20261229-identical-ui-2">
-    <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261229-ask-whoa-gradient">
+    <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261230-ask-whoa-multicolor">
     <link rel="stylesheet" href="/assets/community-events.css?v=20261229-identical-ui-2">
   </noscript>
   {% if page.meta is defined and page.meta.is_dataroom or "data-relevant-folder" in page.content %}
@@ -82,7 +82,7 @@
   {% if page.url == "community/news/" %}
     <script defer src="/assets/community-events.js?v=20261228-page-specific"></script>
   {% endif %}
-  <script defer src="/assets/gemini-chat.js?v=20261229-ask-whoa-gradient"></script>
+  <script defer src="/assets/gemini-chat.js?v=20261230-ask-whoa-multicolor"></script>
   <script>
     document.documentElement.classList.add("{% if page.meta is defined and page.meta.is_homepage %}is-homepage{% elif page.meta is defined and page.meta.is_dataroom %}is-dataroom{% else %}is-document{% endif %}");
     {% if page.meta is defined and page.meta.hide is defined and "toc" in page.meta.hide %}
