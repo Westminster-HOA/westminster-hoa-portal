@@ -8,16 +8,6 @@ title: CC&Rs
 
 > **AI-generated consolidated transcription.** This page combines the 1995 Declaration with the recorded 2000 and 2012 amendments. Although prepared to be highly accurate, AI transcription can contain errors. Readers should always confirm the text against the recorded original and both recorded amendments in **Relevant Documents** below. The recorded instruments control if any difference exists.
 
-﻿RETURN TO:
-
-Randolph A. Marks, Esq.
-
-Two Midtown Plaza, Suite 1100
-
-1360 Peachtree Street, N.E.
-
-Atlanta, GA 30309
-
 STATE OF GEORGIA
 
 COUNTY OF FULTON
