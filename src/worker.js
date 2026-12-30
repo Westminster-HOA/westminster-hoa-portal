@@ -44,7 +44,7 @@ function withCacheHeaders(request, response) {
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
       "connect-src 'self' https://data.westminsterhoa.com https://events.westminsterhoa.com",
-      "frame-src 'self' https://weather.westminsterhoa.com https://plats.westminsterhoa.com https://view.officeapps.live.com",
+      "frame-src 'self' https://data.westminsterhoa.com https://weather.westminsterhoa.com https://plats.westminsterhoa.com https://view.officeapps.live.com",
       "worker-src 'self' blob:",
       "base-uri 'self'",
       "form-action 'self'"
