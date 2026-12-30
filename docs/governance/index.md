@@ -7,43 +7,58 @@ hide_relevant_documents: true
 
 # Board of Directors
 
-The Board of Directors is a group of volunteer homeowners elected by the community to manage the business, operations, and governance of the Westminster at Crabapple Homeowners Association Inc. Guided by our governing documents and fiduciary duty, the Board works to preserve property values, maintain shared amenities, and foster a welcoming neighborhood environment.
+The **Westminster at Crabapple** Board of Directors is a team of unpaid resident volunteers elected to lead our self-managed nonprofit corporation. Every homeowner is automatically an association member. Together, the Board and membership work under state law and our recorded documents to protect property values, care for shared spaces, and keep our neighborhood running smoothly.
 
-Overview
+---
 
+## How Our Association Is Run
 
-## Core Responsibilities
+Our self-managed governance relies on three connected groups:
 
-The Board of Directors oversees the daily and long-term operations of the association, including:
+* **Homeowners (Membership):** Elect directors, vote on major covenant amendments, and join meetings or committees.
+* **Board of Directors:** Five elected volunteers who set neighborhood policies, adopt budgets, manage vendors, and enforce standards. Under state law, directors owe a fiduciary duty to act in good faith for the entire community and disclose conflicts of interest.
+* **Advisory Committees:** Volunteer groups—including the Architectural Control Committee (ACC) and Social Committee—that review exterior requests, plan events, and advise the Board.
 
-• Financial Stewardship: Preparing and adopting the annual operating budget, setting assessment rates, managing reserve funds, and ensuring transparent financial reporting.
+Because we are **self-managed**, the Board handles daily administration, vendor oversight, and homeowner outreach directly rather than hiring an outside management firm.
 
-• Common Area & Amenity Maintenance: Overseeing the upkeep, repair, and capital improvement of shared spaces, including the pool, tennis courts, landscaping, and entrance monuments.
-
-• Governing Document Enforcement: Upholding the Covenants, Conditions, and Restrictions (CC&Rs), Bylaws, and community rules fairly and consistently across all properties.
-
-• Vendor & Contract Management: Soliciting bids, negotiating service agreements, and supervising third-party contractors for landscaping, maintenance, insurance, and community management.
-
-• Community Engagement: Facilitating open communication with residents, hosting regular meetings, and coordinating with the Architectural Control Committee (ACC) and other neighborhood committees.
+---
 
 ## Current Board Members & Officer Roles
 
-The Board consists of five elected directors serving staggered 1 or 2 year terms. Following the annual meeting, directors appoint officers to lead specific administrative functions:
+Our five directors serve staggered 1- or 2-year terms and hold equal votes on Board actions [0.1.1]. Officers handle specific administrative duties:
 
-Role	Name	Term Expiration	Key Duties
-•**President**
-[Sheena Buzbee]	[2025-Present]	Chairs all Board and member meetings, signs official contracts and instruments, and serves as the primary spokesperson for the association. Also acts as the chair to the Social Committee.
+* **President — Sheena Buzbee (2025–Present):** Chairs meetings, sets agendas, signs contracts, speaks for the Board, and chairs the Social Committee [0.1.1]. The President cannot act alone without a Board vote.
+* **Secretary — Chad Merck (2026–Present):** Keeps official meeting minutes, manages correspondence, and oversees required resident notices and association records [0.1.1].
+* **Treasurer — Justin Lelacheur (2025–Present):** Oversees bank accounts, reviews monthly financial statements, tracks collections, and leads annual budget planning [0.1.1].
+* **Member-at-Large — Tami Brutlag (2026–Present):** Votes on Board matters, supports resident outreach, and chairs the Architectural Control Committee [0.1.1].
+* **Member-at-Large — Casey Adams (2026–Present):** Votes on Board matters and assists with neighborhood operations and homeowner questions [0.1.1].
 
-•**Secretary**
-	[Chad Merck]	[2026-Present]	Records and maintains official minutes of all Board and annual meetings, manages association correspondence, and oversees official records.
-•**Treasurer**
-	[Justin Lelacheur]	[2025-Present]	Monitors association bank accounts, reviews monthly financial statements, oversees collections, and leads annual budget preparation.
-**Member-at-Large**
-	[Tami Brutlag]	[2026-Present]	Participates in all Board deliberations and votes, and assists with operational initiatives and homeowner inquiries. Also acts as the chair to the Architectural Control Committee.
-**Member-at-Large**
-	[Casey Adams]	[2026-Present]	Participates in all Board deliberations and votes, and assists with operational initiatives and homeowner inquiries.    
+---
 
+## Core Board Responsibilities
+
+* **Financial Stewardship:** Annual assessments fund two separate accounts:
+  * *Operating Fund:* Covers everyday bills like landscaping, common utilities, insurance, and routine upkeep.
+  * *Reserve Fund:* Builds long-term savings for major future repairs—such as paving or pool resurfacing—guided by periodic reserve studies to help prevent surprise special assessments.
+* **Common Area & Amenity Care:** Maintains our pool, tennis courts, landscaping, and entrance features through competitive vendor bids and regular inspections [0.1.1].
+* **Fair Rule Enforcement:** Applies our covenants and rules consistently across every lot while respecting due process [0.1.1].
+
+---
+
+## Meetings & Transparency
+
+* **Open Board Meetings:** Regular meetings welcome all homeowners. Agendas are posted ahead of time, and an Open Forum lets residents ask questions or share feedback.
+* **Executive Sessions:** Closed sessions are strictly limited by law to sensitive topics such as legal counsel, contract negotiations, or individual delinquency and violation hearings.
+* **Annual Meeting:** Held each **November** for the full membership to elect directors, review annual finances, and discuss community updates [0.1.1].
+
+---
 
 ## Elections & Getting Involved
 
-Directors are elected by the membership during the Annual Homeowners Meeting held each November]. All homeowners in good standing are eligible to run for open seats or volunteer for advisory committees. Call-for-candidates notices and nomination forms are distributed prior to the annual meeting.
+* **Run for the Board:** Any homeowner in good standing may run for an open seat at the November Annual Meeting [0.1.1]. Nomination notices go out to all residents beforehand [0.1.1].
+* **Join a Committee:** Share your skills with the ACC or Social Committee.
+* **Stay Active:** Check the Data Room for minutes and financials, attend meetings, and cast your ballot to help reach quorum.
+
+## Relevant Documents
+
+<div data-relevant-folder=""></div>
