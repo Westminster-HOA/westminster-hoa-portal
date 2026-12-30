@@ -220,6 +220,33 @@ test("aggregates annual electricity spend from public financial transactions", a
   assert.doesNotMatch(payload.results[0].text, /999|Republic/);
 });
 
+test("aggregates annual internet spend without including unrelated utilities", async () => {
+  const env = bindings();
+  env.AI.run = async () => ({ data: [[0.1, 0.2]] });
+  env.VECTORIZE.query = async () => ({ matches: [] });
+  env.PORTAL.fetch = async request => request.url.endsWith("/financials_live.json")
+    ? Response.json({
+      as_of_date: "2026-12-29",
+      transactions: [
+        { date: "2026-01-01", merchant: "AT&T", category: "Utilities", amount: 60 },
+        { date: "2026-02-01", merchant: "Spectrum", category: "Internet", amount: 90 },
+        { date: "2026-03-01", merchant: "Georgia Power", category: "Utilities", amount: 1000 }
+      ]
+    })
+    : Response.json({ items: [] });
+  const response = await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: JSON.stringify({
+      query: "How much did we spend on internet this year?",
+      profile: "chat"
+    })
+  }), env);
+  const payload = await response.json();
+  assert.equal(payload.results[0].title, "Internet spending in 2026");
+  assert.match(payload.results[0].text, /\$150\.00/);
+  assert.doesNotMatch(payload.results[0].text, /Georgia Power/);
+});
+
 test("vector sync remains authenticated", async () => {
   const response = await worker.fetch(new Request("https://retrieval.example/sync", {
     method: "POST",

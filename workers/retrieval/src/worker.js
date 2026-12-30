@@ -275,15 +275,15 @@ async function financialSearchCandidates(response, portalOrigin, query) {
 
 function financialAggregation(financials, query, portalOrigin) {
   const normalized = String(query || "").toLowerCase();
-  if (!/(spend|spent|cost|total|how much)/.test(normalized) ||
-      !/(electricity|electric|power)/.test(normalized)) return null;
+  if (!/(spend|spent|cost|total|how much|expenses?)/.test(normalized)) return null;
   const explicitYear = normalized.match(/\b(20\d{2})\b/)?.[1];
   const year = explicitYear || financials.as_of_date?.slice(0, 4);
   if (!year) return null;
+  const intent = financialIntent(normalized);
+  if (!intent) return null;
   const transactions = (financials.transactions || []).filter(transaction =>
     transaction.date?.startsWith(year) &&
-    (/georgia power/i.test(transaction.merchant || "") ||
-      /(electric|power)/i.test(transaction.category || ""))
+    intent.matches.test(`${transaction.merchant || ""} ${transaction.category || ""}`)
   );
   if (!transactions.length) return null;
   const total = transactions.reduce((sum, transaction) => sum + Number(transaction.amount || 0), 0);
@@ -302,12 +302,40 @@ function financialAggregation(financials, query, portalOrigin) {
     maximumFractionDigits: 2
   });
   return {
-    title: `Electricity spending in ${year}`,
+    title: `${intent.label} spending in ${year}`,
     url: `${portalOrigin}/financials_live.json`,
-    text: `The public financial snapshot records $${formatted} in electricity spending for ${year} across ${transactions.length} transactions. ${breakdown}.`,
+    text: `The public financial snapshot records $${formatted} in ${intent.label.toLowerCase()} spending for ${year} across ${transactions.length} transactions. ${breakdown}.`,
     source: "Public Financial Aggregation",
     shardScore: 100
   };
+}
+
+function financialIntent(query) {
+  if (/(internet|broadband|spectrum|at&t|\batt\b)/.test(query)) {
+    return { label: "Internet", matches: /(spectrum|at&t|\batt\b|internet|broadband)/i };
+  }
+  if (/(electricity|electric|power)/.test(query)) {
+    return { label: "Electricity", matches: /(georgia power|electric|power)/i };
+  }
+  if (/(landscap|lawn|grounds|scenic)/.test(query)) {
+    return { label: "Landscaping", matches: /(landscap|lawn|grounds|scenic)/i };
+  }
+  if (/(pool|swim)/.test(query)) {
+    return { label: "Pool", matches: /(pool|swim)/i };
+  }
+  if (/insurance/.test(query)) {
+    return { label: "Insurance", matches: /insurance/i };
+  }
+  if (/(legal|attorney|law)/.test(query)) {
+    return { label: "Legal", matches: /(legal|attorney|\blaw\b)/i };
+  }
+  if (/(security|camera|surveillance)/.test(query)) {
+    return { label: "Security", matches: /(security|camera|surveillance)/i };
+  }
+  if (/(tennis)/.test(query)) {
+    return { label: "Tennis", matches: /tennis/i };
+  }
+  return null;
 }
 
 async function getSearchChunk(env, id) {
