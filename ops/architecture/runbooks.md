@@ -66,6 +66,10 @@ CHECKLY_API_KEY=... node ops/monitoring/import-checkly.mjs
 CHECKLY_API_KEY=... node ops/monitoring/set-checkly-state.mjs --activate
 ```
 
+Portal and Data Room Cloudflare Workers Builds must remain disabled. If either
+`/ready` reports `version: "unknown"`, an unreviewed direct build has replaced
+the reviewed release and blocks production acceptance.
+
 ## Operator handoff checklist
 
 - Confirm access to GitHub org and Cloudflare account.
@@ -74,6 +78,7 @@ CHECKLY_API_KEY=... node ops/monitoring/set-checkly-state.mjs --activate
 - Confirm `rag.westminsterhoa.com` and MCP readiness.
 - Confirm current Vectorize cache and last sync.
 - Confirm Checkly active.
+- Confirm Portal and Data Room Cloudflare Workers Builds are disabled.
 - Confirm Amazon access request/Alexa add-on status.
 - Confirm no production secret is in source or session storage.
 - Confirm remaining website content changes are separate from infrastructure.

@@ -60,9 +60,18 @@ tool responses, or browser storage.
   seven-day stale fallback.
 - Checkly target: approximately 1,020 API runs/month, below 10,000.
 
+## Quota-control interpretation
+
+AI and Directory counters currently use KV read-then-write reservation. They
+are bounded best-effort free-tier controls, not linearizable distributed locks.
+The AI path fails closed to deterministic search when counters indicate quota
+exhaustion; concurrent-request races must be considered before describing the
+controls as a hard distributed quota.
+
 ## Security review checklist
 
 - No secrets in newly generated OCR text; credential-like strings are redacted.
+- Complete published OCR/index corpus passed the credential-pattern scan.
 - No private Directory data in Retrieval or MCP bindings.
 - No OAuth token in query strings.
 - No write/payment/approval tools in MCP.

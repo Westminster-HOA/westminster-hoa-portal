@@ -15,6 +15,9 @@
     { "binding": "EVENTS", "service": "westminster-hoa-events" },
     { "binding": "WEATHER", "service": "westminster-hoa-weather" }
   ],
+  "vars": {
+    "PORTAL_ORIGIN": "https://westminsterhoa.com"
+  },
   "routes": [
     { "pattern": "rag.westminsterhoa.com", "custom_domain": true }
   ],

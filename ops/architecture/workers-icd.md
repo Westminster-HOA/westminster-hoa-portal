@@ -8,6 +8,13 @@
   `AI`
 - Outputs: static site, `/api/chat`, `/health`, `/ready`
 - Readiness requires assets, Data Room, Directory, and Retrieval.
+- Readiness response:
+  `{ service, environment, version, status, checks }`; `version` must equal the
+  reviewed release SHA.
+- `/api/chat` returns synthesized `ai`, authoritative financial `aggregation`,
+  or deterministic `search` mode through `X-Assistant-Mode`. AI quota
+  exhaustion remains HTTP 200 and sets `X-Assistant-Mode: search` plus
+  `X-Assistant-Fallback: budget`.
 
 ## Retrieval
 
@@ -21,6 +28,8 @@
   `Westminster-HOA/westminster-hoa-data-room`, `main`, workflow name
   `Sync Data Room Vector Search`, audience `westminster-vectorize`.
 - Production health: `https://rag.westminsterhoa.com/ready`
+- `/sync` accepts either a raw array of at most four chunk objects for upsert or
+  `{ deleteIds: string[] }` for deletion; mixed requests are not accepted.
 
 ## Public MCP
 
@@ -35,6 +44,7 @@
   - `list_public_events`
   - `get_weather`
   - `list_public_capabilities`
+- `get_public_document` accepts `{ "url": "<canonical Data Room URL>" }`.
 - Bindings: `RETRIEVAL`, `PORTAL`, `DATA_ROOM`, `EVENTS`, `WEATHER`,
   `OAUTH_CODES`
 - OAuth is dormant until Alexa client secrets/redirect URIs are configured.
@@ -56,6 +66,8 @@
 - Bindings/secrets: `DIRECTORY_PASSWORD`, Zoho OAuth credentials, KV rate
   limiter.
 - Authentication: short-lived HttpOnly/Secure/SameSite=Strict signed cookie.
+- Production CORS accepts the apex site, `www` site, and the preview Worker
+  origin; unrelated origins are rejected.
 - Output is password-gated and excluded from RAG/MCP.
 
 ## Events

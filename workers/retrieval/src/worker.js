@@ -459,6 +459,9 @@ function validOrigin(value, env) {
     const allowed = new Set([
       env.PORTAL_ORIGIN,
       PORTAL_ORIGIN,
+      "https://westminsterhoa.com",
+      "https://www.westminsterhoa.com",
+      "https://westminster-hoa-portal.westminster-hoa.workers.dev",
       "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev"
     ].filter(Boolean));
     return url.protocol === "https:" && allowed.has(url.origin) ? url.origin : null;

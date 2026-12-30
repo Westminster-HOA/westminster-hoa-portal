@@ -80,6 +80,7 @@ jobs:
       - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=portal --version=${GITHUB_SHA}
       - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=mcp --version=${GITHUB_SHA}
       - run: node ops/scripts/smoke-workers.mjs --environment=staging --service=retrieval --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-contracts.mjs --environment=staging --version=${GITHUB_SHA}
 
   promote:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -137,3 +138,4 @@ jobs:
       - run: node ops/scripts/smoke-workers.mjs --environment=production --service=portal --version=${GITHUB_SHA}
       - run: node ops/scripts/smoke-workers.mjs --environment=production --service=mcp --version=${GITHUB_SHA}
       - run: node ops/scripts/smoke-workers.mjs --environment=production --service=retrieval --version=${GITHUB_SHA}
+      - run: node ops/scripts/smoke-contracts.mjs --environment=production --version=${GITHUB_SHA}

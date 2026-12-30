@@ -409,6 +409,38 @@ test("directory unlocks live records from the published Zoho worksheet", async t
   }]);
 });
 
+test("directory accepts canonical cutover origins but rejects unrelated sites", async () => {
+  const env = {
+    DIRECTORY_PASSWORD: "community-password",
+    PUBLIC_ORIGIN: "https://westminsterhoa.com",
+    PUBLIC_ORIGINS: "https://www.westminsterhoa.com,https://westminster-hoa-portal.westminster-hoa.workers.dev"
+  };
+  for (const origin of [
+    "https://westminsterhoa.com",
+    "https://www.westminsterhoa.com",
+    "https://westminster-hoa-portal.westminster-hoa.workers.dev"
+  ]) {
+    const response = await handleDirectoryRequest(new Request(
+      "https://directory.example/api/directory",
+      {
+        method: "POST",
+        headers: { Origin: origin },
+        body: JSON.stringify({ password: "__invalid_contract_canary__" })
+      }
+    ), env);
+    assert.equal(response.status, 401);
+  }
+  const rejected = await handleDirectoryRequest(new Request(
+    "https://directory.example/api/directory",
+    {
+      method: "POST",
+      headers: { Origin: "https://attacker.example" },
+      body: JSON.stringify({ password: "__invalid_contract_canary__" })
+    }
+  ), env);
+  assert.equal(rejected.status, 403);
+});
+
 test("event collector normalizes and deduplicates upcoming local events", () => {
   const source = {
     id: "milton",

@@ -5,8 +5,17 @@ export async function handleDirectoryRequest(request, env) {
 
   try {
     const origin = request.headers.get("Origin");
-    const allowedOrigin = new URL(env.PUBLIC_ORIGIN || "https://westminster-hoa-portal.westminster-hoa.workers.dev").origin;
-    if (origin && origin !== allowedOrigin) {
+    const allowedOrigins = new Set(
+      [
+        env.PUBLIC_ORIGIN,
+        ...(String(env.PUBLIC_ORIGINS || "").split(",")),
+        "https://westminster-hoa-portal.westminster-hoa.workers.dev"
+      ]
+        .map(value => String(value || "").trim())
+        .filter(Boolean)
+        .map(value => new URL(value).origin)
+    );
+    if (origin && !allowedOrigins.has(origin)) {
       return Response.json({ error: "Origin not allowed." }, { status: 403 });
     }
     const body = await request.json().catch(() => ({}));

@@ -131,6 +131,9 @@ service inventories in this short operations overview.
 - Major framework upgrade: dedicated staging review.
 - Production-only deploys from `main`: disabled in favor of the reviewed release
   workflow.
+- Portal and Data Room Cloudflare Workers Builds: disabled. A `/ready` response
+  with `version: "unknown"` indicates an unreviewed direct deployment and blocks
+  production acceptance.
 - Drive sync: deploys only after it changes or when manually requested.
 
 ## Rollback
