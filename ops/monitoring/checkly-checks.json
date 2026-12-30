@@ -60,7 +60,7 @@
     },
     {
       "name": "WHOA Production - Retrieval ready",
-      "url": "https://westminster-hoa-retrieval.westminster-hoa.workers.dev/ready",
+      "url": "https://rag.westminsterhoa.com/ready",
       "frequency": 360,
       "tags": ["whoa", "production", "retrieval"]
     }
