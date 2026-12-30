@@ -8,12 +8,6 @@ title: CC&Rs
 
 > **AI-generated consolidated transcription.** This page combines the 1995 Declaration with the recorded 2000 and 2012 amendments. Although prepared to be highly accurate, AI transcription can contain errors. Readers should always confirm the text against the recorded original and both recorded amendments in **Relevant Documents** below. The recorded instruments control if any difference exists.
 
-## Amended and Restated transcription
-
-This text consolidates the 1995 Declaration with the First Amendment recorded
-in 2000 and the Second Amendment recorded in 2012. Deleted and superseded
-language is omitted.
-
 ﻿RETURN TO:
 
 Randolph A. Marks, Esq.
@@ -44,9 +38,7 @@ WHEREAS, the Declarant desires to enhance the value and provide for the uniform 
 
 NOW, THEREFORE, the Declarant hereby declares that the Submitted Property and such portions of the "Annexation Property" (as hereinafter defined) as the Declarant hereby elects from time to time to make subject hereto, shall be held, conveyed, encumbered, used, occupied and improved subject to the following covenants, restrictions and easements, all of which are in furtherance of a plan for subdivision, improvement and sale of real property and are established for the purpose of enhancing the value, desirability and attractiveness of the real property and every part thereof. The covenants, restrictions and easements set forth herein shall run with the land and shall be binding on all parties having or acquiring any right, title or interest therein or thereto, and shall, subject to the limitations herein provided, inure to the benefit of each "Owner" (as hereinafter defined), his heirs, successors and assigns.
 
-## Article I
-
-### Definitions
+## Article I — Definitions
 
 The name of the subdivision is Westminster at Crabapple, which is a residential property owners' development and which hereby submits to the Georgia Property Owners' Association Act, O.C.G.A. Section 44-3-220, et seq. (Michie 1982), as may be amended (the "Act").
 
@@ -100,9 +92,7 @@ The following terms, when used herein, shall have the meaning ascribed thereto b
 
 1.24 "Subdivision" means the Submitted Property.
 
-## Article II
-
-### Common Property
+## Article II — Common Property
 
 2.1 Conveyance of Common Property.
 
@@ -132,9 +122,7 @@ If any buildings or other improvements initially constructed by the Declarant, o
 
 Any Owner may delegate to the members of his family or his tenants who reside on a Lot, in accordance with the Bylaws, his right to use and enjoy the Common Property.
 
-## Article III
-
-### The Association
+## Article III — The Association
 
 3.1 Purposes, Powers and Duties of The Association. The Association has been formed as a non-profit corporation for the sole purpose of performing certain functions for the common good and general welfare of the inhabitants of the Subdivision. To the extent necessary to carry out such purpose, the Association: (a) shall have all of the powers of a corporation organized under the Georgia Nonprofit Corporation Code; and (b) shall have the power and duty to exercise all of the rights, powers and privileges and to perform all of the duties and obligations of the Association as set forth in this Declaration.
 
@@ -152,9 +140,7 @@ The Board shall also have the power to impose reasonable fines, which shall cons
 
 3.7 Voting Procedures. The procedures for the election of Directors of the Association and the resolution of such other issues as may be brought before the Owners shall be governed by this Declaration, the Georgia Nonprofit Corporation Code, the Articles and the Bylaws.
 
-## Article IV
-
-### Assessments
+## Article IV — Assessments
 
 4.1 Covenant for Assessment and Creation of Lien and Personal Obligation. Each Owner, jointly and severally, for himself, his heirs, legal representatives, successors and assigns, by acceptance
 
@@ -202,9 +188,7 @@ In addition to the annual Assessments authorized by this Article IV, the Associa
 
 4.9 Statement of Account. Any Owner, Mortgagee, or a Person having executed a contract for the purchase of a Lot, or a lender considering a loan to be secured by a Lot, shall be entitled, upon written request, to a statement from the Association setting forth the amount of assessments due and unpaid, including any late charges, interest, fines, or other charges against such Lot. The Association shall respond in writing within five (5) business days of receipt of the request for a statement; provided, however, the Association may require the payment of a fee, not exceeding ten ($10.00) dollars or such higher amount as may be authorized under the Act, as a prerequisite to the issuance of such a statement. Such written statement shall be binding on the Association as to the amount of assessments due on the Lot as of the date specified therein. The Association may require an additional fee not to exceed twenty five ($25.00) dollars if the Association provides a copy of the Declaration and Bylaws to any such Person in connection with a closing or otherwise upon request.
 
-## Article V
-
-### Architectural Control
+## Article V — Architectural Control
 
 5.1 Architectural Control Committee Creation and Composition.
 
@@ -258,9 +242,7 @@ incurred, may be assessed against such Lot. Furthermore, the Board shall have th
 
 5.15 No Waiver of Future Approvals. Each Owner acknowledges that the members of the Board and the ACC will change from time to time and that interpretation, application and enforcement of the architectural standards may vary accordingly. The approval of either the Board or the ACC of any proposals, plans and specifications or drawings for any work done or proposed, or in connection with any other matter requiring the approval of the Board or the ACC, shall not constitute a waiver of any right to withhold approval or consent as to any similar proposals, plans and specifications, drawings, or matters whatever subsequently or additionally submitted for approval or consent.
 
-## Article VI
-
-### General Covenants And Restrictions
+## Article VI — General Covenants and Restrictions
 
 6.1 Residential Use of the Property. Each Lot shall be used for residential purposes only, and no trade or business of any kind may be conducted in or from a Lot, except that the Owner or Occupant residing in a dwelling on a Lot may conduct such ancillary business activities within the dwelling so long as:
 
@@ -374,9 +356,7 @@ Neither the Association nor any officer or agent thereof shall be liable to any 
 
 6.31 Garages. No garage shall be altered or converted in any way, including conversion into living space, without prior approval of the Architectural Control Committee as provided in Article V of this Declaration; provided, however, that all garage conversions in existence at the time of the adoption of this Declaration, and made in compliance with all of the terms of the Original Declaration, shall not constitute a violation of this requirement. This provision shall be in addition to the terms of Section 6.6 hereof.
 
-## Article VII
-
-### Easements, Zoning And Other Restrictions
+## Article VII — Easements, Zoning and Other Restrictions
 
 7.1 Easements.
 
@@ -400,9 +380,7 @@ Neither the Association nor any officer or agent thereof shall be liable to any 
 
 7.3 Zoning and Private Restrictions. None of the covenants, restrictions or easements created or imposed by this Declaration shall be construed as permitting any action prohibited by applicable zoning laws, or by the laws, rules or regulations of any governmental body. In the event of any conflict between such laws, rules or regulations and the covenants, restrictions and easements created or imposed by this Declaration, the most restrictive provision shall govern and control.
 
-## Article VIII
-
-### Enforcement
+## Article VIII — Enforcement
 
 8.1 Right of Enforcement. This Declaration and the Restrictions contained herein shall inure to the benefit of and shall be enforceable by: (a) the Declarant so long as it is an Owner; (b) the Association; and (c) each Owner, his legal representatives, heirs, successors and assigns.
 
@@ -430,9 +408,7 @@ Neither the Association nor any officer or agent thereof shall be liable to any 
 
 (b) Hearing. If a written request for hearing is received from the violator within ten (10) days of the date of the violation notice provided above, then the Board shall schedule and hold in executive session a hearing affording the violator a reasonable opportunity to be heard. The minutes of the meeting shall contain a written statement of the results of the hearing. The Board may establish rules of conduct for such hearing, which may include limits on time and on the number of participants who may be present at one time. Failure to request a timely hearing as provided herein shall result in loss of the right to challenge and request reconsideration of the fines.
 
-## Article IX
-
-### Duration And Amendment
+## Article IX — Duration and Amendment
 
 9.1 Duration. The covenants and restrictions of this Declaration shall run with and bind the Subdivision perpetually to the extent provided in the Act.
 
@@ -448,17 +424,13 @@ hereto within one (1) year of the recording thereof in the Fulton County, Georgi
 
 9.4 New Purchaser Initiation Assessment. Effective on the date of the recording of this Second Amendment, upon the purchase and sale of a Lot by an Owner, there shall be a specific assessment in the amount of five hundred twenty-five dollars ($525) for the Lot (the “New Purchaser Initiation Assessment’); provided such assessment shall not apply to a conveyance by an Owner to a lender by mortgage, deed to secure debt, or deed in lieu of foreclosure or where a spouse or joint owner acquires title from another spouse or joint owner nor shall it apply to the holder of any mortgage on a Lot who becomes the owner of the Lot through foreclosure or any other means pursuant to the satisfaction of the indebtedness secured by such mortgage. The New Purchaser Initiation Assessment shall be payable to the Association by the new Owner obtaining title to said Lot by such purchase and shall be due and payable at the closing of the sale of the Lot. The New Purchaser Initiation Assessment shall be a part of the continuing charge and lien against such Lot, and be a personal obligation of the new Owner of such Lot, until paid and is in addition to any other assessments provided for in the Declaration.
 
-## Article X
-
-### Annexation
+## Article X — Annexation
 
 [The operative unilateral-annexation provisions numbered 10.1.1 and 10.1.2 were deleted by the 2000 First Amendment.]
 
 10.2 Other Annexation. Subject to the consent of the owner thereof and the consent of the Declarant, so long as the Declarant has an option to subject additional property to this Declaration as provided above, upon the affirmative vote of the Owners of a Two-Thirds Vote, the Association may annex other real property to the provisions of this Declaration and the jurisdiction of the Association by filing for record in the office of the Clerk of the Superior Court of the county in which the property to be annexed is located a Supplementary Declaration describing the property being annexed. Any such Supplementary Declaration shall be signed by the President and Secretary of the Association, and any such annexation shall be effective upon the filing for record of such Supplementary Declaration, unless otherwise provided therein.
 
-## Article XI
-
-### Miscellaneous
+## Article XI — Miscellaneous
 
 11.1 Rights of First Mortgagees.
 
