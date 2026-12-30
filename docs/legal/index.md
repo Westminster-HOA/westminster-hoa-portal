@@ -15,7 +15,9 @@ title: Legal Notices & Disclosures
 
 ## Site Policies
 
-- [Privacy & Cookie Policy](privacy.md)
+- [Privacy Policy](privacy.md)
+- [Cookie Policy](cookies.md)
+- [HOA Wireless Internet Terms of Use](wireless-internet.md)
 - [Terms of Use](terms.md)
 
 ## Photo Credits

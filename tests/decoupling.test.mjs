@@ -60,6 +60,20 @@ custom_dir = "overrides"
   }
 });
 
+test("homepage hero provides smaller responsive WebP variants", () => {
+  const source = fs.readFileSync(new URL("../docs/index.md", import.meta.url), "utf8");
+  const imageDir = fileURLToPath(new URL("../docs/assets/images/", import.meta.url));
+  assert.match(source, /Landing-cinematic-480\.webp 480w/);
+  assert.match(source, /Landing-cinematic-768\.webp 768w/);
+  assert.match(source, /sizes="100vw"/);
+  for (const width of [480, 768]) {
+    const variant = path.join(imageDir, `Landing-cinematic-${width}.webp`);
+    const original = path.join(imageDir, "Landing-cinematic.webp");
+    assert.ok(fs.existsSync(variant));
+    assert.ok(fs.statSync(variant).size < fs.statSync(original).size);
+  }
+});
+
 test("every interior page has a configurable relevant documents widget at the bottom", () => {
   const nav = fs.readFileSync(new URL("../zensical.toml", import.meta.url), "utf8");
   const pages = [...nav.matchAll(/"([^"]+\.md)"/g)]
