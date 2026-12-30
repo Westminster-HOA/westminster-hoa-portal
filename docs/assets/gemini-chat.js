@@ -75,6 +75,11 @@
     input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
   }
 
+  function appendConversationMessage(role, text) {
+    messages.push({ role, text });
+    if (messages.length > 12) messages.splice(0, messages.length - 12);
+  }
+
   input.addEventListener("input", resizeInput);
   input.addEventListener("keydown", event => {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -90,7 +95,7 @@
     input.value = "";
     resizeInput();
     addMessage("user", text);
-    messages.push({ role: "user", text });
+    appendConversationMessage("user", text);
     submit.disabled = true;
     const pending = document.createElement("div");
     pending.className = "gemini-message gemini-message-ai";
@@ -109,7 +114,7 @@
       }
       pending.remove();
       addMessage("ai", payload.text);
-      messages.push({ role: "ai", text: payload.text });
+      appendConversationMessage("ai", payload.text);
     } catch (error) {
       pending.remove();
       addMessage("ai", error.message || "The assistant is temporarily unavailable.");

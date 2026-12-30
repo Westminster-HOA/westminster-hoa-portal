@@ -258,6 +258,21 @@ test("chat uses deterministic search without Workers AI and rejects oversized co
   });
   assert.equal(searchOnly.status, 200);
   assert.match((await searchOnly.json()).text, /I found these public HOA resources/);
+  const longConversation = await onRequestPost({
+    request: new Request("https://portal.example/api/chat", {
+      method: "POST",
+      body: JSON.stringify({
+        messages: Array.from({ length: 13 }, (_, index) => ({
+          role: index % 2 ? "ai" : "user",
+          text: index === 12 ? "hello" : `turn ${index}`
+        }))
+      })
+    }),
+    env: {
+      RETRIEVAL: { fetch: async () => Response.json({ terms: ["hello"], results: [] }) }
+    }
+  });
+  assert.equal(longConversation.status, 200);
   const oversized = await onRequestPost({
     request: new Request("https://portal.example/api/chat", {
       method: "POST",

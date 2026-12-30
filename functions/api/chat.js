@@ -8,9 +8,10 @@ export async function onRequestPost(context) {
     const body = JSON.parse(rawBody);
     const messages = body.messages;
     const channel = body.channel === "alexa" ? "alexa" : "web";
-    if (!Array.isArray(messages) || messages.length < 1 || messages.length > 12) {
+    if (!Array.isArray(messages) || messages.length < 1 || messages.length > 50) {
       return Response.json({ error: "Invalid conversation." }, { status: 400 });
     }
+    const recentMessages = messages.slice(-12);
     const lastUserMessage = String(messages[messages.length - 1]?.text || "").trim();
     if (!lastUserMessage) return Response.json({ error: "Empty message" }, { status: 400 });
     if (lastUserMessage.length > 4_000) {
@@ -70,7 +71,7 @@ ${channel === "alexa" ? "Respond for speech in no more than 50 words. Do not use
 
 Context:
 ${contextText || "No matching public HOA records were found."}`;
-    const conversation = messages.map(message => {
+    const conversation = recentMessages.map(message => {
       const text = String(message?.text || "").trim();
       if (!text || text.length > 4_000) throw new Error("Invalid conversation message.");
       return { role: message.role === "ai" ? "assistant" : "user", content: text };
