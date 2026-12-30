@@ -716,15 +716,30 @@ html.is-homepage .md-main__inner {
   align-items: center;
   justify-content: space-between;
   text-align: left;
-  background-image:
-    linear-gradient(180deg, rgba(5, 10, 16, 0.2) 0%, rgba(5, 10, 16, 0.08) 34%, rgba(5, 10, 16, 0.77) 100%),
-    linear-gradient(90deg, rgba(4, 9, 15, 0.28), transparent 62%),
-    url("/assets/images/Landing-cinematic.webp") !important;
-  background-size: cover !important;
-  background-position: var(--wm-monument-x) var(--wm-monument-y) !important;
-  background-repeat: no-repeat !important;
+  background: #0b1a22;
   color: #ffffff;
   isolation: isolate;
+}
+
+.md-typeset .wm-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--wm-monument-x) var(--wm-monument-y);
+}
+
+.wm-full-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(5, 10, 16, 0.2) 0%, rgba(5, 10, 16, 0.08) 34%, rgba(5, 10, 16, 0.77) 100%),
+    linear-gradient(90deg, rgba(4, 9, 15, 0.28), transparent 62%);
+  content: "";
+  pointer-events: none;
 }
 
 .wm-full-hero::after {
@@ -955,6 +970,7 @@ html.is-homepage .md-main__inner {
 .wm-card-desc {
   max-width: none;
   margin-top: 0.45rem;
+  padding-right: 48px;
   font-size: 0.68rem;
   line-height: 1.4;
   color: #5d6865;
@@ -963,7 +979,7 @@ html.is-homepage .md-main__inner {
 
 .wm-card-arrow {
   position: absolute;
-  top: 18px;
+  bottom: 18px;
   right: 22px;
   display: grid;
   width: 30px;
@@ -1036,7 +1052,10 @@ html.is-homepage .md-main__inner {
   .wm-full-hero {
     min-height: 100svh;
     padding: 8rem 1.25rem 1.5rem;
-    background-position: 51% center !important;
+  }
+
+  .md-typeset .wm-hero-image {
+    object-position: 51% center;
   }
 
   .wm-hero-copy,
@@ -1119,7 +1138,7 @@ html.is-homepage .md-main__inner {
   }
 
   .wm-card-arrow {
-    top: 1rem;
+    bottom: 1rem;
     right: 1rem;
     width: 26px;
     height: 26px;
@@ -1155,7 +1174,7 @@ html.is-homepage .md-main__inner {
   }
 
   .wm-card-arrow {
-    top: 0.8rem;
+    bottom: 0.8rem;
     right: 0.8rem;
   }
 

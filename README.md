@@ -101,6 +101,13 @@ self-hosted from Fontsource and licensed under OFL in `OFL-Abril-Fatface.txt`.
 Keep all referenced files when updating fonts;
 the site makes no runtime requests to an external font provider.
 
+The HTML preloads IBM Plex Sans 400 on every page and 500/700 on the homepage,
+where navigation and card labels use those weights. This lets the browser
+discover the visible fonts without waiting for CSS. Keep `crossorigin` on
+font preloads so the font requests reuse them. Native search still loads its
+index through Zensical; do not add a fetch preload for `search.json`, because
+the theme's blob request cannot reuse it.
+
 The four card icons use Juicy Fish's outline designs: location pin, pencil,
 two people, and folder. Preserve the corresponding Legal-page credits when
 replacing their WebP assets.

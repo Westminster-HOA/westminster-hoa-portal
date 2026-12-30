@@ -29,6 +29,34 @@ test("builds without archive input and removes documents from old combined outpu
   }
 });
 
+test("preloads homepage font weights without preloading the native blob search request", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "hoa-font-preload-test-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "docs"));
+  fs.writeFileSync(path.join(root, "docs/index.md"), "---\nis_homepage: true\n---\n# Home");
+  fs.writeFileSync(path.join(root, "docs/example.md"), "# Example");
+  fs.cpSync(new URL("../overrides", import.meta.url), path.join(root, "overrides"), { recursive: true });
+  fs.writeFileSync(path.join(root, "zensical.toml"), `
+[project]
+site_name = "Font preload fixture"
+nav = [{ "Home" = "index.md" }, { "Example" = "example.md" }]
+[project.theme]
+custom_dir = "overrides"
+`);
+  buildPortal({ projectDir: root });
+  const home = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
+  const interior = fs.readFileSync(path.join(root, "site/example/index.html"), "utf8");
+  for (const html of [home, interior]) {
+    assert.match(html, /<link rel="preload" href="\/images\/fonts\/ibm-plex-sans-400-normal\.woff2" as="font" type="font\/woff2" crossorigin>/);
+    assert.doesNotMatch(html, /<link[^>]*rel="preload"[^>]*href="[^"]*search\.json"/);
+  }
+  for (const weight of [500, 700]) {
+    const preload = new RegExp(`<link rel="preload" href="/images/fonts/ibm-plex-sans-${weight}-normal\\.woff2" as="font" type="font/woff2" crossorigin>`);
+    assert.match(home, preload);
+    assert.doesNotMatch(interior, preload);
+  }
+});
+
 test("every interior page has a configurable relevant documents widget at the bottom", () => {
   const nav = fs.readFileSync(new URL("../zensical.toml", import.meta.url), "utf8");
   const pages = [...nav.matchAll(/"([^"]+\.md)"/g)]

@@ -5,6 +5,7 @@ description: Westminster at Crabapple homeowner portal for architectural request
 ---
 
 <div class="wm-full-hero">
+  <img class="wm-hero-image" src="assets/images/Landing-cinematic.webp" width="1152" height="768" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
   <div class="wm-hero-clouds" aria-hidden="true"></div>
   <div class="wm-hero-copy">
     <h1>Westminster at <em>Crabapple.</em></h1>
