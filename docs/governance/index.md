@@ -58,7 +58,3 @@ Our five directors serve staggered 1- or 2-year terms and hold equal votes on Bo
 * **Run for the Board:** Any homeowner in good standing may run for an open seat at the November Annual Meeting [0.1.1]. Nomination notices go out to all residents beforehand [0.1.1].
 * **Join a Committee:** Share your skills with the ACC or Social Committee.
 * **Stay Active:** Check the Data Room for minutes and financials, attend meetings, and cast your ballot to help reach quorum.
-
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
