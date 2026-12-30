@@ -8,7 +8,7 @@ hide:
 
 # Add or Update Resident Listing
 
-Use this form to be added to the Westminster directory and community communications.
+Use this form to add or update your household in the Westminster directory and community communications. Enter the current information that should replace any previous listing.
 
 <form id="resident-listing-form" class="resident-listing-form">
   <div class="resident-listing-grid">

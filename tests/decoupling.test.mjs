@@ -453,6 +453,44 @@ test("resident listing rejects invalid or unverified submissions before calling 
   ]);
 });
 
+test("resident listing accepts the pre-cutover Workers preview hostname", async t => {
+  let callCount = 0;
+  t.mock.method(globalThis, "fetch", async url => {
+    callCount += 1;
+    if (callCount === 1) {
+      return Response.json({
+        success: true,
+        action: "resident_listing",
+        hostname: "westminster-hoa-portal.westminster-hoa.workers.dev"
+      });
+    }
+    return callCount === 2
+      ? Response.json({ access_token: "zoho-access" })
+      : Response.json({ status: "success", data: { id: "record-1" } }, { status: 201 });
+  });
+  const response = await handleResidentListingRequest(
+    new Request("https://westminster-hoa-portal.westminster-hoa.workers.dev/api/resident-listing", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        firstName: "Test",
+        lastName: "Resident",
+        phone: "7705550100",
+        email: "resident@example.test",
+        turnstileToken: "turnstile-token"
+      })
+    }),
+    {
+      TURNSTILE_SECRET: "turnstile-secret",
+      ZOHO_FORMS_CLIENT_ID: "zoho-client",
+      ZOHO_FORMS_CLIENT_SECRET: "zoho-secret",
+      ZOHO_FORMS_REFRESH_TOKEN: "zoho-refresh"
+    }
+  );
+  assert.equal(response.status, 200);
+  assert.equal(callCount, 3);
+});
+
 test("directory unlocks live records from the published Zoho worksheet", async t => {
   let requestCount = 0;
   t.mock.method(globalThis, "fetch", async (url, options) => {

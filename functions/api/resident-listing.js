@@ -9,7 +9,11 @@ const STREET_NAMES = new Set([
 ]);
 const EXPECTED_HOSTNAMES = new Set([
   "westminsterhoa.com",
-  "www.westminsterhoa.com"
+  "www.westminsterhoa.com",
+  "westminster-hoa-portal.westminster-hoa.workers.dev",
+  "westminster-hoa-portal-staging.westminster-hoa.workers.dev",
+  "localhost",
+  "127.0.0.1"
 ]);
 
 export async function handleResidentListingRequest(request, env) {
