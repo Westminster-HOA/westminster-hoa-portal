@@ -46,7 +46,7 @@ description: Westminster at Crabapple homeowner portal for architectural request
           <div class="wm-card-label">Events</div>
           <div class="wm-card-title">Community Events</div>
         </div>
-        <div class="wm-card-desc">Stay informed about upcoming events, meetings, and neighborhood news.</div>
+        <div class="wm-card-desc">Stay informed about upcoming events and meetings.</div>
         <span class="wm-card-arrow" aria-hidden="true">→</span>
       </a>
     </div>
