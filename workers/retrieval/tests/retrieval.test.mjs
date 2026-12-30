@@ -100,7 +100,7 @@ test("MCP profile federates semantic documents, portal, events, and weather", as
   const payload = await response.json();
   assert.equal(payload.query, "dues");
   assert.deepEqual(payload.results.map(result => result.title), ["Dues policy", "Pool dues"]);
-  assert.ok(requests.includes("https://westminster-hoa-portal.westminster-hoa.workers.dev/search.json"));
+  assert.ok(requests.includes("https://westminsterhoa.com/search.json"));
 });
 
 test("exact lexical matches avoid query embedding work", async () => {

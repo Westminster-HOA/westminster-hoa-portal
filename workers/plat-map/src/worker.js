@@ -2,7 +2,7 @@
 var HTML = `<!DOCTYPE html>
 <html>
 <head>
-  <link rel="icon" type="image/png" sizes="64x64" href="https://westminster-hoa-portal.westminster-hoa.workers.dev/assets/images/westminster-favicon-black.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="https://westminsterhoa.com/assets/images/westminster-favicon-black.png" />
   <meta charset="utf-8" />
   <title>Westminster at Crabapple \u2014 Interactive Plat Map</title>
   <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
@@ -17,14 +17,14 @@ var HTML = `<!DOCTYPE html>
       font-style: normal;
       font-weight: 400;
       font-display: swap;
-      src: url("https://westminster-hoa-portal.westminster-hoa.workers.dev/images/fonts/ibm-plex-sans-400-normal.woff2?plat-v2") format("woff2");
+      src: url("https://westminsterhoa.com/images/fonts/ibm-plex-sans-400-normal.woff2?plat-v2") format("woff2");
     }
     @font-face {
       font-family: "IBM Plex Sans";
       font-style: normal;
       font-weight: 600;
       font-display: swap;
-      src: url("https://westminster-hoa-portal.westminster-hoa.workers.dev/images/fonts/ibm-plex-sans-500-normal.woff2?plat-v2") format("woff2");
+      src: url("https://westminsterhoa.com/images/fonts/ibm-plex-sans-500-normal.woff2?plat-v2") format("woff2");
     }
     :root {
       --wm-ui-font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

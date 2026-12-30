@@ -2,7 +2,7 @@ import { createMcpHandler } from "agents/mcp/server";
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 
-const PORTAL_ORIGIN = "https://westminster-hoa-portal.westminster-hoa.workers.dev";
+const PORTAL_ORIGIN = "https://westminsterhoa.com";
 const DATA_ROOM_ORIGIN = "https://data.westminsterhoa.com";
 const EVENTS_ORIGIN = "https://events.westminsterhoa.com";
 const WEATHER_ORIGIN = "https://weather.westminsterhoa.com";
