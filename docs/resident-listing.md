@@ -84,7 +84,7 @@ Use this form to add or update your household in the Westminster directory and c
       <input name="wifiConsent" type="checkbox">
       <span>
         <strong>Pool Wi-Fi access</strong>
-        <small>I agree to the <a href="/community/dues/">HOA wireless internet terms</a>.</small>
+        <small>I agree to the <a href="/legal/wireless-internet/">HOA wireless internet terms</a>.</small>
       </span>
     </label>
     <label class="resident-listing-check">
