@@ -104,6 +104,16 @@ html.is-document .md-content__inner h3 {
   letter-spacing: -0.01em;
 }
 
+html.is-document .md-content__inner h3:has(> u) {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+html.is-document .md-content__inner h3 > u {
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+}
+
 html.is-document .md-content__inner h4 {
   font-size: 0.8rem;
 }
