@@ -6,7 +6,7 @@ title: Report a Violation
 
 # Report a Violation
 
-Please review the Westminster at Crabapple Covenants, Conditions, and Restrictions in the [Data Room](/data-room/) before submitting a violation. Malicious, harmful, knowingly incorrect, or abusive reports may result in suspension of the ability to submit future reports.
+Please review the Westminster at Crabapple [Covenants, Conditions, and Restrictions (CC&Rs)](/governance/ccrs/) before submitting a violation. Malicious, harmful, knowingly incorrect, or abusive reports may result in suspension of the ability to submit future reports.
 
 <aside class="acc-request-notice">
   <strong>You may submit anonymously.</strong>
