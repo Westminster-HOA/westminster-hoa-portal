@@ -2,6 +2,18 @@
   "name": "westminster-hoa-portal",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "westminsterhoa.com/*",
+      "zone_name": "westminsterhoa.com"
+    },
+    {
+      "pattern": "www.westminsterhoa.com/*",
+      "zone_name": "westminsterhoa.com"
+    }
+  ],
   "build": {
     "command": "node scripts/build.mjs"
   },
