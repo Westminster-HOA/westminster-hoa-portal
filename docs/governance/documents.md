@@ -13,7 +13,7 @@ title: Governing Documents Overview
 ## The Hierarchy of Authority
 Our association's authority follows a strict legal order. A document or rule lower on the list can clarify a higher document, **but it can never contradict or override it.**
 
-1. **Federal, State, and Local Laws:** Fair housing laws, City of Milton / Fulton County codes, the **Georgia Nonprofit Corporation Code**, the **Georgia Property Owners’ Association Act (POAA)** (if adopted by our Declaration), and the **Georgia Property Owners' Bill of Rights Act (SB 406)** always take top priority.
+1. **Federal, State, and Local Laws:** Fair housing laws, City of Alpharetta / Fulton County codes, the **Georgia Nonprofit Corporation Code**, the **Georgia Property Owners’ Association Act (POAA)** (if adopted by our Declaration), and the **Georgia Property Owners' Bill of Rights Act (SB 406)** always take top priority.
 
 2. **Recorded Plat Maps:** Filed with the county, our plats define property lines, lot boundaries, easements, and shared common areas.
 

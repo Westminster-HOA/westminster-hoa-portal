@@ -72,7 +72,7 @@ Invisible dog fences are pre-approved, but front-yard installations must remain 
 - Planting plan and completion period
 - Utility, drainage, and buffer locations
 - Tree species, diameter, condition, and location
-- Applicable City of Milton arborist or tree-removal approval
+- Applicable City of Alpharetta arborist or tree-removal approval
 - Stream-buffer or recorded-plat information, if applicable
 - Landscape screening plan where it would reduce visual impact
 

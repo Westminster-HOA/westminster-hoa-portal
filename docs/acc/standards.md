@@ -157,7 +157,7 @@ Do not begin work when approval is pending. If the ACC approves a plan with cond
 
 ## Permits & Homeowner Responsibility
 
-ACC approval is not a building permit, engineering certification, safety review, or legal determination. Before work begins, verify all applicable City of Milton and county permits, arborist approvals, zoning requirements, and utility or easement restrictions.
+ACC approval is not a building permit, engineering certification, safety review, or legal determination. Before work begins, verify all applicable City of Alpharetta and county permits, arborist approvals, zoning requirements, and utility or easement restrictions.
 
 The homeowner is responsible for safe design, construction quality, code compliance, contractor performance, and site conditions. The ACC, Board, and Association do not assume liability for defects in approved plans or construction.
 

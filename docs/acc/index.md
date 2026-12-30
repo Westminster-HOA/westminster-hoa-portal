@@ -84,7 +84,7 @@ Do not rely on an informal conversation, text message, contractor statement, or 
 
 ACC approval does not replace:
 
-* City of Milton building, zoning, fence, sign, or tree-removal approval
+* City of Alpharetta building, zoning, fence, sign, or tree-removal approval
 * County requirements
 * Utility or easement consent
 * Stream-buffer or environmental approval
