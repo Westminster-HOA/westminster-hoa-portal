@@ -437,6 +437,24 @@ test("directory unlocks live records from the published Zoho worksheet", async t
   }]);
 });
 
+test("directory session probes do not count as password attempts", async () => {
+  const response = await handleDirectoryRequest(
+    new Request("https://portal.example/api/directory", {
+      method: "POST",
+      body: JSON.stringify({ password: "", resume: true })
+    }),
+    {
+      DIRECTORY_PASSWORD: "community-password",
+      ASSISTANT_USAGE: {
+        get: async () => assert.fail("Session probes must not read rate-limit state"),
+        put: async () => assert.fail("Session probes must not update rate-limit state")
+      }
+    }
+  );
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { error: "Directory session not found." });
+});
+
 test("directory accepts canonical cutover origins but rejects unrelated sites", async () => {
   const env = {
     DIRECTORY_PASSWORD: "community-password",

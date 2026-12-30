@@ -124,7 +124,7 @@ Need to update your contact information or household listing? Submit a request t
     renderRows(allResidents);
   }
 
-  async function unlockDirectory(password) {
+  async function unlockDirectory(password, resume = false) {
     submitBtn.disabled = true;
     submitBtn.textContent = "Verifying...";
     errorBox.classList.add("hidden");
@@ -132,13 +132,15 @@ Need to update your contact information or household listing? Submit a request t
       const response = await fetch("/api/directory", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password, resume }),
         credentials: "same-origin"
       });
       const data = await response.json();
       if (!response.ok) {
-        errorBox.textContent = data.error || "Incorrect password.";
-        errorBox.classList.remove("hidden");
+        if (!resume) {
+          errorBox.textContent = data.error || "Incorrect password.";
+          errorBox.classList.remove("hidden");
+        }
         return;
       }
       passInput.value = "";
@@ -180,7 +182,7 @@ Need to update your contact information or household listing? Submit a request t
     rosterPlaceholder.classList.remove("hidden");
   });
 
-  unlockDirectory("");
+  unlockDirectory("", true);
 })();
 </script>
 ## Relevant Documents

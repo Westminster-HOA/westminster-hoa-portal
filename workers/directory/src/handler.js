@@ -27,15 +27,17 @@ export async function handleDirectoryRequest(request, env) {
         }
       });
     }
-    if (!await allowDirectoryAttempt(request, env)) {
+    const submittedPassword = String(body.password || "").trim();
+    const session = await validSession(request, env.DIRECTORY_PASSWORD);
+    if (body.resume === true && !session) {
+      return Response.json({ error: "Directory session not found." }, { status: 401 });
+    }
+    if (!session && !await allowDirectoryAttempt(request, env)) {
       return Response.json(
         { error: "Too many access attempts. Please wait a few minutes." },
         { status: 429, headers: { "Retry-After": "300" } }
       );
     }
-    const submittedPassword = String(body.password || "").trim();
-
-    const session = await validSession(request, env.DIRECTORY_PASSWORD);
     if (!session && (!env.DIRECTORY_PASSWORD || !timingSafeEqual(submittedPassword, env.DIRECTORY_PASSWORD))) {
       return Response.json({ error: "Invalid resident directory password." }, { status: 401 });
     }
