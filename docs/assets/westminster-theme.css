@@ -908,14 +908,22 @@ html.is-homepage .md-main__inner {
 .wm-card:nth-child(n) .wm-card-icon { background: transparent; }
 
 .wm-card-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.4rem;
   width: 100%;
 }
 
+.wm-card-icon {
+  grid-column: 2;
+  grid-row: 1;
+}
+
 .wm-card-label {
+  grid-column: 1;
+  grid-row: 1;
   color: #46735a;
   font-size: 0.62rem;
   font-weight: 600;
@@ -929,6 +937,8 @@ html.is-homepage .md-main__inner {
 .wm-card:nth-child(4) .wm-card-label { color: #7752a3; }
 
 .wm-card-title {
+  grid-column: 1 / -1;
+  grid-row: 2;
   min-height: 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.08rem;
@@ -1139,9 +1149,7 @@ html.is-homepage .md-main__inner {
   }
 
   .wm-card-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
+    row-gap: 0.5rem;
   }
 
   .wm-card-arrow {
