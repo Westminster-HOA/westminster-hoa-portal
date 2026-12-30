@@ -229,9 +229,11 @@ test("aggregates annual internet spend without including unrelated utilities", a
       as_of_date: "2026-12-29",
       transactions: [
         { date: "2026-01-01", merchant: "AT&T", category: "Utilities", amount: 60 },
-        { date: "2026-02-01", merchant: "Spectrum", category: "Internet", amount: 90 },
+        { date: "2026-02-01", merchant: "Lingo", category: "Internet", amount: 90 },
+        { date: "2026-02-05", merchant: "AT&T", category: "Utilities", amount: 60, source: "Ramp" },
+        { date: "2026-03-02", merchant: "IP Phone Warehouse", category: "Pool House Repairs & Maintenance", amount: 500 },
         { date: "2026-03-01", merchant: "Georgia Power", category: "Utilities", amount: 1000 }
-      ]
+      ].map(transaction => ({ source: "Digits", ...transaction }))
     })
     : Response.json({ items: [] });
   const response = await worker.fetch(new Request("https://retrieval.example/search", {

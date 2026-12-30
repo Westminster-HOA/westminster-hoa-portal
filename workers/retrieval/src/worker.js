@@ -281,9 +281,15 @@ function financialAggregation(financials, query, portalOrigin) {
   if (!year) return null;
   const intent = financialIntent(normalized);
   if (!intent) return null;
-  const transactions = (financials.transactions || []).filter(transaction =>
-    transaction.date?.startsWith(year) &&
-    intent.matches.test(`${transaction.merchant || ""} ${transaction.category || ""}`)
+  const matching = (financials.transactions || []).filter(transaction =>
+    transaction.date?.startsWith(year) && intent.matches(transaction)
+  );
+  const digitsMerchants = new Set(matching
+    .filter(transaction => transaction.source === "Digits")
+    .map(transaction => normalizeMerchant(transaction.merchant)));
+  const transactions = matching.filter(transaction =>
+    transaction.source === "Digits" ||
+    !digitsMerchants.has(normalizeMerchant(transaction.merchant))
   );
   if (!transactions.length) return null;
   const total = transactions.reduce((sum, transaction) => sum + Number(transaction.amount || 0), 0);
@@ -312,30 +318,45 @@ function financialAggregation(financials, query, portalOrigin) {
 
 function financialIntent(query) {
   if (/(internet|broadband|spectrum|at&t|\batt\b)/.test(query)) {
-    return { label: "Internet", matches: /(spectrum|at&t|\batt\b|internet|broadband)/i };
+    return {
+      label: "Internet",
+      matches: transaction =>
+        /^(att|voipms|lingo)$/i.test(normalizeMerchant(transaction.merchant)) ||
+        /pool internet\s*\/\s*phone/i.test(transaction.category || "")
+    };
   }
   if (/(electricity|electric|power)/.test(query)) {
-    return { label: "Electricity", matches: /(georgia power|electric|power)/i };
+    return { label: "Electricity", matches: transaction =>
+      /georgia power/i.test(transaction.merchant || "") ||
+      /(electric|power)/i.test(transaction.category || "") };
   }
   if (/(landscap|lawn|grounds|scenic)/.test(query)) {
-    return { label: "Landscaping", matches: /(landscap|lawn|grounds|scenic)/i };
+    return { label: "Landscaping", matches: transaction =>
+      /(landscap|lawn|grounds|scenic)/i.test(`${transaction.merchant} ${transaction.category}`) };
   }
   if (/(pool|swim)/.test(query)) {
-    return { label: "Pool", matches: /(pool|swim)/i };
+    return { label: "Pool", matches: transaction =>
+      /(pool|swim)/i.test(`${transaction.merchant} ${transaction.category}`) };
   }
   if (/insurance/.test(query)) {
-    return { label: "Insurance", matches: /insurance/i };
+    return { label: "Insurance", matches: transaction => /insurance/i.test(`${transaction.merchant} ${transaction.category}`) };
   }
   if (/(legal|attorney|law)/.test(query)) {
-    return { label: "Legal", matches: /(legal|attorney|\blaw\b)/i };
+    return { label: "Legal", matches: transaction => /(legal|attorney|\blaw\b)/i.test(`${transaction.merchant} ${transaction.category}`) };
   }
   if (/(security|camera|surveillance)/.test(query)) {
-    return { label: "Security", matches: /(security|camera|surveillance)/i };
+    return { label: "Security", matches: transaction => /(security|camera|surveillance)/i.test(`${transaction.merchant} ${transaction.category}`) };
   }
   if (/(tennis)/.test(query)) {
-    return { label: "Tennis", matches: /tennis/i };
+    return { label: "Tennis", matches: transaction => /tennis/i.test(`${transaction.merchant} ${transaction.category}`) };
   }
   return null;
+}
+
+function normalizeMerchant(value) {
+  return String(value || "").toLowerCase()
+    .replace(/[^a-z0-9]/g, "")
+    .trim();
 }
 
 async function getSearchChunk(env, id) {
