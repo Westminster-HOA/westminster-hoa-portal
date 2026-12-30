@@ -1,10 +1,8 @@
 ---
-title: Governing Documents
+title: Governing Documents Overview
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>
-
-## Governing Documents
 
 # Governing Documents Overview
 
