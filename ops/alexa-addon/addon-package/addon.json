@@ -17,24 +17,24 @@
           "Ask Westminster HOA where to find pool rules"
         ],
         "privacyAndCompliance": {
-          "privacyPolicyUrl": "https://westminster-hoa-portal.westminster-hoa.workers.dev/legal/privacy/",
-          "termsOfUseUrl": "https://westminster-hoa-portal.westminster-hoa.workers.dev/legal/terms/"
+          "privacyPolicyUrl": "https://westminsterhoa.com/legal/privacy/",
+          "termsOfUseUrl": "https://westminsterhoa.com/legal/terms/"
         },
         "mediaAssets": {
           "icons": {
             "light": [
-              { "size": "72x72", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-72x72.png" },
-              { "size": "64x64", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-64x64.png" },
-              { "size": "88x88", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-88x88.png" },
-              { "size": "126x126", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-126x126.png" },
-              { "size": "180x180", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-180x180.png" },
-              { "size": "241x241", "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/icon-241x241.png" }
+              { "size": "72x72", "uri": "https://westminsterhoa.com/alexa/icon-72x72.png" },
+              { "size": "64x64", "uri": "https://westminsterhoa.com/alexa/icon-64x64.png" },
+              { "size": "88x88", "uri": "https://westminsterhoa.com/alexa/icon-88x88.png" },
+              { "size": "126x126", "uri": "https://westminsterhoa.com/alexa/icon-126x126.png" },
+              { "size": "180x180", "uri": "https://westminsterhoa.com/alexa/icon-180x180.png" },
+              { "size": "241x241", "uri": "https://westminsterhoa.com/alexa/icon-241x241.png" }
             ],
             "dark": []
           },
           "carouselImages": [
             {
-              "uri": "https://westminster-hoa-portal.westminster-hoa.workers.dev/alexa/carousel-600x900.png",
+              "uri": "https://westminsterhoa.com/alexa/carousel-600x900.png",
               "altText": "Westminster at Crabapple neighborhood",
               "size": "600x900"
             }
