@@ -31,3 +31,7 @@ The pool area is secured by an electronic access control system:
 The community features two lighted/hard-surface tennis courts maintained for year-round neighborhood play. Our courts actively host ALTA (Atlanta Lawn Tennis Association) league matches alongside casual games and practice sessions for residents of all skill levels.
 
 ![Tennis Courts](../assets/images/Tennis-Courts.webp)
+
+## Relevant Documents
+
+<div data-relevant-folder=""></div>
