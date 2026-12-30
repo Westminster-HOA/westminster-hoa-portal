@@ -44,17 +44,17 @@ For complex projects, clearly distinguish existing conditions from proposed work
 
 ## How the Review Process Works
 
-### 1. Submit the Request
+**1. Submit the Request**
 
 Use the [ACC Request Form](/acc/submit-request/) and attach the applicable drawings, photographs, survey, and material information. A homeowner may also contact the Board if assistance is needed with the portal form.
 
 The ACC reviews requests in the order received. Review begins when the committee has the information needed to understand and evaluate the proposal.
 
-### 2. Site Review
+**2. Site Review**
 
 For some requests, an ACC member may contact you to schedule a brief site visit, usually to understand visibility, topography, neighboring impact, and the placement of the improvement. Your presence is welcome but normally is not required unless the committee needs additional information.
 
-### 3. Written Decision
+**3. Written Decision**
 
 The ACC will issue one of these written outcomes:
 
@@ -64,7 +64,7 @@ The ACC will issue one of these written outcomes:
 
 Keep the approval and approved attachments with your property records.
 
-### 4. Changes After Approval
+**4. Changes After Approval**
 
 Build or install only what was approved. A change to placement, dimensions, product, color, finish, or other material detail must be submitted for ACC approval before that change is made.
 
