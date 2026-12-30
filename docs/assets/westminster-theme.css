@@ -926,6 +926,7 @@ html.is-homepage .md-main__inner {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.4rem;
+  width: 100%;
 }
 
 .wm-card-label {
@@ -954,7 +955,6 @@ html.is-homepage .md-main__inner {
 .wm-card-desc {
   max-width: none;
   margin-top: 0.45rem;
-  padding-right: 3.2rem;
   font-size: 0.68rem;
   line-height: 1.4;
   color: #5d6865;
@@ -963,11 +963,12 @@ html.is-homepage .md-main__inner {
 
 .wm-card-arrow {
   position: absolute;
-  right: 1.15rem;
-  bottom: 0.95rem;
+  top: 18px;
+  right: 22px;
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
   place-items: center;
   border: 0;
   border-radius: 50%;
@@ -1118,10 +1119,10 @@ html.is-homepage .md-main__inner {
   }
 
   .wm-card-arrow {
+    top: 1rem;
+    right: 1rem;
     width: 26px;
     height: 26px;
-    right: 0.75rem;
-    bottom: 0.75rem;
   }
 }
 
@@ -1153,6 +1154,11 @@ html.is-homepage .md-main__inner {
     gap: 0.5rem;
   }
 
+  .wm-card-arrow {
+    top: 0.8rem;
+    right: 0.8rem;
+  }
+
   .wm-card-icon {
     width: 26px;
     height: 26px;
@@ -1161,11 +1167,6 @@ html.is-homepage .md-main__inner {
 
   .wm-card-title {
     font-size: 0.92rem;
-  }
-
-  .wm-card-arrow {
-    right: 0.8rem;
-    bottom: 0.7rem;
   }
 
   html.is-homepage .wm-header-row {
