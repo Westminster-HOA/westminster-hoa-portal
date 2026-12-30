@@ -25,8 +25,8 @@ nav = [
 { "Architectural Control" = [
 { "ACC Overview & Guidelines" = "acc/index.md" },
 { "Approved Colors & Standards" = "acc/standards.md" },
-{ "ACC Forms & Checklists" = "acc/forms.md" },
-{ "Submit a Request" = "acc/submit-request.md" }
+{ "ACC Checklists & Resources" = "acc/resources.md" },
+{ "ACC Request Form" = "acc/submit-request.md" }
 ]},
 { "Governance" = [
 { "Board of Directors" = "governance/index.md" },

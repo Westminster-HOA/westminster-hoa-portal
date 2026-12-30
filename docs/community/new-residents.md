@@ -51,7 +51,7 @@ If you are representing a buyer or seller, or handling a property closing in Wes
 
 ## Need Assistance or Have Questions?
 
-If you need to report a maintenance issue or have a general inquiry, you can use the **Submit a Request** feature under **Community > Resident Services** (or the **ACC Request** card on the homepage), or reach out to our Board directly:
+For a proposed exterior change, use the [ACC Request Form](/acc/submit-request/). To report a possible covenant violation, use [Report a Violation](/community/support/). For a maintenance issue or general question, contact the Board directly:
 
 * **HOA Board of Directors:** [board@westminsterhoa.com](mailto:board@westminsterhoa.com)
 * **HOA Treasurer (Billing & Closing Inquiries):** [treasurer@westminsterhoa.com](mailto:treasurer@westminsterhoa.com)

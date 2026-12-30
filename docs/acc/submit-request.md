@@ -1,10 +1,10 @@
 ---
-title: Submit a Request
+title: ACC Request Form
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Architectural Control</div>
 
-# Submit an ACC Request
+# ACC Request Form
 
 Submit architectural, exterior, and property-improvement requests through the form below. Processing can take up to 30 days. Include drawings, a property survey, and material or sample details when applicable.
 
