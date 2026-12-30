@@ -7,7 +7,7 @@ title: Pool & Tennis Amenities
 # Pool & Tennis Amenities
 
 
-#### Swimming Pool
+## Swimming Pool
 
 Our neighborhood swimming pool serves as a central gathering spot during the warmer months. Amenities at the pool area include:
 
@@ -19,19 +19,15 @@ Our neighborhood swimming pool serves as a central gathering spot during the war
 
 The neighborhood social committee regularly holds events in the common area such as our annual end of summer slash party for the kids.
 
-#### Pool Access & Key Fobs
+## Pool Access & Key Fobs
 The pool area is secured by an electronic access control system:
 
 - **New Homeowners:** Key fobs are issued once you submit the **New Homeowner Contact Form** (available under *Resident Services*).
 - **Existing or Lost Fobs:** If you need assistance with an existing fob or need to replace a lost fob, please email the HOA Board at [board@westminsterhoa.com](mailto:board@westminsterhoa.com).
 
 
-#### Tennis Courts
+## Tennis Courts
 
 The community features two lighted/hard-surface tennis courts maintained for year-round neighborhood play. Our courts actively host ALTA (Atlanta Lawn Tennis Association) league matches alongside casual games and practice sessions for residents of all skill levels.
 
 ![Tennis Courts](../assets/images/Tennis-Courts.webp)
-
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
