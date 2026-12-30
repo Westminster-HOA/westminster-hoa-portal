@@ -1,10 +1,10 @@
 ---
-title: CC&Rs
+title: Covenants, Conditions & Restrictions (CC&Rs)
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance / <a href="/governance/documents/">Governing Documents</a></div>
 
-# CC&Rs
+# Covenants, Conditions & Restrictions (CC&Rs)
 
 > **AI-generated consolidated transcription.** This page combines the 1995 Declaration with the recorded 2000 and 2012 amendments. Although prepared to be highly accurate, AI transcription can contain errors. Readers should always confirm the text against the recorded original and both recorded amendments in **Relevant Documents** below. The recorded instruments control if any difference exists.
 
