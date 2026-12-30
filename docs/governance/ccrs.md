@@ -34,99 +34,99 @@ The name of the subdivision is Westminster at Crabapple, which is a residential 
 
 The following terms, when used herein, shall have the meaning ascribed thereto below:
 
-### <u>1.1 — “Annexation”</u>
+<h3 id="1-1-annexation"><u>1.1 — “Annexation”</u></h3>
 
 1.1 "Annexation" shall mean the process by which the "Annexation Property" is made subject to this Declaration pursuant to Article X.
 
-### <u>1.2 — “Annexation Property”</u>
+<h3 id="1-2-annexation-property"><u>1.2 — “Annexation Property”</u></h3>
 
 1.2 "Annexation Property" shall mean the tract or tracts or parcel or parcels of land made subject to this Declaration by an amendment or amendments of this Declaration pursuant to the terms of Section 9.2.1.
 
-### <u>1.3 — “Architectural Control Committee”</u>
+<h3 id="1-3-architectural-control-committee"><u>1.3 — “Architectural Control Committee”</u></h3>
 
 1.3 "Architectural Control Committee" shall mean the committee established pursuant to Article V to supervise compliance with the "Design Standards."
 
-### <u>1.4 — “Articles”</u>
+<h3 id="1-4-articles"><u>1.4 — “Articles”</u></h3>
 
 1.4 "Articles" shall mean and refer to the Articles of Incorporation of the "Association," as amended from time to time.
 
-### <u>1.5 — “Assessment”</u>
+<h3 id="1-5-assessment"><u>1.5 — “Assessment”</u></h3>
 
 1.5 "Assessment" shall mean and refer to an "Owner's" share of the charges, fees or other expenses from time to time assessed against an "Owner" by the "Association" in the manner herein provided.
 
-### <u>1.6 — “Assessment Year”</u>
+<h3 id="1-6-assessment-year"><u>1.6 — “Assessment Year”</u></h3>
 
 1.6 "Assessment Year" shall mean the calendar year, with the first Assessment Year commencing on January 1 of the year immediately following the "Commencement Date."
 
-### <u>1.7 — “Association”</u>
+<h3 id="1-7-association"><u>1.7 — “Association”</u></h3>
 
 1.7 "Association" shall mean Westminster at Crabapple Homeowners Association, Inc., a Georgia non-profit corporation, or any successor thereof, charged with the duties and obligations of the Association hereunder, its successors and assigns.
 
-### <u>1.8 — “Board”</u>
+<h3 id="1-8-board"><u>1.8 — “Board”</u></h3>
 
 1.8 "Board" shall mean the Board of Directors of the Association, duly elected and acting pursuant to the Articles and "Bylaws."
 
-### <u>1.9 — “Bylaws”</u>
+<h3 id="1-9-bylaws"><u>1.9 — “Bylaws”</u></h3>
 
 1.9 "Bylaws" shall mean and refer to the Bylaws of the Association which have been adopted by the Board, as they may from time to time be amended.
 
-### <u>1.10 — “Commencement Date”</u>
+<h3 id="1-10-commencement-date"><u>1.10 — “Commencement Date”</u></h3>
 
 1.10 "Commencement Date" shall mean the date designated by the Declarant, upon which "Lots" become subject to Assessments.
 
-### <u>1.11 — “Common Property”</u>
+<h3 id="1-11-common-property"><u>1.11 — “Common Property”</u></h3>
 
 1.11 "Common Property" shall mean all real and all personal property in which the Association owns an interest for the common use and enjoyment of all the "Owners." Said interest or interests may include, without limitation, estates in fee, estates for a term of years, usufructs or easements.
 
-### <u>1.12 — “Declarant”</u>
+<h3 id="1-12-declarant"><u>1.12 — “Declarant”</u></h3>
 
 1.12 "Declarant" shall mean and refer to: (a) Westminster Homes Limited, a Georgia corporation (herein referred to as the "Original Declarant"); or (b) any successor-in-title to the Original Declarant to all or some portion of the Submitted Property, provided such successor-in-title shall acquire such property for purposes of development or sale, and provided further, that in a written instrument, such successor-in-title is expressly designated as the Declarant hereunder by the grantor of such conveyance, which grantor shall be the Declarant hereunder at the time of such conveyance.
 
-### <u>1.13 — “Design Standards”</u>
+<h3 id="1-13-design-standards"><u>1.13 — “Design Standards”</u></h3>
 
 1.13 "Design Standards" shall mean the standards adopted, promulgated, amended, revoked and enforced by the Architectural Control Committee pursuant to Article V.
 
-### <u>1.14 — “Governmental Requirements”</u>
+<h3 id="1-14-governmental-requirements"><u>1.14 — “Governmental Requirements”</u></h3>
 
 1.14 "Governmental Requirements" shall mean all laws, ordinances, rules, and regulations of any governmental authority, presently in effect or hereafter enacted, as amended from time to time.
 
-### <u>1.15 — “Lot”</u>
+<h3 id="1-15-lot"><u>1.15 — “Lot”</u></h3>
 
 1.15 "Lot" shall mean a parcel of land designated as a lot on a "Plat."
 
-### <u>1.16 — “Mortgage”</u>
+<h3 id="1-16-mortgage"><u>1.16 — “Mortgage”</u></h3>
 
 1.16 "Mortgage" shall mean any mortgage, deed to secure debt, and any and all other similar instruments used for the purpose of conveying or encumbering real property as security for the payment or satisfaction of an obligation.
 
-### <u>1.17 — “Mortgagee”</u>
+<h3 id="1-17-mortgagee"><u>1.17 — “Mortgagee”</u></h3>
 
 1.17 "Mortgagee" shall mean the holder of a Mortgage.
 
-### <u>1.18 — “Owner”</u>
+<h3 id="1-18-owner"><u>1.18 — “Owner”</u></h3>
 
 1.18 "Owner" shall mean the record owner (including the Declarant), whether one or more Persons or entities, of the fee simple title to any Lot; provided, however, that where fee simple title has been transferred and is being held merely as security for the repayment of a loan, the Person or entity who would own the Lot in fee simple if such loan were paid in full shall be considered the Owner.
 
-### <u>1.19 — “Person”</u>
+<h3 id="1-19-person"><u>1.19 — “Person”</u></h3>
 
 1.19 "Person" shall mean a natural person, corporation, partnership, association, trust, or other legal entity, or any combination thereof.
 
-### <u>1.20 — “Plat”</u>
+<h3 id="1-20-plat"><u>1.20 — “Plat”</u></h3>
 
 1.20 "Plat" or "Plats" means the subdivision plat or plats, with respect to the Submitted Property, to be recorded in the Office of the Clerk of the Superior Court of the county in which the Submitted Property is located and the subdivision plats which shall be recorded with respect to any portion of the Annexation Property which is made subject to this Declaration by Annexation.
 
-### <u>1.21 — “Restrictions”</u>
+<h3 id="1-21-restrictions"><u>1.21 — “Restrictions”</u></h3>
 
 1.21 "Restrictions" means all covenants, restrictions, easements, charges, liens and other obligations created or imposed by this Declaration.
 
-### <u>1.22 — “Two-Thirds Vote”</u>
+<h3 id="1-22-two-thirds-vote"><u>1.22 — “Two-Thirds Vote”</u></h3>
 
 1.22 "Two-Thirds Vote" means a favorable vote by at least two-thirds (2/3) of the Owners who are present in person or by proxy and voting in accordance with the provisions of the Bylaws of the Association, this Declaration and/or applicable law.
 
-### <u>1.23 — “Structure”</u>
+<h3 id="1-23-structure"><u>1.23 — “Structure”</u></h3>
 
 1.23 "Structure" means: (a) any thing or object, the placement of which upon any Lot may affect the appearance of such Lot, including, by way of illustration and not of limitation, any building or part thereof, garage, porch, shed, greenhouse or bathhouse, coop or cage, covered or uncovered patio, swimming pool, fence, curbing, paving, wall, tree, shrub, sign, signboard, temporary or permanent living quarters (including any house trailer) or any other temporary or permanent improvement to such Lot; (b) any excavation, grading, fill, ditch, diversion dam or other thing or device which affects or alters the natural flow of surface waters from, upon or across any Lot, or which affects or alters the flow of any waters in any natural or artificial creek, stream, wash or drainage channel from, upon or across any Lot; and (c) any change in the grade at any point on a Lot of more than six (6) inches, whether or not subsection (b) of this Section 1.23 applies to such change.
 
-### <u>1.24 — “Subdivision”</u>
+<h3 id="1-24-subdivision"><u>1.24 — “Subdivision”</u></h3>
 
 1.24 "Subdivision" means the Submitted Property.
 
