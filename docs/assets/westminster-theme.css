@@ -1693,6 +1693,14 @@ html.is-homepage .md-main__inner {
   margin-bottom: 16px;
 }
 
+.resident-listing-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 18px;
+  font-size: 0.75rem;
+}
+
 @media (max-width: 699px) {
   .directory-panel .directory-lock-button {
     margin-left: 50px;

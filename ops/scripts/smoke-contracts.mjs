@@ -54,7 +54,7 @@ if (directoryResponse.status !== 401) {
   throw new Error(`Directory invalid-password contract failed: ${directoryResponse.status}`);
 }
 
-for (const pathname of ["/api/resident-listing", "/api/acc-request"]) {
+for (const pathname of ["/api/resident-listing", "/api/acc-request", "/api/community-violation"]) {
   const response = await fetch(`${base("forms")}${pathname}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

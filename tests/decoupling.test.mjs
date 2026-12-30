@@ -10,6 +10,7 @@ import worker from "../src/worker.js";
 import { onRequestPost } from "../functions/api/chat.js";
 import { handleResidentListingRequest } from "../functions/api/resident-listing.js";
 import { handleAccRequest } from "../functions/api/acc-request.js";
+import { handleViolationReport } from "../functions/api/violation-report.js";
 import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
 import { normalizeEvents, sortEvents } from "../workers/events/src/sources.js";
 
@@ -383,7 +384,7 @@ test("portal proxies directory requests through the dedicated service", async ()
 });
 
 test("portal proxies form submissions through the dedicated Forms service", async () => {
-  for (const pathname of ["/api/resident-listing", "/api/acc-request"]) {
+  for (const pathname of ["/api/resident-listing", "/api/acc-request", "/api/community-violation"]) {
     const expected = Response.json({ success: true });
     const request = new Request(`https://portal.example${pathname}`, {
       method: "POST",
@@ -566,6 +567,53 @@ test("ACC requests upload attachments before creating the Zoho record", async t 
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { success: true, recordId: "acc-record-1" });
   assert.equal(callCount, 4);
+});
+
+test("violation reports preserve anonymous and property fields in Zoho", async t => {
+  let callCount = 0;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    callCount += 1;
+    if (callCount === 1) {
+      return Response.json({
+        success: true,
+        action: "violation_report",
+        hostname: "westminster-hoa-portal.westminster-hoa.workers.dev"
+      });
+    }
+    if (callCount === 2) return Response.json({ access_token: "zoho-access" });
+    const record = JSON.parse(options.body).data;
+    assert.equal(record.Email, undefined);
+    assert.equal(record.Number1, 1005);
+    assert.equal(record.Dropdown1, "Cathedral Drive");
+    assert.equal(record.Dropdown2, "Signs");
+    assert.equal(record.Radio, "No");
+    assert.equal(record.Radio1, "No");
+    return Response.json({ status: "success", data: { id: "violation-record-1" } }, { status: 201 });
+  });
+  const response = await handleViolationReport(
+    new Request("https://westminster-hoa-portal.westminster-hoa.workers.dev/api/community-violation", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        propertyNumber: "1005",
+        propertyStreet: "Cathedral Drive",
+        nature: "Test anonymous violation report",
+        violationDate: "2027-01-01",
+        provision: "Signs",
+        reportedBefore: "No",
+        repeatViolation: "No",
+        turnstileToken: "turnstile-token"
+      })
+    }),
+    {
+      TURNSTILE_SECRET: "turnstile-secret",
+      ZOHO_FORMS_CLIENT_ID: "zoho-client",
+      ZOHO_FORMS_CLIENT_SECRET: "zoho-secret",
+      ZOHO_FORMS_REFRESH_TOKEN: "zoho-refresh"
+    }
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { success: true, recordId: "violation-record-1" });
 });
 
 test("directory unlocks live records from the published Zoho worksheet", async t => {

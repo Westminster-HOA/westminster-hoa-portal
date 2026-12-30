@@ -1,5 +1,6 @@
 import { handleAccRequest } from "../../../functions/api/acc-request.js";
 import { handleResidentListingRequest } from "../../../functions/api/resident-listing.js";
+import { handleViolationReport } from "../../../functions/api/violation-report.js";
 import { handleHealthRequest } from "../../../src/worker-health.js";
 
 export default {
@@ -17,6 +18,9 @@ export default {
     }
     if (url.pathname === "/api/acc-request") {
       return handleAccRequest(request, env);
+    }
+    if (url.pathname === "/api/community-violation") {
+      return handleViolationReport(request, env);
     }
     return new Response("Not Found", { status: 404 });
   }

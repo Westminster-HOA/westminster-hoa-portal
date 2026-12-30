@@ -16,7 +16,7 @@ nav = [
 { "New Resident & Realtor Guide" = "community/new-residents.md" }
 ]},
 { "Resident Services" = [
-{ "Submit a Request" = "community/support.md" },
+{ "Report a Violation" = "community/support.md" },
 { "Resident Directory" = "directory.md" },
 { "Dues & Assessments" = "community/dues.md" },
 { "Contact & Emergency Info" = "community/contact.md" }

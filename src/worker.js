@@ -121,7 +121,7 @@ export default {
       return env.DIRECTORY.fetch(request);
     }
 
-    if (["/api/resident-listing", "/api/acc-request"].includes(url.pathname)) {
+    if (["/api/resident-listing", "/api/acc-request", "/api/community-violation"].includes(url.pathname)) {
       if (request.method !== "POST") {
         return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
       }
