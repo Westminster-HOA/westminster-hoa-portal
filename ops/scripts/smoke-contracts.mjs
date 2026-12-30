@@ -17,9 +17,19 @@ async function json(response, label) {
   return payload;
 }
 
-const portalReady = await json(await fetch(`${base("portal")}/ready`), "Portal readiness");
+let portalReady;
+for (let attempt = 1; attempt <= 6; attempt++) {
+  portalReady = await json(
+    await fetch(`${base("portal")}/ready`, {
+      headers: { "User-Agent": "Westminster-HOA release contract test" }
+    }),
+    "Portal readiness"
+  );
+  if (!expectedVersion || portalReady.version === expectedVersion) break;
+  if (attempt < 6) await new Promise(resolve => setTimeout(resolve, 5_000));
+}
 if (expectedVersion && portalReady.version !== expectedVersion) {
-  throw new Error(`Portal SHA mismatch: ${portalReady.version}`);
+  throw new Error(`Portal SHA mismatch: expected ${expectedVersion}, received ${portalReady.version}`);
 }
 
 const chatResponse = await fetch(`${base("portal")}/api/chat`, {
