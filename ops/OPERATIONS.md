@@ -18,6 +18,18 @@ The portal repository owns Portal, Directory, Events, Weather, Plat Map,
 Retrieval, and the public MCP server.
 The Data Room repository owns Data Room and its Drive synchronization.
 
+## Fast content releases
+
+Pushes to `main` that change only `docs/**` use the **Release Portal Content**
+workflow. It builds and tests the portal, dry-runs its Worker configuration,
+publishes only the portal version, and verifies the production `/ready`
+endpoint.
+
+Changes outside `docs/**` do not use the fast path. They use the full **Release
+Workers** workflow and require a manual `workflow_dispatch`, staging deployment,
+and production promotion. A mixed push is classified as a full change so
+backend files cannot accidentally bypass the full release process.
+
 ## Required GitHub Environment configuration
 
 Create a `CLOUDFLARE_API_TOKEN` secret in the `staging` and `production`

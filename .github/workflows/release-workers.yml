@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "**"
+      - "!docs/**"
   workflow_dispatch:
 
 permissions:
@@ -49,7 +52,7 @@ jobs:
       - run: npx wrangler@4.177.0 deploy --dry-run --config workers/mcp/wrangler.staging.jsonc
 
   stage:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     environment: staging
@@ -86,7 +89,7 @@ jobs:
       - run: node ops/scripts/smoke-contracts.mjs --environment=staging --version=${GITHUB_SHA}
 
   promote:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: stage
     runs-on: ubuntu-latest
     environment: production
