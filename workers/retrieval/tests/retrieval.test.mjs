@@ -301,6 +301,40 @@ test("recognizes AT&T punctuation in natural language", async () => {
   assert.match(payload.results[0].text, /\$60\.00/);
 });
 
+test("keeps authoritative financial aggregation ahead of lexical matches", async () => {
+  const env = bindings();
+  env.AI.run = async () => ({ data: [[0.1, 0.2]] });
+  env.VECTORIZE.query = async () => ({ matches: [] });
+  env.PORTAL.fetch = async request => {
+    if (request.url.endsWith("/financials_live.json")) {
+      return Response.json({
+        as_of_date: "2026-12-29",
+        transactions: [
+          { date: "2026-01-01", merchant: "AT&T", category: "Pool Internet / Phone", amount: 60, source: "Digits" }
+        ]
+      });
+    }
+    return Response.json({
+      items: Array.from({ length: 8 }, (_, index) => ({
+        title: `AT&T HOA spending year ${index}`,
+        location: `documents/spending-${index}/`,
+        text: "How much did the HOA spend at AT&T this year?"
+      }))
+    });
+  };
+  const response = await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: JSON.stringify({
+      query: "How much did the HOA spend at AT&T this year?",
+      profile: "chat"
+    })
+  }), env);
+  const payload = await response.json();
+  assert.equal(payload.results.length, 10);
+  assert.equal(payload.results[0].source, "Public Financial Aggregation");
+  assert.match(payload.results[0].text, /\$60\.00/);
+});
+
 test("aggregates total annual expenses from the authoritative financial sources", async () => {
   const env = bindings();
   env.AI.run = async () => ({ data: [[0.1, 0.2]] });

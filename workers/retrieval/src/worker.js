@@ -139,7 +139,12 @@ async function chatSearch(env, query, limit, requestedPortalOrigin, terms) {
   candidates.push(...await financialSearchCandidates(financialsRes, portalOrigin, query));
   candidates.push(...await liveSearchCandidates(eventsRes, weatherRes));
   return candidates
-    .map(item => ({ ...item, score: relevanceScore(item, terms) }))
+    .map(item => ({
+      ...item,
+      score: item.source === "Public Financial Aggregation"
+        ? 1_000_000 + relevanceScore(item, terms)
+        : relevanceScore(item, terms)
+    }))
     .filter(item => item.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
