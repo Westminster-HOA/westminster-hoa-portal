@@ -6,43 +6,60 @@ title: Meetings & Minutes
 
 # Meetings & Minutes
 
-Open communication and transparent governance are essential to our community. The Board of Directors holds regular meetings throughout the year to conduct association business, review financial performance, discuss neighborhood maintenance, and hear from homeowners. All members in good standing are welcome and encouraged to attend.
+All Westminster at Crabapple homeowners are welcome at regular Board meetings. Bring a question to the Homeowner Open Forum, suggest a topic for the agenda, or [browse the minutes by year](#relevant-documents) to see what the Board decided.
 
 ## Meeting Schedule & Types
 
 ### Regular Board Meetings
 
-The Board meets on the last Sunday of every month, with exception to the December winter break.
+The [Board of Directors](/governance/) usually meets on the **last Sunday of each month, January through November**. The Board takes a winter break in December.
 
-• **Location:** [Vintage Pizzeria] 12540 Broadwell Rd Suite 1103 Milton, GA 30004]
+* **Time:** Recent in-person meetings have run from 5:00 to 6:00 p.m. Eastern.
+* **Usual location:** [Vintage Pizzeria](https://www.vintagepizzeria.com/milton), 12540 Broadwell Road, Suite 1103, Milton, GA 30004
+
+**Before you go**, check the latest meeting announcement and agenda. Dates, times, and locations can change. If the meeting is virtual, use the joining instructions in the announcement. If you haven't received the details, email [board@westminsterhoa.com](mailto:board@westminsterhoa.com).
+
+The directors review previous minutes, follow up on outstanding work, and make decisions about Association business. Recent topics have included pool repairs, the Broadwell retaining wall, landscaping, and the operating and capital budgets. Homeowners can speak during the Open Forum; directors vote on Board business.
 
 ### Annual Homeowners Meeting
 
-Held once a year in [Insert Month, e.g., October], the Annual Meeting brings the entire membership together to elect new Board members, review the upcoming annual budget, and discuss major community updates. Official notice, proxy forms, and candidate bios are distributed at least [Insert Number, e.g., 14 to 30] days in advance.
+Westminster typically holds its Annual Meeting in **November**. The [Bylaws](/governance/bylaws/) allow the Board to set the meeting in October, November, or December. The Secretary sends the official notice at least **21 days in advance**. Check it for the date, time, location, and matters coming before the membership.
+
+Homeowners elect directors for open seats, review the year's financial results and proposed budgets, and discuss neighborhood projects. The meeting materials identify which items require a member vote. Reviewing a proposed budget, for example, is not the same as voting to approve it.
+
+Interested in serving? Watch for the call for nominations and review the director qualifications in the Bylaws and amendments. Before the meeting, read the candidate information and any ballot or proxy instructions you receive.
 
 ### Special & Committee Meetings
 
-• **Special Meetings:** Called as needed by the President, a majority of the Board, or by homeowner petition in accordance with our Bylaws to address urgent or time-sensitive matters.
+* **Special meetings of members** address the specific business described in the notice. Under Section 1.03 of the Bylaws, the President may call a meeting and must call one upon written request from two directors or 10% of the members. A request should describe the business members want to consider.
+* **Executive sessions** are closed portions of Board meetings for confidential matters such as legal advice, contract negotiations, overdue assessments, or individual covenant hearings. The open minutes summarize actions without disclosing private details.
+* **Committee meetings** follow separate schedules. The Architectural Control Committee (ACC) reviews proposed exterior changes, and the Social Committee plans neighborhood events. Email the Board to ask about volunteering.
 
-• **Executive Sessions:** Portions of a meeting may be closed to general attendance to discuss sensitive matters such as legal counsel, delinquent assessments, personnel contracts, or individual covenant enforcement hearings. Summaries of actions taken in executive session are noted in the open minutes.
+## Voting, Proxies & Quorum
 
-• **Committee Meetings:** Advisory committees, such as the Architectural Control Committee (ACC) and Social Committee, meet on separate schedules to review applications and plan neighborhood events.
+**Quorum** is the minimum number of votes that must be represented before members can conduct business. For most membership meetings, owners representing at least **10% of the Association's votes** must be present in person or by valid proxy. That's the threshold to conduct business, not the number of votes needed to approve a proposal. The [CC&Rs](/governance/ccrs/) set different notice and quorum requirements for certain assessment decisions.
+
+**Can't attend?** A proxy authorizes someone else to represent you. A ballot records your choices. Follow the instructions for that meeting, including where and when to return each form. Date and sign your proxy. If you own the property jointly, the proxy must be signed by or on behalf of all co-owners.
+
+For the full rules, see Article I of the Bylaws, including the May 2000 amendment, and Section 4.6.2 of the Declaration. To receive formal meeting notices at a different mailing address, notify the Secretary in writing.
 
 ## Homeowner Participation Guidelines
 
-Every regular Board meeting includes a dedicated **Homeowner Open Forum**, typically held at the beginning or end of the agenda.
+**Suggest an agenda item.** Email [board@westminsterhoa.com](mailto:board@westminsterhoa.com?subject=Board%20meeting%20agenda%20request) before the meeting. Include your name, property address, a brief description of the issue, and what you would like the Board to do. For example, if you're requesting a repair to a common area, include the location and a photo if helpful.
 
-• **Speaking Time:** Each homeowner is allotted [Insert Time, e.g., 3 minutes] to share comments, ask questions, or bring neighborhood concerns to the Board's attention.
+**Speak at the Homeowner Open Forum.** Each regular Board meeting includes time for homeowner questions and comments, usually near the beginning or end of the agenda. Wait for the chair to recognize you, keep comments brief, and give neighbors a chance to speak. The Board may need to gather information or put a topic on a future agenda before taking action.
 
-• **Submitting Topics in Advance:** If you would like an item formally added to the meeting agenda, please submit your request via **Resident Services > Submit a Request** at least [Insert Number, e.g., 5 business days] before the scheduled meeting.
-
-• **Meeting Decorum:** To keep meetings productive and respectful for everyone, attendees are asked to observe standard parliamentary courtesy and hold questions until the Open Forum unless recognized by the Chair.
-
-• **Action Items:** While the Board listens carefully to all resident feedback during the Open Forum, items not listed on the published agenda may be tabled for research or placed on the next meeting's agenda before a formal vote is taken.
+**Keep individual matters private.** Email the Board directly about your account or a personal concern. For a proposed exterior change, [submit an ACC request](/acc/submit-request/). To report a possible covenant violation, use [Report a Violation](/community/support/) rather than discussing a neighbor in an open meeting.
 
 ## Minutes Archive
 
-Official minutes are recorded by the Board Secretary and posted below once formally approved at the following regular meeting. *(Note: Draft minutes are subject to revision until approved by the Board.)*
+The Secretary keeps the official minutes. They summarize the business discussed, motions, votes, decisions, and follow-up items rather than recording every comment. The Board typically reviews the previous meeting's minutes at its next regular meeting. Drafts can change before approval, so the most recent meeting may not appear immediately.
+
+**To find a meeting**, open a year under **Relevant Documents** below, then select a file to preview or download. Several months may be in one file. For example, the **2026** folder contains the Board minutes and a separate record of the **November 8 Annual Meeting**. To follow a project across meetings, search the year's PDF for a term such as “retaining wall.”
+
+For Board actions taken between meetings, see **Corporate Governance → Written Consents** in the [Data Room](/data-room/). For the figures behind a Treasurer's report, see [Budgets & Financial Reports](/governance/financials/).
+
+If you can't find a record or notice an error, email [board@westminsterhoa.com](mailto:board@westminsterhoa.com) with the meeting date and topic. For a formal request to inspect or copy records, see **Books and Records** in the May 2000 [Bylaws amendment](/governance/bylaws/). It explains the written request process and the additional requirements for certain Board records.
 
 ## Relevant Documents
 
