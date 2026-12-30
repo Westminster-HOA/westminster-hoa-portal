@@ -276,6 +276,31 @@ test("aggregates named internet merchant without including other providers", asy
   assert.doesNotMatch(payload.results[0].text, /Voip|Lingo/);
 });
 
+test("recognizes AT&T punctuation in natural language", async () => {
+  const env = bindings();
+  env.AI.run = async () => ({ data: [[0.1, 0.2]] });
+  env.VECTORIZE.query = async () => ({ matches: [] });
+  env.PORTAL.fetch = async request => request.url.endsWith("/financials_live.json")
+    ? Response.json({
+      as_of_date: "2026-12-29",
+      transactions: [
+        { date: "2026-01-01", merchant: "AT&T", category: "Pool Internet / Phone", amount: 60, source: "Digits" },
+        { date: "2026-02-01", merchant: "Voip.Ms", category: "Pool Internet / Phone", amount: 15, source: "Digits" }
+      ]
+    })
+    : Response.json({ items: [] });
+  const response = await worker.fetch(new Request("https://retrieval.example/search", {
+    method: "POST",
+    body: JSON.stringify({
+      query: "How much did the HOA spend at AT&T this year?",
+      profile: "chat"
+    })
+  }), env);
+  const payload = await response.json();
+  assert.equal(payload.results[0].title, "AT&T spending in 2026");
+  assert.match(payload.results[0].text, /\$60\.00/);
+});
+
 test("aggregates total annual expenses from the authoritative financial sources", async () => {
   const env = bindings();
   env.AI.run = async () => ({ data: [[0.1, 0.2]] });

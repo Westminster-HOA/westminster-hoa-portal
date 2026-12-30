@@ -192,6 +192,38 @@ test("chat combines portal pages, documents, and public financial data with Work
   assert.deepEqual(await response.json(), { text: "Approval guidance" });
 });
 
+test("chat returns authoritative financial aggregations without model interpretation", async () => {
+  const aggregation = {
+    source: "Public Financial Aggregation",
+    title: "AT&T spending in 2026",
+    url: "https://portal.example/financials_live.json",
+    text: "The public financial snapshot records $481.71 in AT&T spending for 2026 across 8 transactions.",
+    score: 100
+  };
+  const response = await onRequestPost({
+    request: new Request("https://portal.example/api/chat", {
+      method: "POST",
+      body: JSON.stringify({
+        messages: Array.from({ length: 55 }, (_, index) => ({
+          role: index % 2 ? "ai" : "user",
+          text: index === 54 ? "How much did we spend at AT&T this year?" : `turn ${index}`
+        }))
+      })
+    }),
+    env: {
+      AI_ENABLED: "true",
+      ASSISTANT_USAGE: { get: async () => "0", put: async () => {} },
+      AI: { run: async () => assert.fail("Financial aggregations must not be sent to AI") },
+      RETRIEVAL: { fetch: async () => Response.json({ terms: ["at&t"], results: [aggregation] }) }
+    }
+  });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("X-Assistant-Mode"), "aggregation");
+  assert.deepEqual(await response.json(), {
+    text: `${aggregation.text}\n\n[View the public financial snapshot](${aggregation.url}).`
+  });
+});
+
 test("chat uses staging archive and returns Alexa-safe speech", async () => {
   const env = {
     ENVIRONMENT: "staging",
@@ -243,7 +275,7 @@ test("chat falls back to search when AI is disabled or its daily budget is exhau
   assert.equal(exhausted.headers.get("X-Assistant-Fallback"), "budget");
 });
 
-test("chat uses deterministic search without Workers AI and rejects oversized conversations", async () => {
+test("chat uses deterministic search without Workers AI and accepts long conversations", async () => {
   const request = new Request("https://portal.example/api/chat", {
     method: "POST",
     body: JSON.stringify({ messages: [{ text: "hello" }] })
@@ -262,9 +294,9 @@ test("chat uses deterministic search without Workers AI and rejects oversized co
     request: new Request("https://portal.example/api/chat", {
       method: "POST",
       body: JSON.stringify({
-        messages: Array.from({ length: 13 }, (_, index) => ({
+        messages: Array.from({ length: 55 }, (_, index) => ({
           role: index % 2 ? "ai" : "user",
-          text: index === 12 ? "hello" : `turn ${index}`
+          text: index === 54 ? "hello" : `turn ${index}`
         }))
       })
     }),

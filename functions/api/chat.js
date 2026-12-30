@@ -8,7 +8,7 @@ export async function onRequestPost(context) {
     const body = JSON.parse(rawBody);
     const messages = body.messages;
     const channel = body.channel === "alexa" ? "alexa" : "web";
-    if (!Array.isArray(messages) || messages.length < 1 || messages.length > 50) {
+    if (!Array.isArray(messages) || messages.length < 1) {
       return Response.json({ error: "Invalid conversation." }, { status: 400 });
     }
     const recentMessages = messages.slice(-12);
@@ -47,6 +47,22 @@ export async function onRequestPost(context) {
     }
     const topMatches = searchPayload.results;
     const terms = searchPayload.terms;
+    const aggregation = topMatches.find(match => match.source === "Public Financial Aggregation");
+    if (aggregation) {
+      return Response.json(
+        {
+          text: channel === "alexa"
+            ? toAlexaSpeech(aggregation.text)
+            : `${aggregation.text}\n\n[View the public financial snapshot](${aggregation.url}).`
+        },
+        {
+          headers: {
+            "Cache-Control": "no-store",
+            "X-Assistant-Mode": "aggregation"
+          }
+        }
+      );
+    }
 
     if (!env.AI || env.AI_ENABLED !== "true") {
       return searchResponse(topMatches, channel);

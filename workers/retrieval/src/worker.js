@@ -379,7 +379,8 @@ function matchesMerchantQuery(query, merchant) {
   const normalized = normalizeMerchant(merchant);
   if (!normalized) return false;
   const tokens = new Set(query.match(/[a-z0-9]{2,}/g) || []);
-  if (normalized.length === 3 && tokens.has(normalized)) return true;
+  const punctuationInsensitiveQuery = normalizeMerchant(query);
+  if (normalized.length <= 4 && (tokens.has(normalized) || punctuationInsensitiveQuery.includes(normalized))) return true;
   if (normalizeMerchant(query).includes(normalized) && normalized.length >= 4) return true;
   const merchantWords = merchant.toLowerCase().match(/[a-z0-9]+/g) || [];
   return merchantWords.length > 1 &&
