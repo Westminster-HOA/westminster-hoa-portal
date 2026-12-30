@@ -49,11 +49,15 @@ export async function onRequestPost(context) {
     const terms = searchPayload.terms;
     const aggregation = topMatches.find(match => match.source === "Public Financial Aggregation");
     if (aggregation) {
+      const financialReportsUrl = new URL(
+        "/governance/financials/",
+        request.url
+      ).href;
       return Response.json(
         {
           text: channel === "alexa"
             ? toAlexaSpeech(aggregation.text)
-            : `${aggregation.text}\n\n[View the public financial snapshot](${aggregation.url}).`
+            : `${aggregation.text}\n\n[View the financial reports](${financialReportsUrl}).`
         },
         {
           headers: {

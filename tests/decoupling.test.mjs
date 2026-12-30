@@ -269,7 +269,7 @@ test("chat returns authoritative financial aggregations without model interpreta
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("X-Assistant-Mode"), "aggregation");
   assert.deepEqual(await response.json(), {
-    text: `${aggregation.text}\n\n[View the public financial snapshot](${aggregation.url}).`
+    text: `${aggregation.text}\n\n[View the financial reports](https://portal.example/governance/financials/).`
   });
 });
 
