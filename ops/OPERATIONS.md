@@ -23,7 +23,8 @@ The Data Room repository owns Data Room and its Drive synchronization.
 Pushes to `main` that change only `docs/**` use the **Release Portal Content**
 workflow. It builds and tests the portal, dry-runs its Worker configuration,
 publishes only the portal version, and verifies the production `/ready`
-endpoint.
+endpoint. This workflow uses the unreviewed `content-production` environment;
+it has no manual approval gate.
 
 Changes outside `docs/**` do not use the fast path. They use the full **Release
 Workers** workflow and require a manual `workflow_dispatch`, staging deployment,
