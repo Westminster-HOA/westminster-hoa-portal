@@ -317,7 +317,20 @@ function financialAggregation(financials, query, portalOrigin) {
 }
 
 function financialIntent(query) {
-  if (/(internet|broadband|spectrum|at&t|\batt\b)/.test(query)) {
+  const namedInternetMerchant = [
+    [/\bat\s*&\s*t\b/, "AT&T"],
+    [/\batt\b/, "AT&T"],
+    [/\bvoip\.?\s*ms\b/, "Voip.Ms"],
+    [/\blingo\b/, "Lingo"]
+  ].find(([pattern]) => pattern.test(query));
+  if (namedInternetMerchant) {
+    const [, label] = namedInternetMerchant;
+    return {
+      label,
+      matches: transaction => normalizeMerchant(transaction.merchant) === normalizeMerchant(label)
+    };
+  }
+  if (/(internet|broadband|spectrum)/.test(query)) {
     return {
       label: "Internet",
       matches: transaction =>
