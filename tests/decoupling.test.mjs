@@ -166,7 +166,7 @@ test("chat combines portal pages, documents, and public financial data with Work
       assert.match(input.messages[0].content, /Answer the resident's actual question first/);
       assert.match(input.messages[0].content, /Do not begin with "Based on public information,"/);
       assert.equal(input.chat_template_kwargs.enable_thinking, false);
-      return { choices: [{ message: { content: "Approval guidance" } }] };
+      return { choices: [{ message: { content: "Based on public financial records, Approval guidance" } }] };
     } },
     RETRIEVAL: { fetch: async request => {
       const body = await request.json();

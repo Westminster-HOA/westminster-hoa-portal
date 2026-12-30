@@ -83,7 +83,7 @@ ${contextText || "No matching public HOA records were found."}`;
         temperature: channel === "alexa" ? 0.2 : 0.3,
         chat_template_kwargs: { enable_thinking: false }
       });
-      const text = aiResponseText(result);
+      const text = normalizeAiResponse(aiResponseText(result));
       if (text) {
         return Response.json(
           { text: channel === "alexa" ? toAlexaSpeech(text) : text },
@@ -107,6 +107,13 @@ function aiResponseText(result) {
     ? message.map(part => part?.text || "").join("")
     : message;
   return String(result?.response || content || result?.choices?.[0]?.text || "").trim();
+}
+
+function normalizeAiResponse(value) {
+  return value.replace(
+    /^(?:Based on|According to) (?:the )?public (?:information|records|financial records|data)[,:]?\s*/i,
+    ""
+  );
 }
 
 function bestExcerpt(text, terms, maxLength) {
