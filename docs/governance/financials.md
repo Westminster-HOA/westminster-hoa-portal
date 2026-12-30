@@ -10,7 +10,7 @@ Westminster publishes its adopted budgets, budget-to-actual reports, and support
 
 ## 2026 Budget
 
-The adopted 2026 budget is based on an **$880 annual assessment per Lot** for the community's 80 Lots. The budgeted homeowner-dues total is **$70,400**. The budget separately identifies expected initiation fees and the Association's operating, reserve, insurance, maintenance, amenity, utility, legal, tax, and administrative costs.
+The 2026 annual assessment is **$880 per Lot** for Westminster's **79 Lots**, or **$69,520** at full collection. The published budget workbook contains a homeowner-dues line of **$70,400**, reflecting its budgeting assumption; it should therefore be read with the Board's notes and actual collection reports rather than as a substitute for the neighborhood's lot count. The budget separately identifies expected initiation fees and the Association's operating, reserve, insurance, maintenance, amenity, utility, legal, tax, and administrative costs.
 
 Use the adopted budget together with later budget-to-actual reports. A budget is the Board's annual plan; a budget-to-actual report shows performance against that plan through a specific date.
 

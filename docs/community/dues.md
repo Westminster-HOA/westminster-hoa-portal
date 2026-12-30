@@ -12,7 +12,7 @@ The Board adopts an annual budget, establishes the assessment, and provides writ
 
 ## 2026 Assessment
 
-The adopted 2026 budget reflects $880 for each of the community's 80 Lots. Regular assessments support such costs as:
+The 2026 annual assessment is $880 for each of Westminster's **79 Lots**. At full collection, that equals **$69,520** in regular homeowner assessments. The adopted budget line should be read together with the Board's budget notes and actual collections. Regular assessments support such costs as:
 
 - Common-area and entrance maintenance
 - Landscaping and seasonal work
