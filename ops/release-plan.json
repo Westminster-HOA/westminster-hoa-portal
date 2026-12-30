@@ -40,6 +40,18 @@
       "ready": "/ready"
     },
     {
+      "service": "forms",
+      "repository": "westminster-hoa-portal",
+      "production": "westminster-hoa-forms",
+      "staging": "westminster-hoa-forms-staging",
+      "config": "workers/forms/wrangler.jsonc",
+      "stagingConfig": "workers/forms/wrangler.staging.jsonc",
+      "productionUrl": "https://westminster-hoa-forms.westminster-hoa.workers.dev",
+      "stagingUrl": "https://westminster-hoa-forms-staging.westminster-hoa.workers.dev",
+      "health": "/health",
+      "ready": "/ready"
+    },
+    {
       "service": "events",
       "repository": "westminster-hoa-portal",
       "production": "westminster-hoa-events",

@@ -257,7 +257,7 @@ Order:
 3. Deploy staging: Directory, Events, Weather, Plat Map, Retrieval, MCP, Portal.
 4. Smoke test every staged service.
 5. Require `production` Environment approval.
-6. Upload immutable versions for all seven portal-owned Workers.
+6. Upload immutable versions for all eight portal-owned Workers.
 7. Deploy all uploaded versions.
 8. Verify exact SHA in every `/ready` response.
 

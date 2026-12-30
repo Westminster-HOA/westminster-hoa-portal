@@ -1,0 +1,18 @@
+{
+  "name": "westminster-hoa-forms",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "PUBLIC_ORIGIN": "https://westminsterhoa.com",
+    "PUBLIC_ORIGINS": "https://www.westminsterhoa.com,https://westminster-hoa-portal.westminster-hoa.workers.dev",
+    "ZOHO_FORMS_API_DOMAIN": "https://www.zohoapis.com"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  }
+}

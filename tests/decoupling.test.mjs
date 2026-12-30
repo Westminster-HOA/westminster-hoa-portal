@@ -382,6 +382,26 @@ test("portal proxies directory requests through the dedicated service", async ()
   assert.equal(response, expected);
 });
 
+test("portal proxies form submissions through the dedicated Forms service", async () => {
+  for (const pathname of ["/api/resident-listing", "/api/acc-request"]) {
+    const expected = Response.json({ success: true });
+    const request = new Request(`https://portal.example${pathname}`, {
+      method: "POST",
+      body: JSON.stringify({ test: true })
+    });
+    const response = await worker.fetch(request, {
+      FORMS: {
+        fetch: async forwarded => {
+          assert.equal(forwarded, request);
+          return expected;
+        }
+      },
+      ASSETS: { fetch: async () => assert.fail("Form requests must not reach static assets") }
+    });
+    assert.equal(response, expected);
+  }
+});
+
 test("resident listing submissions verify Turnstile and preserve Zoho field mapping", async t => {
   let callCount = 0;
   t.mock.method(globalThis, "fetch", async (url, options) => {

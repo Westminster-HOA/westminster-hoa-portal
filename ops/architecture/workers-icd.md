@@ -5,7 +5,7 @@
 - Config: `wrangler.jsonc`, `wrangler.staging.jsonc`
 - Inputs: HTTP browser/API requests
 - Bindings: `ASSETS`, `RETRIEVAL`, `DATA_ROOM`, `DIRECTORY`, `ASSISTANT_USAGE`,
-  `AI`
+  `AI`, `FORMS`
 - Outputs: static site, `/api/chat`, `/health`, `/ready`
 - Readiness requires assets, Data Room, Directory, and Retrieval.
 - Readiness response:
@@ -69,6 +69,19 @@
 - Production CORS accepts the apex site, `www` site, and the preview Worker
   origin; unrelated origins are rejected.
 - Output is password-gated and excluded from RAG/MCP.
+
+## Forms
+
+- Config: `workers/forms/wrangler*.jsonc`
+- Inputs: `POST /api/resident-listing`, `POST /api/acc-request`
+- Owns Turnstile verification, Zoho Forms OAuth, file uploads, validation, and
+  request-to-form field mapping.
+- Bindings/secrets: `TURNSTILE_SECRET`, `ZOHO_FORMS_CLIENT_ID`,
+  `ZOHO_FORMS_CLIENT_SECRET`, `ZOHO_FORMS_REFRESH_TOKEN`
+- Production is reached through the Portal's private service binding, with no
+  public custom domain.
+- The Portal preserves the public API paths and does not contain form business
+  logic or Zoho/Turnstile credentials.
 
 ## Events
 

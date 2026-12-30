@@ -1,7 +1,5 @@
 // src/worker.js
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
-import { handleAccRequest } from "../functions/api/acc-request.js";
-import { handleResidentListingRequest } from "../functions/api/resident-listing.js";
 import { handleHealthRequest } from "./worker-health.js";
 
 function withCacheHeaders(request, response) {
@@ -101,6 +99,7 @@ export default {
       assets: Boolean(env.ASSETS),
       dataRoom: Boolean(env.DATA_ROOM),
       directory: Boolean(env.DIRECTORY),
+      forms: Boolean(env.FORMS),
       chat: Boolean(env.ASSETS && env.DATA_ROOM && env.RETRIEVAL)
     });
     if (health) return health;
@@ -122,12 +121,11 @@ export default {
       return env.DIRECTORY.fetch(request);
     }
 
-    if (url.pathname === "/api/resident-listing") {
-      return handleResidentListingRequest(request, env);
-    }
-
-    if (url.pathname === "/api/acc-request") {
-      return handleAccRequest(request, env);
+    if (["/api/resident-listing", "/api/acc-request"].includes(url.pathname)) {
+      if (request.method !== "POST") {
+        return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
+      }
+      return env.FORMS.fetch(request);
     }
 
     // Redirect bookmarks and cached clients from the old combined deployment.

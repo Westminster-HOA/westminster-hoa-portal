@@ -54,6 +54,17 @@ if (directoryResponse.status !== 401) {
   throw new Error(`Directory invalid-password contract failed: ${directoryResponse.status}`);
 }
 
+for (const pathname of ["/api/resident-listing", "/api/acc-request"]) {
+  const response = await fetch(`${base("forms")}${pathname}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({})
+  });
+  if (response.status !== 415 && response.status !== 422) {
+    throw new Error(`Forms validation contract failed for ${pathname}: ${response.status}`);
+  }
+}
+
 const events = await json(
   await fetch(`${base("events")}/api/events?channel=contract`),
   "Events contract"
@@ -112,4 +123,4 @@ if (requiredTools.some(name => !tools.tools.some(tool => tool.name === name))) {
   throw new Error("MCP tool inventory is incomplete.");
 }
 
-console.log(`Functional contracts passed for ${environment}: portal, directory, events, weather, MCP.`);
+console.log(`Functional contracts passed for ${environment}: portal, directory, forms, events, weather, MCP.`);

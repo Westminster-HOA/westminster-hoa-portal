@@ -1,0 +1,19 @@
+{
+  "name": "westminster-hoa-forms-staging",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "ENVIRONMENT": "staging",
+    "PUBLIC_ORIGIN": "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev",
+    "ZOHO_FORMS_API_DOMAIN": "https://www.zohoapis.com"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}

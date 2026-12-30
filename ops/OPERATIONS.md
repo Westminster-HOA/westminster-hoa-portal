@@ -14,7 +14,7 @@ otherwise.
    at 100% after approval.
 6. Production smoke checks verify each Worker.
 
-The portal repository owns Portal, Directory, Events, Weather, Plat Map,
+The portal repository owns Portal, Directory, Forms, Events, Weather, Plat Map,
 Retrieval, and the public MCP server.
 The Data Room repository owns Data Room and its Drive synchronization.
 
@@ -35,7 +35,7 @@ backend files cannot accidentally bypass the full release process.
 
 Create a `CLOUDFLARE_API_TOKEN` secret in the `staging` and `production`
 environments of both repositories. Use an account-owned token with only the
-Workers permissions required to upload/deploy these seven Workers and access the
+Workers permissions required to upload/deploy these eight Workers and access the
 three staging resources. Never store the token in source or chat.
 
 The portal staging Workers also require one-time Cloudflare secrets:
@@ -45,6 +45,8 @@ The portal staging Workers also require one-time Cloudflare secrets:
 - Weather Worker: `TEMPEST_TOKEN`
 - Portal Worker: no external AI secret is required
 - Plat Map Worker: `MAPBOX_PUBLIC_TOKEN`
+- Forms Worker: `TURNSTILE_SECRET`, `ZOHO_FORMS_CLIENT_ID`,
+  `ZOHO_FORMS_CLIENT_SECRET`, `ZOHO_FORMS_REFRESH_TOKEN`
 
 Set these directly on the corresponding staging Workers with Wrangler secret
 put; do not add them to GitHub or redeploy them on every release. Use

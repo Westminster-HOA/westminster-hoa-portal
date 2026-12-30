@@ -22,6 +22,10 @@
     {
       "binding": "DIRECTORY",
       "service": "westminster-hoa-directory"
+    },
+    {
+      "binding": "FORMS",
+      "service": "westminster-hoa-forms"
     }
   ],
   "ai": {
