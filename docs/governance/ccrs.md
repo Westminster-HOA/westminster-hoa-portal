@@ -10,15 +10,9 @@ title: CC&Rs
 
 ## Amended and Restated transcription
 
-The text below consolidates the 1995 Declaration with the First Amendment
-recorded in 2000 and the Second Amendment recorded in 2012. Deleted and
-superseded language is omitted. The original Declaration and both amendments
-remain available in **Relevant Documents** below.
-
-<a class="md-button" href="/assets/files/Amended%20and%20Restated%20Westminster%20CCRs%20-%20AI%20Transcription.docx">Download the Amended and Restated transcription (.docx)</a>
-
-<details>
-<summary><strong>Read the consolidated transcription</strong></summary>
+This text consolidates the 1995 Declaration with the First Amendment recorded
+in 2000 and the Second Amendment recorded in 2012. Deleted and superseded
+language is omitted.
 
 ﻿RETURN TO:
 
@@ -641,8 +635,6 @@ delinquent in the payment of assessments owed to the Association, then the Assoc
 11.19 Security. The Association may, but shall not be required to, from time to time, provide measures or take actions which directly or indirectly improve safety at the Subdivision; however, each Owner, for himself or herself and his or her tenants, guests, licensees, and invitees, acknowledges and agrees that the Association is not a provider of security and shall have no duty to provide security at the Subdivision. It shall be the responsibility of each Owner to protect his or her person and property and all responsibility to provide security shall lie solely with each Lot Owner.
 
 The Association shall not be held liable for any loss or damage by reason of failure to provide adequate security or ineffectiveness of security measures undertaken.
-
-</details>
 
 ## Relevant Documents
 
