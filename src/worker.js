@@ -1,5 +1,6 @@
 // src/worker.js
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
+import { handleAccRequest } from "../functions/api/acc-request.js";
 import { handleResidentListingRequest } from "../functions/api/resident-listing.js";
 import { handleHealthRequest } from "./worker-health.js";
 
@@ -123,6 +124,10 @@ export default {
 
     if (url.pathname === "/api/resident-listing") {
       return handleResidentListingRequest(request, env);
+    }
+
+    if (url.pathname === "/api/acc-request") {
+      return handleAccRequest(request, env);
     }
 
     // Redirect bookmarks and cached clients from the old combined deployment.

@@ -1,3 +1,5 @@
+import { getZohoFormsAccessToken } from "./zoho-forms.js";
+
 const ZOHO_FORM_ID = "1762758000000002013";
 const EXPECTED_ACTION = "resident_listing";
 const STREET_NAMES = new Set([
@@ -60,7 +62,7 @@ export async function handleResidentListingRequest(request, env) {
   if (!verified) return json({ error: "Bot verification failed. Please try again." }, 403);
 
   try {
-    const accessToken = await getZohoAccessToken(env);
+    const accessToken = await getZohoFormsAccessToken(env);
     const response = await fetch(`${env.ZOHO_FORMS_API_DOMAIN || "https://www.zohoapis.com"}/forms/v1/forms/${ZOHO_FORM_ID}/records`, {
       method: "POST",
       headers: {
@@ -178,27 +180,6 @@ async function verifyTurnstile(token, env, request) {
   return result.success === true &&
     result.action === EXPECTED_ACTION &&
     EXPECTED_HOSTNAMES.has(result.hostname);
-}
-
-async function getZohoAccessToken(env) {
-  for (const name of ["ZOHO_FORMS_CLIENT_ID", "ZOHO_FORMS_CLIENT_SECRET", "ZOHO_FORMS_REFRESH_TOKEN"]) {
-    if (!env[name]) throw new Error(`${name} is not configured`);
-  }
-  const response = await fetch("https://accounts.zoho.com/oauth/v2/token", {
-    method: "POST",
-    body: new URLSearchParams({
-      grant_type: "refresh_token",
-      client_id: env.ZOHO_FORMS_CLIENT_ID,
-      client_secret: env.ZOHO_FORMS_CLIENT_SECRET,
-      refresh_token: env.ZOHO_FORMS_REFRESH_TOKEN
-    }),
-    signal: AbortSignal.timeout(10_000)
-  });
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok || !body.access_token) {
-    throw new Error(`Zoho token refresh failed (${body.error || response.status})`);
-  }
-  return body.access_token;
 }
 
 function clean(value) {

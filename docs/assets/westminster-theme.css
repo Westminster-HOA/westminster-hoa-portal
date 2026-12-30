@@ -1639,6 +1639,55 @@ html.is-homepage .md-main__inner {
   margin: 4px 0 0;
 }
 
+.resident-listing-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  outline: none;
+  resize: vertical;
+  background: #ffffff;
+  color: var(--wm-ui-text);
+  font: inherit;
+}
+
+.resident-listing-form textarea:focus {
+  border-color: var(--wm-ui-primary);
+  box-shadow: 0 0 0 3px var(--wm-ui-focus);
+}
+
+.acc-request-help,
+.acc-request-notice {
+  color: #475569;
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.acc-request-help {
+  margin: -4px 0 18px;
+}
+
+.acc-request-notice {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 1px solid #d7e2dc;
+  border-radius: 10px;
+  background: #f6faf8;
+}
+
+.acc-request-notice strong {
+  color: var(--wm-ui-text);
+}
+
+.acc-request-notice p {
+  margin: 6px 0 0;
+}
+
+.acc-request-acknowledgement {
+  margin-bottom: 16px;
+}
+
 @media (max-width: 699px) {
   .directory-panel .directory-lock-button {
     margin-left: 50px;

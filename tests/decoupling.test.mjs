@@ -9,6 +9,7 @@ import { buildPortal } from "../scripts/build.mjs";
 import worker from "../src/worker.js";
 import { onRequestPost } from "../functions/api/chat.js";
 import { handleResidentListingRequest } from "../functions/api/resident-listing.js";
+import { handleAccRequest } from "../functions/api/acc-request.js";
 import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
 import { normalizeEvents, sortEvents } from "../workers/events/src/sources.js";
 
@@ -489,6 +490,62 @@ test("resident listing accepts the pre-cutover Workers preview hostname", async 
   );
   assert.equal(response.status, 200);
   assert.equal(callCount, 3);
+});
+
+test("ACC requests upload attachments before creating the Zoho record", async t => {
+  let callCount = 0;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    callCount += 1;
+    const endpoint = new URL(url);
+    if (callCount === 1) {
+      return Response.json({
+        success: true,
+        action: "acc_request",
+        hostname: "westminster-hoa-portal.westminster-hoa.workers.dev"
+      });
+    }
+    if (callCount === 2) return Response.json({ access_token: "zoho-access" });
+    if (endpoint.hostname === "upload.zoho.com") {
+      assert.equal(options.headers["x-form_id"], "1762758000000003067");
+      assert.equal(options.headers["x-field_id"], "1762758000000003469");
+      assert.equal(options.body.name, "drawing.pdf");
+      return Response.json({ status: "success", data: { path: "/ACC/FileUpload/drawing" } });
+    }
+    assert.equal(endpoint.pathname, "/forms/v1/forms/1762758000000003067/records");
+    const record = JSON.parse(options.body).data;
+    assert.equal(record.FileUpload[0].path, "/ACC/FileUpload/drawing");
+    assert.equal(record.SingleLine2, "Web Form Request");
+    assert.equal(record.SingleLine3, "ACC Approval Request");
+    return Response.json({ status: "success", data: { id: "acc-record-1" } }, { status: 201 });
+  });
+  const form = new FormData();
+  form.set("email", "resident@example.test");
+  form.set("firstName", "Test");
+  form.set("lastName", "Resident");
+  form.set("streetNumber", "1005");
+  form.set("streetName", "Cathedral Drive");
+  form.set("phone", "7705550100");
+  form.set("description", "Test architectural request");
+  form.set("startDate", "2027-01-01");
+  form.set("completionDate", "2027-01-15");
+  form.set("acknowledged", "true");
+  form.set("turnstileToken", "turnstile-token");
+  form.append("drawings", new File(["test drawing"], "drawing.pdf", { type: "application/pdf" }));
+  const response = await handleAccRequest(
+    new Request("https://westminster-hoa-portal.westminster-hoa.workers.dev/api/acc-request", {
+      method: "POST",
+      body: form
+    }),
+    {
+      TURNSTILE_SECRET: "turnstile-secret",
+      ZOHO_FORMS_CLIENT_ID: "zoho-client",
+      ZOHO_FORMS_CLIENT_SECRET: "zoho-secret",
+      ZOHO_FORMS_REFRESH_TOKEN: "zoho-refresh"
+    }
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { success: true, recordId: "acc-record-1" });
+  assert.equal(callCount, 4);
 });
 
 test("directory unlocks live records from the published Zoho worksheet", async t => {
