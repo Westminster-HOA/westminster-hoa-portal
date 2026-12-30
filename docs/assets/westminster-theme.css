@@ -1369,18 +1369,23 @@ html.is-homepage .md-main__inner {
   cursor: pointer;
 }
 
-.directory-primary-button {
+.directory-primary-button,
+.md-typeset a.directory-primary-button {
   min-width: 11rem;
   padding: 0 18px;
   border: 1px solid var(--wm-ui-primary);
   background: var(--wm-ui-primary);
-  color: #ffffff;
+  color: #ffffff !important;
+  text-decoration: none !important;
   box-shadow: none;
   transition: background 0.12s ease;
 }
 
-.directory-primary-button:hover:not(:disabled) {
+.directory-primary-button:hover:not(:disabled),
+.md-typeset a.directory-primary-button:hover {
   background: var(--wm-ui-primary-strong);
+  color: #ffffff !important;
+  text-decoration: none !important;
   box-shadow: none;
 }
 
