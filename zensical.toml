@@ -16,17 +16,17 @@ nav = [
 { "New Resident & Realtor Guide" = "community/new-residents.md" }
 ]},
 { "Resident Services" = [
-{ "Report a Violation" = "community/support.md" },
 { "Resident Directory" = "directory.md" },
 { "Dues & Assessments" = "community/dues.md" },
-{ "Contact & Emergency Info" = "community/contact.md" }
+{ "Contact & Emergency Info" = "community/contact.md" },
+{ "Report a Violation" = "community/support.md" }
 ]}
 ]},
 { "Architectural Control" = [
 { "ACC Overview & Guidelines" = "acc/index.md" },
-{ "How to Submit a Request" = "acc/submit-request.md" },
 { "Approved Colors & Standards" = "acc/standards.md" },
-{ "ACC Forms & Checklists" = "acc/forms.md" }
+{ "ACC Forms & Checklists" = "acc/forms.md" },
+{ "Submit a Request" = "acc/submit-request.md" }
 ]},
 { "Governance" = [
 { "Board of Directors" = "governance/index.md" },

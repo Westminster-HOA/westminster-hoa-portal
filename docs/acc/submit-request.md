@@ -1,5 +1,5 @@
 ---
-title: How to Submit a Request
+title: Submit a Request
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Architectural Control</div>
