@@ -6,19 +6,39 @@ title: Legal Notices & Disclosures
 
 # Legal Notices & Disclosures
 
-
-*Introductory summary coming soon.*
+This page outlines the legal terms, privacy standards, intellectual property attributions, and regulatory disclosures governing the official digital portal of Westminster at Crabapple Homeowners Association, Inc.
 
 ## Overview
 
-*Content coming soon.*
+Welcome to the legal hub for the Westminster at Crabapple community portal. By accessing this website, viewing community resources, or using our online resident services, you agree to comply with the policies linked below and all applicable Georgia laws.
+
+### Governing Documents Precedence
+
+The information, summaries, calendars, and announcements published on this portal are provided solely for general informational and convenience purposes for homeowners, residents, and prospective buyers.
+
+* **Official Records Control:** Nothing on this website modifies, replaces, or supersedes the Association's recorded Governing Documents—including the Declaration of Covenants, Conditions, and Restrictions (CC&Rs), Bylaws, Articles of Incorporation, and adopted Architectural Control Standards.
+* **Resolving Conflicts:** If any discrepancy or typographical error appears between content on this site and our recorded Governing Documents, the recorded documents and applicable state and federal statutes strictly govern.
+* **No Legal or Financial Advice:** Material posted on this portal does not constitute legal, tax, real estate, or financial advice. Homeowners and prospective buyers should consult independent legal or real estate professionals regarding specific rights and obligations.
+
+### Statutory & Fair Housing Disclosures
+
+* **Fair Housing Compliance:** Westminster at Crabapple Homeowners Association, Inc. operates in accordance with the Federal Fair Housing Act and Georgia fair housing laws. We do not discriminate on the basis of race, color, national origin, religion, sex, familial status, or disability.
+* **Member Inspection of Records:** Members in good standing may inspect and copy official Association books, financial reports, and meeting minutes upon written request in accordance with the Georgia Nonprofit Corporation Code (O.C.G.A. § 14-3-1602) and the Georgia Property Owners' Association Act, subject to statutory privacy exceptions for privileged legal communications, personnel files, and individual member account records.
+* **Resale & Closing Disclosures:** Prospective buyers, sellers, and closing attorneys seeking official Association closing letters, account statements, or disclosure packets may submit requests through the Board of Directors or our designated managing agent.
+
+### Limitation of Liability
+
+This website and all associated resident directories, forms, and documents are provided on an "as is" and "as available" basis without warranties of any kind. Westminster at Crabapple Homeowners Association, Inc., its Board of Directors, Architectural Control Committee, and volunteers disclaim all liability for any direct or indirect damages arising from your use of, or inability to access, this portal.
 
 ## Site Policies
 
-- [Privacy Policy](privacy.md)
-- [Cookie Policy](cookies.md)
-- [Wi-Fi Terms of Use](wireless-internet.md)
-- [Website Terms of Use](terms.md)
+Our digital governance is divided into four dedicated policies that detail how we handle your data, manage site functionality, and regulate online and on-site connectivity:
+
+* **[Privacy Policy](privacy-policy/):** Explains what personal information we collect (such as directory details, ACC submissions, and contact forms), how that data is used strictly for Association administration, and our commitment never to sell resident information to third parties.
+* **[Cookie Policy](cookie-policy/):** Details the essential and functional browser cookies used to maintain site security, remember session preferences, and ensure smooth navigation across the portal.
+* **[Wi-Fi Terms of Use](wi-fi-terms-of-use/):** Establishes acceptable use guidelines, bandwidth rules, and security disclaimers for residents and guests connecting to community wireless networks at the pool, tennis courts, or common amenities.
+* **[Website Terms of Use](website-terms-of-use/):** Governs general access to this portal, including account security for restricted resident areas, intellectual property protections, prohibitions against data scraping, and disclaimers regarding external third-party links.
+
 
 ## Photo Credits
 
