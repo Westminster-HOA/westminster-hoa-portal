@@ -520,7 +520,7 @@ case, the Board shall give the property owner, if known, notice of the removal o
 
 Neither the Association nor any officer or agent thereof shall be liable to any person for any claim of damage resulting from the removal activity in accordance herewith. The Board may elect to impose fines or use other available remedies, rather than exercise its authority to remove property hereunder.
 
-### <u>6.29 — Firearms and Fireworks, The display or discharge of firearms or fireworks on the Common Property is prohibited; provided, however, that that the display of lawful firearms on the Common Property is permitted by law enforcement officers and also is permitted for the limited purpose of transporting the firearms across the Common Property to or from the Owner's Lot</u>
+### <u>6.29 — Firearms and Fireworks</u>
 
 6.29 Firearms and Fireworks, The display or discharge of firearms or fireworks on the Common Property is prohibited; provided, however, that that the display of lawful firearms on the Common Property is permitted by law enforcement officers and also is permitted for the limited purpose of transporting the firearms across the Common Property to or from the Owner's Lot. The term "firearms" includes “B-B" guns, pellet guns, and other firearms of all types, regardless of size. The term "fireworks" shall include those items as listed in 0.C.G.A. Section 25-10-1.
 
