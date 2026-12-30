@@ -16,7 +16,7 @@ This Privacy Notice for Westminster at Crabapple Homeowners Association, Inc. (�
 
 **Questions or concerns?** Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please contact us at [board@westminsterhoa.com](mailto:board@westminsterhoa.com).
 
-## SUMMARY OF KEY POINTS
+## Summary of Key Points
 
 *This summary provides key points from our Privacy Notice. Use the links in each summary item or the “On this page” navigation to find the details you need.*
 
@@ -40,7 +40,7 @@ Want to learn more about what we do with any information we collect? [Review the
 
 <a id="infocollect"></a>
 
-## 1. WHAT INFORMATION DO WE COLLECT?
+## 1. What Information Do We Collect?
 
 **Personal information you disclose to us**
 
@@ -66,7 +66,7 @@ All personal information that you provide to us must be true, complete, and accu
 
 <a id="infouse"></a>
 
-## 2. HOW DO WE PROCESS YOUR INFORMATION?
+## 2. How Do We Process Your Information?
 
 **In Short:** *We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent.*
 
@@ -84,7 +84,7 @@ All personal information that you provide to us must be true, complete, and accu
 
 <a id="whoshare"></a>
 
-## 3. WHEN AND WITH WHOM DO WE SHARE YOUR PERSONAL INFORMATION?
+## 3. When and With Whom Do We Share Your Personal Information?
 
 **In Short:** *We may share information in specific situations described in this section and/or with the following third parties.*
 
@@ -94,7 +94,7 @@ We may need to share your personal information in the following situations:
 
 <a id="cookies"></a>
 
-## 4. DO WE USE COOKIES AND OTHER TRACKING TECHNOLOGIES?
+## 4. Do We Use Cookies and Other Tracking Technologies?
 
 **In Short:** *We may use cookies and other tracking technologies to collect and store your information.*
 
@@ -108,7 +108,7 @@ Specific information about how we use such technologies and how you can refuse c
 
 <a id="inforetain"></a>
 
-## 5. HOW LONG DO WE KEEP YOUR INFORMATION?
+## 5. How Long Do We Keep Your Information?
 
 **In Short:** *We keep your information for as long as necessary to fulfill the purposes outlined in this Privacy Notice unless otherwise required by law.*
 
@@ -118,7 +118,7 @@ When we have no ongoing legitimate business need to process your personal inform
 
 <a id="infosafe"></a>
 
-## 6. HOW DO WE KEEP YOUR INFORMATION SAFE?
+## 6. How Do We Keep Your Information Safe?
 
 **In Short:** *We aim to protect your personal information through a system of organizational and technical security measures.*
 
@@ -126,7 +126,7 @@ We have implemented appropriate and reasonable technical and organizational secu
 
 <a id="infominors"></a>
 
-## 7. DO WE COLLECT INFORMATION FROM MINORS?
+## 7. Do We Collect Information From Minors?
 
 **In Short:** *We do not knowingly collect data from or market to children under 18 years of age.*
 
@@ -134,7 +134,7 @@ We do not knowingly collect, solicit data from, or market to children under 18 y
 
 <a id="privacyrights"></a>
 
-## 8. WHAT ARE YOUR PRIVACY RIGHTS?
+## 8. What Are Your Privacy Rights?
 
 **In Short:** *You may review, change, or terminate your account at any time, depending on your country, province, or state of residence.*
 
@@ -156,7 +156,7 @@ If you have questions or comments about your privacy rights, you may email us at
 
 <a id="DNT"></a>
 
-## 9. CONTROLS FOR DO-NOT-TRACK FEATURES
+## 9. Controls for Do-Not-Track Features
 
 Most web browsers and some mobile operating systems and mobile applications include a Do-Not-Track (“DNT”) feature or setting you can activate to signal your privacy preference not to have data about your online browsing activities monitored and collected. At this stage, no uniform technology standard for recognizing and implementing DNT signals has been finalized. As such, we do not currently respond to DNT browser signals or any other mechanism that automatically communicates your choice not to be tracked online. If a standard for online tracking is adopted that we must follow in the future, we will inform you about that practice in a revised version of this Privacy Notice.
 
@@ -164,7 +164,7 @@ California law requires us to let you know how we respond to web browser DNT sig
 
 <a id="uslaws"></a>
 
-## 10. DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?
+## 10. Do United States Residents Have Specific Privacy Rights?
 
 **In Short:** *If you are a resident of California, Colorado, Connecticut, Delaware, Florida, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah, or Virginia, you may have the right to request access to and receive details about the personal information we maintain about you and how we have processed it, correct inaccuracies, get a copy of, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law. More information is provided below.*
 
@@ -273,7 +273,7 @@ California Civil Code Section 1798.83, also known as the “Shine The Light” l
 
 <a id="policyupdates"></a>
 
-## 11. DO WE MAKE UPDATES TO THIS NOTICE?
+## 11. Do We Make Updates to This Notice?
 
 **In Short:** *Yes, we will update this notice as necessary to stay compliant with relevant laws.*
 
@@ -281,7 +281,7 @@ We may update this Privacy Notice from time to time. The updated version will be
 
 <a id="contact"></a>
 
-## 12. HOW CAN YOU CONTACT US ABOUT THIS NOTICE?
+## 12. How Can You Contact Us About This Notice?
 
 If you have questions or comments about this notice, you may email us at [board@westminsterhoa.com](mailto:board@westminsterhoa.com) or contact us by post at:
 
@@ -293,7 +293,7 @@ ALPHARETTA, GA 30004-6728
 
 <a id="request"></a>
 
-## 13. HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?
+## 13. How Can You Review, Update, or Delete the Data We Collect From You?
 
 You have the right to request access to the personal information we collect from you, details about how we have processed it, correct inaccuracies, or delete your personal information. You may also have the right to withdraw your consent to our processing of your personal information. These rights may be limited in some circumstances by applicable law. To request to review, update, or delete your personal information, please fill out and submit a [data subject access request](https://app.termly.io/notify/a2e5cd9f-b9be-4291-a83d-b64610372d51).
 
