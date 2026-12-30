@@ -1,5 +1,6 @@
 // src/worker.js
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
+import { handleResidentListingRequest } from "../functions/api/resident-listing.js";
 import { handleHealthRequest } from "./worker-health.js";
 
 function withCacheHeaders(request, response) {
@@ -39,12 +40,12 @@ function withCacheHeaders(request, response) {
   if (response.headers.get("Content-Type")?.includes("text/html")) {
     headers.set("Content-Security-Policy", [
       "default-src 'self' data: blob:",
-      "script-src 'self' 'unsafe-inline' blob:",
+      "script-src 'self' 'unsafe-inline' blob: https://challenges.cloudflare.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://data.westminsterhoa.com https://events.westminsterhoa.com",
-      "frame-src 'self' https://data.westminsterhoa.com https://weather.westminsterhoa.com https://plats.westminsterhoa.com https://view.officeapps.live.com",
+      "connect-src 'self' https://data.westminsterhoa.com https://events.westminsterhoa.com https://challenges.cloudflare.com",
+      "frame-src 'self' https://data.westminsterhoa.com https://weather.westminsterhoa.com https://plats.westminsterhoa.com https://view.officeapps.live.com https://challenges.cloudflare.com",
       "worker-src 'self' blob:",
       "base-uri 'self'",
       "form-action 'self'"
@@ -118,6 +119,10 @@ export default {
         return new Response("Method Not Allowed", { status: 405 });
       }
       return env.DIRECTORY.fetch(request);
+    }
+
+    if (url.pathname === "/api/resident-listing") {
+      return handleResidentListingRequest(request, env);
     }
 
     // Redirect bookmarks and cached clients from the old combined deployment.

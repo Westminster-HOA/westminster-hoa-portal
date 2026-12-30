@@ -70,9 +70,11 @@ Contact information for Westminster HOA households, synced directly from the mem
 </div>
 </div>
 
-## Updating Your Listing
+## Add or Update Resident Listing
 
-Need to update your contact information or household listing? Submit a request through the [ACC request page](/acc/submit-request/) or contact the HOA Board. The directory reflects approved roster updates.
+Need to add your household or update contact information? Use the resident listing form; approved changes appear in the directory.
+
+<a class="directory-primary-button" href="/resident-listing/">Add or Update Resident Listing</a>
 
 <script>
 (function () {
@@ -174,6 +176,7 @@ Need to update your contact information or household listing? Submit a request t
       credentials: "same-origin",
       body: JSON.stringify({ lock: true })
     });
+
     allResidents = [];
     passInput.value = "";
     unlockedCard.classList.add("hidden");

@@ -8,6 +8,7 @@ import test from "node:test";
 import { buildPortal } from "../scripts/build.mjs";
 import worker from "../src/worker.js";
 import { onRequestPost } from "../functions/api/chat.js";
+import { handleResidentListingRequest } from "../functions/api/resident-listing.js";
 import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
 import { normalizeEvents, sortEvents } from "../workers/events/src/sources.js";
 
@@ -378,6 +379,78 @@ test("portal proxies directory requests through the dedicated service", async ()
     ASSETS: { fetch: async () => assert.fail("Directory requests must not reach static assets") }
   });
   assert.equal(response, expected);
+});
+
+test("resident listing submissions verify Turnstile and preserve Zoho field mapping", async t => {
+  let callCount = 0;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    callCount += 1;
+    const endpoint = new URL(url);
+    if (callCount === 1) {
+      assert.equal(endpoint.hostname, "challenges.cloudflare.com");
+      assert.equal(new URLSearchParams(options.body).get("secret"), "turnstile-secret");
+      return Response.json({ success: true, action: "resident_listing", hostname: "westminsterhoa.com" });
+    }
+    if (callCount === 2) {
+      assert.equal(endpoint.hostname, "accounts.zoho.com");
+      const body = new URLSearchParams(options.body);
+      assert.equal(body.get("refresh_token"), "zoho-refresh");
+      return Response.json({ access_token: "zoho-access" });
+    }
+    assert.equal(endpoint.pathname, "/forms/v1/forms/1762758000000002013/records");
+    assert.equal(options.headers.Authorization, "Zoho-oauthtoken zoho-access");
+    const record = JSON.parse(options.body).data;
+    assert.deepEqual(record.Name, { Name_First: "Test", Name_Last: "Resident" });
+    assert.equal(record.PhoneNumber, "7705550100");
+    assert.equal(record.Dropdown, "Cathedral Drive");
+    assert.equal(record.DecisionBox2, true);
+    return Response.json({ status: "success", data: { id: "record-1" } }, { status: 201 });
+  });
+
+  const response = await handleResidentListingRequest(
+    new Request("https://westminsterhoa.com/api/resident-listing", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Origin: "https://westminsterhoa.com" },
+      body: JSON.stringify({
+        firstName: "Test",
+        lastName: "Resident",
+        phone: "(770) 555-0100",
+        email: "resident@example.test",
+        lot: "12",
+        streetNumber: "1005",
+        streetName: "Cathedral Drive",
+        smsConsent: true,
+        turnstileToken: "turnstile-token"
+      })
+    }),
+    {
+      TURNSTILE_SECRET: "turnstile-secret",
+      ZOHO_FORMS_CLIENT_ID: "zoho-client",
+      ZOHO_FORMS_CLIENT_SECRET: "zoho-secret",
+      ZOHO_FORMS_REFRESH_TOKEN: "zoho-refresh",
+      ZOHO_FORMS_API_DOMAIN: "https://www.zohoapis.com"
+    }
+  );
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { success: true, recordId: "record-1" });
+  assert.equal(callCount, 3);
+});
+
+test("resident listing rejects invalid or unverified submissions before calling Zoho", async t => {
+  t.mock.method(globalThis, "fetch", () => assert.fail("Invalid submissions must not reach external services"));
+  const invalid = await handleResidentListingRequest(
+    new Request("https://westminsterhoa.com/api/resident-listing", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ firstName: "", lastName: "", phone: "12", email: "bad", turnstileToken: "" })
+    }),
+    {}
+  );
+  assert.equal(invalid.status, 422);
+  assert.deepEqual(Object.keys((await invalid.json()).fields).sort(), [
+    "email", "firstName", "lastName", "phone", "turnstileToken"
+  ]);
 });
 
 test("directory unlocks live records from the published Zoho worksheet", async t => {
