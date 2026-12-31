@@ -3,6 +3,7 @@ title: News & Events
 hide:
   - toc
 description: Community news, meetings, events, and local activities for Westminster at Crabapple and nearby Alpharetta.
+hide_relevant_documents: true
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>
@@ -26,8 +27,3 @@ description: Community news, meetings, events, and local activities for Westmins
     <span>Loading upcoming events</span>
   </div>
 </div>
-
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
-

@@ -89,12 +89,14 @@ async function withCacheHeaders(request, response) {
   const body = nonce
     ? (await response.text())
       .replace(
-        /<script(?![^>]*\bsrc=)([^>]*)>/g,
-        `<script$1 nonce="${nonce}">`
+        /<script([^>]*)>/g,
+        (_, attributes) => `<script${/\bsrc=/.test(attributes)
+          ? removeNonce(attributes)
+          : replaceNonce(attributes, nonce)}>`
       )
       .replace(
-        /<style(?![^>]*\bnonce=)([^>]*)>/g,
-        `<style$1 nonce="${nonce}">`
+        /<style([^>]*)>/g,
+        (_, attributes) => `<style${replaceNonce(attributes, nonce)}>`
       )
     : response.body;
   return new Response(body, {
@@ -105,6 +107,14 @@ async function withCacheHeaders(request, response) {
       ? "manual"
       : "automatic"
   });
+}
+
+function replaceNonce(attributes, nonce) {
+  return `${removeNonce(attributes)} nonce="${nonce}"`;
+}
+
+function removeNonce(attributes) {
+  return attributes.replace(/\snonce=(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
 }
 
 function randomNonce() {
