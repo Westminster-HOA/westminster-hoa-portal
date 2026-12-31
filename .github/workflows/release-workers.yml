@@ -114,6 +114,31 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
+          upload_version() {
+            local config="$1"
+            local output
+            if output=$(npx wrangler@4.177.0 versions upload --config "$config" \
+              --tag "${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+              --message "GitHub release ${GITHUB_SHA}" \
+              --var RELEASE_VERSION:${GITHUB_SHA} \
+              --keep-vars 2>&1); then
+              printf '%s\n' "$output"
+              return
+            fi
+            printf '%s\n' "$output" >&2
+            if ! grep -q "pending Durable Object migration" <<<"$output"; then
+              return 1
+            fi
+            echo "Applying first-time Durable Object migration for $config" >&2
+            npx wrangler@4.177.0 deploy --config "$config" \
+              --var RELEASE_VERSION:${GITHUB_SHA} \
+              --keep-vars
+            npx wrangler@4.177.0 versions upload --config "$config" \
+              --tag "${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+              --message "GitHub release ${GITHUB_SHA}" \
+              --var RELEASE_VERSION:${GITHUB_SHA} \
+              --keep-vars
+          }
           for config in \
             workers/directory/wrangler.jsonc \
             workers/forms/wrangler.jsonc \
@@ -123,11 +148,7 @@ jobs:
             workers/retrieval/wrangler.jsonc \
             workers/mcp/wrangler.jsonc \
             wrangler.jsonc; do
-            npx wrangler@4.177.0 versions upload --config "$config" \
-              --tag "${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
-              --message "GitHub release ${GITHUB_SHA}" \
-              --var RELEASE_VERSION:${GITHUB_SHA} \
-              --keep-vars
+            upload_version "$config"
           done
           for config in \
             workers/directory/wrangler.jsonc \
