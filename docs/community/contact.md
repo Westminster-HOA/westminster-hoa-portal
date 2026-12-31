@@ -1,6 +1,7 @@
 ---
 title: Contact & Emergency Info
 description: Emergency, public-safety, utility, City of Alpharetta, HOA, trash, animal, and crisis contact information for Westminster at Crabapple residents.
+hide_relevant_documents: true
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>
@@ -122,7 +123,3 @@ When contacting the Board or a non-emergency service:
 6. Any prior report, service-request, or police-report number
 
 Keep personal, medical, account, and security-sensitive details out of a public community message. Use direct contact with the responsible agency for confidential reports.
-
-## Relevant Documents
-
-<div data-relevant-folder="Corporate Records"></div>
