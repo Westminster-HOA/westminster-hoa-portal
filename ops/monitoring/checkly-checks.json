@@ -24,7 +24,7 @@
     },
     {
       "name": "WHOA Production - Forms ready",
-      "url": "https://westminster-hoa-forms.westminster-hoa.workers.dev/ready",
+      "url": "https://westminsterhoa.com/ready/forms",
       "frequency": 360,
       "responseTimeLimitMs": 2000,
       "tags": ["whoa", "production", "forms"]

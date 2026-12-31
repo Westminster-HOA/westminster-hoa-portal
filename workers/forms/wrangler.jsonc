@@ -3,6 +3,8 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
   "vars": {
     "PUBLIC_ORIGIN": "https://westminsterhoa.com",
     "PUBLIC_ORIGINS": "https://www.westminsterhoa.com,https://westminster-hoa-portal.westminster-hoa.workers.dev",

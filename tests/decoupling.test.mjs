@@ -489,6 +489,22 @@ test("portal proxies directory requests through the dedicated service", async ()
   assert.equal(response, expected);
 });
 
+test("portal exposes Forms readiness through the service binding", async () => {
+  const expected = Response.json({ service: "forms", status: "ready" });
+  const response = await worker.fetch(
+    new Request("https://portal.example/ready/forms"),
+    {
+      FORMS: {
+        fetch: async request => {
+          assert.equal(request.url, "https://forms.internal/ready");
+          return expected;
+        }
+      }
+    }
+  );
+  assert.equal(response, expected);
+});
+
 test("portal proxies form submissions through the dedicated Forms service", async () => {
   for (const pathname of ["/api/resident-listing", "/api/acc-request", "/api/community-violation"]) {
     const expected = Response.json({ success: true });

@@ -46,10 +46,10 @@
       "staging": "westminster-hoa-forms-staging",
       "config": "workers/forms/wrangler.jsonc",
       "stagingConfig": "workers/forms/wrangler.staging.jsonc",
-      "productionUrl": "https://westminster-hoa-forms.westminster-hoa.workers.dev",
-      "stagingUrl": "https://westminster-hoa-forms-staging.westminster-hoa.workers.dev",
+      "productionUrl": "https://westminsterhoa.com",
+      "stagingUrl": "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev",
       "health": "/health",
-      "ready": "/ready"
+      "ready": "/ready/forms"
     },
     {
       "service": "events",

@@ -151,6 +151,9 @@ export default {
       url.hostname = "westminsterhoa.com";
       return Response.redirect(url, 308);
     }
+    if (url.pathname === "/ready/forms") {
+      return env.FORMS.fetch(new Request("https://forms.internal/ready", request));
+    }
     const legacyTarget = LEGACY_REDIRECTS.get(url.pathname);
     if (legacyTarget) {
       return Response.redirect(new URL(legacyTarget + url.search, url.origin), 308);
