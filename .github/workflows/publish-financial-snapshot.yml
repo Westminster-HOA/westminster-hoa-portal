@@ -79,6 +79,16 @@ jobs:
           AS_OF_DATE: ${{ inputs.as_of_date }}
         run: |
           branch="automation/financial-snapshot-${AS_OF_DATE}"
+          existing=$(gh pr list --base main --head "$branch" --state all --json number,state,mergedAt --jq '.[0]')
+          if [ "$existing" != "null" ] && [ -n "$existing" ]; then
+            echo "Financial publication candidate already exists for ${AS_OF_DATE}; no new branch update is required."
+            echo "$existing"
+            {
+              echo "## Financial snapshot already reviewed"
+              echo "A publication candidate already exists for **${AS_OF_DATE}**. The protected workflow made no changes."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           git checkout -b "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
