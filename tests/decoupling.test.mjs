@@ -13,6 +13,8 @@ import { handleAccRequest } from "../functions/api/acc-request.js";
 import { handleViolationReport } from "../functions/api/violation-report.js";
 import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
 import { normalizeEvents, sortEvents } from "../workers/events/src/sources.js";
+import eventsWorker from "../workers/events/src/worker.js";
+import { createCalendar, escapeText, foldLine, formatTimestamp } from "../workers/events/src/calendar.js";
 import { formatLogRecord } from "../src/structured-log.js";
 import { notFoundResponse } from "../src/not-found.js";
 import platMapWorker from "../workers/plat-map/src/worker.js";
@@ -985,4 +987,51 @@ test("event collector normalizes and deduplicates upcoming local events", () => 
   }, now);
   assert.equal(alpharetta[0].start, "2027-01-04T23:30:00.000Z");
   assert.equal(alpharetta[0].end, "2027-01-05T01:00:00.000Z");
+});
+
+test("iCalendar feed serializes stable events with escaped and folded lines", async () => {
+  const generatedAt = new Date("2026-12-31T12:34:56Z");
+  const event = {
+    id: "milton:annual-market",
+    title: "Community Market, Food & Fun; " + "Neighborhood ".repeat(12),
+    start: "2027-01-09T14:00:00.000Z",
+    end: null,
+    location: "Crabapple Green, Alpharetta",
+    source: "City of Milton",
+    url: "https://www.miltonga.gov/calendar/annual-market"
+  };
+  const calendar = createCalendar([event], generatedAt);
+  assert.match(calendar, /^BEGIN:VCALENDAR\r\nVERSION:2.0\r\n/);
+  assert.match(calendar, /UID:milton:annual-market@westminsterhoa\.com\r\n/);
+  assert.match(calendar, /DTSTAMP:20261231T123456Z\r\n/);
+  assert.match(calendar, /DTSTART:20270109T140000Z\r\nDTEND:20270109T150000Z\r\n/);
+  assert.match(calendar, /\\, Food & Fun\\;/);
+  assert.ok(calendar.endsWith("END:VCALENDAR\r\n"));
+  for (const line of calendar.split("\r\n").filter(Boolean)) {
+    assert.ok(new TextEncoder().encode(line).length <= 75);
+  }
+  assert.equal(escapeText("a,b;c\nnext\\line"), "a\\,b\\;c\\nnext\\\\line");
+  assert.equal(formatTimestamp("2027-01-09T14:00:00.000Z"), "20270109T140000Z");
+  assert.ok(foldLine("DESCRIPTION:é".repeat(10)).includes("\r\n "));
+
+  const payload = { events: [event], refreshedAt: generatedAt.toISOString(), sources: {} };
+  const env = { EVENTS_CACHE: { get: async key => key === "latest" ? payload : null } };
+  const response = await eventsWorker.fetch(
+    new Request("https://events.example/calendar.ics"),
+    env,
+    { waitUntil() {} }
+  );
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Content-Type"), "text/calendar; charset=utf-8");
+  assert.match(response.headers.get("Cache-Control"), /stale-while-revalidate/);
+  assert.match(await response.text(), /BEGIN:VCALENDAR/);
+});
+
+test("news page exposes the live calendar subscription without replacing event downloads", () => {
+  const source = fs.readFileSync(new URL("../docs/community/news.md", import.meta.url), "utf8");
+  const script = fs.readFileSync(new URL("../docs/assets/community-events.js", import.meta.url), "utf8");
+  assert.match(source, /href="https:\/\/events\.westminsterhoa\.com\/calendar\.ics"/);
+  assert.match(source, /Subscribe to calendar/);
+  assert.match(script, /downloadCalendarEvent/);
+  assert.match(script, /Add to calendar/);
 });

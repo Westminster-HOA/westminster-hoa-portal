@@ -7,9 +7,34 @@
   margin-bottom: 1.25rem;
 }
 
-.community-events-intro > p {
+.community-events-intro > p,
+.community-events-intro > div > p {
   max-width: 36rem;
   margin: 0;
+}
+
+.community-events-subscribe {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+  color: var(--wm-ui-text, rgba(0, 0, 0, 0.87));
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.community-events-subscribe:hover {
+  text-decoration: underline;
+}
+
+.community-events-subscribe svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .community-events-meta {
