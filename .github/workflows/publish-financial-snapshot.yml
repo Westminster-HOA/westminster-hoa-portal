@@ -52,6 +52,8 @@ jobs:
     environment: financial-publication
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
@@ -94,6 +96,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/financials_live.json
           git diff --cached --quiet || git commit -m "Publish authorized financial snapshot ${AS_OF_DATE}"
+          gh auth setup-git
           git push --force-with-lease origin "HEAD:$branch"
           existing=$(gh pr list --base main --head "$branch" --state all --json number --jq '.[0].number')
           if [ -z "$existing" ]; then
