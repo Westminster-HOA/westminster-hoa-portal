@@ -1,5 +1,6 @@
 ---
 title: Website Terms of Use
+description: Terms governing use of the Westminster at Crabapple public website and its community information.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / <a href="/legal/">Legal</a></div>

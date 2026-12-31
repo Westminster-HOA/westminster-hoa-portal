@@ -1,5 +1,7 @@
 ---
 title: Report a Violation
+description: Report a possible covenant or community-policy violation to the Westminster at Crabapple Board of Directors.
+robots: noindex,nofollow
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>

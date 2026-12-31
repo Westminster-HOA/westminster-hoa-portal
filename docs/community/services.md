@@ -1,5 +1,6 @@
 ---
 title: Mailboxes, Trash & Utilities
+description: Mailbox standards, trash and recycling service, bulky-waste pickup, electricity, natural gas, internet, and utility contacts for Westminster at Crabapple.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>

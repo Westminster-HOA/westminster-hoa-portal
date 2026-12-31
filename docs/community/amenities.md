@@ -1,5 +1,6 @@
 ---
 title: Pool & Tennis Amenities
+description: Pool and tennis access, hours, rules, guest guidance, and amenity information for Westminster at Crabapple residents.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>

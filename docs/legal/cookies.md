@@ -1,5 +1,6 @@
 ---
 title: Cookie Policy
+description: Cookie practices for the Westminster at Crabapple website, including essential, analytics, security, and third-party cookies.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / <a href="/legal/">Legal</a></div>

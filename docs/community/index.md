@@ -1,5 +1,6 @@
 ---
 title: Neighborhood Overview
+description: Overview of Westminster at Crabapple in Alpharetta, Georgia, including community amenities, local highlights, schools, nearby services, and resident resources.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>

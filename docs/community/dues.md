@@ -1,5 +1,6 @@
 ---
 title: Dues & Assessments
+description: Westminster at Crabapple homeowner assessment amounts, payment guidance, initiation assessments, delinquency rules, closing requests, and financial oversight.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>

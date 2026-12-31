@@ -1,5 +1,6 @@
 ---
 title: Wi-Fi Terms of Use
+description: Terms governing use of the Westminster at Crabapple wireless internet amenity.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / <a href="/legal/">Legal</a></div>

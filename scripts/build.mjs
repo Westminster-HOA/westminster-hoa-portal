@@ -45,6 +45,41 @@ function inlineCriticalStyles(projectDir) {
   visit(siteDir);
 }
 
+function removeNoIndexPagesFromSitemap(projectDir) {
+  const sitemapPath = path.join(projectDir, "site", "sitemap.xml");
+  if (!fs.existsSync(sitemapPath)) return;
+  const noIndexRoutes = new Set();
+  const docsDir = path.join(projectDir, "docs");
+  const visit = directory => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const file = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        visit(file);
+      } else if (entry.name.endsWith(".md")) {
+        const source = fs.readFileSync(file, "utf8");
+        const frontMatter = source.match(/^---\n([\s\S]*?)\n---/);
+        if (!frontMatter || !/^robots:\s*.*noindex/im.test(frontMatter[1])) continue;
+        const relative = path.relative(docsDir, file).replaceAll(path.sep, "/");
+        const route = relative === "index.md"
+          ? ""
+          : relative.replace(/(?:\/index)?\.md$/, "/");
+        noIndexRoutes.add(route);
+      }
+    }
+  };
+  visit(docsDir);
+  if (!noIndexRoutes.size) return;
+  let sitemap = fs.readFileSync(sitemapPath, "utf8");
+  for (const route of noIndexRoutes) {
+    const escaped = route.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    sitemap = sitemap.replace(
+      new RegExp(`<url>\\s*<loc>https://westminsterhoa\\.com/${escaped}</loc>[\\s\\S]*?</url>\\s*`, "g"),
+      ""
+    );
+  }
+  fs.writeFileSync(sitemapPath, sitemap);
+}
+
 function createGzipAssets(projectDir) {
   const siteDir = path.join(projectDir, "site");
   const visit = directory => {
@@ -67,6 +102,7 @@ export function buildPortal({ projectDir = PROJECT_DIR } = {}) {
     fs.rmSync(path.join(projectDir, "site", name), { recursive: true, force: true });
   }
   inlineCriticalStyles(projectDir);
+  removeNoIndexPagesFromSitemap(projectDir);
   createGzipAssets(projectDir);
 }
 

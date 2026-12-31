@@ -1,5 +1,6 @@
 ---
 title: Meetings & Minutes
+description: Westminster at Crabapple Board and annual meeting guidance, notice and quorum rules, homeowner participation, and minutes archive information.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>

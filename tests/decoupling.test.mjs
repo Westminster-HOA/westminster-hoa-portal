@@ -177,6 +177,35 @@ test("redirects legacy archive URLs while portal pages do not call the archive",
   assert.equal(await (await worker.fetch(new Request("https://portal.example/community/"), env)).text(), "Portal");
 });
 
+test("redirects legacy WordPress pages to current canonical sections", async () => {
+  const env = { ASSETS: { fetch: async () => new Response("Portal") } };
+  for (const [pathname, target] of [
+    ["/find-us/", "/community/contact/"],
+    ["/residents", "/directory/"],
+    ["/submit-a-ticket/?source=old", "/community/support/?source=old"]
+  ]) {
+    const response = await worker.fetch(new Request(`https://portal.example${pathname}`), env);
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get("Location"), `https://portal.example${target}`);
+  }
+});
+
+test("canonicalizes www traffic and prevents search JSON indexing", async () => {
+  const env = {
+    ASSETS: {
+      fetch: async request => new Response(request.url.endsWith("/search.json") ? "{}" : "Portal")
+    }
+  };
+  const response = await worker.fetch(
+    new Request("https://www.westminsterhoa.com/community/?source=old"),
+    env
+  );
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get("Location"), "https://westminsterhoa.com/community/?source=old");
+  const search = await worker.fetch(new Request("https://portal.example/search.json"), env);
+  assert.equal(search.headers.get("X-Robots-Tag"), "noindex, nofollow");
+});
+
 test("portal caches static assets without caching HTML", async () => {
   const env = {
     ASSETS: {

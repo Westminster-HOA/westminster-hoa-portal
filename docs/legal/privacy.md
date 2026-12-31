@@ -1,5 +1,6 @@
 ---
 title: Privacy Policy
+description: Privacy practices for the Westminster at Crabapple website, resident services, forms, communications, and embedded third-party services.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / <a href="/legal/">Legal</a></div>

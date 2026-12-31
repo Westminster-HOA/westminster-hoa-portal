@@ -1,5 +1,7 @@
 ---
 title: ACC Request Form
+description: Submit an architectural or exterior project request to the Westminster at Crabapple Architectural Control Committee.
+robots: noindex,nofollow
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Architectural Control</div>

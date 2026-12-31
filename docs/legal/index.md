@@ -1,5 +1,6 @@
 ---
 title: Legal Notices & Disclosures
+description: Privacy, cookie, website, Wi-Fi, disclosure, and legal notices for the Westminster at Crabapple website.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Legal</div>

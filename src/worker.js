@@ -2,6 +2,25 @@
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
 import { handleHealthRequest } from "./worker-health.js";
 
+const LEGACY_REDIRECTS = new Map([
+  ["/find-us/", "/community/contact/"],
+  ["/find-us", "/community/contact/"],
+  ["/residents/", "/directory/"],
+  ["/residents", "/directory/"],
+  ["/submit-a-ticket/", "/community/support/"],
+  ["/submit-a-ticket", "/community/support/"],
+  ["/board/", "/governance/"],
+  ["/board", "/governance/"],
+  ["/privacy-policy/", "/legal/privacy/"],
+  ["/privacy-policy", "/legal/privacy/"],
+  ["/cookie-policy/", "/legal/cookies/"],
+  ["/cookie-policy", "/legal/cookies/"],
+  ["/terms-of-use/", "/legal/terms/"],
+  ["/terms-of-use", "/legal/terms/"],
+  ["/wireless-internet/", "/legal/wireless-internet/"],
+  ["/wireless-internet", "/legal/wireless-internet/"]
+]);
+
 function withCacheHeaders(request, response) {
   const url = new URL(request.url);
   const headers = new Headers(response.headers);
@@ -33,6 +52,9 @@ function withCacheHeaders(request, response) {
   headers.set("Expires", new Date(Date.now() + maxAge * 1000).toUTCString());
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  if (["/financials_live.json", "/search.json"].includes(url.pathname)) {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
@@ -105,6 +127,14 @@ export default {
     if (health) return health;
 
     const url = new URL(request.url);
+    if (url.hostname === "www.westminsterhoa.com" && ["GET", "HEAD"].includes(request.method)) {
+      url.hostname = "westminsterhoa.com";
+      return Response.redirect(url, 308);
+    }
+    const legacyTarget = LEGACY_REDIRECTS.get(url.pathname);
+    if (legacyTarget) {
+      return Response.redirect(new URL(legacyTarget + url.search, url.origin), 308);
+    }
 
     // 1. Route API endpoints
     if (url.pathname === "/api/chat") {

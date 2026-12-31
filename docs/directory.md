@@ -2,6 +2,8 @@
 title: Resident Directory
 hide:
   - toc
+description: Password-protected resident directory for participating Westminster at Crabapple households.
+robots: noindex,nofollow
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Residents Only</div>

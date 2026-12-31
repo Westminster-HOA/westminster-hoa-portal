@@ -2,6 +2,7 @@
 title: Plat Maps
 hide:
   - toc
+description: Interactive plat map viewer and recorded final plats for Westminster at Crabapple in Alpharetta, Georgia.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance / <a href="/governance/documents/">Governing Documents</a></div>

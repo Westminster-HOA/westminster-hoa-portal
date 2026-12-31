@@ -1,5 +1,6 @@
 ---
 title: ACC Overview & Guidelines
+description: Architectural Control Committee guidance for Westminster at Crabapple homeowners, including approval requirements, review steps, timing, appeals, permits, and noncompliance.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Architectural Control</div>

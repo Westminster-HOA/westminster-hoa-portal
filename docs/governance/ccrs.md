@@ -1,5 +1,6 @@
 ---
 title: Covenants, Conditions & Restrictions (CC&Rs)
+description: Consolidated AI transcription of Westminster at Crabapple covenants and amendments, with recorded original documents linked for verification.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance / <a href="/governance/documents/">Governing Documents</a></div>

@@ -1,6 +1,7 @@
 ---
 title: Board of Directors
 hide_relevant_documents: true
+description: Westminster at Crabapple Board of Directors, leadership contacts, responsibilities, meetings, and Association governance.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>

@@ -1,5 +1,6 @@
 ---
 title: Articles of Incorporation of Westminster at Crabapple Homeowners Association, Inc.
+description: AI-transcribed Articles of Incorporation for Westminster at Crabapple Homeowners Association, Inc., with the recorded original available in the Data Room.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance / <a href="/governance/documents/">Governing Documents</a></div>

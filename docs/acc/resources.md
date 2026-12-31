@@ -1,5 +1,6 @@
 ---
 title: ACC Checklists & Resources
+description: Checklists and supporting resources for preparing complete Westminster at Crabapple ACC requests for exterior, landscaping, fence, pool, and repair projects.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Architectural Control</div>

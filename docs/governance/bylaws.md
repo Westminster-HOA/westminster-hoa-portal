@@ -1,5 +1,6 @@
 ---
 title: Bylaws of Westminster at Crabapple Homeowners Association, Inc.
+description: Consolidated AI transcription of Westminster at Crabapple Bylaws and amendments, with recorded source documents linked for verification.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance / <a href="/governance/documents/">Governing Documents</a></div>

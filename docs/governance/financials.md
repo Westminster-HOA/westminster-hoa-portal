@@ -1,5 +1,6 @@
 ---
 title: Budgets & Financial Reports
+description: Westminster at Crabapple budgets, public financial snapshots, budget-to-actual reports, and supporting finance records.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>

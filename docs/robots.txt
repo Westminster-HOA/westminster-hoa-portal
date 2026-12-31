@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /directory/
+Disallow: /resident-listing/
+Disallow: /acc/submit-request/
+Disallow: /community/support/
+
+Sitemap: https://westminsterhoa.com/sitemap.xml

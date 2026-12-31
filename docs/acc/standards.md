@@ -1,5 +1,6 @@
 ---
 title: Approved Colors & Standards
+description: Westminster at Crabapple approved colors and design standards for exterior materials, roofs, windows, fencing, landscaping, lighting, pools, signs, and site improvements.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Architectural Control</div>

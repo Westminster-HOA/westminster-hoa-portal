@@ -1,5 +1,6 @@
 ---
 title: Governing Documents Overview
+description: Official hierarchy and overview of Westminster at Crabapple governing documents, policies, standards, plat maps, meetings, and finance records.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Governance</div>

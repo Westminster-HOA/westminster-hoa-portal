@@ -1,5 +1,6 @@
 ---
 title: New Resident & Realtor Guide
+description: New homeowner and realtor guide for Westminster at Crabapple with direct links to forms, assessments, governing documents, ACC resources, amenities, and contacts.
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Community</div>
