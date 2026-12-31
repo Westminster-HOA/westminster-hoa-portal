@@ -4,6 +4,7 @@ hide:
   - toc
 description: Add or update a participating household listing in the password-protected Westminster at Crabapple resident directory.
 robots: noindex,nofollow
+hide_relevant_documents: true
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / <a href="/directory/">Resident Directory</a></div>

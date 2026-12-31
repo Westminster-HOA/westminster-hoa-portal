@@ -2,6 +2,7 @@
 title: ACC Request Form
 description: Submit an architectural or exterior project request to the Westminster at Crabapple Architectural Control Committee.
 robots: noindex,nofollow
+hide_relevant_documents: true
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Architectural Control</div>
@@ -126,7 +127,3 @@ Submit architectural, exterior, and property-improvement requests through the fo
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="/assets/acc-request.js" defer></script>
-
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
