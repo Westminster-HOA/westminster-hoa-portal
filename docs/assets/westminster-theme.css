@@ -424,6 +424,7 @@ img.wm-header-logo {
 
 .wm-header-actions {
   margin-left: auto;
+  gap: 0.6rem;
 }
 
 .wm-header-github {
@@ -538,6 +539,10 @@ html.is-homepage .wm-header-actions .md-search__button {
 }
 
 @media screen and (min-width: 76em) {
+  html.is-homepage .wm-header-actions {
+    gap: 0.85rem;
+  }
+
   .wm-header-actions .md-search,
   .wm-header-actions .md-search__button {
     width: 178px;

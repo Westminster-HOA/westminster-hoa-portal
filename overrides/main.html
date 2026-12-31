@@ -25,14 +25,13 @@
         {% include "partials/tabs.html" %}
       {% endif %}
 
-      <a class="wm-header-github" href="https://github.com/Westminster-HOA" target="_blank" rel="noopener noreferrer" aria-label="Westminster HOA on GitHub" title="Westminster HOA on GitHub">
-        {% include ".icons/material/github.svg" %}
-      </a>
-
       <div class="wm-header-actions">
         {% if "search" in config.plugins and (config.plugins["search"] | attr("config")).enabled %}
           {% include "partials/search.html" %}
         {% endif %}
+        <a class="wm-header-github" href="https://github.com/Westminster-HOA" target="_blank" rel="noopener noreferrer" aria-label="Westminster HOA on GitHub" title="Westminster HOA on GitHub">
+          {% include ".icons/material/github.svg" %}
+        </a>
         {% if page.meta is defined and page.meta.is_homepage %}
           <span class="wm-weather-frame-wrap">
             <iframe src="https://weather.westminsterhoa.com/" data-staging-src="https://westminster-hoa-weather-staging.westminster-hoa.workers.dev/" title="Westminster neighborhood weather" class="wm-weather-frame" scrolling="no" allowtransparency="true"></iframe>
