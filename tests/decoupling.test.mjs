@@ -14,6 +14,7 @@ import { handleViolationReport } from "../functions/api/violation-report.js";
 import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
 import { normalizeEvents, sortEvents } from "../workers/events/src/sources.js";
 import { formatLogRecord } from "../src/structured-log.js";
+import { notFoundResponse } from "../src/not-found.js";
 
 function rateLimiter({ allowed = true, counts = [1], assertReservation } = {}) {
   return {
@@ -28,6 +29,26 @@ function rateLimiter({ allowed = true, counts = [1], assertReservation } = {}) {
     }
   };
 }
+
+test("worker 404 responses are playful HTML for browsers and JSON for API clients", async () => {
+  const html = notFoundResponse(new Request("https://worker.example/lost", {
+    headers: { Accept: "text/html" }
+  }));
+  assert.equal(html.status, 404);
+  assert.match(html.headers.get("Content-Type"), /^text\/html/);
+  assert.match(html.headers.get("Content-Security-Policy"), /default-src 'none'/);
+  const body = await html.text();
+  assert.match(body, /THE TRAVELER HAS FALLEN TO DYSENTERY\./);
+  assert.match(body, /class="wagon-ascii"/);
+  assert.match(body, /RETURN TO CIVILIZATION/);
+  assert.doesNotMatch(body, /<script/);
+
+  const json = notFoundResponse(new Request("https://worker.example/api/lost", {
+    headers: { Accept: "application/json" }
+  }));
+  assert.equal(json.status, 404);
+  assert.deepEqual(await json.json(), { error: "Not Found" });
+});
 
 test("operational logs are structured and redact sensitive values", () => {
   const error = Object.assign(new Error("https://provider.test?token=private-value"), {

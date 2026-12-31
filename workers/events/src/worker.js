@@ -2,6 +2,7 @@ import puppeteer from "@cloudflare/puppeteer";
 import { extractSource, normalizeEvents, sortEvents, SOURCES, summarizeUnnormalized } from "./sources.js";
 import { handleHealthRequest } from "../../../src/worker-health.js";
 import { logEvent } from "../../../src/structured-log.js";
+import { notFoundResponse } from "../../../src/not-found.js";
 
 const CACHE_KEY = "latest";
 
@@ -14,7 +15,7 @@ export default {
     if (health) return health;
 
     const url = new URL(request.url);
-    if (url.pathname !== "/api/events" || request.method !== "GET") return new Response("Not Found", { status: 404 });
+    if (url.pathname !== "/api/events" || request.method !== "GET") return notFoundResponse(request);
     const payload = await env.EVENTS_CACHE.get(CACHE_KEY, "json");
     if (!payload) {
       const refreshing = await env.EVENTS_CACHE.get("refreshing");

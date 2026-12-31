@@ -1,6 +1,7 @@
 // src/worker.js
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
 import { handleHealthRequest } from "./worker-health.js";
+import { notFoundResponse } from "./not-found.js";
 
 const LEGACY_REDIRECTS = new Map([
   ["/find-us/", "/community/contact/"],
@@ -190,6 +191,10 @@ export default {
       return Response.redirect(`https://data.westminsterhoa.com${url.pathname}${url.search}`, 307);
     }
 
-    return withCacheHeaders(request, await fetchAsset(request, env));
+    const asset = await fetchAsset(request, env);
+    return withCacheHeaders(
+      request,
+      asset.status === 404 ? notFoundResponse(request) : asset
+    );
   }
 };
