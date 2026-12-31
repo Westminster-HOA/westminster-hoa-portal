@@ -48,7 +48,8 @@ export class RateLimiter extends DurableObject {
       throw new TypeError("Rate limit reservation keys must be unique.");
     }
 
-    return this.ctx.storage.transactionSync(tx => {
+    return this.ctx.storage.transactionSync(() => {
+      const tx = this.ctx.storage.sql;
       tx.exec("DELETE FROM counters WHERE expires_at <= ?", now);
       const current = reservations.map(entry => {
         const row = tx.exec(

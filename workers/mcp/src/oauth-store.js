@@ -37,7 +37,8 @@ export class OAuthStore extends DurableObject {
         !Number.isSafeInteger(expiresAt) || expiresAt <= Date.now()) {
       throw new TypeError("OAuth authorization code is invalid.");
     }
-    return this.ctx.storage.transactionSync(tx => {
+    return this.ctx.storage.transactionSync(() => {
+      const tx = this.ctx.storage.sql;
       tx.exec("DELETE FROM authorization_codes WHERE expires_at <= ?", Date.now());
       tx.exec(`
         INSERT INTO authorization_codes
@@ -53,7 +54,8 @@ export class OAuthStore extends DurableObject {
     if (!/^[A-Fa-f0-9]{64}$/.test(code)) {
       throw new TypeError("OAuth authorization code is invalid.");
     }
-    return this.ctx.storage.transactionSync(tx => {
+    return this.ctx.storage.transactionSync(() => {
+      const tx = this.ctx.storage.sql;
       tx.exec("DELETE FROM authorization_codes WHERE expires_at <= ?", Date.now());
       const record = tx.exec(`
         DELETE FROM authorization_codes
