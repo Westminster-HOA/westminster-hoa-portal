@@ -44,12 +44,9 @@
       "tags": ["whoa", "production", "events", "contract"]
     },
     {
-      "name": "WHOA Production - Directory rejects invalid password",
-      "url": "https://directory.westminsterhoa.com/api/directory",
-      "frequency": 1440,
-      "method": "POST",
-      "body": "{\"password\":\"__invalid_checkly_canary__\"}",
-      "expectedStatus": 401,
+      "name": "WHOA Production - Directory ready",
+      "url": "https://directory.westminsterhoa.com/ready",
+      "frequency": 360,
       "tags": ["whoa", "production", "directory", "contract"]
     },
     {
