@@ -29,4 +29,18 @@ for (const worker of checks) {
   console.log(`${worker.service}: ready (${body.version})`);
 }
 
+if (environment === "production" && (!selected || ["directory", "forms"].includes(selected))) {
+  for (const worker of plan.workers.filter(item =>
+    ["directory", "forms"].includes(item.service) && (!selected || item.service === selected)
+  )) {
+    const disabledUrl = worker.service === "directory"
+      ? "https://westminster-hoa-directory.westminster-hoa.workers.dev/ready"
+      : "https://westminster-hoa-forms.westminster-hoa.workers.dev/ready";
+    const disabledResponse = await fetch(disabledUrl);
+    if (disabledResponse.ok) {
+      throw new Error(`${worker.service} workers.dev fallback remains publicly available.`);
+    }
+  }
+}
+
 console.log(`${checks.length} ${environment} Workers passed readiness checks.`);

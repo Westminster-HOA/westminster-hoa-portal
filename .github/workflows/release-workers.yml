@@ -165,6 +165,9 @@ jobs:
               --message "Promote reviewed release ${GITHUB_SHA}" \
               --yes
           done
+      - run: node ops/scripts/configure-production-subdomains.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - run: node ops/scripts/smoke-workers.mjs --environment=production --service=directory --version=${GITHUB_SHA}
       - run: node ops/scripts/smoke-workers.mjs --environment=production --service=forms --version=${GITHUB_SHA}
       - run: node ops/scripts/smoke-workers.mjs --environment=production --service=events --version=${GITHUB_SHA}
