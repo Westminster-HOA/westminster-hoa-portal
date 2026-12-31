@@ -8,11 +8,17 @@ var HTML = `<!DOCTYPE html>
   <meta charset="utf-8" />
   <title>Westminster at Crabapple \u2014 Interactive Plat Map</title>
   <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
-  <script>
-    const mbBase = ['https://api.mapbox', '.com/mapbox-gl-js/v3.9.4/mapbox-gl'].join('');
-    document.write('<link href="' + mbBase + '.css" rel="stylesheet" />');
-    document.write('<script src="' + mbBase + '.js"><\\/script>');
-  <\/script>
+  <link
+    href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css"
+    rel="stylesheet"
+    integrity="sha384-GTsgKcJXGSkBp0M68qpxkz9XovzVH0PwSrjYONvkn3tXtySOSq+a14bG2gVJHwQG"
+    crossorigin="anonymous"
+  />
+  <script
+    src="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js"
+    integrity="sha384-6n2K1DrzgWGGSk27MMcdlTM9vJMWP+SZztsVIlnZ2UIApwUc+mJq8Ql2Z9g+QopV"
+    crossorigin="anonymous"
+  ><\/script>
   <style>
     @font-face {
       font-family: "IBM Plex Sans";

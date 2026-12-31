@@ -65,28 +65,37 @@ async function withCacheHeaders(request, response) {
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  headers.set("X-Frame-Options", "DENY");
   if (html) {
     headers.set("Content-Security-Policy", [
-      "default-src 'self' data: blob:",
+      "default-src 'self'",
       nonce
         ? `script-src 'self' blob: https://challenges.cloudflare.com 'nonce-${nonce}'`
         : "script-src 'self' 'unsafe-inline' blob: https://challenges.cloudflare.com",
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https:",
+      nonce
+        ? `style-src 'self' 'nonce-${nonce}'`
+        : "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:",
       "font-src 'self' data:",
       "connect-src 'self' https://data.westminsterhoa.com https://events.westminsterhoa.com https://challenges.cloudflare.com",
       "frame-src 'self' https://data.westminsterhoa.com https://weather.westminsterhoa.com https://plats.westminsterhoa.com https://view.officeapps.live.com https://challenges.cloudflare.com",
       "worker-src 'self' blob:",
       "base-uri 'self'",
-      "form-action 'self'"
+      "form-action 'self'",
+      "frame-ancestors 'none'"
     ].join("; "));
     headers.delete("Content-Length");
   }
   const body = nonce
-    ? (await response.text()).replace(
-      /<script(?![^>]*\bsrc=)([^>]*)>/g,
-      `<script$1 nonce="${nonce}">`
-    )
+    ? (await response.text())
+      .replace(
+        /<script(?![^>]*\bsrc=)([^>]*)>/g,
+        `<script$1 nonce="${nonce}">`
+      )
+      .replace(
+        /<style(?![^>]*\bnonce=)([^>]*)>/g,
+        `<style$1 nonce="${nonce}">`
+      )
     : response.body;
   return new Response(body, {
     status: response.status,
@@ -106,6 +115,16 @@ function randomNonce() {
 function gzipOnlyForPingdom(request) {
   const userAgent = request.headers.get("User-Agent") || "";
   return /pingdom|yslow/i.test(userAgent);
+}
+
+function redirectWithHsts(location, status = 308) {
+  return new Response(null, {
+    status,
+    headers: {
+      Location: location.toString(),
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains"
+    }
+  });
 }
 
 async function fetchAsset(request, env) {
@@ -150,7 +169,7 @@ export default {
     const url = new URL(request.url);
     if (url.hostname === "www.westminsterhoa.com" && ["GET", "HEAD"].includes(request.method)) {
       url.hostname = "westminsterhoa.com";
-      return Response.redirect(url, 308);
+      return redirectWithHsts(url);
     }
     if (url.pathname === "/ready/forms") {
       return env.FORMS.fetch(new Request("https://forms.internal/ready", request));

@@ -15,6 +15,7 @@ import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
 import { normalizeEvents, sortEvents } from "../workers/events/src/sources.js";
 import { formatLogRecord } from "../src/structured-log.js";
 import { notFoundResponse } from "../src/not-found.js";
+import platMapWorker from "../workers/plat-map/src/worker.js";
 
 function rateLimiter({ allowed = true, counts = [1], assertReservation } = {}) {
   return {
@@ -230,6 +231,18 @@ favicon = "/assets/images/westminster-site-favicon-2026.png"
   }
 });
 
+test("plat map pins Mapbox assets with subresource integrity", async () => {
+  const response = await platMapWorker.fetch(
+    new Request("https://plats.example/"),
+    { MAPBOX_PUBLIC_TOKEN: "test-token" }
+  );
+  const html = await response.text();
+  assert.match(html, /mapbox-gl\.css[^>]+integrity="sha384-GTsg/);
+  assert.match(html, /mapbox-gl\.js[^>]+integrity="sha384-6n2K/);
+  assert.match(html, /crossorigin="anonymous"/);
+  assert.doesNotMatch(html, /document\.write/);
+});
+
 test("redirects legacy archive URLs while portal pages do not call the archive", async () => {
   const env = { ASSETS: { fetch: async () => new Response("Portal") } };
   for (const pathname of ["/files/ACC/Notes%20%231.pdf?download=1", "/files_manifest.json", "/repo_index.json"]) {
@@ -265,6 +278,10 @@ test("canonicalizes www traffic and prevents search JSON indexing", async () => 
   );
   assert.equal(response.status, 308);
   assert.equal(response.headers.get("Location"), "https://westminsterhoa.com/community/?source=old");
+  assert.equal(
+    response.headers.get("Strict-Transport-Security"),
+    "max-age=31536000; includeSubDomains"
+  );
   const search = await worker.fetch(new Request("https://portal.example/search.json"), env);
   assert.equal(search.headers.get("X-Robots-Tag"), "noindex, nofollow");
   assert.equal(search.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
@@ -290,8 +307,14 @@ test("portal caches static assets without caching HTML", async () => {
   const document = await worker.fetch(new Request("https://portal.example/community/"), env);
   assert.equal(document.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
   const csp = document.headers.get("Content-Security-Policy");
+  assert.match(csp, /default-src 'self'/);
+  assert.doesNotMatch(csp, /default-src[^;]*(?:data:|blob:)/);
+  assert.match(csp, /img-src 'self' data: blob:/);
+  assert.doesNotMatch(csp, /img-src[^;]*https:/);
   assert.match(csp, /frame-src[^;]*https:\/\/data\.westminsterhoa\.com/);
+  assert.match(csp, /frame-ancestors 'none'/);
   assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/);
+  assert.equal(document.headers.get("X-Frame-Options"), "DENY");
   const nonce = csp.match(/'nonce-([^']+)'/)?.[1];
   assert.ok(nonce);
   const unversioned = await worker.fetch(new Request("https://portal.example/assets/site.css"), env);
@@ -302,7 +325,7 @@ test("portal adds the CSP nonce to inline scripts only", async () => {
   const env = {
     ASSETS: {
       fetch: async () => new Response(
-        '<script id="inline">document.title="Test"</script><script src="/app.js"></script><script type="application/json">{}</script>',
+        '<style data-critical-styles>body{color:#000}</style><script id="inline">document.title="Test"</script><script src="/app.js"></script><script type="application/json">{}</script>',
         { headers: { "Content-Type": "text/html" } }
       )
     }
@@ -311,10 +334,13 @@ test("portal adds the CSP nonce to inline scripts only", async () => {
   const nonce = response.headers.get("Content-Security-Policy").match(/'nonce-([^']+)'/)?.[1];
   assert.ok(nonce);
   const html = await response.text();
+  assert.match(html, new RegExp(`<style data-critical-styles nonce="${nonce}">`));
   assert.match(html, new RegExp(`<script id="inline" nonce="${nonce}">`));
   assert.match(html, new RegExp(`<script type="application/json" nonce="${nonce}">`));
   assert.match(html, /<script src="\/app\.js"><\/script>/);
   assert.doesNotMatch(html, /<script src="\/app\.js" nonce=/);
+  assert.match(response.headers.get("Content-Security-Policy"), /style-src 'self' 'nonce-/);
+  assert.doesNotMatch(response.headers.get("Content-Security-Policy"), /style-src[^;]*'unsafe-inline'/);
 });
 
 test("chat combines portal pages, documents, and public financial data with Workers AI", async () => {
