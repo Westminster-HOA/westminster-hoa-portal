@@ -32,4 +32,15 @@ repository.
 - OAuth authorization uses PKCE, signed consent binding, and single-use codes.
 - Logs are structured and redact credentials, tokens, request bodies, resident
   data, and upstream provider messages.
+- Portal HTML receives a nonce-based Content Security Policy, one-year HSTS
+  with subdomains, `frame-ancestors 'none'`, `X-Frame-Options: DENY`,
+  `nosniff`, a strict referrer policy, and cross-origin opener isolation.
+- The approved public-header baseline was rescanned with MDN HTTP Observatory
+  on 2026-12-31: grade A+, 130/100, 12/12 tests passed.
 - Production changes use the reviewed staging-to-production release workflow.
+
+When changing frontend bundles or Zensical dependencies, verify the CSP in a
+browser as part of release validation. The portal Worker replaces stale
+nonces on inline scripts and styles so the response header and HTML always
+match. Any framework-generated Shadow DOM stylesheet must retain a narrowly
+scoped SHA-256 hash; do not restore broad `'unsafe-inline'` support.

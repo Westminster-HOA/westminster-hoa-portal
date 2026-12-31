@@ -219,6 +219,24 @@ GitHub.
 
 Focused checks: `node --test tests/decoupling.test.mjs`.
 
+### Security-header baseline
+
+The portal's approved response-header baseline is enforced in
+`src/worker.js`. HTML responses use a per-request CSP nonce without
+`unsafe-inline`, one-year HSTS with subdomains, clickjacking protection,
+`nosniff`, `strict-origin-when-cross-origin`, and same-origin opener
+isolation. The Worker replaces existing nonces in generated HTML; external
+scripts and styles are intentionally not given a nonce.
+
+Zensical search creates one Shadow DOM stylesheet dynamically. Its exact
+SHA-256 hash is allowlisted in `style-src` so search remains functional
+without weakening the whole CSP. Recompute and update that hash only after a
+purposeful framework upgrade, then validate the page in Chromium and Safari.
+
+On 2026-12-31, MDN HTTP Observatory reported **A+, 130/100, 12/12 tests
+passed** for `westminsterhoa.com`. Treat that as a regression baseline rather
+than a substitute for Aikido, release smoke tests, and browser verification.
+
 ## Explorer
 
 The Data Room uses a centered, Dropbox-inspired read-only browser while retaining
