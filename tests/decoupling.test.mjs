@@ -327,7 +327,7 @@ test("portal adds the CSP nonce to inline scripts only", async () => {
   const env = {
     ASSETS: {
       fetch: async () => new Response(
-        '<style data-critical-styles>body{color:#000}</style><script id="inline">document.title="Test"</script><script src="/app.js"></script><script type="application/json">{}</script>',
+        '<style data-critical-styles nonce="stale">body{color:#000}</style><script id="inline" nonce="stale">document.title="Test"</script><script src="/app.js" nonce="stale"></script><script type="application/json">{}</script>',
         { headers: { "Content-Type": "text/html" } }
       )
     }
@@ -341,7 +341,12 @@ test("portal adds the CSP nonce to inline scripts only", async () => {
   assert.match(html, new RegExp(`<script type="application/json" nonce="${nonce}">`));
   assert.match(html, /<script src="\/app\.js"><\/script>/);
   assert.doesNotMatch(html, /<script src="\/app\.js" nonce=/);
-  assert.match(response.headers.get("Content-Security-Policy"), /style-src 'self' 'nonce-/);
+  assert.doesNotMatch(html, /nonce="stale"/);
+  assert.equal(html.match(new RegExp(`nonce="${nonce}"`, "g"))?.length, 3);
+  assert.match(
+    response.headers.get("Content-Security-Policy"),
+    /style-src 'self' 'nonce-[^']+' 'sha256-Nk5Tcy2HEO0\+kTtBd2KP748H4Ox254jIzqewi9hsQuY='/,
+  );
   assert.doesNotMatch(response.headers.get("Content-Security-Policy"), /style-src[^;]*'unsafe-inline'/);
 });
 
@@ -1030,7 +1035,12 @@ test("iCalendar feed serializes stable events with escaped and folded lines", as
 test("news page exposes the live calendar subscription without replacing event downloads", () => {
   const source = fs.readFileSync(new URL("../docs/community/news.md", import.meta.url), "utf8");
   const script = fs.readFileSync(new URL("../docs/assets/community-events.js", import.meta.url), "utf8");
-  assert.match(source, /href="https:\/\/events\.westminsterhoa\.com\/calendar\.ics"/);
+  assert.match(source, /href="webcal:\/\/events\.westminsterhoa\.com\/calendar\.ics"/);
+  assert.match(source, /data-feed-url="https:\/\/events\.westminsterhoa\.com\/calendar\.ics"/);
+  assert.match(
+    source,
+    /<svg width="16" height="16"[^>]+fill="none"[^>]+stroke="currentColor"/,
+  );
   assert.match(source, /Subscribe to calendar/);
   assert.match(script, /downloadCalendarEvent/);
   assert.match(script, /Add to calendar/);
