@@ -1,5 +1,6 @@
 import { handleDirectoryRequest } from "./handler.js";
 import { handleHealthRequest } from "../../../src/worker-health.js";
+import { notFoundResponse } from "../../../src/not-found.js";
 
 export default {
   fetch(request, env) {
@@ -13,7 +14,7 @@ export default {
 
     const url = new URL(request.url);
     if (url.pathname !== "/api/directory") {
-      return new Response("Not Found", { status: 404 });
+      return notFoundResponse(request);
     }
     return handleDirectoryRequest(request, env);
   }

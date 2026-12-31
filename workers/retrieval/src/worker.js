@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { logEvent } from "../../../src/structured-log.js";
+import { notFoundResponse } from "../../../src/not-found.js";
 
 const PORTAL_ORIGIN = "https://westminsterhoa.com";
 const DATA_ROOM_ORIGIN = "https://data.westminsterhoa.com";
@@ -23,12 +24,12 @@ export default {
     if (path === "/health" || path === "/ready") return health(path, env);
     if (path === "/search") {
       if (url.hostname === "rag.westminsterhoa.com") {
-        return Response.json({ error: "Not Found" }, { status: 404 });
+        return notFoundResponse(request);
       }
       return search(request, env);
     }
     if (path === "/sync") return syncVectors(request, env);
-    return Response.json({ error: "Not Found" }, { status: 404 });
+    return notFoundResponse(request);
   }
 };
 

@@ -1,6 +1,7 @@
 import { createMcpHandler } from "agents/mcp/server";
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
+import { notFoundResponse } from "../../../src/not-found.js";
 
 const PORTAL_ORIGIN = "https://westminsterhoa.com";
 const DATA_ROOM_ORIGIN = "https://data.westminsterhoa.com";
@@ -160,6 +161,7 @@ export default {
     if (path === "/api/vectorize-sync") {
       return env.RETRIEVAL.fetch(new Request("https://retrieval.internal/sync", request));
     }
+    if (path !== "/mcp") return notFoundResponse(request);
     if (path === "/mcp" && oauthEnabled(env) && !(await authorized(request, env))) {
       return new Response("Unauthorized", { status: 401 });
     }

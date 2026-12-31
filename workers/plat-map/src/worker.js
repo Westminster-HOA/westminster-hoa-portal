@@ -1,3 +1,5 @@
+import { notFoundResponse } from "../../../src/not-found.js";
+
 // worker.js
 var HTML = `<!DOCTYPE html>
 <html>
@@ -223,6 +225,7 @@ var worker_default = {
         headers: { "Cache-Control": "no-store" }
       });
     }
+    if (path !== "/") return notFoundResponse(request);
     if (!env.MAPBOX_PUBLIC_TOKEN) {
       return new Response("The interactive map is temporarily unavailable.", { status: 503 });
     }

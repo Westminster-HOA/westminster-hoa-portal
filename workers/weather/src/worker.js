@@ -1,4 +1,5 @@
 import { logEvent } from "../../../src/structured-log.js";
+import { notFoundResponse } from "../../../src/not-found.js";
 
 // worker.js
 var worker_default = {
@@ -23,6 +24,7 @@ var worker_default = {
     if (path === "/api/weather") {
       return weatherJson({ token, stationId: STATION_ID });
     }
+    if (path !== "/") return notFoundResponse(request);
     const theme = url.searchParams.get("theme") === "light" ? "light" : "dark";
     const fgColor = theme === "dark" ? "#ffffff" : "#111111";
     let tempText = "--\xB0F";
