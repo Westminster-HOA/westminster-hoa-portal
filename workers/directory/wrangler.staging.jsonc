@@ -1,6 +1,6 @@
 {
   "name": "westminster-hoa-directory-staging",
-  "main": "src/worker.js",
+  "main": "src/worker-entry.js",
   "compatibility_date": "2026-12-01",
   "vars": {
     "ENVIRONMENT": "staging",

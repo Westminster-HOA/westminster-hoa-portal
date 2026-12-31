@@ -1,7 +1,8 @@
-export class RateLimiter {
+import { DurableObject } from "cloudflare:workers";
+
+export class RateLimiter extends DurableObject {
   constructor(ctx, env) {
-    this.ctx = ctx;
-    this.env = env;
+    super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
       ctx.storage.sql.exec(`
         CREATE TABLE IF NOT EXISTS counters (

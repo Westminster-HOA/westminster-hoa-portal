@@ -1,7 +1,8 @@
-export class OAuthStore {
+import { DurableObject } from "cloudflare:workers";
+
+export class OAuthStore extends DurableObject {
   constructor(ctx, env) {
-    this.ctx = ctx;
-    this.env = env;
+    super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
       ctx.storage.sql.exec(`
         CREATE TABLE IF NOT EXISTS authorization_codes (
