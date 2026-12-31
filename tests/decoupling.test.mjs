@@ -291,7 +291,9 @@ test("portal caches static assets without caching HTML", async () => {
   assert.equal(document.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
   const csp = document.headers.get("Content-Security-Policy");
   assert.match(csp, /frame-src[^;]*https:\/\/data\.westminsterhoa\.com/);
+  assert.match(csp, /frame-ancestors 'none'/);
   assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/);
+  assert.equal(document.headers.get("X-Frame-Options"), "DENY");
   const nonce = csp.match(/'nonce-([^']+)'/)?.[1];
   assert.ok(nonce);
   const unversioned = await worker.fetch(new Request("https://portal.example/assets/site.css"), env);

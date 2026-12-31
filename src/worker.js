@@ -65,6 +65,7 @@ async function withCacheHeaders(request, response) {
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  headers.set("X-Frame-Options", "DENY");
   if (html) {
     headers.set("Content-Security-Policy", [
       "default-src 'self' data: blob:",
@@ -78,7 +79,8 @@ async function withCacheHeaders(request, response) {
       "frame-src 'self' https://data.westminsterhoa.com https://weather.westminsterhoa.com https://plats.westminsterhoa.com https://view.officeapps.live.com https://challenges.cloudflare.com",
       "worker-src 'self' blob:",
       "base-uri 'self'",
-      "form-action 'self'"
+      "form-action 'self'",
+      "frame-ancestors 'none'"
     ].join("; "));
     headers.delete("Content-Length");
   }
