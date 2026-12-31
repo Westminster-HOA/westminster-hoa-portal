@@ -145,10 +145,10 @@ Map content and controls remain managed by the independent Worker.
 
 ## Independent portal, Directory, and Data Room deployment
 
-See [ops/OPERATIONS.md](ops/OPERATIONS.md) for the centralized eight-Worker
-staging, approval, monitoring, and rollback workflow. Production names remain
-canonical; staging Workers use a `-staging` suffix and isolated stateful
-resources.
+See [ops/PUBLIC-ARCHITECTURE.md](ops/PUBLIC-ARCHITECTURE.md) for the public
+architecture and trust-boundary overview. Detailed interfaces, release
+procedures, monitoring, and rollback runbooks are maintained in the private
+operations repository.
 The public read-only [workers/mcp/](workers/mcp/) server is the Alexa+ and other
 client MCP boundary. It exposes approved searches, documents, financial
 snapshots, events, and weather without write tools or upstream credentials.

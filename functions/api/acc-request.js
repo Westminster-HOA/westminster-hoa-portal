@@ -1,4 +1,5 @@
 import { getZohoFormsAccessToken, uploadZohoFormFile } from "./zoho-forms.js";
+import { logEvent } from "../../src/structured-log.js";
 
 const FORM_ID = "1762758000000003067";
 const EXPECTED_ACTION = "acc_request";
@@ -55,7 +56,7 @@ export async function handleAccRequest(request, env) {
   try {
     verified = await verifyTurnstile(clean(form.get("turnstileToken")), env, request);
   } catch (error) {
-    console.error("ACC Turnstile verification failed", error);
+    logEvent("error", "forms.acc.turnstile_failed", { service: "forms", error });
   }
   if (!verified) return json({ error: "Bot verification failed. Please try again." }, 403);
 
@@ -90,16 +91,16 @@ export async function handleAccRequest(request, env) {
     });
     const body = await response.json().catch(() => ({}));
     if (!response.ok || body.status !== "success") {
-      console.error("Zoho ACC submission failed", {
+      logEvent("error", "forms.acc.zoho_rejected", {
+        service: "forms",
         status: response.status,
-        code: body.code,
-        message: body.message
+        code: body.code
       });
       return json({ error: "The ACC request could not be saved. Please try again." }, 502);
     }
     return json({ success: true, recordId: body.data?.id });
   } catch (error) {
-    console.error("ACC request submission failed", error);
+    logEvent("error", "forms.acc.submission_failed", { service: "forms", error });
     return json({ error: "The submission service is temporarily unavailable." }, 502);
   }
 }

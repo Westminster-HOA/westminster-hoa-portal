@@ -1,3 +1,5 @@
+import { logEvent } from "../../src/structured-log.js";
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   try {
@@ -32,10 +34,10 @@ export async function onRequestPost(context) {
       }
     ));
     if (!searchRes.ok) {
-      console.error(JSON.stringify({
-        message: "Search index request failed",
-        retrieval: searchRes.status
-      }));
+      logEvent("error", "chat.retrieval_failed", {
+        service: "portal",
+        status: searchRes.status
+      });
       return Response.json(
         { error: "The public HOA search indexes are temporarily unavailable." },
         { status: 503 }
@@ -112,12 +114,12 @@ ${contextText || "No matching public HOA records were found."}`;
         );
       }
     } catch (error) {
-      console.error(JSON.stringify({ message: "Workers AI request failed", error: String(error) }));
+      logEvent("warn", "chat.ai_failed", { service: "portal", error });
     }
 
     return searchResponse(topMatches, channel);
   } catch (error) {
-    console.error(JSON.stringify({ message: "Chat request failed", error: String(error) }));
+    logEvent("error", "chat.request_failed", { service: "portal", error });
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
 }
@@ -186,8 +188,8 @@ function toAlexaSpeech(value) {
 }
 
 async function reserveAiUsage(request, env) {
-  if (!env.ASSISTANT_USAGE) {
-    console.error(JSON.stringify({ message: "AI usage guard unavailable" }));
+  if (!env.RATE_LIMITER) {
+    logEvent("error", "chat.rate_limiter_unavailable", { service: "portal" });
     return false;
   }
   const now = new Date();
@@ -199,35 +201,41 @@ async function reserveAiUsage(request, env) {
   const client = request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "unknown";
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(client.split(",")[0].trim()));
   const clientHash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 24);
-  const clientKey = `ai:client:${minute}:${clientHash}`;
-  const [dailyValue, clientValue] = await Promise.all([
-    env.ASSISTANT_USAGE.get(dailyKey),
-    env.ASSISTANT_USAGE.get(clientKey)
-  ]);
-  const dailyCount = Number(dailyValue || 0);
-  const clientCount = Number(clientValue || 0);
-  if (dailyCount >= dailyLimit || clientCount >= clientLimit) {
-    console.warn(JSON.stringify({
-      message: "AI usage cap reached",
+  const timestamp = now.getTime();
+  const limiter = env.RATE_LIMITER.getByName("ai");
+  const reservation = await limiter.reserve([
+    {
+      key: dailyKey,
+      window: day,
+      limit: dailyLimit,
+      expiresAt: timestamp + 172_800_000
+    },
+    {
+      key: `ai:client:${clientHash}`,
+      window: minute,
+      limit: clientLimit,
+      expiresAt: timestamp + 120_000
+    }
+  ], timestamp);
+  const [dailyCount = 0, clientCount = 0] = reservation.counts;
+  if (!reservation.allowed) {
+    logEvent("warn", "chat.ai_cap_reached", {
+      service: "portal",
       dailyCount,
       dailyLimit,
       clientCount,
       clientLimit
-    }));
+    });
     return false;
   }
-  await Promise.all([
-    env.ASSISTANT_USAGE.put(dailyKey, String(dailyCount + 1), { expirationTtl: 172_800 }),
-    env.ASSISTANT_USAGE.put(clientKey, String(clientCount + 1), { expirationTtl: 120 })
-  ]);
-  const ratio = (dailyCount + 1) / dailyLimit;
-  if ([0.7, 0.85, 1].some(threshold => ratio >= threshold && dailyCount / dailyLimit < threshold)) {
-    console.warn(JSON.stringify({
-      message: "AI daily usage threshold crossed",
+  const ratio = dailyCount / dailyLimit;
+  if ([0.7, 0.85, 1].some(threshold => ratio >= threshold && (dailyCount - 1) / dailyLimit < threshold)) {
+    logEvent("warn", "chat.ai_usage_threshold", {
+      service: "portal",
       threshold: ratio >= 1 ? 1 : ratio >= 0.85 ? 0.85 : 0.7,
-      dailyCount: dailyCount + 1,
+      dailyCount,
       dailyLimit
-    }));
+    });
   }
   return true;
 }

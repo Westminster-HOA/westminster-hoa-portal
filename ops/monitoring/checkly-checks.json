@@ -5,63 +5,74 @@
       "name": "WHOA Production - Portal ready",
       "url": "https://westminsterhoa.com/ready",
       "frequency": 360,
+      "responseTimeLimitMs": 2000,
       "tags": ["whoa", "production", "portal"]
     },
     {
       "name": "WHOA Production - Data Room ready",
       "url": "https://data.westminsterhoa.com/ready",
       "frequency": 360,
+      "responseTimeLimitMs": 3000,
       "tags": ["whoa", "production", "data-room"]
     },
     {
       "name": "WHOA Production - Directory ready",
       "url": "https://directory.westminsterhoa.com/ready",
       "frequency": 360,
+      "responseTimeLimitMs": 2000,
       "tags": ["whoa", "production", "directory"]
+    },
+    {
+      "name": "WHOA Production - Forms ready",
+      "url": "https://westminster-hoa-forms.westminster-hoa.workers.dev/ready",
+      "frequency": 360,
+      "responseTimeLimitMs": 2000,
+      "tags": ["whoa", "production", "forms"]
     },
     {
       "name": "WHOA Production - Events ready",
       "url": "https://events.westminsterhoa.com/ready",
       "frequency": 360,
+      "responseTimeLimitMs": 5000,
       "tags": ["whoa", "production", "events"]
     },
     {
       "name": "WHOA Production - Weather ready",
       "url": "https://weather.westminsterhoa.com/ready",
       "frequency": 360,
+      "responseTimeLimitMs": 3000,
       "tags": ["whoa", "production", "weather"]
     },
     {
       "name": "WHOA Production - Plat Map ready",
       "url": "https://plats.westminsterhoa.com/ready",
       "frequency": 360,
+      "responseTimeLimitMs": 2000,
       "tags": ["whoa", "production", "plat-map"]
     },
     {
       "name": "WHOA Production - Events contract",
       "url": "https://events.westminsterhoa.com/api/events?channel=checkly",
       "frequency": 1440,
+      "responseTimeLimitMs": 10000,
       "tags": ["whoa", "production", "events", "contract"]
-    },
-    {
-      "name": "WHOA Production - Directory ready",
-      "url": "https://directory.westminsterhoa.com/ready",
-      "frequency": 360,
-      "tags": ["whoa", "production", "directory", "contract"]
     },
     {
       "name": "WHOA Production - Public MCP ready",
       "url": "https://mcp.westminsterhoa.com/ready",
       "frequency": 360,
+      "responseTimeLimitMs": 2000,
       "tags": ["whoa", "production", "mcp"]
     },
     {
       "name": "WHOA Production - Retrieval ready",
       "url": "https://rag.westminsterhoa.com/ready",
       "frequency": 360,
+      "responseTimeLimitMs": 3000,
       "tags": ["whoa", "production", "retrieval"]
     }
   ],
-  "monthlyApiRunBudget": 1020,
-  "hobbyLimit": 10000
+  "monthlyApiRunBudget": 1110,
+  "hobbyLimit": 10000,
+  "configuredCheckCap": 10
 }

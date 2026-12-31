@@ -1,6 +1,7 @@
 import puppeteer from "@cloudflare/puppeteer";
 import { extractSource, normalizeEvents, sortEvents, SOURCES, summarizeUnnormalized } from "./sources.js";
 import { handleHealthRequest } from "../../../src/worker-health.js";
+import { logEvent } from "../../../src/structured-log.js";
 
 const CACHE_KEY = "latest";
 
@@ -56,10 +57,15 @@ export async function refreshEvents(env) {
         const raw = await extractSource(page, source);
         const events = normalizeEvents(raw, source);
         collected.push(...events);
-        console.log(`Event source ${source.id} extracted`, { rawCount: raw.length, normalizedCount: events.length });
+        logEvent("info", "events.source_completed", {
+          service: "events",
+          source: source.id,
+          rawCount: raw.length,
+          normalizedCount: events.length
+        });
         sources[source.id] = { status: "ok", count: events.length, rawCount: raw.length, sample: events.length ? [] : summarizeUnnormalized(raw) };
       } catch (error) {
-        console.error(`Event source ${source.id} failed`, error);
+        logEvent("warn", "events.source_failed", { service: "events", source: source.id, error });
         const staleEvents = (previous?.events || []).filter(event => event.id.startsWith(`${source.id}:`));
         collected.push(...staleEvents);
         sources[source.id] = staleEvents.length

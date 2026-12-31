@@ -1,3 +1,5 @@
+import { logEvent } from "../../../src/structured-log.js";
+
 export async function handleDirectoryRequest(request, env) {
   if (request.method !== "POST") {
     return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
@@ -130,7 +132,8 @@ export async function handleDirectoryRequest(request, env) {
     directoryResponse.headers.set("X-Frame-Options", "DENY");
     directoryResponse.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     return directoryResponse;
-  } catch {
+  } catch (error) {
+    logEvent("error", "directory.request_failed", { service: "directory", error });
     return Response.json({ error: "Server error loading directory." }, { status: 500 });
   }
 }
@@ -173,13 +176,19 @@ async function createSessionCookie(secret) {
 }
 
 async function allowDirectoryAttempt(request, env) {
-  if (!env.ASSISTANT_USAGE || env.DIRECTORY_MOCK_DATA === "true") return true;
+  if (env.DIRECTORY_MOCK_DATA === "true") return true;
+  if (!env.RATE_LIMITER) {
+    throw new Error("Directory rate limiter unavailable.");
+  }
   const client = request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "unknown";
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(client.split(",")[0].trim()));
   const clientHash = [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 20);
-  const key = `directory:${new Date().toISOString().slice(0, 16)}:${clientHash}`;
-  const count = Number(await env.ASSISTANT_USAGE.get(key) || 0);
-  if (count >= 10) return false;
-  await env.ASSISTANT_USAGE.put(key, String(count + 1), { expirationTtl: 600 });
-  return true;
+  const now = new Date();
+  const reservation = await env.RATE_LIMITER.getByName("directory").reserve([{
+    key: `directory:${clientHash}`,
+    window: now.toISOString().slice(0, 16),
+    limit: 10,
+    expiresAt: now.getTime() + 600_000
+  }], now.getTime());
+  return reservation.allowed;
 }

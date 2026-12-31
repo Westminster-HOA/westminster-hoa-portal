@@ -13,6 +13,45 @@ import { handleAccRequest } from "../functions/api/acc-request.js";
 import { handleViolationReport } from "../functions/api/violation-report.js";
 import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
 import { normalizeEvents, sortEvents } from "../workers/events/src/sources.js";
+import { formatLogRecord } from "../src/structured-log.js";
+
+function rateLimiter({ allowed = true, counts = [1], assertReservation } = {}) {
+  return {
+    getByName() {
+      return {
+        reserve: async entries => {
+          assertReservation?.(entries);
+          return { allowed, counts, deniedIndex: allowed ? -1 : 0 };
+        }
+      };
+    }
+  };
+}
+
+test("operational logs are structured and redact sensitive values", () => {
+  const error = Object.assign(new Error("https://provider.test?token=private-value"), {
+    code: "UPSTREAM_TIMEOUT"
+  });
+  const record = JSON.parse(formatLogRecord("error", "test.operation_failed", {
+    service: "portal",
+    password: "do-not-log",
+    headers: { authorization: "Bearer private" },
+    requestBody: { email: "resident@example.test" },
+    error
+  }, "2026-12-31T00:00:00.000Z").json);
+
+  assert.deepEqual(record, {
+    service: "portal",
+    password: "[REDACTED]",
+    headers: "[REDACTED]",
+    requestBody: "[REDACTED]",
+    error: { name: "Error", code: "UPSTREAM_TIMEOUT" },
+    timestamp: "2026-12-31T00:00:00.000Z",
+    level: "error",
+    event: "test.operation_failed"
+  });
+  assert.doesNotMatch(JSON.stringify(record), /private-value|do-not-log|resident@example/);
+});
 
 test("builds without archive input and removes documents from old combined output", t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "hoa-portal-test-"));
@@ -232,10 +271,9 @@ test("chat combines portal pages, documents, and public financial data with Work
     AI_ENABLED: "true",
     AI_DAILY_REQUEST_LIMIT: "500",
     AI_CLIENT_REQUEST_LIMIT: "10",
-    ASSISTANT_USAGE: {
-      get: async () => "0",
-      put: async () => {}
-    },
+    RATE_LIMITER: rateLimiter({ counts: [1, 1], assertReservation: entries => {
+      assert.deepEqual(entries.map(entry => entry.limit), [500, 10]);
+    } }),
     AI: { run: async (model, input) => {
       assert.equal(model, "@cf/zai-org/glm-4.7-flash");
       assert.match(input.messages[0].content, /https:\/\/portal.example\/acc\//);
@@ -290,7 +328,7 @@ test("chat returns authoritative financial aggregations without model interpreta
     }),
     env: {
       AI_ENABLED: "true",
-      ASSISTANT_USAGE: { get: async () => "0", put: async () => {} },
+      RATE_LIMITER: rateLimiter({ counts: [1, 1] }),
       AI: { run: async () => assert.fail("Financial aggregations must not be sent to AI") },
       RETRIEVAL: { fetch: async () => Response.json({ terms: ["at&t"], results: [aggregation] }) }
     }
@@ -308,10 +346,7 @@ test("chat uses staging archive and returns Alexa-safe speech", async () => {
     AI_ENABLED: "true",
     AI_DAILY_REQUEST_LIMIT: "50",
     AI_CLIENT_REQUEST_LIMIT: "5",
-    ASSISTANT_USAGE: {
-      get: async () => "0",
-      put: async () => {}
-    },
+    RATE_LIMITER: rateLimiter({ counts: [1, 1] }),
     AI: { run: async () => ({ response: "See [ACC](https://example.test/acc). **Board approved** it." }) },
     RETRIEVAL: { fetch: async request => {
       assert.equal((await request.json()).portalOrigin, "https://portal-staging.example");
@@ -338,7 +373,7 @@ test("chat falls back to search when AI is disabled or its daily budget is exhau
     RETRIEVAL: { fetch: async () => Response.json({ terms: ["dues"], results: [
       { source: "Public Page", title: "Dues", url: "https://portal.example/community/dues/", text: "Annual dues", score: 7 }
     ] }) },
-    ASSISTANT_USAGE: { get: async () => "500", put: async () => {} },
+    RATE_LIMITER: rateLimiter({ allowed: false, counts: [500, 1] }),
     AI_DAILY_REQUEST_LIMIT: "500",
     AI_CLIENT_REQUEST_LIMIT: "10"
   };
@@ -704,7 +739,8 @@ test("directory unlocks live records from the published Zoho worksheet", async t
       ZOHO_REFRESH_TOKEN: "refresh",
       ZOHO_CLIENT_ID: "client",
       ZOHO_CLIENT_SECRET: "secret",
-      ZOHO_SHEET_WORKBOOK_ID: "workbook"
+      ZOHO_SHEET_WORKBOOK_ID: "workbook",
+      RATE_LIMITER: rateLimiter()
     }
   );
   assert.equal(response.status, 200);
@@ -728,14 +764,29 @@ test("directory session probes do not count as password attempts", async () => {
     }),
     {
       DIRECTORY_PASSWORD: "community-password",
-      ASSISTANT_USAGE: {
-        get: async () => assert.fail("Session probes must not read rate-limit state"),
-        put: async () => assert.fail("Session probes must not update rate-limit state")
+      RATE_LIMITER: {
+        getByName: () => assert.fail("Session probes must not access rate-limit state")
       }
     }
   );
   assert.equal(response.status, 401);
   assert.deepEqual(await response.json(), { error: "Directory session not found." });
+});
+
+test("directory denies password attempts when the atomic limiter is exhausted", async () => {
+  const response = await handleDirectoryRequest(
+    new Request("https://portal.example/api/directory", {
+      method: "POST",
+      headers: { "CF-Connecting-IP": "192.0.2.1" },
+      body: JSON.stringify({ password: "__invalid_contract_canary__" })
+    }),
+    {
+      DIRECTORY_PASSWORD: "community-password",
+      RATE_LIMITER: rateLimiter({ allowed: false, counts: [10] })
+    }
+  );
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("Retry-After"), "300");
 });
 
 test("directory accepts canonical cutover origins but rejects unrelated sites", async () => {
@@ -756,7 +807,7 @@ test("directory accepts canonical cutover origins but rejects unrelated sites", 
         headers: { Origin: origin },
         body: JSON.stringify({ password: "__invalid_contract_canary__" })
       }
-    ), env);
+    ), { ...env, RATE_LIMITER: rateLimiter() });
     assert.equal(response.status, 401);
   }
   const rejected = await handleDirectoryRequest(new Request(

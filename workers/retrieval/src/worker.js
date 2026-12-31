@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { logEvent } from "../../../src/structured-log.js";
 
 const PORTAL_ORIGIN = "https://westminsterhoa.com";
 const DATA_ROOM_ORIGIN = "https://data.westminsterhoa.com";
@@ -78,7 +79,7 @@ async function search(request, env) {
       headers: { "Cache-Control": "no-store" }
     });
   } catch (error) {
-    console.error(JSON.stringify({ message: "Retrieval search failed", error: String(error) }));
+    logEvent("error", "retrieval.search_failed", { service: "retrieval", error });
     return Response.json({ error: "Public search indexes are temporarily unavailable." }, { status: 503 });
   }
 }
@@ -166,10 +167,7 @@ async function searchDataRoom(env, query) {
         lexical = scoreSearchCandidates(cachedSearchCandidates, query);
       }
     } catch (error) {
-      console.warn(JSON.stringify({
-        message: "Compact Data Room search failed; continuing to semantic search",
-        error: String(error)
-      }));
+      logEvent("warn", "retrieval.compact_search_failed", { service: "retrieval", error });
     }
   }
   if (lexical.length && lexical[0].shardScore >= requestedTerms.length * 5) return lexical;
@@ -195,10 +193,7 @@ async function searchDataRoom(env, query) {
         if (results.length) return results;
       }
     } catch (error) {
-      console.warn(JSON.stringify({
-        message: "Semantic Data Room search failed; using keyword shards",
-        error: String(error)
-      }));
+      logEvent("warn", "retrieval.semantic_search_failed", { service: "retrieval", error });
     }
   }
   if (lexical.length && lexical[0].shardScore >= requestedTerms.length * 5) return lexical;

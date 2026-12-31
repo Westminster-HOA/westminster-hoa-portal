@@ -2,6 +2,8 @@
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
 import { handleHealthRequest } from "./worker-health.js";
 
+export { RateLimiter } from "./rate-limiter.js";
+
 const LEGACY_REDIRECTS = new Map([
   ["/find-us/", "/community/contact/"],
   ["/find-us", "/community/contact/"],

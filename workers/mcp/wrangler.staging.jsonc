@@ -9,6 +9,20 @@
       "id": "33b454148b8d4855b55e9477d064d0a7"
     }
   ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "OAUTH_STORE",
+        "class_name": "OAuthStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["OAuthStore"]
+    }
+  ],
   "services": [
     { "binding": "RETRIEVAL", "service": "westminster-hoa-retrieval-staging" },
     { "binding": "PORTAL", "service": "westminster-hoa-portal-staging" },

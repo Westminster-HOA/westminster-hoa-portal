@@ -1,0 +1,64 @@
+{
+  "serviceObjectives": {
+    "portal": {
+      "availability": 99,
+      "windowDays": 30,
+      "responseTimeLimitMs": 2000,
+      "probeFrequencyMinutes": 360
+    },
+    "data-room": {
+      "availability": 99,
+      "windowDays": 30,
+      "responseTimeLimitMs": 3000,
+      "probeFrequencyMinutes": 360
+    },
+    "directory": {
+      "availability": 99,
+      "windowDays": 30,
+      "responseTimeLimitMs": 2000,
+      "probeFrequencyMinutes": 360
+    },
+    "forms": {
+      "availability": 99,
+      "windowDays": 30,
+      "responseTimeLimitMs": 2000,
+      "probeFrequencyMinutes": 360
+    },
+    "events": {
+      "availability": 99,
+      "windowDays": 30,
+      "responseTimeLimitMs": 5000,
+      "probeFrequencyMinutes": 360
+    },
+    "weather": {
+      "availability": 99,
+      "windowDays": 30,
+      "responseTimeLimitMs": 3000,
+      "probeFrequencyMinutes": 360
+    },
+    "plat-map": {
+      "availability": 99,
+      "windowDays": 30,
+      "responseTimeLimitMs": 2000,
+      "probeFrequencyMinutes": 360
+    },
+    "mcp": {
+      "availability": 99,
+      "windowDays": 30,
+      "responseTimeLimitMs": 2000,
+      "probeFrequencyMinutes": 360
+    },
+    "retrieval": {
+      "availability": 99,
+      "windowDays": 30,
+      "responseTimeLimitMs": 3000,
+      "probeFrequencyMinutes": 360
+    }
+  },
+  "alertPolicy": {
+    "failedProbeRetries": 1,
+    "pageOnConsecutiveFailures": 2,
+    "releaseSmokeRetries": 6,
+    "historyRetentionDays": 30
+  }
+}

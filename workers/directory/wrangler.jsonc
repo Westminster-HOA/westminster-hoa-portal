@@ -6,10 +6,18 @@
     "PUBLIC_ORIGIN": "https://westminsterhoa.com",
     "PUBLIC_ORIGINS": "https://www.westminsterhoa.com,https://westminster-hoa-portal.westminster-hoa.workers.dev"
   },
-  "kv_namespaces": [
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RATE_LIMITER",
+        "class_name": "RateLimiter"
+      }
+    ]
+  },
+  "migrations": [
     {
-      "binding": "ASSISTANT_USAGE",
-      "id": "459eba147d0a4c16925989d507769fbf"
+      "tag": "v1",
+      "new_sqlite_classes": ["RateLimiter"]
     }
   ],
   "observability": {

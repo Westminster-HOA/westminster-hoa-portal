@@ -1,6 +1,8 @@
 import { handleDirectoryRequest } from "./handler.js";
 import { handleHealthRequest } from "../../../src/worker-health.js";
 
+export { RateLimiter } from "../../../src/rate-limiter.js";
+
 export default {
   fetch(request, env) {
     const health = handleHealthRequest(request, "directory", env, {

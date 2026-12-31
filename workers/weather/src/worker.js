@@ -1,3 +1,5 @@
+import { logEvent } from "../../../src/structured-log.js";
+
 // worker.js
 var worker_default = {
   async fetch(request, env) {
@@ -219,7 +221,7 @@ async function weatherJson({ token, stationId }) {
       }))
     }, { headers: { "Cache-Control": "public, max-age=120" } });
   } catch (error) {
-    console.error(JSON.stringify({ message: "Structured weather request failed", error: String(error) }));
+    logEvent("error", "weather.structured_request_failed", { service: "weather", error });
     return Response.json({ available: false, message: "Weather station is temporarily unavailable." }, { status: 503 });
   }
 }

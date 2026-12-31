@@ -1,4 +1,5 @@
 import { getZohoFormsAccessToken } from "./zoho-forms.js";
+import { logEvent } from "../../src/structured-log.js";
 
 const ZOHO_FORM_ID = "1762758000000002013";
 const EXPECTED_ACTION = "resident_listing";
@@ -57,7 +58,7 @@ export async function handleResidentListingRequest(request, env) {
   try {
     verified = await verifyTurnstile(input.turnstileToken, env, request);
   } catch (error) {
-    console.error("Turnstile verification failed", error);
+    logEvent("error", "forms.resident.turnstile_failed", { service: "forms", error });
   }
   if (!verified) return json({ error: "Bot verification failed. Please try again." }, 403);
 
@@ -74,16 +75,16 @@ export async function handleResidentListingRequest(request, env) {
     });
     const body = await response.json().catch(() => ({}));
     if (!response.ok || body.status !== "success") {
-      console.error("Zoho Forms submission failed", {
+      logEvent("error", "forms.resident.zoho_rejected", {
+        service: "forms",
         status: response.status,
-        code: body.code,
-        message: body.message
+        code: body.code
       });
       return json({ error: "The submission could not be saved. Please try again." }, 502);
     }
     return json({ success: true, recordId: body.data?.id });
   } catch (error) {
-    console.error("Resident listing submission failed", error);
+    logEvent("error", "forms.resident.submission_failed", { service: "forms", error });
     return json({ error: "The submission service is temporarily unavailable." }, 502);
   }
 }
@@ -162,7 +163,7 @@ function toZohoRecord(input) {
 
 async function verifyTurnstile(token, env, request) {
   if (!env.TURNSTILE_SECRET) {
-    console.error("TURNSTILE_SECRET is not configured");
+    logEvent("error", "forms.resident.turnstile_unconfigured", { service: "forms" });
     return false;
   }
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {

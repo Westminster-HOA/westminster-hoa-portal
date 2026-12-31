@@ -9,10 +9,18 @@
     "PUBLIC_ORIGIN": "https://westminster-hoa-portal-staging.westminster-hoa.workers.dev",
     "ZOHO_SHEET_WORKSHEET_NAME": "Member Directory (Update May26)"
   },
-  "kv_namespaces": [
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RATE_LIMITER",
+        "class_name": "RateLimiter"
+      }
+    ]
+  },
+  "migrations": [
     {
-      "binding": "ASSISTANT_USAGE",
-      "id": "0177aaf2621040318d52adee201d2596"
+      "tag": "v1",
+      "new_sqlite_classes": ["RateLimiter"]
     }
   ],
   "observability": {

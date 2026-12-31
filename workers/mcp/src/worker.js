@@ -2,6 +2,8 @@ import { createMcpHandler } from "agents/mcp/server";
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 
+export { OAuthStore } from "./oauth-store.js";
+
 const PORTAL_ORIGIN = "https://westminsterhoa.com";
 const DATA_ROOM_ORIGIN = "https://data.westminsterhoa.com";
 const EVENTS_ORIGIN = "https://events.westminsterhoa.com";
@@ -194,7 +196,7 @@ function authorizationServerMetadata(origin) {
 }
 
 function oauthEnabled(env) {
-  return Boolean(env.OAUTH_CODES && env.ALEXA_OAUTH_CLIENT_ID &&
+  return Boolean(env.OAUTH_CODES && env.OAUTH_STORE && env.ALEXA_OAUTH_CLIENT_ID &&
     env.ALEXA_OAUTH_CLIENT_SECRET && env.ALEXA_OAUTH_REDIRECT_URIS);
 }
 
@@ -215,13 +217,31 @@ async function authorize(request, env, origin) {
       clientId, redirectUri, responseType, state, challenge, challengeMethod, resource, scope, allowedRedirects, env, origin
     });
     if (error) return new Response(error, { status: 400 });
+    const consent = await createConsentCookie(env.ALEXA_OAUTH_CLIENT_SECRET, {
+      clientId, redirectUri, state, challenge, resource, scope
+    });
     return new Response(consentPage({
       action: `${origin}/oauth/authorize`,
       clientId, redirectUri, state, challenge, resource, scope
-    }), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+    }), { headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'",
+      "Referrer-Policy": "no-referrer",
+      "X-Frame-Options": "DENY",
+      "Set-Cookie": consent
+    } });
   }
-  if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
-  const body = new URLSearchParams(await request.text());
+  if (request.method !== "POST") return new Response("Method Not Allowed", {
+    status: 405,
+    headers: { Allow: "GET, POST" }
+  });
+  if (!request.headers.get("Content-Type")?.startsWith("application/x-www-form-urlencoded")) {
+    return new Response("Expected form data.", { status: 415 });
+  }
+  const raw = await request.text();
+  if (raw.length > 8_192) return new Response("Request is too large.", { status: 413 });
+  const body = new URLSearchParams(raw);
   const values = Object.fromEntries(body);
   const error = validateAuthorizationRequest({
     clientId: values.client_id,
@@ -237,23 +257,28 @@ async function authorize(request, env, origin) {
     origin
   });
   if (error) return new Response(error, { status: 400 });
+  if (!await validConsentCookie(request, env.ALEXA_OAUTH_CLIENT_SECRET, values)) {
+    return new Response("OAuth consent session is invalid or expired.", { status: 403 });
+  }
   if (values.decision !== "allow") return redirect(values.redirect_uri, { error: "access_denied", state: values.state });
   const code = randomToken(32);
-  await env.OAUTH_CODES.put(`code:${code}`, JSON.stringify({
+  await env.OAUTH_STORE.getByName("oauth").storeCode(code, {
     clientId: values.client_id,
     redirectUri: values.redirect_uri,
     challenge: values.code_challenge,
     resource: values.resource,
     scope: values.scope
-  }), { expirationTtl: 300 });
+  }, Date.now() + 300_000);
   return redirect(values.redirect_uri, { code, state: values.state });
 }
 
 function validateAuthorizationRequest(input) {
-  if (input.clientId !== input.env.ALEXA_OAUTH_CLIENT_ID) return "Unknown OAuth client.";
+  if (!timingSafeEqual(input.clientId, input.env.ALEXA_OAUTH_CLIENT_ID)) return "Unknown OAuth client.";
   if (!input.redirectUri || !input.allowedRedirects.has(input.redirectUri)) return "Invalid redirect URI.";
   if (input.responseType !== "code") return "Unsupported response type.";
-  if (!input.state || !input.challenge || input.challengeMethod !== "S256") {
+  if (!validOAuthText(input.state, 1, 1024) ||
+      !/^[A-Za-z0-9_-]{43}$/.test(input.challenge || "") ||
+      input.challengeMethod !== "S256") {
     return "State and PKCE S256 are required.";
   }
   if (input.resource !== protectedResourceMetadata(input.origin).resource) return "Invalid resource.";
@@ -281,11 +306,24 @@ function consentPage(values) {
 async function token(request, env, origin) {
   if (!oauthEnabled(env)) return Response.json({ error: "temporarily_unavailable" }, { status: 503 });
   if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
-  const body = new URLSearchParams(await request.text());
-  const basic = parseBasicClient(request.headers.get("Authorization"));
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!contentType.startsWith("application/x-www-form-urlencoded")) {
+    return oauthError("invalid_request");
+  }
+  const raw = await request.text();
+  if (raw.length > 8_192) return oauthError("invalid_request", 413);
+  const body = new URLSearchParams(raw);
+  const authorizationHeader = request.headers.get("Authorization");
+  const basic = parseBasicClient(authorizationHeader);
+  if (authorizationHeader && !basic) return oauthError("invalid_client", 401);
+  if (basic && (body.has("client_id") || body.has("client_secret"))) {
+    return oauthError("invalid_request");
+  }
   const clientId = basic?.clientId || body.get("client_id");
   const clientSecret = basic?.clientSecret || body.get("client_secret");
-  if (clientId !== env.ALEXA_OAUTH_CLIENT_ID || clientSecret !== env.ALEXA_OAUTH_CLIENT_SECRET) {
+  const validClientId = timingSafeEqual(clientId, env.ALEXA_OAUTH_CLIENT_ID);
+  const validClientSecret = timingSafeEqual(clientSecret, env.ALEXA_OAUTH_CLIENT_SECRET);
+  if (!validClientId || !validClientSecret) {
     return oauthError("invalid_client", 401);
   }
   const grantType = body.get("grant_type");
@@ -298,13 +336,17 @@ async function token(request, env, origin) {
   if (grantType !== "authorization_code") return oauthError("unsupported_grant_type");
   const code = body.get("code");
   const verifier = body.get("code_verifier");
-  const stored = code ? JSON.parse(await env.OAUTH_CODES.get(`code:${code}`) || "null") : null;
-  if (!stored || stored.clientId !== clientId || stored.resource !== resource ||
-      stored.redirectUri !== body.get("redirect_uri") ||
-      !verifier || await pkceChallenge(verifier) !== stored.challenge) {
+  if (!validOAuthText(verifier, 43, 128) || !/^[A-Za-z0-9._~-]+$/.test(verifier || "") ||
+      !validOAuthText(code, 64, 64)) {
     return oauthError("invalid_grant");
   }
-  await env.OAUTH_CODES.delete(`code:${code}`);
+  const stored = await env.OAUTH_STORE.getByName("oauth").consumeCode(code);
+  if (!stored || !timingSafeEqual(stored.clientId, clientId) ||
+      !timingSafeEqual(stored.resource, resource) ||
+      !timingSafeEqual(stored.redirectUri, body.get("redirect_uri")) ||
+      !timingSafeEqual(await pkceChallenge(verifier), stored.challenge)) {
+    return oauthError("invalid_grant");
+  }
   return issueToken(env, stored.scope, resource);
 }
 
@@ -323,7 +365,7 @@ async function issueToken(env, scope, resource) {
 
 async function authorized(request, env) {
   const bearer = /^Bearer\s+(.+)$/i.exec(request.headers.get("Authorization") || "");
-  if (!bearer) return false;
+  if (!bearer || !/^[A-Fa-f0-9]{64}$/.test(bearer[1])) return false;
   const token = await env.OAUTH_CODES.get(`token:${bearer[1]}`, "json");
   return Boolean(token && token.scope === "mcp:service" &&
     token.resource === protectedResourceMetadata(new URL(request.url).origin).resource);
@@ -333,7 +375,10 @@ function parseBasicClient(header) {
   const match = /^Basic\s+(.+)$/i.exec(header || "");
   if (!match) return null;
   try {
-    const [clientId, clientSecret] = atob(match[1]).split(":");
+    const decoded = atob(match[1]);
+    const separator = decoded.indexOf(":");
+    const clientId = separator >= 0 ? decoded.slice(0, separator) : "";
+    const clientSecret = separator >= 0 ? decoded.slice(separator + 1) : "";
     return clientId && clientSecret ? { clientId, clientSecret } : null;
   } catch {
     return null;
@@ -353,6 +398,66 @@ function redirect(uri, params) {
 function randomToken(bytes) {
   return [...crypto.getRandomValues(new Uint8Array(bytes))]
     .map(value => value.toString(16).padStart(2, "0")).join("");
+}
+
+function validOAuthText(value, minimum, maximum) {
+  return typeof value === "string" && value.length >= minimum && value.length <= maximum;
+}
+
+function timingSafeEqual(left, right) {
+  const a = new TextEncoder().encode(String(left || ""));
+  const b = new TextEncoder().encode(String(right || ""));
+  const length = Math.max(a.length, b.length);
+  let mismatch = a.length ^ b.length;
+  for (let index = 0; index < length; index++) {
+    mismatch |= (a[index] || 0) ^ (b[index] || 0);
+  }
+  return mismatch === 0;
+}
+
+async function sign(secret, value) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return btoa(String.fromCharCode(...new Uint8Array(signature)))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function consentFingerprint(values) {
+  const payload = [
+    values.client_id ?? values.clientId,
+    values.redirect_uri ?? values.redirectUri,
+    values.state,
+    values.code_challenge ?? values.challenge,
+    values.resource,
+    values.scope
+  ];
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(JSON.stringify(payload))
+  );
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function createConsentCookie(secret, values) {
+  const expires = String(Date.now() + 300_000);
+  const fingerprint = await consentFingerprint(values);
+  const signature = await sign(secret, `${expires}.${fingerprint}`);
+  return `hoa_oauth_consent=${expires}.${fingerprint}.${signature}; Path=/oauth/authorize; HttpOnly; Secure; SameSite=Lax; Max-Age=300`;
+}
+
+async function validConsentCookie(request, secret, values) {
+  const cookie = request.headers.get("Cookie")?.match(/(?:^|;\s*)hoa_oauth_consent=([^;]+)/)?.[1];
+  if (!cookie) return false;
+  const [expires, fingerprint, signature] = cookie.split(".");
+  if (!expires || !fingerprint || !signature || Number(expires) <= Date.now()) return false;
+  return timingSafeEqual(fingerprint, await consentFingerprint(values)) &&
+    timingSafeEqual(signature, await sign(secret, `${expires}.${fingerprint}`));
 }
 
 async function pkceChallenge(verifier) {
