@@ -265,6 +265,10 @@ test("canonicalizes www traffic and prevents search JSON indexing", async () => 
   );
   assert.equal(response.status, 308);
   assert.equal(response.headers.get("Location"), "https://westminsterhoa.com/community/?source=old");
+  assert.equal(
+    response.headers.get("Strict-Transport-Security"),
+    "max-age=31536000; includeSubDomains"
+  );
   const search = await worker.fetch(new Request("https://portal.example/search.json"), env);
   assert.equal(search.headers.get("X-Robots-Tag"), "noindex, nofollow");
   assert.equal(search.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");

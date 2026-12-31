@@ -110,6 +110,16 @@ function gzipOnlyForPingdom(request) {
   return /pingdom|yslow/i.test(userAgent);
 }
 
+function redirectWithHsts(location, status = 308) {
+  return new Response(null, {
+    status,
+    headers: {
+      Location: location.toString(),
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains"
+    }
+  });
+}
+
 async function fetchAsset(request, env) {
   if (!gzipOnlyForPingdom(request)) return env.ASSETS.fetch(request);
   const url = new URL(request.url);
@@ -152,7 +162,7 @@ export default {
     const url = new URL(request.url);
     if (url.hostname === "www.westminsterhoa.com" && ["GET", "HEAD"].includes(request.method)) {
       url.hostname = "westminsterhoa.com";
-      return Response.redirect(url, 308);
+      return redirectWithHsts(url);
     }
     if (url.pathname === "/ready/forms") {
       return env.FORMS.fetch(new Request("https://forms.internal/ready", request));
