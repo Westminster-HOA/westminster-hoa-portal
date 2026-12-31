@@ -68,14 +68,14 @@ async function withCacheHeaders(request, response) {
   headers.set("X-Frame-Options", "DENY");
   if (html) {
     headers.set("Content-Security-Policy", [
-      "default-src 'self' data: blob:",
+      "default-src 'self'",
       nonce
         ? `script-src 'self' blob: https://challenges.cloudflare.com 'nonce-${nonce}'`
         : "script-src 'self' 'unsafe-inline' blob: https://challenges.cloudflare.com",
       nonce
         ? `style-src 'self' 'nonce-${nonce}'`
         : "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https:",
+      "img-src 'self' data: blob:",
       "font-src 'self' data:",
       "connect-src 'self' https://data.westminsterhoa.com https://events.westminsterhoa.com https://challenges.cloudflare.com",
       "frame-src 'self' https://data.westminsterhoa.com https://weather.westminsterhoa.com https://plats.westminsterhoa.com https://view.officeapps.live.com https://challenges.cloudflare.com",

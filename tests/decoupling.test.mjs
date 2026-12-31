@@ -307,6 +307,10 @@ test("portal caches static assets without caching HTML", async () => {
   const document = await worker.fetch(new Request("https://portal.example/community/"), env);
   assert.equal(document.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
   const csp = document.headers.get("Content-Security-Policy");
+  assert.match(csp, /default-src 'self'/);
+  assert.doesNotMatch(csp, /default-src[^;]*(?:data:|blob:)/);
+  assert.match(csp, /img-src 'self' data: blob:/);
+  assert.doesNotMatch(csp, /img-src[^;]*https:/);
   assert.match(csp, /frame-src[^;]*https:\/\/data\.westminsterhoa\.com/);
   assert.match(csp, /frame-ancestors 'none'/);
   assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/);
