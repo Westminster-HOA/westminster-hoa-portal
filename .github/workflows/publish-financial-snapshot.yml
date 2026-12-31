@@ -85,18 +85,19 @@ jobs:
           git add docs/financials_live.json
           git diff --cached --quiet || git commit -m "Publish authorized financial snapshot ${AS_OF_DATE}"
           git push --force-with-lease origin "HEAD:$branch"
-          existing=$(gh pr list --base main --head "$branch" --state open --json number --jq '.[0].number')
+          existing=$(gh pr list --base main --head "$branch" --state all --json number --jq '.[0].number')
           if [ -z "$existing" ]; then
-            if ! gh pr create \
+            gh pr create \
               --base main \
               --head "$branch" \
               --title "Publish authorized financial snapshot ${AS_OF_DATE}" \
-              --body "Generated from Digits balances and ledger entries plus Ramp balances, approved transactions, and paid bills through the protected financial-publication environment. Review the disclosure authority, publication metadata, balances, date window, and transaction deduplication before merge."; then
+              --body "Generated from Digits balances and ledger entries plus Ramp balances, approved transactions, and paid bills through the protected financial-publication environment. Review the disclosure authority, publication metadata, balances, date window, and transaction deduplication before merge." || {
               echo "GitHub did not permit Actions to open the PR. Open the protected candidate branch manually:"
               echo "https://github.com/${GITHUB_REPOSITORY}/pull/new/$branch"
               {
                 echo "## Financial snapshot candidate ready"
                 echo "GitHub did not permit Actions to open the pull request. [Create the review pull request](https://github.com/${GITHUB_REPOSITORY}/pull/new/$branch)."
               } >> "$GITHUB_STEP_SUMMARY"
-            fi
+              exit 0
+            }
           fi
