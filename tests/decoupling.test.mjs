@@ -15,6 +15,7 @@ import { handleDirectoryRequest } from "../workers/directory/src/handler.js";
 import { normalizeEvents, sortEvents } from "../workers/events/src/sources.js";
 import { formatLogRecord } from "../src/structured-log.js";
 import { notFoundResponse } from "../src/not-found.js";
+import platMapWorker from "../workers/plat-map/src/worker.js";
 
 function rateLimiter({ allowed = true, counts = [1], assertReservation } = {}) {
   return {
@@ -228,6 +229,18 @@ favicon = "/assets/images/westminster-site-favicon-2026.png"
     assert.ok(icons[0].includes('href="/assets/images/westminster-site-favicon-2026.png"'));
     assert.doesNotMatch(icons[0], /media=|\.\.\/assets/);
   }
+});
+
+test("plat map pins Mapbox assets with subresource integrity", async () => {
+  const response = await platMapWorker.fetch(
+    new Request("https://plats.example/"),
+    { MAPBOX_PUBLIC_TOKEN: "test-token" }
+  );
+  const html = await response.text();
+  assert.match(html, /mapbox-gl\.css[^>]+integrity="sha384-GTsg/);
+  assert.match(html, /mapbox-gl\.js[^>]+integrity="sha384-6n2K/);
+  assert.match(html, /crossorigin="anonymous"/);
+  assert.doesNotMatch(html, /document\.write/);
 });
 
 test("redirects legacy archive URLs while portal pages do not call the archive", async () => {
