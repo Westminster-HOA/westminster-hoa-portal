@@ -184,11 +184,22 @@ async function allowDirectoryAttempt(request, env) {
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(client.split(",")[0].trim()));
   const clientHash = [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 20);
   const now = new Date();
-  const reservation = await env.RATE_LIMITER.getByName("directory").reserve([{
-    key: `directory:${clientHash}`,
-    window: now.toISOString().slice(0, 16),
-    limit: 10,
-    expiresAt: now.getTime() + 600_000
-  }], now.getTime());
+  const response = await env.RATE_LIMITER.getByName("directory").fetch(
+    "https://rate-limiter.internal/reserve",
+    {
+      method: "POST",
+      body: JSON.stringify({
+        now: now.getTime(),
+        entries: [{
+          key: `directory:${clientHash}`,
+          window: now.toISOString().slice(0, 16),
+          limit: 10,
+          expiresAt: now.getTime() + 600_000
+        }]
+      })
+    }
+  );
+  if (!response.ok) throw new Error(`Directory rate limiter failed: ${response.status}`);
+  const reservation = await response.json();
   return reservation.allowed;
 }

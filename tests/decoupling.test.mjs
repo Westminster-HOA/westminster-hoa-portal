@@ -19,9 +19,10 @@ function rateLimiter({ allowed = true, counts = [1], assertReservation } = {}) {
   return {
     getByName() {
       return {
-        reserve: async entries => {
+        fetch: async (_url, init) => {
+          const { entries } = JSON.parse(init.body);
           assertReservation?.(entries);
-          return { allowed, counts, deniedIndex: allowed ? -1 : 0 };
+          return Response.json({ allowed, counts, deniedIndex: allowed ? -1 : 0 });
         }
       };
     }

@@ -15,14 +15,16 @@ function oauthEnvironment(overrides = {}) {
     OAUTH_STORE: {
       getByName() {
         return {
-          storeCode: async (code, record) => {
-            storedCode = { code, ...record };
-          },
-          consumeCode: async code => {
-            if (!storedCode || storedCode.code !== code) return null;
+          fetch: async (url, init) => {
+            const body = JSON.parse(init.body);
+            if (new URL(url).pathname === "/store-code") {
+              storedCode = { code: body.code, ...body.record };
+              return new Response(null, { status: 204 });
+            }
+            if (!storedCode || storedCode.code !== body.code) return Response.json(null);
             const record = storedCode;
             storedCode = null;
-            return record;
+            return Response.json(record);
           }
         };
       }

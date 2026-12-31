@@ -262,13 +262,24 @@ async function authorize(request, env, origin) {
   }
   if (values.decision !== "allow") return redirect(values.redirect_uri, { error: "access_denied", state: values.state });
   const code = randomToken(32);
-  await env.OAUTH_STORE.getByName("oauth").storeCode(code, {
-    clientId: values.client_id,
-    redirectUri: values.redirect_uri,
-    challenge: values.code_challenge,
-    resource: values.resource,
-    scope: values.scope
-  }, Date.now() + 300_000);
+  const stored = await env.OAUTH_STORE.getByName("oauth").fetch(
+    "https://oauth-store.internal/store-code",
+    {
+      method: "POST",
+      body: JSON.stringify({
+        code,
+        expiresAt: Date.now() + 300_000,
+        record: {
+          clientId: values.client_id,
+          redirectUri: values.redirect_uri,
+          challenge: values.code_challenge,
+          resource: values.resource,
+          scope: values.scope
+        }
+      })
+    }
+  );
+  if (!stored.ok) throw new Error(`OAuth code storage failed: ${stored.status}`);
   return redirect(values.redirect_uri, { code, state: values.state });
 }
 
@@ -340,14 +351,19 @@ async function token(request, env, origin) {
       !validOAuthText(code, 64, 64)) {
     return oauthError("invalid_grant");
   }
-  const stored = await env.OAUTH_STORE.getByName("oauth").consumeCode(code);
-  if (!stored || !timingSafeEqual(stored.clientId, clientId) ||
-      !timingSafeEqual(stored.resource, resource) ||
-      !timingSafeEqual(stored.redirectUri, body.get("redirect_uri")) ||
-      !timingSafeEqual(await pkceChallenge(verifier), stored.challenge)) {
+  const consumed = await env.OAUTH_STORE.getByName("oauth").fetch(
+    "https://oauth-store.internal/consume-code",
+    { method: "POST", body: JSON.stringify({ code }) }
+  );
+  if (!consumed.ok) throw new Error(`OAuth code consumption failed: ${consumed.status}`);
+  const storedCode = await consumed.json();
+  if (!storedCode || !timingSafeEqual(storedCode.clientId, clientId) ||
+      !timingSafeEqual(storedCode.resource, resource) ||
+      !timingSafeEqual(storedCode.redirectUri, body.get("redirect_uri")) ||
+      !timingSafeEqual(await pkceChallenge(verifier), storedCode.challenge)) {
     return oauthError("invalid_grant");
   }
-  return issueToken(env, stored.scope, resource);
+  return issueToken(env, storedCode.scope, resource);
 }
 
 async function issueToken(env, scope, resource) {

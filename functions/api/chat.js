@@ -203,20 +203,28 @@ async function reserveAiUsage(request, env) {
   const clientHash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("").slice(0, 24);
   const timestamp = now.getTime();
   const limiter = env.RATE_LIMITER.getByName("ai");
-  const reservation = await limiter.reserve([
-    {
-      key: dailyKey,
-      window: day,
-      limit: dailyLimit,
-      expiresAt: timestamp + 172_800_000
-    },
-    {
-      key: `ai:client:${clientHash}`,
-      window: minute,
-      limit: clientLimit,
-      expiresAt: timestamp + 120_000
-    }
-  ], timestamp);
+  const reservationResponse = await limiter.fetch("https://rate-limiter.internal/reserve", {
+    method: "POST",
+    body: JSON.stringify({
+      now: timestamp,
+      entries: [
+        {
+          key: dailyKey,
+          window: day,
+          limit: dailyLimit,
+          expiresAt: timestamp + 172_800_000
+        },
+        {
+          key: `ai:client:${clientHash}`,
+          window: minute,
+          limit: clientLimit,
+          expiresAt: timestamp + 120_000
+        }
+      ]
+    })
+  });
+  if (!reservationResponse.ok) throw new Error(`AI rate limiter failed: ${reservationResponse.status}`);
+  const reservation = await reservationResponse.json();
   const [dailyCount = 0, clientCount = 0] = reservation.counts;
   if (!reservation.allowed) {
     logEvent("warn", "chat.ai_cap_reached", {

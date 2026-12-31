@@ -17,6 +17,20 @@ export class OAuthStore {
     });
   }
 
+  async fetch(request) {
+    if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+    const body = await request.json();
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/store-code") {
+      this.storeCode(body.code, body.record, body.expiresAt);
+      return new Response(null, { status: 204 });
+    }
+    if (pathname === "/consume-code") {
+      return Response.json(this.consumeCode(body.code));
+    }
+    return new Response("Not Found", { status: 404 });
+  }
+
   storeCode(code, record, expiresAt) {
     if (!/^[A-Fa-f0-9]{64}$/.test(code) ||
         !Number.isSafeInteger(expiresAt) || expiresAt <= Date.now()) {

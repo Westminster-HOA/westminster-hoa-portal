@@ -17,6 +17,14 @@ export class RateLimiter {
     });
   }
 
+  async fetch(request) {
+    if (request.method !== "POST" || new URL(request.url).pathname !== "/reserve") {
+      return new Response("Not Found", { status: 404 });
+    }
+    const { entries, now } = await request.json();
+    return Response.json(this.reserve(entries, now));
+  }
+
   reserve(entries, now = Date.now()) {
     if (!Array.isArray(entries) || entries.length < 1 || entries.length > 8) {
       throw new TypeError("Rate limit entries are invalid.");
