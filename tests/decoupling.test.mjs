@@ -38,9 +38,11 @@ test("worker 404 responses are playful HTML for browsers and JSON for API client
   assert.match(html.headers.get("Content-Type"), /^text\/html/);
   assert.match(html.headers.get("Content-Security-Policy"), /default-src 'none'/);
   const body = await html.text();
-  assert.match(body, /THE TRAVELER HAS FALLEN TO DYSENTERY\./);
-  assert.match(body, /class="wagon-ascii"/);
-  assert.match(body, /RETURN TO CIVILIZATION/);
+  assert.match(body, /GREETINGS PROFESSOR FALKEN\./);
+  assert.match(body, /WOULD YOU LIKE TO PLAY A GAME\?/);
+  assert.match(body, /ERROR 404: PAGE NOT FOUND\./);
+  assert.match(body, /RETURN TO WESTMINSTER HOA/);
+  assert.match(body, /prefers-reduced-motion/);
   assert.doesNotMatch(body, /<script/);
 
   const json = notFoundResponse(new Request("https://worker.example/api/lost", {

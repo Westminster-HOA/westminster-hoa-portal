@@ -30,18 +30,14 @@ const NOT_FOUND_HTML = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>404 — Lost on the Trail</title>
+  <title>404 - Westminster HOA Terminal</title>
   <style>
     :root {
       color-scheme: dark;
-      --ink: #fff5cf;
-      --muted: #d4c59b;
-      --night: #101912;
-      --panel: #17251a;
-      --border: #8aa66c;
-      --accent: #f2b84b;
-      --earth: #6f482c;
-      --grass: #334d2f;
+      --green: #83ff8a;
+      --green-bright: #c7ffca;
+      --green-dim: #3f8f47;
+      --screen: #020a03;
     }
     * { box-sizing: border-box; }
     body {
@@ -49,104 +45,103 @@ const NOT_FOUND_HTML = `<!doctype html>
       margin: 0;
       display: grid;
       place-items: center;
-      padding: 28px;
-      background:
-        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
-        var(--night);
-      background-size: 8px 8px;
-      color: var(--ink);
+      padding: 0;
+      background: #000;
+      color: var(--green);
       font-family: "Courier New", Courier, monospace;
+      text-shadow: 0 0 7px rgba(131, 255, 138, .45);
     }
-    main {
-      width: min(760px, 100%);
-      border: 5px solid var(--border);
-      outline: 2px solid #4b643d;
-      outline-offset: -10px;
-      background: var(--panel);
-      box-shadow: 16px 16px 0 #080d09;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        rgba(111, 255, 120, .035) 4px
+      );
     }
-    .scene {
-      overflow: auto;
-      padding: clamp(18px, 5vw, 42px);
-      background: #203821;
+    .terminal {
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #000;
     }
-    .ascii {
-      margin: 0;
-      color: #f6e8b3;
-      font: 700 clamp(.48rem, 1.25vw, .9rem)/1.18 "Courier New", Courier, monospace;
-      white-space: pre;
-      text-align: center;
-      text-shadow: 2px 2px 0 #0c1710;
+    .screen {
+      width: min(900px, 100%);
+      padding: clamp(38px, 8vw, 90px);
+      font-size: clamp(.85rem, 2vw, 1.08rem);
+      line-height: 1.7;
     }
-    .accent { color: var(--accent); }
-    .muted { color: var(--muted); }
-    .trail-link {
-      color: var(--accent);
+    .line { min-height: 1.7em; margin: 0; white-space: nowrap; }
+    .prompt { color: var(--green-bright); }
+    .dim { color: var(--green-dim); }
+    .error { color: #d7ffd9; }
+    .question { margin-top: 32px; color: var(--green-bright); font-weight: 700; }
+    .type {
+      display: inline-block;
+      width: 0;
+      overflow: hidden;
+      vertical-align: bottom;
+      white-space: nowrap;
+      animation: type var(--speed) steps(var(--chars), end) var(--delay) forwards;
+    }
+    .cursor {
+      display: inline-block;
+      width: .64em;
+      height: 1.05em;
+      margin-left: 3px;
+      vertical-align: -.14em;
+      background: var(--green-bright);
+      box-shadow: 0 0 8px var(--green);
+      animation: blink .85s steps(1, end) infinite;
+    }
+    .options {
+      margin-top: 30px;
+      opacity: 0;
+      animation: reveal .2s linear 7.2s forwards;
+    }
+    .option {
+      display: inline-block;
+      color: var(--green);
       text-decoration: none;
+      border-bottom: 1px solid transparent;
     }
-    .trail-link:hover, .trail-link:focus-visible {
-      color: #fff8d8;
-      text-decoration: underline;
-      outline: 2px dashed #fff8d8;
-      outline-offset: 3px;
+    .option:hover, .option:focus-visible {
+      color: var(--green-bright);
+      border-color: currentColor;
+      outline: 1px dashed currentColor;
+      outline-offset: 5px;
     }
+    @keyframes type { to { width: calc(var(--chars) * 1ch); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes reveal { to { opacity: 1; } }
     @media (max-width: 520px) {
-      body { padding: 12px; }
-      .scene { padding: 14px 10px; }
-      main { box-shadow: 8px 8px 0 #080d09; }
+      .screen { padding: 30px 20px; }
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .wagon-ascii { animation: rumble .7s steps(2, end) infinite alternate; }
-      @keyframes rumble { to { transform: translate(2px, -1px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .type { width: auto; animation: none; }
+      .options { opacity: 1; animation: none; }
+      .cursor { animation: none; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="scene">
-      <pre class="ascii" aria-label="404. The traveler has fallen to dysentery. Original ASCII wagon on a lost trail. Return to the Westminster HOA home page.">
-<span class="accent">     _  _     ___      _  _
-    | || |   / _ \    | || |
-    | || |_ | | | |   | || |_
-    |__   _|| |_| |   |__   _|
-       |_|   \___/       |_|
-
-           -  LOST ON THE TRAIL  -</span>
-
-         .       *                    .
-                  *             \|/        .
-                       ________   |              __
-           /\         /        \ / \          _/  \_
-          /  \   /\  /  /\      V   \   /\  /        \
-         /____\ /  \/  /  \   .       \/  \/    .       \
-      ____________________________________________________
-
-<span class="wagon-ascii">                    ________
-              _____/        \_____
-             /                    \\
-            /____.----.____.----.__\
-            |   /  __  \/  __  \   |____
-            |  (  /  \ || /  \  )  |    \__
-            |___\  O  /||\  O  /____|       \
-                 \____/  \____/    /=========
-                  \             __/    \\   //
-                   '-----------'       \\_//</span>
-
-                  ~ ~ ~ LOST TRAIL ~ ~ ~
-      ____________________________________________________
-
-       THE TRAVELER HAS FALLEN TO DYSENTERY.
-
-<span class="muted"> This page wandered off the trail without enough clean water.
- The rest of the Westminster HOA site is still in good health.</span>
-
-              +-------------------------+
-              | <a class="trail-link" href="https://westminsterhoa.com/">RETURN TO CIVILIZATION</a> |
-              +-------------------------+
-
-<span class="muted">    ORIGINAL ASCII ARTWORK + COPY MADE FOR WESTMINSTER HOA</span>
-</pre>
+  <main class="terminal" aria-label="Westminster HOA system terminal showing a 404 page not found error">
+    <div class="screen">
+      <p class="line prompt"><span class="type" style="--chars: 27; --speed: 1s; --delay: .2s">GREETINGS PROFESSOR FALKEN.</span></p>
+      <p class="line"><span class="type" style="--chars: 35; --speed: .9s; --delay: 1.5s">&gt; CONNECTING TO WESTMINSTER HOA...</span></p>
+      <p class="line"><span class="type" style="--chars: 30; --speed: .8s; --delay: 2.6s">&gt; LOCATING REQUESTED PAGE...</span></p>
+      <p class="line dim"><span class="type" style="--chars: 17; --speed: .45s; --delay: 3.6s">[ CONNECTION OK ]</span></p>
+      <p class="line error"><span class="type" style="--chars: 25; --speed: .7s; --delay: 4.3s">ERROR 404: PAGE NOT FOUND.</span></p>
+      <p class="line">&nbsp;</p>
+      <p class="line question"><span class="type" style="--chars: 33; --speed: 1.5s; --delay: 5.3s">WOULD YOU LIKE TO PLAY A GAME?</span><span class="cursor" aria-hidden="true"></span></p>
+      <div class="options">
+        <p class="line">&gt; <a class="option" href="https://westminsterhoa.com/">RETURN TO WESTMINSTER HOA</a></p>
+        <p class="line dim">&gt; [404] ESCAPE IS FUTILE.</p>
+      </div>
     </div>
   </main>
 </body>
