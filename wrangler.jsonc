@@ -63,6 +63,44 @@
     "AI_DAILY_REQUEST_LIMIT": "500",
     "AI_CLIENT_REQUEST_LIMIT": "10"
   },
+  "previews": {
+    "vars": {
+      "ENVIRONMENT": "preview",
+      "AI_ENABLED": "false",
+      "AI_MODEL": "@cf/zai-org/glm-4.7-flash",
+      "AI_DAILY_REQUEST_LIMIT": "10",
+      "AI_CLIENT_REQUEST_LIMIT": "2"
+    },
+    "services": [
+      {
+        "binding": "RETRIEVAL",
+        "service": "westminster-hoa-retrieval-staging"
+      },
+      {
+        "binding": "DATA_ROOM",
+        "service": "westminster-hoa-data-room-staging"
+      },
+      {
+        "binding": "DIRECTORY",
+        "service": "westminster-hoa-directory-staging"
+      },
+      {
+        "binding": "FORMS",
+        "service": "westminster-hoa-forms-staging"
+      }
+    ],
+    "ai": {
+      "binding": "AI"
+    },
+    "durable_objects": {
+      "bindings": [
+        {
+          "name": "RATE_LIMITER",
+          "class_name": "RateLimiter"
+        }
+      ]
+    }
+  },
   "observability": {
     "enabled": true,
     "traces": {
