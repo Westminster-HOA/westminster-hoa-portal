@@ -25,6 +25,10 @@
         {% include "partials/tabs.html" %}
       {% endif %}
 
+      <a class="wm-header-github" href="https://github.com/Westminster-HOA" target="_blank" rel="noopener noreferrer" aria-label="Westminster HOA on GitHub" title="Westminster HOA on GitHub">
+        {% include ".icons/material/github.svg" %}
+      </a>
+
       <div class="wm-header-actions">
         {% if "search" in config.plugins and (config.plugins["search"] | attr("config")).enabled %}
           {% include "partials/search.html" %}
