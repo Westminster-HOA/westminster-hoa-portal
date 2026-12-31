@@ -73,7 +73,7 @@ async function withCacheHeaders(request, response) {
         ? `script-src 'self' blob: https://challenges.cloudflare.com 'nonce-${nonce}'`
         : "script-src 'self' 'unsafe-inline' blob: https://challenges.cloudflare.com",
       nonce
-        ? `style-src 'self' 'nonce-${nonce}'`
+        ? `style-src 'self' 'nonce-${nonce}' 'sha256-Nk5Tcy2HEO0+kTtBd2KP748H4Ox254jIzqewi9hsQuY='`
         : "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",

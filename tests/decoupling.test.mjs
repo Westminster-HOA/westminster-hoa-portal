@@ -341,7 +341,10 @@ test("portal adds the CSP nonce to inline scripts only", async () => {
   assert.match(html, new RegExp(`<script type="application/json" nonce="${nonce}">`));
   assert.match(html, /<script src="\/app\.js"><\/script>/);
   assert.doesNotMatch(html, /<script src="\/app\.js" nonce=/);
-  assert.match(response.headers.get("Content-Security-Policy"), /style-src 'self' 'nonce-/);
+  assert.match(
+    response.headers.get("Content-Security-Policy"),
+    /style-src 'self' 'nonce-[^']+' 'sha256-Nk5Tcy2HEO0\+kTtBd2KP748H4Ox254jIzqewi9hsQuY='/,
+  );
   assert.doesNotMatch(response.headers.get("Content-Security-Policy"), /style-src[^;]*'unsafe-inline'/);
 });
 
