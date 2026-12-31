@@ -1031,6 +1031,10 @@ test("news page exposes the live calendar subscription without replacing event d
   const source = fs.readFileSync(new URL("../docs/community/news.md", import.meta.url), "utf8");
   const script = fs.readFileSync(new URL("../docs/assets/community-events.js", import.meta.url), "utf8");
   assert.match(source, /href="https:\/\/events\.westminsterhoa\.com\/calendar\.ics"/);
+  assert.match(
+    source,
+    /<svg width="16" height="16"[^>]+fill="none"[^>]+stroke="currentColor"/,
+  );
   assert.match(source, /Subscribe to calendar/);
   assert.match(script, /downloadCalendarEvent/);
   assert.match(script, /Add to calendar/);
