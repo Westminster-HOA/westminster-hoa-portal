@@ -1792,3 +1792,8 @@ html.is-homepage .md-main__inner {
     gap: 0;
   }
 }
+.wm-header-brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

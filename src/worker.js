@@ -23,9 +23,11 @@ const LEGACY_REDIRECTS = new Map([
   ["/wireless-internet", "/legal/wireless-internet/"]
 ]);
 
-function withCacheHeaders(request, response) {
+async function withCacheHeaders(request, response) {
   const url = new URL(request.url);
   const headers = new Headers(response.headers);
+  const html = response.headers.get("Content-Type")?.includes("text/html");
+  const nonce = html && !gzipOnlyForPingdom(request) ? randomNonce() : null;
   const extension = url.pathname.split(".").pop()?.toLowerCase();
   if (extension === "woff2" && url.pathname.startsWith("/images/fonts/")) {
     headers.set("Access-Control-Allow-Origin", "*");
@@ -64,10 +66,12 @@ function withCacheHeaders(request, response) {
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-  if (response.headers.get("Content-Type")?.includes("text/html")) {
+  if (html) {
     headers.set("Content-Security-Policy", [
       "default-src 'self' data: blob:",
-      "script-src 'self' 'unsafe-inline' blob: https://challenges.cloudflare.com",
+      nonce
+        ? `script-src 'self' blob: https://challenges.cloudflare.com 'nonce-${nonce}'`
+        : "script-src 'self' 'unsafe-inline' blob: https://challenges.cloudflare.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
@@ -77,8 +81,15 @@ function withCacheHeaders(request, response) {
       "base-uri 'self'",
       "form-action 'self'"
     ].join("; "));
+    headers.delete("Content-Length");
   }
-  return new Response(response.body, {
+  const body = nonce
+    ? (await response.text()).replace(
+      /<script(?![^>]*\bsrc=)([^>]*)>/g,
+      `<script$1 nonce="${nonce}">`
+    )
+    : response.body;
+  return new Response(body, {
     status: response.status,
     statusText: response.statusText,
     headers,
@@ -86,6 +97,11 @@ function withCacheHeaders(request, response) {
       ? "manual"
       : "automatic"
   });
+}
+
+function randomNonce() {
+  return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18))))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
 function gzipOnlyForPingdom(request) {

@@ -9,7 +9,7 @@
         <button type="button" class="md-header__button md-icon wm-drawer-button" aria-label="Navigation" aria-controls="__drawer" aria-expanded="false">
           {% include ".icons/material/menu.svg" %}
         </button>
-        <a href="/" title="Westminster at Crabapple" style="display:inline-flex; align-items:center; text-decoration:none;">
+        <a href="/" title="Westminster at Crabapple" class="wm-header-brand-link">
           <img
             src="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %}"
             srcset="/assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White-72.webp{% else %}Westminster-Logo-Black-72.webp{% endif %} 72w, /assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White-140.webp{% else %}Westminster-Logo-Black-140.webp{% endif %} 140w, /assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White-160.webp{% else %}Westminster-Logo-Black-160.webp{% endif %} 160w, /assets/images/{% if page.meta is defined and page.meta.is_homepage %}Westminster-Logo-White.webp{% else %}Westminster-Logo-Black.webp{% endif %} 384w"
@@ -142,14 +142,9 @@
     <link rel="preload" href="/images/fonts/ibm-plex-sans-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   {% endif %}
   <link rel="preload" href="/images/fonts/ibm-plex-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/file-explorer.css?v=20261229-identical-ui-2" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261230-readable-input" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="/assets/community-events.css?v=20261229-identical-ui-2" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="/assets/file-explorer.css?v=20261229-identical-ui-2">
-    <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261230-readable-input">
-    <link rel="stylesheet" href="/assets/community-events.css?v=20261229-identical-ui-2">
-  </noscript>
+  <link rel="stylesheet" href="/assets/file-explorer.css?v=20261229-identical-ui-2">
+  <link rel="stylesheet" href="/assets/gemini-chat.css?v=20261230-readable-input">
+  <link rel="stylesheet" href="/assets/community-events.css?v=20261229-identical-ui-2">
   {% if page.meta is defined and page.meta.is_dataroom or "data-relevant-folder" in page.content %}
     <script defer src="/assets/file-explorer.js?v=20261228-page-specific"></script>
   {% endif %}

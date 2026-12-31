@@ -268,8 +268,30 @@ test("portal caches static assets without caching HTML", async () => {
   assert.equal(document.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
   const csp = document.headers.get("Content-Security-Policy");
   assert.match(csp, /frame-src[^;]*https:\/\/data\.westminsterhoa\.com/);
+  assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/);
+  const nonce = csp.match(/'nonce-([^']+)'/)?.[1];
+  assert.ok(nonce);
   const unversioned = await worker.fetch(new Request("https://portal.example/assets/site.css"), env);
   assert.equal(unversioned.headers.get("Cache-Control"), "public, max-age=86400, must-revalidate");
+});
+
+test("portal adds the CSP nonce to inline scripts only", async () => {
+  const env = {
+    ASSETS: {
+      fetch: async () => new Response(
+        '<script id="inline">document.title="Test"</script><script src="/app.js"></script><script type="application/json">{}</script>',
+        { headers: { "Content-Type": "text/html" } }
+      )
+    }
+  };
+  const response = await worker.fetch(new Request("https://portal.example/test/"), env);
+  const nonce = response.headers.get("Content-Security-Policy").match(/'nonce-([^']+)'/)?.[1];
+  assert.ok(nonce);
+  const html = await response.text();
+  assert.match(html, new RegExp(`<script id="inline" nonce="${nonce}">`));
+  assert.match(html, new RegExp(`<script type="application/json" nonce="${nonce}">`));
+  assert.match(html, /<script src="\/app\.js"><\/script>/);
+  assert.doesNotMatch(html, /<script src="\/app\.js" nonce=/);
 });
 
 test("chat combines portal pages, documents, and public financial data with Workers AI", async () => {
