@@ -56,6 +56,10 @@ function withCacheHeaders(request, response) {
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   if (["/financials_live.json", "/search.json"].includes(url.pathname)) {
     headers.set("X-Robots-Tag", "noindex, nofollow");
+    headers.set(
+      "CDN-Cache-Control",
+      "public, max-age=300, stale-while-revalidate=86400"
+    );
   }
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
