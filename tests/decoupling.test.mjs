@@ -321,7 +321,7 @@ test("portal adds the CSP nonce to inline scripts only", async () => {
   const env = {
     ASSETS: {
       fetch: async () => new Response(
-        '<script id="inline">document.title="Test"</script><script src="/app.js"></script><script type="application/json">{}</script>',
+        '<style data-critical-styles>body{color:#000}</style><script id="inline">document.title="Test"</script><script src="/app.js"></script><script type="application/json">{}</script>',
         { headers: { "Content-Type": "text/html" } }
       )
     }
@@ -330,10 +330,13 @@ test("portal adds the CSP nonce to inline scripts only", async () => {
   const nonce = response.headers.get("Content-Security-Policy").match(/'nonce-([^']+)'/)?.[1];
   assert.ok(nonce);
   const html = await response.text();
+  assert.match(html, new RegExp(`<style data-critical-styles nonce="${nonce}">`));
   assert.match(html, new RegExp(`<script id="inline" nonce="${nonce}">`));
   assert.match(html, new RegExp(`<script type="application/json" nonce="${nonce}">`));
   assert.match(html, /<script src="\/app\.js"><\/script>/);
   assert.doesNotMatch(html, /<script src="\/app\.js" nonce=/);
+  assert.match(response.headers.get("Content-Security-Policy"), /style-src 'self' 'nonce-/);
+  assert.doesNotMatch(response.headers.get("Content-Security-Policy"), /style-src[^;]*'unsafe-inline'/);
 });
 
 test("chat combines portal pages, documents, and public financial data with Workers AI", async () => {

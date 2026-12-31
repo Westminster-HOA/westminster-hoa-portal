@@ -72,7 +72,9 @@ async function withCacheHeaders(request, response) {
       nonce
         ? `script-src 'self' blob: https://challenges.cloudflare.com 'nonce-${nonce}'`
         : "script-src 'self' 'unsafe-inline' blob: https://challenges.cloudflare.com",
-      "style-src 'self' 'unsafe-inline'",
+      nonce
+        ? `style-src 'self' 'nonce-${nonce}'`
+        : "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
       "connect-src 'self' https://data.westminsterhoa.com https://events.westminsterhoa.com https://challenges.cloudflare.com",
@@ -85,10 +87,15 @@ async function withCacheHeaders(request, response) {
     headers.delete("Content-Length");
   }
   const body = nonce
-    ? (await response.text()).replace(
-      /<script(?![^>]*\bsrc=)([^>]*)>/g,
-      `<script$1 nonce="${nonce}">`
-    )
+    ? (await response.text())
+      .replace(
+        /<script(?![^>]*\bsrc=)([^>]*)>/g,
+        `<script$1 nonce="${nonce}">`
+      )
+      .replace(
+        /<style(?![^>]*\bnonce=)([^>]*)>/g,
+        `<style$1 nonce="${nonce}">`
+      )
     : response.body;
   return new Response(body, {
     status: response.status,
