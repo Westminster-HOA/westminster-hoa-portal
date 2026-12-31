@@ -10,7 +10,13 @@ description: Community news, meetings, events, and local activities for Westmins
 # News & Events
 
 <section class="community-events-intro">
-  <p>Upcoming civic, cultural, and community happenings from Milton, Alpharetta, and Awesome Alpharetta.</p>
+  <div>
+    <p>Upcoming civic, cultural, and community happenings from Milton, Alpharetta, and Awesome Alpharetta.</p>
+    <a class="community-events-subscribe" href="https://events.westminsterhoa.com/calendar.ics">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 5h16v15H4zM4 9h16M8 13h3M8 17h5"/></svg>
+      Subscribe to calendar
+    </a>
+  </div>
   <p class="community-events-meta" id="community-events-meta">Checking the latest sources…</p>
 </section>
 

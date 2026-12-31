@@ -3,6 +3,7 @@ import { extractSource, normalizeEvents, sortEvents, SOURCES, summarizeUnnormali
 import { handleHealthRequest } from "../../../src/worker-health.js";
 import { logEvent } from "../../../src/structured-log.js";
 import { notFoundResponse } from "../../../src/not-found.js";
+import { createCalendar } from "./calendar.js";
 
 const CACHE_KEY = "latest";
 
@@ -15,7 +16,9 @@ export default {
     if (health) return health;
 
     const url = new URL(request.url);
-    if (url.pathname !== "/api/events" || request.method !== "GET") return notFoundResponse(request);
+    if (request.method !== "GET" || !["/api/events", "/calendar.ics"].includes(url.pathname)) {
+      return notFoundResponse(request);
+    }
     const payload = await env.EVENTS_CACHE.get(CACHE_KEY, "json");
     if (!payload) {
       const refreshing = await env.EVENTS_CACHE.get("refreshing");
@@ -23,7 +26,12 @@ export default {
         await env.EVENTS_CACHE.put("refreshing", "1", { expirationTtl: 300 });
         ctx.waitUntil(refreshEvents(env));
       }
-      return Response.json({ events: [], refreshedAt: null, sources: {}, message: "Events are being collected." }, { status: 202, headers: corsHeaders(request, env) });
+      return url.pathname === "/calendar.ics"
+        ? new Response(createCalendar([]), { status: 202, headers: calendarHeaders() })
+        : Response.json({ events: [], refreshedAt: null, sources: {}, message: "Events are being collected." }, { status: 202, headers: corsHeaders(request, env) });
+    }
+    if (url.pathname === "/calendar.ics") {
+      return new Response(createCalendar(payload.events || []), { headers: calendarHeaders() });
     }
     return Response.json(payload, { headers: corsHeaders(request, env) });
   },
@@ -31,6 +39,15 @@ export default {
     ctx.waitUntil(refreshEvents(env));
   }
 };
+
+function calendarHeaders() {
+  return {
+    "Content-Type": "text/calendar; charset=utf-8",
+    "Cache-Control": "public, max-age=900, stale-while-revalidate=86400",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Disposition": 'inline; filename="westminster-hoa-events.ics"'
+  };
+}
 
 export async function refreshEvents(env) {
   const collected = [];
