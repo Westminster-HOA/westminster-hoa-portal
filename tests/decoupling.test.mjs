@@ -1033,7 +1033,8 @@ test("iCalendar feed serializes stable events with escaped and folded lines", as
 test("news page exposes the live calendar subscription without replacing event downloads", () => {
   const source = fs.readFileSync(new URL("../docs/community/news.md", import.meta.url), "utf8");
   const script = fs.readFileSync(new URL("../docs/assets/community-events.js", import.meta.url), "utf8");
-  assert.match(source, /href="https:\/\/events\.westminsterhoa\.com\/calendar\.ics"/);
+  assert.match(source, /href="webcal:\/\/events\.westminsterhoa\.com\/calendar\.ics"/);
+  assert.match(source, /data-feed-url="https:\/\/events\.westminsterhoa\.com\/calendar\.ics"/);
   assert.match(
     source,
     /<svg width="16" height="16"[^>]+fill="none"[^>]+stroke="currentColor"/,
