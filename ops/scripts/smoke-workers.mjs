@@ -36,8 +36,13 @@ if (environment === "production" && (!selected || ["directory", "forms"].include
     const disabledUrl = worker.service === "directory"
       ? "https://westminster-hoa-directory.westminster-hoa.workers.dev/ready"
       : "https://westminster-hoa-forms.westminster-hoa.workers.dev/ready";
-    const disabledResponse = await fetch(disabledUrl);
-    if (disabledResponse.ok) {
+    let disabledResponse;
+    for (let attempt = 1; attempt <= 6; attempt++) {
+      disabledResponse = await fetch(disabledUrl);
+      if (!disabledResponse.ok) break;
+      if (attempt < 6) await new Promise(resolve => setTimeout(resolve, 5_000));
+    }
+    if (disabledResponse?.ok) {
       throw new Error(`${worker.service} workers.dev fallback remains publicly available.`);
     }
   }
