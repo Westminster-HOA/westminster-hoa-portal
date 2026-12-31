@@ -4,6 +4,7 @@ hide:
   - toc
 description: Password-protected resident directory for participating Westminster at Crabapple households.
 robots: noindex,nofollow
+hide_relevant_documents: true
 ---
 
 <div class="wm-page-eyebrow"><a href="/">Home</a> / Residents Only</div>
@@ -190,6 +191,3 @@ Need to add your household or update contact information? Use the resident listi
   unlockDirectory("", true);
 })();
 </script>
-## Relevant Documents
-
-<div data-relevant-folder=""></div>
