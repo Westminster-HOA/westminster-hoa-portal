@@ -1406,6 +1406,7 @@ html.is-homepage .md-main__inner {
 
 .directory-access-card--locked .directory-auth0-attribution {
   margin-left: 28px;
+  margin-top: .25rem;
 }
 
 .directory-auth0-attribution img {
