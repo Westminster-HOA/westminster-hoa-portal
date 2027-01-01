@@ -15,14 +15,14 @@ Contact information for Westminster HOA households, synced directly from the mem
 
 <div class="directory-panel">
 <section id="dir-lock-card" class="directory-access-card directory-access-card--locked" aria-labelledby="dir-access-title">
-  <div class="directory-access-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
-  </div>
   <div class="directory-access-copy">
     <div class="directory-security-kicker">Protected resident information</div>
     <h3 id="dir-access-title">Verify your email to continue</h3>
     <p id="dir-auth-intro">Use the email address listed in the resident directory. We will send a one-time 6-digit code to verify your access.</p>
     <form id="dir-email-form" class="directory-login-form">
+      <div class="directory-access-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
+      </div>
       <label class="directory-password-field">
         <span class="visually-hidden">Resident email address</span>
         <input type="email" id="dir-email" autocomplete="email" placeholder="Resident email address" required>
@@ -30,6 +30,9 @@ Contact information for Westminster HOA households, synced directly from the mem
       <button type="submit" id="dir-email-submit" class="directory-primary-button">Send verification code</button>
     </form>
     <form id="dir-code-form" class="directory-login-form hidden">
+      <div class="directory-access-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
+      </div>
       <label class="directory-password-field">
         <span class="visually-hidden">6-digit email verification code</span>
         <input type="text" id="dir-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code" required>

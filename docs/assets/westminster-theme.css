@@ -1379,8 +1379,20 @@ html.is-homepage .md-main__inner {
 
 .directory-login-form {
   display: flex;
+  align-items: center;
   gap: 10px;
   margin-top: 14px;
+}
+
+.directory-access-card--locked .directory-login-form .directory-access-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 44px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .directory-auth0-attribution {
@@ -1787,7 +1799,16 @@ html.is-homepage .md-main__inner {
   }
 
   .directory-login-form {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+
+  .directory-login-form .directory-access-icon {
+    align-self: center;
+  }
+
+  .directory-login-form .directory-primary-button {
+    grid-column: 1 / -1;
   }
 
   .directory-lock-button {
