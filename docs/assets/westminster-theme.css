@@ -1401,7 +1401,7 @@ html.is-homepage .md-main__inner {
   gap: .4rem;
   margin-top: .7rem;
   color: var(--wm-text-muted);
-  font-size: .75rem;
+  font-size: .65rem;
 }
 
 .directory-access-card--locked .directory-auth0-attribution {
