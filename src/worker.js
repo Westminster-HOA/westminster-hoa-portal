@@ -2,6 +2,12 @@
 import { onRequestPost as handleChatPost } from "../functions/api/chat.js";
 import { handleHealthRequest } from "./worker-health.js";
 import { notFoundResponse } from "./not-found.js";
+import {
+  directoryIdentity,
+  logoutDirectoryAuth,
+  startDirectoryAuth,
+  verifyDirectoryAuth
+} from "./auth0-directory.js";
 
 const LEGACY_REDIRECTS = new Map([
   ["/find-us/", "/community/contact/"],
@@ -43,11 +49,13 @@ async function withCacheHeaders(request, response) {
     "webp", "woff", "woff2"
   ].includes(extension);
   const maxAge = immutable ? 31_536_000 : (response.ok && staticExtension ? 86_400 : 0);
-  headers.set("Cache-Control", immutable
-    ? "public, max-age=31536000, immutable"
-    : response.ok && staticExtension
-      ? "public, max-age=86400, must-revalidate"
-      : "public, max-age=0, must-revalidate");
+  headers.set("Cache-Control", html
+    ? "private, no-store"
+    : immutable
+      ? "public, max-age=31536000, immutable"
+      : response.ok && staticExtension
+        ? "public, max-age=86400, must-revalidate"
+        : "public, max-age=0, must-revalidate");
   if (!response.ok) headers.delete("ETag");
   if (gzipOnlyForPingdom(request) && headers.get("Content-Encoding") === "gzip") {
     headers.set("Cache-Control", `${headers.get("Cache-Control")}, no-transform`);
@@ -225,6 +233,15 @@ export default {
     if (url.pathname === "/ready/forms") {
       return env.FORMS.fetch(new Request("https://forms.internal/ready", request));
     }
+    if (url.pathname === "/auth/directory/start") {
+      return startDirectoryAuth(request, env);
+    }
+    if (url.pathname === "/auth/directory/verify") {
+      return verifyDirectoryAuth(request, env);
+    }
+    if (url.pathname === "/auth/directory/logout") {
+      return logoutDirectoryAuth(request, env);
+    }
     const legacyTarget = LEGACY_REDIRECTS.get(url.pathname);
     if (legacyTarget) {
       return redirectWithHsts(new URL(legacyTarget + url.search, url.origin));
@@ -242,7 +259,12 @@ export default {
       if (request.method !== "POST") {
         return new Response("Method Not Allowed", { status: 405 });
       }
-      return env.DIRECTORY.fetch(request);
+      const identity = await directoryIdentity(request, env);
+      if (!identity) return env.DIRECTORY.fetch(request);
+      const forwarded = new Request(request);
+      forwarded.headers.set("X-Directory-Email", identity.email);
+      forwarded.headers.set("X-Directory-Subject", identity.subject);
+      return env.DIRECTORY.fetch(forwarded);
     }
 
     if (["/api/resident-listing", "/api/acc-request", "/api/community-violation"].includes(url.pathname)) {

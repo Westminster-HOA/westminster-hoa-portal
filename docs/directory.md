@@ -15,19 +15,34 @@ Contact information for Westminster HOA households, synced directly from the mem
 
 <div class="directory-panel">
 <section id="dir-lock-card" class="directory-access-card directory-access-card--locked" aria-labelledby="dir-access-title">
-  <div class="directory-access-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
-  </div>
   <div class="directory-access-copy">
     <div class="directory-security-kicker">Protected resident information</div>
-    <h3 id="dir-access-title">Verify access to continue</h3>
-    <form id="dir-login-form" class="directory-login-form">
+    <h3 id="dir-access-title">Verify your email to continue</h3>
+    <p id="dir-auth-intro">Use the email address listed in the resident directory. We will send a one-time 6-digit code to verify your access.</p>
+    <form id="dir-email-form" class="directory-login-form">
+      <div class="directory-access-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
+      </div>
       <label class="directory-password-field">
-        <span class="visually-hidden">Community directory password</span>
-        <input type="password" id="dir-password" autocomplete="current-password" placeholder="Directory password" required>
+        <span class="visually-hidden">Resident email address</span>
+        <input type="email" id="dir-email" autocomplete="email" placeholder="Resident email address" required>
       </label>
-      <button type="submit" id="dir-submit-btn" class="directory-primary-button">Unlock Directory</button>
+      <button type="submit" id="dir-email-submit" class="directory-primary-button">Send verification code</button>
     </form>
+    <form id="dir-code-form" class="directory-login-form hidden">
+      <div class="directory-access-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
+      </div>
+      <label class="directory-password-field">
+        <span class="visually-hidden">6-digit email verification code</span>
+        <input type="text" id="dir-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code" required>
+      </label>
+      <button type="submit" id="dir-code-submit" class="directory-primary-button">Verify email</button>
+    </form>
+    <div id="dir-auth0-attribution" class="directory-auth0-attribution">
+      <img src="/assets/images/auth0-mark.svg" alt="" width="16" height="16">
+      <span>Powered by Auth0</span>
+    </div>
     <div id="dir-error" class="directory-error hidden" role="alert"></div>
   </div>
 </section>
@@ -85,9 +100,14 @@ Need to add your household or update contact information? Use the resident listi
   const unlockedCard = document.getElementById("dir-unlocked-card");
   const rosterPlaceholder = document.getElementById("dir-roster-placeholder");
   const rosterBox = document.getElementById("dir-roster-box");
-  const form = document.getElementById("dir-login-form");
-  const passInput = document.getElementById("dir-password");
-  const submitBtn = document.getElementById("dir-submit-btn");
+  const emailForm = document.getElementById("dir-email-form");
+  const emailInput = document.getElementById("dir-email");
+  const emailSubmit = document.getElementById("dir-email-submit");
+  const codeForm = document.getElementById("dir-code-form");
+  const codeInput = document.getElementById("dir-code");
+  const codeSubmit = document.getElementById("dir-code-submit");
+  const authIntro = document.getElementById("dir-auth-intro");
+  const authTitle = document.getElementById("dir-access-title");
   const errorBox = document.getElementById("dir-error");
   const searchInput = document.getElementById("dir-search-input");
   const tbody = document.getElementById("dir-tbody");
@@ -129,40 +149,90 @@ Need to add your household or update contact information? Use the resident listi
     renderRows(allResidents);
   }
 
-  async function unlockDirectory(password, resume = false) {
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Verifying...";
+  async function unlockDirectory(showError = true) {
     errorBox.classList.add("hidden");
     try {
       const response = await fetch("/api/directory", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password, resume }),
+        body: JSON.stringify({ resume: true }),
         credentials: "same-origin"
       });
       const data = await response.json();
       if (!response.ok) {
-        if (!resume) {
-          errorBox.textContent = data.error || "Incorrect password.";
+        if (showError) {
+          errorBox.textContent = data.error || "Directory access could not be verified.";
           errorBox.classList.remove("hidden");
         }
         return;
       }
-      passInput.value = "";
       allResidents = (data.residents || []).sort((a, b) => a.name.localeCompare(b.name));
       showUnlocked();
     } catch {
       errorBox.textContent = "The directory could not be loaded. Please try again.";
       errorBox.classList.remove("hidden");
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Unlock Directory";
     }
   }
 
-  form.addEventListener("submit", event => {
+  emailForm.addEventListener("submit", async event => {
     event.preventDefault();
-    unlockDirectory(passInput.value);
+    emailSubmit.disabled = true;
+    emailSubmit.textContent = "Sending...";
+    errorBox.classList.add("hidden");
+    try {
+      const response = await fetch("/auth/directory/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ email: emailInput.value })
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        errorBox.textContent = data.error || "The verification email could not be sent.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+      emailForm.classList.add("hidden");
+      codeForm.classList.remove("hidden");
+      authTitle.textContent = "Enter your email code";
+      authIntro.textContent = "Enter the 6-digit code sent to your email.";
+      codeInput.focus();
+    } catch {
+      errorBox.textContent = "The verification email could not be sent. Please try again.";
+      errorBox.classList.remove("hidden");
+    } finally {
+      emailSubmit.disabled = false;
+      emailSubmit.textContent = "Send verification code";
+    }
+  });
+
+  codeForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    codeSubmit.disabled = true;
+    codeSubmit.textContent = "Verifying...";
+    errorBox.classList.add("hidden");
+    try {
+      const response = await fetch("/auth/directory/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ code: codeInput.value })
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        errorBox.textContent = data.error || "The code could not be verified.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+      codeInput.value = "";
+      await unlockDirectory();
+    } catch {
+      errorBox.textContent = "The code could not be verified. Please try again.";
+      errorBox.classList.remove("hidden");
+    } finally {
+      codeSubmit.disabled = false;
+      codeSubmit.textContent = "Verify email";
+    }
   });
 
   searchInput.addEventListener("input", () => {
@@ -179,15 +249,24 @@ Need to add your household or update contact information? Use the resident listi
       credentials: "same-origin",
       body: JSON.stringify({ lock: true })
     });
+    fetch("/auth/directory/logout", {
+      method: "POST",
+      credentials: "same-origin"
+    });
 
     allResidents = [];
-    passInput.value = "";
+    codeInput.value = "";
+    emailInput.value = "";
+    codeForm.classList.add("hidden");
+    emailForm.classList.remove("hidden");
+    authTitle.textContent = "Verify your email to continue";
+    authIntro.textContent = "Use the email address listed in the resident directory. We will send a one-time 6-digit code to verify your access.";
     unlockedCard.classList.add("hidden");
     rosterBox.classList.add("hidden");
     lockCard.classList.remove("hidden");
     rosterPlaceholder.classList.remove("hidden");
   });
 
-  unlockDirectory("", true);
+  unlockDirectory(false);
 })();
 </script>

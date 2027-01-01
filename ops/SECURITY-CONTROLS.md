@@ -65,6 +65,8 @@ register through GitHub review, and then refresh Port's derived posture.
 | Protect provider credentials | Configured externally | Cloudflare Worker secrets and GitHub environment secrets; credentials are not committed to source | Semiannual access and secrets review |
 | Redact sensitive logs | Implemented | Structured logging removes credentials, tokens, resident data, request bodies, and upstream URLs | At logging changes |
 | Encrypt stored data | Configured externally | Cloudflare-managed encryption for D1, Durable Objects, R2, and Worker configuration; application does not manage plaintext storage | When storage services change |
+| Protect resident directory data | Implemented | Zoho remains the encrypted system of record; the Directory Worker fetches records over TLS, does not persist copies, and returns `no-store` responses with no search/index path | At Directory or data-source changes |
+| Protect identity flow cookies | Implemented | Auth0 OIDC state, PKCE, and verified resident identity cookies use AES-GCM encryption with a Worker secret; cookies are HttpOnly, Secure, and SameSite | At authentication changes |
 | Limit data retention | Periodic review | Public Data Room is intentionally durable; operational monitoring history currently targets 30 days | Annual data inventory review |
 | Protect email identity | Implemented with transition | SPF includes known Google, Cloudflare, and Zoho senders; DKIM remains published; DMARC is staged at `p=quarantine; pct=25` with reports | Weekly until full enforcement |
 

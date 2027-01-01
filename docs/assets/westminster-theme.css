@@ -1272,7 +1272,9 @@ html.is-homepage .md-main__inner {
 
 .directory-access-card.hidden,
 .directory-roster.hidden,
-.directory-error.hidden {
+.directory-error.hidden,
+.directory-login-form.hidden,
+.directory-primary-button.hidden {
   display: none !important;
 }
 
@@ -1377,8 +1379,39 @@ html.is-homepage .md-main__inner {
 
 .directory-login-form {
   display: flex;
+  align-items: center;
   gap: 10px;
   margin-top: 14px;
+}
+
+.directory-access-card--locked .directory-login-form .directory-access-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 44px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.directory-auth0-attribution {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .7rem;
+  color: var(--wm-text-muted);
+  font-size: .75rem;
+}
+
+.directory-access-card--locked .directory-auth0-attribution {
+  margin-left: 28px;
+  margin-top: .25rem;
+}
+
+.directory-auth0-attribution img {
+  display: block;
+  flex: 0 0 auto;
 }
 
 .directory-password-field {
@@ -1771,7 +1804,16 @@ html.is-homepage .md-main__inner {
   }
 
   .directory-login-form {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+
+  .directory-login-form .directory-access-icon {
+    align-self: center;
+  }
+
+  .directory-login-form .directory-primary-button {
+    grid-column: 1 / -1;
   }
 
   .directory-lock-button {
