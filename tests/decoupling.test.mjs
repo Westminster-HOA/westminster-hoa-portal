@@ -18,6 +18,7 @@ import { createCalendar, escapeText, foldLine, formatTimestamp } from "../worker
 import { formatLogRecord } from "../src/structured-log.js";
 import { notFoundResponse } from "../src/not-found.js";
 import platMapWorker from "../workers/plat-map/src/worker.js";
+import { directoryIdentity, startDirectoryAuth } from "../src/auth0-directory.js";
 
 function rateLimiter({ allowed = true, counts = [1], assertReservation } = {}) {
   return {
@@ -90,6 +91,50 @@ test("portal publishes security.txt with a canonical reporting contact", async (
     legacy.headers.get("Strict-Transport-Security"),
     "max-age=31536000; includeSubDomains"
   );
+});
+
+test("directory Auth0 flow sends an email OTP and encrypts identity state", async t => {
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(new URL(url).href, "https://auth.westminsterhoa.com/passwordless/start");
+    const body = JSON.parse(options.body);
+    assert.equal(body.connection, "email");
+    assert.equal(body.email, "resident@example.test");
+    assert.equal(body.send, "code");
+    assert.equal(body.client_id, "directory-client");
+    assert.equal(body.client_secret, "client-secret");
+    return Response.json({ email: body.email });
+  });
+  const response = await startDirectoryAuth(
+    new Request("https://portal.example/auth/directory/start", {
+      method: "POST",
+      headers: {
+        Origin: "https://portal.example",
+        "CF-Connecting-IP": "192.0.2.1",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email: "Resident@Example.Test" })
+    }),
+    {
+      AUTH0_DOMAIN: "auth.westminsterhoa.com",
+      AUTH0_CLIENT_ID: "directory-client",
+      AUTH0_CLIENT_SECRET: "client-secret",
+      AUTH0_SESSION_SECRET: "session-encryption-secret",
+      AUTH0_CALLBACK_URL: "https://portal.example/auth/directory/callback",
+      AUTH0_CONNECTION: "email",
+      RATE_LIMITER: rateLimiter()
+    }
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { sent: true, expiresInSeconds: 600 });
+  const cookie = response.headers.get("Set-Cookie").split(";")[0];
+  assert.match(cookie, /^hoa_directory_auth=/);
+  assert.doesNotMatch(cookie, /resident|example/i);
+  assert.equal(await directoryIdentity(
+    new Request("https://portal.example/api/directory", {
+      headers: { Cookie: cookie }
+    }),
+    { AUTH0_SESSION_SECRET: "session-encryption-secret" }
+  ), null);
 });
 
 test("operational logs are structured and redact sensitive values", () => {
@@ -344,7 +389,7 @@ test("portal caches static assets without caching HTML", async () => {
   assert.equal(asset.headers.get("Cache-Control"), "public, max-age=31536000, immutable");
   assert.ok(asset.headers.get("Expires"));
   const document = await worker.fetch(new Request("https://portal.example/community/"), env);
-  assert.equal(document.headers.get("Cache-Control"), "public, max-age=0, must-revalidate");
+  assert.equal(document.headers.get("Cache-Control"), "private, no-store");
   const csp = document.headers.get("Content-Security-Policy");
   assert.match(csp, /default-src 'self'/);
   assert.doesNotMatch(csp, /default-src[^;]*(?:data:|blob:)/);
@@ -872,9 +917,11 @@ test("directory unlocks live records from the published Zoho worksheet", async t
   const response = await handleDirectoryRequest(
     new Request("https://portal.example/api/directory", {
       method: "POST",
-      body: JSON.stringify({ password: "community-password" })
+      headers: { "X-Directory-Email": "resident@example.test" },
+      body: JSON.stringify({ resume: true })
     }),
     {
+      AUTH0_DIRECTORY_ENFORCED: "true",
       DIRECTORY_PASSWORD: "community-password",
       ZOHO_REFRESH_TOKEN: "refresh",
       ZOHO_CLIENT_ID: "client",
@@ -885,6 +932,8 @@ test("directory unlocks live records from the published Zoho worksheet", async t
   );
   assert.equal(response.status, 200);
   assert.match(response.headers.get("Set-Cookie"), /^hoa_directory=/);
+  assert.equal(response.headers.get("Cache-Control"), "no-store, private");
+  assert.equal(response.headers.get("CDN-Cache-Control"), "no-store");
   assert.deepEqual((await response.json()).residents, [{
     name: "Resident One & Resident Two",
     address: "1 Crabapple Crossing",

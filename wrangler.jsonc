@@ -58,6 +58,10 @@
     }
   ],
   "vars": {
+    "AUTH0_DOMAIN": "auth.westminsterhoa.com",
+    "AUTH0_CLIENT_ID": "c7BH4x5EHbeB1MZxNCjc5qx8IJ9c1Fc0",
+    "AUTH0_CALLBACK_URL": "https://westminsterhoa.com/auth/directory/callback",
+    "AUTH0_CONNECTION": "email",
     "AI_ENABLED": "true",
     "AI_MODEL": "@cf/zai-org/glm-4.7-flash",
     "AI_DAILY_REQUEST_LIMIT": "500",

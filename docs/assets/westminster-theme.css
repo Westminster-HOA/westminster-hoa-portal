@@ -1272,7 +1272,9 @@ html.is-homepage .md-main__inner {
 
 .directory-access-card.hidden,
 .directory-roster.hidden,
-.directory-error.hidden {
+.directory-error.hidden,
+.directory-login-form.hidden,
+.directory-primary-button.hidden {
   display: none !important;
 }
 
@@ -1379,6 +1381,20 @@ html.is-homepage .md-main__inner {
   display: flex;
   gap: 10px;
   margin-top: 14px;
+}
+
+.directory-auth0-attribution {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .7rem;
+  color: var(--wm-text-muted);
+  font-size: .75rem;
+}
+
+.directory-auth0-attribution img {
+  display: block;
+  flex: 0 0 auto;
 }
 
 .directory-password-field {

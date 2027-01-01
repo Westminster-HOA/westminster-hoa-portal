@@ -31,7 +31,9 @@ export async function handleDirectoryRequest(request, env) {
     }
     const submittedPassword = String(body.password || "").trim();
     const session = await validSession(request, env.DIRECTORY_PASSWORD);
-    if (body.resume === true && !session) {
+    const verifiedEmail = normalizeEmail(request.headers.get("X-Directory-Email"));
+    const authRequired = env.AUTH0_DIRECTORY_ENFORCED === "true";
+    if (body.resume === true && !session && !verifiedEmail) {
       return Response.json({ error: "Directory session not found." }, { status: 401 });
     }
     if (!session && !await allowDirectoryAttempt(request, env)) {
@@ -40,7 +42,11 @@ export async function handleDirectoryRequest(request, env) {
         { status: 429, headers: { "Retry-After": "300" } }
       );
     }
-    if (!session && (!env.DIRECTORY_PASSWORD || !timingSafeEqual(submittedPassword, env.DIRECTORY_PASSWORD))) {
+    if (!session && (authRequired && !verifiedEmail)) {
+      return Response.json({ error: "Verify your resident email to continue." }, { status: 401 });
+    }
+    if (!session && !verifiedEmail &&
+      (!env.DIRECTORY_PASSWORD || !timingSafeEqual(submittedPassword, env.DIRECTORY_PASSWORD))) {
       return Response.json({ error: "Invalid resident directory password." }, { status: 401 });
     }
     const responseHeaders = new Headers({ "Cache-Control": "no-store" });
@@ -122,6 +128,14 @@ export async function handleDirectoryRequest(request, env) {
         phone2: getField(record, ["Homeowner 2 Phone", "Phone 2"])
       }))
       .filter(resident => resident.name || resident.address);
+    if (!session && verifiedEmail && env.DIRECTORY_MOCK_DATA !== "true" && !residents.some(resident =>
+      [resident.email, resident.email2].some(email => normalizeEmail(email) === verifiedEmail)
+    )) {
+      return Response.json(
+        { error: "This email is not authorized for the resident directory." },
+        { status: 403 }
+      );
+    }
 
     const directoryResponse = Response.json(
       { residents, count: residents.length },
@@ -129,6 +143,8 @@ export async function handleDirectoryRequest(request, env) {
     );
     directoryResponse.headers.set("X-Content-Type-Options", "nosniff");
     directoryResponse.headers.set("Referrer-Policy", "no-referrer");
+    directoryResponse.headers.set("Cache-Control", "no-store, private");
+    directoryResponse.headers.set("CDN-Cache-Control", "no-store");
     directoryResponse.headers.set("X-Frame-Options", "DENY");
     directoryResponse.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     return directoryResponse;
@@ -145,6 +161,10 @@ function timingSafeEqual(left, right) {
   let mismatch = 0;
   for (let index = 0; index < a.length; index++) mismatch |= a[index] ^ b[index];
   return mismatch === 0;
+}
+
+function normalizeEmail(value) {
+  return String(value || "").trim().toLowerCase();
 }
 
 async function sign(secret, value) {
