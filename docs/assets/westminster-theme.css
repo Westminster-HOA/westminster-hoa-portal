@@ -1404,6 +1404,10 @@ html.is-homepage .md-main__inner {
   font-size: .75rem;
 }
 
+.directory-access-card--locked .directory-auth0-attribution {
+  margin-left: 28px;
+}
+
 .directory-auth0-attribution img {
   display: block;
   flex: 0 0 auto;
