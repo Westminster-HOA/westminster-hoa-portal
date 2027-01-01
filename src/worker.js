@@ -54,6 +54,7 @@ async function withCacheHeaders(request, response) {
   }
   headers.set("Expires", new Date(Date.now() + maxAge * 1000).toUTCString());
   headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Permitted-Cross-Domain-Policies", "none");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   if (["/financials_live.json", "/search.json"].includes(url.pathname)) {
     headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -80,9 +81,11 @@ async function withCacheHeaders(request, response) {
       "connect-src 'self' https://data.westminsterhoa.com https://events.westminsterhoa.com https://challenges.cloudflare.com",
       "frame-src 'self' https://data.westminsterhoa.com https://weather.westminsterhoa.com https://plats.westminsterhoa.com https://view.officeapps.live.com https://challenges.cloudflare.com",
       "worker-src 'self' blob:",
+      "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
-      "frame-ancestors 'none'"
+      "frame-ancestors 'none'",
+      "upgrade-insecure-requests"
     ].join("; "));
     headers.delete("Content-Length");
   }
@@ -137,6 +140,38 @@ function redirectWithHsts(location, status = 308) {
   });
 }
 
+function securityTxtResponse(request) {
+  if (!["GET", "HEAD"].includes(request.method)) {
+    return new Response("Method Not Allowed", {
+      status: 405,
+      headers: {
+        Allow: "GET, HEAD",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Content-Type-Options": "nosniff"
+      }
+    });
+  }
+
+  return new Response(request.method === "HEAD" ? null : [
+    "Contact: mailto:board@westminsterhoa.com",
+    "Expires: 2027-12-31T23:59:59.000Z",
+    "Preferred-Languages: en",
+    "Canonical: https://westminsterhoa.com/.well-known/security.txt",
+    ""
+  ].join("\n"), {
+    headers: {
+      "Cache-Control": "public, max-age=86400, must-revalidate",
+      "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+      "Content-Type": "text/plain; charset=utf-8",
+      "Referrer-Policy": "no-referrer",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "X-Permitted-Cross-Domain-Policies": "none"
+    }
+  });
+}
+
 async function fetchAsset(request, env) {
   if (!gzipOnlyForPingdom(request)) return env.ASSETS.fetch(request);
   const url = new URL(request.url);
@@ -177,6 +212,12 @@ export default {
     if (health) return health;
 
     const url = new URL(request.url);
+    if (url.pathname === "/.well-known/security.txt") {
+      return securityTxtResponse(request);
+    }
+    if (url.pathname === "/security.txt" && ["GET", "HEAD"].includes(request.method)) {
+      return redirectWithHsts("https://westminsterhoa.com/.well-known/security.txt");
+    }
     if (url.hostname === "www.westminsterhoa.com" && ["GET", "HEAD"].includes(request.method)) {
       url.hostname = "westminsterhoa.com";
       return redirectWithHsts(url);
@@ -186,7 +227,7 @@ export default {
     }
     const legacyTarget = LEGACY_REDIRECTS.get(url.pathname);
     if (legacyTarget) {
-      return Response.redirect(new URL(legacyTarget + url.search, url.origin), 308);
+      return redirectWithHsts(new URL(legacyTarget + url.search, url.origin));
     }
 
     // 1. Route API endpoints
@@ -217,7 +258,7 @@ export default {
       if (!["GET", "HEAD"].includes(request.method)) {
         return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
       }
-      return Response.redirect(`https://data.westminsterhoa.com${url.pathname}${url.search}`, 307);
+      return redirectWithHsts(`https://data.westminsterhoa.com${url.pathname}${url.search}`, 307);
     }
 
     const asset = await fetchAsset(request, env);

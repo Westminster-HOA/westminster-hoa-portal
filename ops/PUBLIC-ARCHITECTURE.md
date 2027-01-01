@@ -26,10 +26,17 @@ repository.
 
 ## Security controls
 
+- The provider-neutral control register and evidence map are maintained in
+  [SECURITY-CONTROLS.md](SECURITY-CONTROLS.md).
 - Turnstile protects public form submissions.
 - CORS, origin validation, short-lived sessions, and atomic rate limits protect
   resident workflows.
 - OAuth authorization uses PKCE, signed consent binding, and single-use codes.
 - Logs are structured and redact credentials, tokens, request bodies, resident
   data, and upstream provider messages.
+- The portal serves `/.well-known/security.txt` and applies HSTS, a nonce-based
+  CSP, framing restrictions, and conservative cross-origin headers at the
+  Worker boundary.
+- Cloudflare DNS restricts certificate issuance with CAA, signs the zone for
+  DNSSEC, and publishes staged DMARC enforcement with aggregate reporting.
 - Production changes use the reviewed staging-to-production release workflow.

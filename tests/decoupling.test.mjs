@@ -55,6 +55,43 @@ test("worker 404 responses are playful HTML for browsers and JSON for API client
   assert.deepEqual(await json.json(), { error: "Not Found" });
 });
 
+test("portal publishes security.txt with a canonical reporting contact", async () => {
+  const env = {
+    ASSETS: {
+      fetch: async () => {
+        throw new Error("security.txt should be handled before static assets");
+      }
+    }
+  };
+  const response = await worker.fetch(
+    new Request("https://portal.example/.well-known/security.txt"),
+    env
+  );
+
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("Content-Type"), /^text\/plain/);
+  assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(response.headers.get("X-Frame-Options"), "DENY");
+  const policy = await response.text();
+  assert.match(policy, /^Contact: mailto:board@westminsterhoa\.com$/m);
+  assert.match(policy, /^Expires: 2027-/m);
+  assert.match(policy, /^Canonical: https:\/\/westminsterhoa\.com\/\.well-known\/security\.txt$/m);
+
+  const legacy = await worker.fetch(
+    new Request("https://portal.example/security.txt"),
+    env
+  );
+  assert.equal(legacy.status, 308);
+  assert.equal(
+    legacy.headers.get("Location"),
+    "https://westminsterhoa.com/.well-known/security.txt"
+  );
+  assert.equal(
+    legacy.headers.get("Strict-Transport-Security"),
+    "max-age=31536000; includeSubDomains"
+  );
+});
+
 test("operational logs are structured and redact sensitive values", () => {
   const error = Object.assign(new Error("https://provider.test?token=private-value"), {
     code: "UPSTREAM_TIMEOUT"
@@ -315,8 +352,11 @@ test("portal caches static assets without caching HTML", async () => {
   assert.doesNotMatch(csp, /img-src[^;]*https:/);
   assert.match(csp, /frame-src[^;]*https:\/\/data\.westminsterhoa\.com/);
   assert.match(csp, /frame-ancestors 'none'/);
+  assert.match(csp, /object-src 'none'/);
+  assert.match(csp, /upgrade-insecure-requests/);
   assert.doesNotMatch(csp, /script-src[^;]*'unsafe-inline'/);
   assert.equal(document.headers.get("X-Frame-Options"), "DENY");
+  assert.equal(document.headers.get("X-Permitted-Cross-Domain-Policies"), "none");
   const nonce = csp.match(/'nonce-([^']+)'/)?.[1];
   assert.ok(nonce);
   const unversioned = await worker.fetch(new Request("https://portal.example/assets/site.css"), env);
