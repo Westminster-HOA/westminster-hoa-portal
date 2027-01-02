@@ -430,6 +430,7 @@
         const onlyArchive = items.length > 0 && items.every(item => item.external);
         const github = externalLink("cfw-github-link", "", githubUrl(repoUrl, "tree", onlyArchive ? "" : currentFolder));
         github.setAttribute("aria-label", onlyArchive ? "View synced documents on GitHub" : "View this folder on GitHub");
+        github.hidden = onlyArchive;
         github.append(icon("github"), element("span", "", "Source"));
         header.append(left, github);
         const toolbar = element("div", "cfw-toolbar");
@@ -567,7 +568,8 @@
       const row = element("div", "relevant-documents-branding");
       const brand = hostingBrand();
       const github = externalLink("cfw-github-link", "", githubUrl(DEFAULT_REPO, "tree", onlyArchive ? "" : folder));
-      github.setAttribute("aria-label", onlyArchive ? "View synced documents on GitHub" : "View this folder on GitHub");
+      github.setAttribute("aria-label", "View this folder on GitHub");
+      github.hidden = onlyArchive;
       github.append(icon("github"), element("span", "", "Source"));
       row.append(brand, github);
       return row;
