@@ -1272,6 +1272,7 @@ html.is-homepage .md-main__inner {
 
 .directory-access-card.hidden,
 .directory-roster.hidden,
+.directory-roster-placeholder.hidden,
 .directory-error.hidden,
 .directory-login-form.hidden,
 .directory-primary-button.hidden {
@@ -1790,17 +1791,22 @@ html.is-homepage .md-main__inner {
 }
 
 @media (max-width: 699px) {
-  .directory-panel .directory-lock-button {
-    margin-left: 50px;
-  }
-
   .directory-access-card {
     align-items: flex-start;
     padding: 16px;
   }
 
   .directory-access-card--unlocked {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .directory-access-card--unlocked .directory-lock-button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: auto;
+    margin: 4px 0 0;
   }
 
   .directory-login-form {
@@ -1816,12 +1822,61 @@ html.is-homepage .md-main__inner {
     grid-column: 1 / -1;
   }
 
-  .directory-lock-button {
-    margin-left: 50px;
+  .directory-table-scroll {
+    overflow-x: visible;
   }
 
-  .directory-table {
-    min-width: 720px;
+  .directory-table,
+  .directory-table tbody,
+  .directory-table tr,
+  .directory-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .directory-table thead {
+    display: none;
+  }
+
+  .directory-table tbody {
+    padding: 10px 12px 12px;
+  }
+
+  .directory-table tbody tr {
+    padding: 14px 0;
+    border-bottom: 1px solid #e8edf1;
+  }
+
+  .directory-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .directory-table td {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0 0 10px !important;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .directory-table td:last-child {
+    padding-bottom: 0 !important;
+  }
+
+  .directory-table td::before {
+    display: block;
+    margin-bottom: 3px;
+    color: #64748b;
+    content: attr(data-label);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .directory-table .directory-empty {
+    padding: 28px !important;
   }
 
   .resident-listing-form {

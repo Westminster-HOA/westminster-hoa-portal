@@ -58,7 +58,7 @@ Contact information for Westminster HOA households, synced directly from the mem
   </div>
   <button type="button" id="dir-lock-btn" class="directory-lock-button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.73V18h-2v-1.27a2 2 0 1 1 2 0Z"/></svg>
-    Lock Directory
+    Sign out
   </button>
 </section>
 
@@ -124,13 +124,13 @@ Need to add your household or update contact information? Use the resident listi
     tbody.innerHTML = list.length
       ? list.map(resident => `
           <tr>
-            <td>
+            <td data-label="Household / Resident">
               <strong>${escapeHtml(resident.name)}</strong>
               <span class="directory-subtext">Homeowner</span>
             </td>
-            <td>${escapeHtml(resident.address)}</td>
-            <td class="directory-lot">${escapeHtml(resident.lot)}</td>
-            <td>
+            <td data-label="Street Address">${escapeHtml(resident.address)}</td>
+            <td class="directory-lot" data-label="Lot / Unit">${escapeHtml(resident.lot)}</td>
+            <td data-label="Contact">
               ${resident.email ? `<a href="mailto:${escapeHtml(resident.email)}">${escapeHtml(resident.email)}</a>` : ""}
               ${resident.phone ? `<span class="directory-subtext"><a href="tel:${escapeHtml(resident.phone)}">${escapeHtml(resident.phone)}</a></span>` : ""}
               ${resident.email2 ? `<a class="directory-secondary-contact" href="mailto:${escapeHtml(resident.email2)}">${escapeHtml(resident.email2)}</a>` : ""}
