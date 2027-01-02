@@ -1,5 +1,10 @@
 # westminster-hoa-portal
 
+For approved website editors, see
+[`docs/CMS-EDITOR-GUIDE.md`](docs/CMS-EDITOR-GUIDE.md). Editors use
+`edit.westminsterhoa.com`, save to `cms-content`, preview staging, and request a
+tracked publication PR; only `@webmasterhoa` grants final production approval.
+
 Westminster at Crabapple HOA website, built with Zensical.
 
 ## Header logo
