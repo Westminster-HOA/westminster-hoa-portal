@@ -427,10 +427,8 @@
           crumbs.append(crumb);
         });
         left.append(brand, crumbs);
-        const onlyArchive = items.length > 0 && items.every(item => item.external);
-        const github = externalLink("cfw-github-link", "", githubUrl(repoUrl, "tree", onlyArchive ? "" : currentFolder));
-        github.setAttribute("aria-label", onlyArchive ? "View synced documents on GitHub" : "View this folder on GitHub");
-        github.hidden = onlyArchive;
+        const github = externalLink("cfw-github-link", "", githubUrl(repoUrl, "tree", currentFolder));
+        github.setAttribute("aria-label", "View this folder on GitHub");
         github.append(icon("github"), element("span", "", "Source"));
         header.append(left, github);
         const toolbar = element("div", "cfw-toolbar");
@@ -564,19 +562,18 @@
     mounted.add(container);
     container.classList.add("relevant-documents");
     const rootFolder = container.dataset.relevantFolder.trim();
-    function branding(folder, onlyArchive = false) {
+    function branding(folder) {
       const row = element("div", "relevant-documents-branding");
       const brand = hostingBrand();
-      const github = externalLink("cfw-github-link", "", githubUrl(DEFAULT_REPO, "tree", onlyArchive ? "" : folder));
+      const github = externalLink("cfw-github-link", "", githubUrl(DEFAULT_REPO, "tree", folder));
       github.setAttribute("aria-label", "View this folder on GitHub");
-      github.hidden = onlyArchive;
       github.append(icon("github"), element("span", "", "Source"));
       row.append(brand, github);
       return row;
     }
     if (!rootFolder) {
       const header = element("div", "relevant-documents-header");
-      header.append(branding("", true));
+      header.append(branding(""));
       container.replaceChildren(header, element("p", "relevant-documents-message", "No relevant documents have been added to this page yet."));
       return;
     }
@@ -595,7 +592,6 @@
           a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" })
         );
         const header = element("div", "relevant-documents-header");
-        const onlyArchive = items.length > 0 && items.every(item => item.external);
         const titleRow = element("div", "relevant-documents-title-row");
         const title = element("div", "relevant-documents-title");
         const path = element("span", "relevant-documents-path",
@@ -624,7 +620,7 @@
           views.append(toggle);
         }
         titleRow.append(title, views);
-        header.append(branding(folder, onlyArchive), titleRow);
+        header.append(branding(folder), titleRow);
         const list = element("ul", `relevant-documents-list relevant-documents-${view}`);
         const files = items.filter(item => item.type === "file");
         for (const item of items) {
