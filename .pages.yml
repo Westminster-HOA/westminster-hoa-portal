@@ -1,0 +1,262 @@
+media:
+  - name: website_images
+    label: Website images
+    input: docs/assets/images/cms
+    output: /assets/images/cms
+
+settings:
+  config: false
+  cache: true
+  content:
+    merge: true
+  commit:
+    identity: user
+    allowCustomMessage: true
+    templates:
+      update: "CMS: update {path}"
+  site:
+    branches:
+      main:
+        url: https://westminsterhoa.com
+        environment: production
+      cms-content:
+        url: https://westminster-hoa-portal-staging.westminster-hoa.workers.dev
+        environment: staging
+
+content:
+  - name: public_site
+    type: group
+    label: Public website copy
+    icon: Browser
+    items:
+      - name: community_overview
+        type: file
+        label: Neighborhood overview
+        path: docs/community/index.md
+        format: yaml-frontmatter
+        operations: false
+        fields:
+          - name: title
+            type: string
+            label: Page title
+            required: true
+          - name: description
+            type: text
+            label: Search description
+            description: Short plain-language summary used by search engines.
+            required: true
+          - name: body
+            type: rich-text
+            label: Page content
+            required: true
+        site:
+          path: /community/
+
+      - name: community_news
+        type: file
+        label: News and events
+        path: docs/community/news.md
+        format: yaml-frontmatter
+        operations: false
+        fields:
+          - name: title
+            type: string
+            label: Page title
+            required: true
+          - name: description
+            type: text
+            label: Search description
+            required: true
+          - name: body
+            type: rich-text
+            label: Page content
+            required: true
+        site:
+          path: /community/news/
+
+      - name: community_amenities
+        type: file
+        label: Pool and tennis amenities
+        path: docs/community/amenities.md
+        format: yaml-frontmatter
+        operations: false
+        fields:
+          - name: title
+            type: string
+            label: Page title
+            required: true
+          - name: description
+            type: text
+            label: Search description
+            required: true
+          - name: body
+            type: rich-text
+            label: Page content
+            required: true
+        site:
+          path: /community/amenities/
+
+      - name: community_services
+        type: file
+        label: Mailboxes, trash, and utilities
+        path: docs/community/services.md
+        format: yaml-frontmatter
+        operations: false
+        fields:
+          - name: title
+            type: string
+            label: Page title
+            required: true
+          - name: description
+            type: text
+            label: Search description
+            required: true
+          - name: body
+            type: rich-text
+            label: Page content
+            required: true
+        site:
+          path: /community/services/
+
+      - name: new_resident_guide
+        type: file
+        label: New resident and realtor guide
+        path: docs/community/new-residents.md
+        format: yaml-frontmatter
+        operations: false
+        fields:
+          - name: title
+            type: string
+            label: Page title
+            required: true
+          - name: description
+            type: text
+            label: Search description
+            required: true
+          - name: body
+            type: rich-text
+            label: Page content
+            required: true
+        site:
+          path: /community/new-residents/
+
+  - name: hoa_operations
+    type: group
+    label: HOA operations
+    icon: Users
+    items:
+      - name: board_of_directors
+        type: file
+        label: Board of directors
+        path: docs/governance/index.md
+        format: yaml-frontmatter
+        operations: false
+        fields:
+          - name: title
+            type: string
+            label: Page title
+            required: true
+          - name: description
+            type: text
+            label: Search description
+            required: true
+          - name: body
+            type: rich-text
+            label: Page content
+            required: true
+        site:
+          path: /governance/
+
+      - name: meetings_and_minutes
+        type: file
+        label: Meetings and minutes
+        path: docs/governance/meetings.md
+        format: yaml-frontmatter
+        operations: false
+        fields:
+          - name: title
+            type: string
+            label: Page title
+            required: true
+          - name: description
+            type: text
+            label: Search description
+            required: true
+          - name: body
+            type: rich-text
+            label: Page content
+            required: true
+        site:
+          path: /governance/meetings/
+
+      - name: dues_and_assessments
+        type: file
+        label: Dues and assessments
+        path: docs/community/dues.md
+        format: yaml-frontmatter
+        operations: false
+        fields:
+          - name: title
+            type: string
+            label: Page title
+            required: true
+          - name: description
+            type: text
+            label: Search description
+            required: true
+          - name: body
+            type: rich-text
+            label: Page content
+            required: true
+        site:
+          path: /community/dues/
+
+      - name: contact_and_emergency
+        type: file
+        label: Contact and emergency information
+        path: docs/community/contact.md
+        format: yaml-frontmatter
+        operations: false
+        fields:
+          - name: title
+            type: string
+            label: Page title
+            required: true
+          - name: description
+            type: text
+            label: Search description
+            required: true
+          - name: body
+            type: rich-text
+            label: Page content
+            required: true
+        site:
+          path: /community/contact/
+
+actions:
+  - name: request_publication
+    label: Request publication
+    workflow: cms-publish-request.yml
+    ref: main
+    scope: sidebar
+    icon: Rocket01
+    confirm:
+      title: Request production publication
+      message: This creates a tracked GitHub issue and pull request. A repository manager must review and merge it before changes reach westminsterhoa.com.
+      button: Create review request
+    fields:
+      - name: summary
+        label: Short summary
+        description: "Example: Update pool hours for the 2027 season"
+        type: text
+        required: true
+      - name: reason
+        label: Reason for the content update
+        description: Explain why the website needs this change and who approved it.
+        type: textarea
+        required: true
+      - name: issue
+        label: Existing tracking issue number
+        description: Optional GitHub issue number to reference instead of only the automatically created issue.
+        type: number
+        required: false

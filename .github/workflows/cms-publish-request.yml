@@ -1,0 +1,30 @@
+name: Request CMS Publication
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS request payload
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+      - name: Create tracked issue and draft pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CMS_PAYLOAD: ${{ inputs.payload }}
+        run: node ops/scripts/create-cms-publish-request.mjs

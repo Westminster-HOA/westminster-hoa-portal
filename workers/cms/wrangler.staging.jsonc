@@ -1,0 +1,29 @@
+{
+  "name": "westminster-hoa-cms-staging",
+  "main": "pagescms/server-entry",
+  "compatibility_date": "2027-01-02",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DATABASE",
+      "database_name": "westminster-hoa-pagescms-staging",
+      "database_id": "650de440-3b86-469b-a11e-8b47aa1dd8bc",
+      "migrations_dir": "node_modules/pagescms/drizzle",
+      "migrations_table": "__pagescms_core_d1_migrations"
+    }
+  ],
+  "vars": {
+    "BETTER_AUTH_URL": "https://westminster-hoa-cms-staging.westminster-hoa.workers.dev",
+    "PAGESCMS_MEDIA_MAX_BYTES": "2097152"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}
