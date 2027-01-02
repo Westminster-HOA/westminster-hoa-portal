@@ -1,11 +1,11 @@
 media:
-  - name: website_images
-    label: Website images
-    input: docs/assets/images
-    output: https://westminsterhoa.com/assets/images
-    extensions: [webp]
-    maxsize: 2MB
-
+- name: website_images
+  label: Website images
+  input: docs/assets/images
+  output: https://westminsterhoa.com/assets/images
+  extensions:
+  - webp
+  maxsize: 2MB
 settings:
   config: false
   cache: false
@@ -15,7 +15,7 @@ settings:
     identity: user
     allowCustomMessage: true
     templates:
-      update: "CMS: update {path}"
+      update: 'CMS: update {path}'
   site:
     branches:
       main:
@@ -24,652 +24,67 @@ settings:
       cms-content:
         url: https://westminster-hoa-portal-staging.westminster-hoa.workers.dev
         environment: staging
-
 content:
-  - name: public_site
+- name: home
+  type: file
+  label: Home
+  path: docs/index.md
+  format: yaml-frontmatter
+  operations: false
+  fields:
+  - name: title
+    type: string
+    label: Page title
+    required: true
+  - name: description
+    type: text
+    label: Search description
+    required: true
+  - name: body
+    type: rich-text
+    label: Page content
+    required: true
+  site:
+    path: /
+- name: community
+  type: group
+  label: Community
+  icon: Users
+  items:
+  - name: neighborhood
     type: group
-    label: Public website copy
-    icon: Browser
+    label: Neighborhood
+    icon: Home
     items:
-      - name: home
-        type: file
-        label: Home
-        path: docs/index.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /
-
-      - name: community_overview
-        type: file
-        label: Neighborhood overview
-        path: docs/community/index.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            description: Short plain-language summary used by search engines.
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /community/
-
-      - name: community_news
-        type: file
-        label: News and events
-        path: docs/community/news.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /community/news/
-
-      - name: community_amenities
-        type: file
-        label: Pool and tennis amenities
-        path: docs/community/amenities.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /community/amenities/
-
-      - name: community_services
-        type: file
-        label: Mailboxes, trash, and utilities
-        path: docs/community/services.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /community/services/
-
-      - name: new_resident_guide
-        type: file
-        label: New resident and realtor guide
-        path: docs/community/new-residents.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /community/new-residents/
-
-      - name: resident_directory
-        type: file
-        label: Resident directory
-        path: docs/directory.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /directory/
-
-      - name: resident_listing
-        type: file
-        label: Resident listing form
-        path: docs/resident-listing.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /resident-listing/
-
-      - name: report_violation
-        type: file
-        label: Report a violation
-        path: docs/community/support.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /community/support/
-
-  - name: architectural_control
-    type: group
-    label: Architectural control
-    icon: House
-    items:
-      - name: acc_overview
-        type: file
-        label: ACC overview and guidelines
-        path: docs/acc/index.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /acc/
-
-      - name: acc_standards
-        type: file
-        label: Approved colors and standards
-        path: docs/acc/standards.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /acc/standards/
-
-      - name: acc_resources
-        type: file
-        label: ACC checklists and resources
-        path: docs/acc/resources.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /acc/resources/
-
-      - name: acc_request
-        type: file
-        label: ACC request form
-        path: docs/acc/submit-request.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /acc/submit-request/
-
-  - name: governance_and_finance
-    type: group
-    label: Governance and finance
-    icon: LegalDocument
-    items:
-      - name: board_of_directors
-        type: file
-        label: Board of directors
-        path: docs/governance/index.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /governance/
-
-      - name: meetings_and_minutes
-        type: file
-        label: Meetings and minutes
-        path: docs/governance/meetings.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /governance/meetings/
-
-      - name: governing_documents
-        type: file
-        label: Governing documents overview
-        path: docs/governance/documents.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /governance/documents/
-
-      - name: articles_of_incorporation
-        type: file
-        label: Articles of incorporation
-        path: docs/governance/articles.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /governance/articles/
-
-      - name: bylaws
-        type: file
-        label: Bylaws
-        path: docs/governance/bylaws.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /governance/bylaws/
-
-      - name: ccrs
-        type: file
-        label: Covenants, conditions and restrictions
-        path: docs/governance/ccrs.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /governance/ccrs/
-
-      - name: plat_maps
-        type: file
-        label: Plat maps
-        path: docs/governance/plat-map-viewer.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /governance/plat-map-viewer/
-
-      - name: budgets_and_financials
-        type: file
-        label: Budgets and financial reports
-        path: docs/governance/financials.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /governance/financials/
-
-      - name: dues_and_assessments
-        type: file
-        label: Dues and assessments
-        path: docs/community/dues.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /community/dues/
-
-      - name: contact_and_emergency
-        type: file
-        label: Contact and emergency information
-        path: docs/community/contact.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /community/contact/
-
-  - name: legal
-    type: group
-    label: Legal
-    icon: LegalDocument
-    items:
-      - name: legal_notices
-        type: file
-        label: Legal notices and disclosures
-        path: docs/legal/index.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /legal/
-
-      - name: privacy_policy
-        type: file
-        label: Privacy policy
-        path: docs/legal/privacy.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /legal/privacy/
-
-      - name: cookie_policy
-        type: file
-        label: Cookie policy
-        path: docs/legal/cookies.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /legal/cookies/
-
-      - name: wifi_terms
-        type: file
-        label: Wi-Fi terms of use
-        path: docs/legal/wireless-internet.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /legal/wireless-internet/
-
-      - name: website_terms
-        type: file
-        label: Website terms of use
-        path: docs/legal/terms.md
-        format: yaml-frontmatter
-        operations: false
-        fields:
-          - name: title
-            type: string
-            label: Page title
-            required: true
-          - name: description
-            type: text
-            label: Search description
-            required: true
-          - name: body
-            type: rich-text
-            label: Page content
-            required: true
-        site:
-          path: /legal/terms/
-
-  - name: data_room
-    type: file
-    label: Data Room
-    path: docs/data-room.md
-    format: yaml-frontmatter
-    operations: false
-    fields:
+    - name: community_overview
+      type: file
+      label: Neighborhood Overview
+      path: docs/community/index.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        description: Short plain-language summary used by search engines.
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /community/
+    - name: community_news
+      type: file
+      label: News & Events
+      path: docs/community/news.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
       - name: title
         type: string
         label: Page title
@@ -682,33 +97,583 @@ content:
         type: rich-text
         label: Page content
         required: true
-    site:
-      path: /data-room/
-
-actions:
-  - name: request_publication
-    label: Request publication
-    workflow: cms-publish-request.yml
-    ref: main
-    scope: sidebar
-    icon: Rocket01
-    confirm:
-      title: Request production publication
-      message: This creates a tracked GitHub issue and pull request. A repository manager must review and merge it before changes reach westminsterhoa.com.
-      button: Create review request
-    fields:
-      - name: summary
-        label: Short summary
-        description: "Example: Update pool hours for the 2027 season"
+      site:
+        path: /community/news/
+    - name: community_amenities
+      type: file
+      label: Pool & Tennis Amenities
+      path: docs/community/amenities.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
         type: text
+        label: Search description
         required: true
-      - name: reason
-        label: Reason for the content update
-        description: Explain why the website needs this change and who approved it.
-        type: textarea
+      - name: body
+        type: rich-text
+        label: Page content
         required: true
-      - name: issue
-        label: Existing tracking issue number
-        description: Optional GitHub issue number to reference instead of only the automatically created issue.
-        type: number
-        required: false
+      site:
+        path: /community/amenities/
+    - name: community_services
+      type: file
+      label: Mailboxes, Trash & Utilities
+      path: docs/community/services.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /community/services/
+    - name: new_resident_guide
+      type: file
+      label: New Resident & Realtor Guide
+      path: docs/community/new-residents.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /community/new-residents/
+  - name: resident_services
+    type: group
+    label: Resident Services
+    icon: UserMultiple
+    items:
+    - name: resident_directory
+      type: file
+      label: Resident Directory
+      path: docs/directory.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /directory/
+    - name: dues_and_assessments
+      type: file
+      label: Dues & Assessments
+      path: docs/community/dues.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /community/dues/
+    - name: contact_and_emergency
+      type: file
+      label: Contact & Emergency Info
+      path: docs/community/contact.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /community/contact/
+    - name: report_violation
+      type: file
+      label: Report a Violation
+      path: docs/community/support.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /community/support/
+- name: architectural_control
+  type: group
+  label: Architectural Control
+  icon: House
+  items:
+  - name: acc_overview
+    type: file
+    label: ACC Overview & Guidelines
+    path: docs/acc/index.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /acc/
+  - name: acc_standards
+    type: file
+    label: Approved Colors & Standards
+    path: docs/acc/standards.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /acc/standards/
+  - name: acc_resources
+    type: file
+    label: ACC Checklists & Resources
+    path: docs/acc/resources.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /acc/resources/
+  - name: acc_request
+    type: file
+    label: ACC Request Form
+    path: docs/acc/submit-request.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /acc/submit-request/
+- name: governance
+  type: group
+  label: Governance
+  icon: LegalDocument
+  items:
+  - name: board_of_directors
+    type: file
+    label: Board of Directors
+    path: docs/governance/index.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /governance/
+  - name: meetings_and_minutes
+    type: file
+    label: Meetings & Minutes
+    path: docs/governance/meetings.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /governance/meetings/
+  - name: governing_documents_group
+    type: group
+    label: Governing Documents
+    icon: LegalDocument
+    items:
+    - name: governing_documents
+      type: file
+      label: Governing Documents Overview
+      path: docs/governance/documents.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /governance/documents/
+    - name: articles_of_incorporation
+      type: file
+      label: Articles of Incorporation
+      path: docs/governance/articles.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /governance/articles/
+    - name: bylaws
+      type: file
+      label: Bylaws
+      path: docs/governance/bylaws.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /governance/bylaws/
+    - name: ccrs
+      type: file
+      label: CC&Rs
+      path: docs/governance/ccrs.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /governance/ccrs/
+    - name: plat_maps
+      type: file
+      label: Plat Maps
+      path: docs/governance/plat-map-viewer.md
+      format: yaml-frontmatter
+      operations: false
+      fields:
+      - name: title
+        type: string
+        label: Page title
+        required: true
+      - name: description
+        type: text
+        label: Search description
+        required: true
+      - name: body
+        type: rich-text
+        label: Page content
+        required: true
+      site:
+        path: /governance/plat-map-viewer/
+  - name: budgets_and_financials
+    type: file
+    label: Budgets & Financial Reports
+    path: docs/governance/financials.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /governance/financials/
+- name: legal
+  type: group
+  label: Legal
+  icon: LegalDocument
+  items:
+  - name: legal_notices
+    type: file
+    label: Legal Notices & Disclosures
+    path: docs/legal/index.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /legal/
+  - name: privacy_policy
+    type: file
+    label: Privacy Policy
+    path: docs/legal/privacy.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /legal/privacy/
+  - name: cookie_policy
+    type: file
+    label: Cookie Policy
+    path: docs/legal/cookies.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /legal/cookies/
+  - name: wifi_terms
+    type: file
+    label: Wi-Fi Terms of Use
+    path: docs/legal/wireless-internet.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /legal/wireless-internet/
+  - name: website_terms
+    type: file
+    label: Website Terms of Use
+    path: docs/legal/terms.md
+    format: yaml-frontmatter
+    operations: false
+    fields:
+    - name: title
+      type: string
+      label: Page title
+      required: true
+    - name: description
+      type: text
+      label: Search description
+      required: true
+    - name: body
+      type: rich-text
+      label: Page content
+      required: true
+    site:
+      path: /legal/terms/
+- name: data_room
+  type: file
+  label: Data Room
+  path: docs/data-room.md
+  format: yaml-frontmatter
+  operations: false
+  fields:
+  - name: title
+    type: string
+    label: Page title
+    required: true
+  - name: description
+    type: text
+    label: Search description
+    required: true
+  - name: body
+    type: rich-text
+    label: Page content
+    required: true
+  site:
+    path: /data-room/
+actions:
+- name: request_publication
+  label: Request publication
+  workflow: cms-publish-request.yml
+  ref: main
+  scope: sidebar
+  icon: Rocket01
+  confirm:
+    title: Request production publication
+    message: This creates a tracked GitHub issue and pull request. A repository manager must review and merge it before changes
+      reach westminsterhoa.com.
+    button: Create review request
+  fields:
+  - name: summary
+    label: Short summary
+    description: 'Example: Update pool hours for the 2027 season'
+    type: text
+    required: true
+  - name: reason
+    label: Reason for the content update
+    description: Explain why the website needs this change and who approved it.
+    type: textarea
+    required: true
+  - name: issue
+    label: Existing tracking issue number
+    description: Optional GitHub issue number to reference instead of only the automatically created issue.
+    type: number
+    required: false
