@@ -32,6 +32,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: python3 -m pip install -r requirements.txt
+      - run: npm ci --prefix workers/events
       - run: node scripts/validate-cms-media.mjs
       - run: node scripts/build.mjs
       - run: node --test tests/*.test.mjs
