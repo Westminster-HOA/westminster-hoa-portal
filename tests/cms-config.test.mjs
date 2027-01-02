@@ -20,13 +20,14 @@ test("Pages CMS exposes only fixed public content and blocks structural operatio
   };
   visit(config.content);
 
-  assert.equal(files.length, 28);
+  assert.equal(files.length, 29);
   assert.ok(files.every(file => file.type === "file"));
   assert.ok(files.every(file => file.path.startsWith("docs/")));
   assert.ok(files.every(file => file.operations === false));
   assert.ok(files.every(file => file.fields.some(field => field.name === "body")));
 
   const navigableMarkdown = [
+    "docs/CMS-FORMATTING-GUIDE.md",
     "docs/index.md",
     "docs/community/index.md",
     "docs/community/news.md",
@@ -60,12 +61,16 @@ test("Pages CMS exposes only fixed public content and blocks structural operatio
   assert.ok(config.content.every(group =>
     group.label !== "HOA operations"
   ));
+  const help = config.content[0];
+  assert.equal(help.label, "Editor help");
+  assert.ok(help.fields.every(field => field.readonly !== true));
+  assert.equal(help.operations, false);
 });
 
 test("Pages CMS navigation matches the public site hierarchy", () => {
   assert.deepEqual(
     config.content.map(item => item.label),
-    ["Home", "Community", "Architectural Control", "Governance", "Legal", "Data Room"]
+    ["Editor help", "Home", "Community", "Architectural Control", "Governance", "Legal", "Data Room"]
   );
   const community = config.content.find(item => item.name === "community");
   assert.deepEqual(

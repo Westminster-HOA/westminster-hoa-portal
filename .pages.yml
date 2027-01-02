@@ -25,6 +25,24 @@ settings:
         url: https://westminster-hoa-portal-staging.westminster-hoa.workers.dev
         environment: staging
 content:
+- name: formatting_guide
+  type: file
+  label: Editor help
+  icon: HelpCircle
+  path: docs/CMS-FORMATTING-GUIDE.md
+  format: yaml-frontmatter
+  operations: false
+  fields:
+    - name: title
+      type: string
+      label: Page title
+    - name: description
+      type: text
+      label: Search description
+    - name: body
+      type: rich-text
+      label: Formatting guide
+
 - name: home
   type: file
   label: Home
