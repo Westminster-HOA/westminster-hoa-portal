@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const workerDirectory = fileURLToPath(new URL("../", import.meta.url));
@@ -68,6 +69,9 @@ export function applyCmsBranding({
   const docsRoot = path.join(projectRoot, "docs");
   const faviconSource = path.join(docsRoot, branding.favicon.replace(/^\//, ""));
   const fallbackFavicon = path.join(docsRoot, "favicon.ico");
+  const brandCssPath = path.join(workerRoot, "scripts/brand-cms.css");
+  const brandCss = fs.readFileSync(brandCssPath, "utf8");
+  const brandCssVersion = createHash("sha256").update(brandCss).digest("hex").slice(0, 12);
 
   if (!fs.existsSync(outputDirectory)) {
     throw new Error("Pages CMS client output does not exist. Run pagescms build first.");
@@ -82,7 +86,7 @@ export function applyCmsBranding({
     )
     .replace(
       "</head>",
-      `<link rel="stylesheet" href="/brand-cms.css" />\n${dashboardLockdownScript()}\n</head>`
+      `<link rel="stylesheet" href="/brand-cms.css?v=${brandCssVersion}" />\n${dashboardLockdownScript()}\n</head>`
     );
   fs.writeFileSync(indexPath, index);
 
@@ -111,10 +115,7 @@ export function applyCmsBranding({
     fs.copyFileSync(siteFaviconPng, path.join(outputDirectory, "images/email-logo.png"));
   }
 
-  fs.copyFileSync(
-    path.join(workerRoot, "scripts/brand-cms.css"),
-    path.join(outputDirectory, "brand-cms.css")
-  );
+  fs.writeFileSync(path.join(outputDirectory, "brand-cms.css"), brandCss);
 
   const fontDirectory = path.join(outputDirectory, "fonts");
   fs.mkdirSync(fontDirectory, { recursive: true });

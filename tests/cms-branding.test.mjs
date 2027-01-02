@@ -35,4 +35,6 @@ test("CMS build removes new-site and template entry points", async () => {
   assert.match(script, /Start a new site/);
   assert.match(script, /Browse templates/);
   assert.match(script, /MutationObserver/);
+  assert.match(script, /brand-cms\.css\?v=/);
+  assert.match(script, /createHash/);
 });
