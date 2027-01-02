@@ -2,13 +2,13 @@ media:
   - name: website_images
     label: Website images
     input: docs/assets/images
-    output: /assets/images
+    output: https://westminsterhoa.com/assets/images
     extensions: [webp]
     maxsize: 2MB
 
 settings:
   config: false
-  cache: true
+  cache: false
   content:
     merge: true
   commit:

@@ -36,9 +36,10 @@ test("Pages CMS exposes only fixed public content and blocks structural operatio
 
 test("Pages CMS previews managed images and limits uploads to WebP", () => {
   assert.equal(config.media[0].input, "docs/assets/images");
-  assert.equal(config.media[0].output, "/assets/images");
+  assert.equal(config.media[0].output, "https://westminsterhoa.com/assets/images");
   assert.deepEqual(config.media[0].extensions, ["webp"]);
   assert.equal(config.media[0].maxsize, "2MB");
+  assert.equal(config.settings.cache, false);
 });
 
 test("Pages CMS publication requires a reason and targets a dedicated workflow", () => {
