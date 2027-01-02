@@ -32,6 +32,9 @@ test("Pages CMS exposes only fixed public content and blocks structural operatio
     { encoding: "utf8" }
   ).trim().split("\n").sort();
   assert.deepEqual(files.map(file => file.path).sort(), publicMarkdown);
+  assert.ok(config.content.every(group =>
+    group.label !== "HOA operations"
+  ));
 });
 
 test("Pages CMS previews managed images and limits uploads to WebP", () => {

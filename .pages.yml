@@ -323,10 +323,10 @@ content:
         site:
           path: /acc/submit-request/
 
-  - name: hoa_operations
+  - name: governance_and_finance
     type: group
-    label: HOA operations
-    icon: Users
+    label: Governance and finance
+    icon: LegalDocument
     items:
       - name: board_of_directors
         type: file
