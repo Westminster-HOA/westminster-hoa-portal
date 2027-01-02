@@ -97,6 +97,25 @@ test("Pages CMS previews managed images and limits uploads to WebP", () => {
   assert.equal(config.settings.cache, false);
 });
 
+test("Pages CMS homepage uses absolute public image URLs", async () => {
+  const homepage = await readFile("docs/index.md", "utf8");
+  const imageTags = [...homepage.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);
+  assert.equal(imageTags.length, 5);
+  for (const imageTag of imageTags) {
+    const src = imageTag.match(/\bsrc="([^"]+)"/)?.[1];
+    assert.match(src, /^https:\/\/westminsterhoa\.com\/assets\/images\//);
+    assert.doesNotMatch(src, /^\//);
+    const srcset = imageTag.match(/\bsrcset="([^"]+)"/)?.[1];
+    if (srcset) {
+      const candidates = srcset.split(",").map(candidate => candidate.trim().split(/\s+/)[0]);
+      assert.ok(candidates.every(candidate =>
+        candidate.startsWith("https://westminsterhoa.com/assets/images/")
+      ));
+    }
+  }
+  assert.doesNotMatch(homepage, /(?:src|srcset)="assets\/images\//);
+});
+
 test("Pages CMS publication requires a reason and targets a dedicated workflow", () => {
   const action = config.actions.find(item => item.name === "request_publication");
   assert.ok(action);

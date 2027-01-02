@@ -5,7 +5,7 @@ description: Westminster at Crabapple homeowner portal for architectural request
 ---
 
 <div class="wm-full-hero">
-  <img class="wm-hero-image" src="assets/images/Landing-cinematic.webp" srcset="assets/images/Landing-cinematic-480.webp 480w, assets/images/Landing-cinematic-768.webp 768w, assets/images/Landing-cinematic.webp 1152w" sizes="100vw" width="1152" height="768" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
+  <img class="wm-hero-image" src="https://westminsterhoa.com/assets/images/Landing-cinematic.webp" srcset="https://westminsterhoa.com/assets/images/Landing-cinematic-480.webp 480w, https://westminsterhoa.com/assets/images/Landing-cinematic-768.webp 768w, https://westminsterhoa.com/assets/images/Landing-cinematic.webp 1152w" sizes="100vw" width="1152" height="768" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
   <div class="wm-hero-copy">
     <h1>Westminster at <em>Crabapple.</em></h1>
     <p class="wm-hero-sub">Your neighborhood. Your community. Your home.</p>
@@ -15,7 +15,7 @@ description: Westminster at Crabapple homeowner portal for architectural request
     <div class="wm-grid">
       <a href="acc/submit-request/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-shovel-64.webp" srcset="assets/images/noun-shovel-32.webp 32w, assets/images/noun-shovel-64.webp 64w" sizes="30px" class="wm-card-icon" width="30" height="30" alt="">
+          <img src="https://westminsterhoa.com/assets/images/noun-shovel-64.webp" srcset="https://westminsterhoa.com/assets/images/noun-shovel-32.webp 32w, https://westminsterhoa.com/assets/images/noun-shovel-64.webp 64w" sizes="30px" class="wm-card-icon" width="30" height="30" alt="">
           <div class="wm-card-label">Maintenance</div>
           <div class="wm-card-title">ACC Request</div>
         </div>
@@ -24,7 +24,7 @@ description: Westminster at Crabapple homeowner portal for architectural request
       </a>
       <a href="directory/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-spreadsheet-64.webp" srcset="assets/images/noun-spreadsheet-32.webp 32w, assets/images/noun-spreadsheet-64.webp 64w" sizes="30px" class="wm-card-icon" width="30" height="30" alt="">
+          <img src="https://westminsterhoa.com/assets/images/noun-spreadsheet-64.webp" srcset="https://westminsterhoa.com/assets/images/noun-spreadsheet-32.webp 32w, https://westminsterhoa.com/assets/images/noun-spreadsheet-64.webp 64w" sizes="30px" class="wm-card-icon" width="30" height="30" alt="">
           <div class="wm-card-label">Community</div>
           <div class="wm-card-title">Directory</div>
         </div>
@@ -33,7 +33,7 @@ description: Westminster at Crabapple homeowner portal for architectural request
       </a>
       <a href="governance/documents/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-data-room-64.webp" srcset="assets/images/noun-data-room-32.webp 32w, assets/images/noun-data-room-64.webp 64w" sizes="28px" class="wm-card-icon" width="28" height="28" alt="">
+          <img src="https://westminsterhoa.com/assets/images/noun-data-room-64.webp" srcset="https://westminsterhoa.com/assets/images/noun-data-room-32.webp 32w, https://westminsterhoa.com/assets/images/noun-data-room-64.webp 64w" sizes="28px" class="wm-card-icon" width="28" height="28" alt="">
           <div class="wm-card-label">Documents</div>
           <div class="wm-card-title">Governing Documents</div>
         </div>
@@ -42,7 +42,7 @@ description: Westminster at Crabapple homeowner portal for architectural request
       </a>
       <a href="community/news/" class="wm-card">
         <div class="wm-card-heading">
-          <img src="assets/images/noun-calendar-64.webp" srcset="assets/images/noun-calendar-32.webp 32w, assets/images/noun-calendar-64.webp 64w" sizes="30px" class="wm-card-icon" width="30" height="30" alt="">
+          <img src="https://westminsterhoa.com/assets/images/noun-calendar-64.webp" srcset="https://westminsterhoa.com/assets/images/noun-calendar-32.webp 32w, https://westminsterhoa.com/assets/images/noun-calendar-64.webp 64w" sizes="30px" class="wm-card-icon" width="30" height="30" alt="">
           <div class="wm-card-label">Events</div>
           <div class="wm-card-title">Community Events</div>
         </div>
