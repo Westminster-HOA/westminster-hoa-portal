@@ -96,6 +96,19 @@ textarea {
   font-family: "IBM Plex Sans", sans-serif;
 }
 
+button[aria-label^="About Westminster at Crabapple Content Editor"] > span {
+  background-color: #ffffff;
+  background-image: url("/favicon.ico");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 18px;
+  color: transparent;
+}
+
+button[aria-label^="About Westminster at Crabapple Content Editor"] svg {
+  display: none;
+}
+
 button,
 [role="button"],
 input,

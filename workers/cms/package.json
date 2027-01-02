@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "pagescms dev",
     "build": "pagescms build && node scripts/brand-cms.mjs",
+    "build:staging": "npm run build && node scripts/prepare-staging-build.mjs",
     "preview": "pagescms preview",
     "migrate": "pagescms migrate",
     "setup:github-app": "pagescms-setup-github-app",

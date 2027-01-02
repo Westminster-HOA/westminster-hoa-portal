@@ -29,3 +29,10 @@ test("CMS brand stylesheet reuses the portal font and core design tokens", async
   assert.match(css, /--border: var\(--wm-ui-border\)/);
   assert.match(css, /--wm-ui/);
 });
+
+test("CMS build removes new-site and template entry points", async () => {
+  const script = await readFile("workers/cms/scripts/brand-cms.mjs", "utf8");
+  assert.match(script, /Start a new site/);
+  assert.match(script, /Browse templates/);
+  assert.match(script, /MutationObserver/);
+});

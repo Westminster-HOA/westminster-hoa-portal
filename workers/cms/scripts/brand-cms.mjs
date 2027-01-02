@@ -29,6 +29,35 @@ export function brandText(source, siteName) {
     );
 }
 
+function dashboardLockdownScript() {
+  return `<script data-cms-hoapolicy>
+(() => {
+  const hideTemplateEntryPoints = () => {
+    for (const heading of document.querySelectorAll("h2")) {
+      if (heading.textContent.trim() !== "Start a new site") continue;
+      const section = heading.closest("section") || heading.parentElement?.parentElement;
+      if (section) {
+        section.style.setProperty("display", "none", "important");
+        section.setAttribute("aria-hidden", "true");
+      }
+    }
+    for (const button of document.querySelectorAll("button")) {
+      if (button.textContent.trim() === "Browse templates") {
+        button.style.setProperty("display", "none", "important");
+        button.setAttribute("tabindex", "-1");
+        button.setAttribute("aria-hidden", "true");
+      }
+    }
+  };
+  hideTemplateEntryPoints();
+  new MutationObserver(hideTemplateEntryPoints).observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+})();
+</script>`;
+}
+
 export function applyCmsBranding({
   projectRoot = projectDirectory,
   workerRoot = workerDirectory
@@ -51,7 +80,10 @@ export function applyCmsBranding({
       '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />',
       '<link rel="icon" href="/favicon.ico" />'
     )
-    .replace("</head>", '<link rel="stylesheet" href="/brand-cms.css" />\n</head>');
+    .replace(
+      "</head>",
+      `<link rel="stylesheet" href="/brand-cms.css" />\n${dashboardLockdownScript()}\n</head>`
+    );
   fs.writeFileSync(indexPath, index);
 
   const assetsDirectory = path.join(outputDirectory, "assets");
