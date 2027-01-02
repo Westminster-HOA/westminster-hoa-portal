@@ -13,7 +13,7 @@ Nestled in the heart of Alpharetta, Georgia, Westminster at Crabapple is an inti
 
 Built in the late 1990s, the community features classic, well-kept homes on third of an acre lots (0.39 acre average). Its modest scale of 79 properties creates a neighborly environment that stands apart from larger, higher-density subdivisions.
 
-![Milton Library](../assets/images/Westminster-at-Crabapple.webp)
+![Milton Library](https://westminsterhoa.com/assets/images/Westminster-at-Crabapple.webp)
 <small> Imagery ©2026 Google, Airbus</small>
 
 
@@ -35,7 +35,7 @@ Westminster at Crabapple is surrounded by a variety of parks and outdoor spaces 
 
 • **The Green On Crabapple Market:** Located right next door, this city park and organic educational farm features community garden plots, an orchard, woodland walking trails, and seasonal workshops.
 
-![Stage on the Green](../assets/images/Stage-On-Green.webp)
+![Stage on the Green](https://westminsterhoa.com/assets/images/Stage-On-Green.webp)
 <small> Photo by John Phelan, CC BY 4.0, via Wikimedia Commons</small>
 
 Other nearby park amentities:
@@ -62,7 +62,7 @@ Additionally, rising 9th-grade students in North Fulton County are eligible to a
 
 Built in 2015 and just minutes away on Mayfield Road, this 25,000-square-foot Fulton County library branch features barn-inspired architecture, bright reading rooms with views of a historic oak and community green, quiet study spaces, and year-round programs for all ages and further serves as the early voting location for our area.
 
-![Milton Library](../assets/images/milton-library.webp)
+![Milton Library](https://westminsterhoa.com/assets/images/milton-library.webp)
 <small> Photo by John Phelan, CC BY 4.0, via Wikimedia Commons</small>
 
 ## Relevant Documents

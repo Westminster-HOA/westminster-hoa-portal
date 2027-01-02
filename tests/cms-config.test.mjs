@@ -20,11 +20,25 @@ test("Pages CMS exposes only fixed public content and blocks structural operatio
   };
   visit(config.content);
 
-  assert.equal(files.length, 9);
+  assert.equal(files.length, 29);
   assert.ok(files.every(file => file.type === "file"));
   assert.ok(files.every(file => file.path.startsWith("docs/")));
   assert.ok(files.every(file => file.operations === false));
   assert.ok(files.every(file => file.fields.some(field => field.name === "body")));
+
+  const publicMarkdown = execFileSync(
+    "find",
+    ["docs", "-name", "*.md", "!", "-name", "CMS-EDITOR-GUIDE.md"],
+    { encoding: "utf8" }
+  ).trim().split("\n").sort();
+  assert.deepEqual(files.map(file => file.path).sort(), publicMarkdown);
+});
+
+test("Pages CMS previews managed images and limits uploads to WebP", () => {
+  assert.equal(config.media[0].input, "docs/assets/images");
+  assert.equal(config.media[0].output, "/assets/images");
+  assert.deepEqual(config.media[0].extensions, ["webp"]);
+  assert.equal(config.media[0].maxsize, "2MB");
 });
 
 test("Pages CMS publication requires a reason and targets a dedicated workflow", () => {
